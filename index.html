@@ -18,10 +18,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Tools that check AI work and render every medium, by Zain Dana Harper. A rendered sea under a clear sky, a small sun high on the right and its light running down the water.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393">
-<meta name="twitter:image:alt" content="Tools that check AI work and render every medium, by Zain Dana Harper. A rendered sea under a clear sky, a small sun high on the right and its light running down the water.">
 <meta name="twitter:title" content="Zain Dana Harper">
 <meta name="twitter:description" content="Zain Dana Harper: five connected platforms (The Playground, BuildLang, The Flywheel, The Commons, and Research), live demos, open datasets, and CV.">
+<meta name="twitter:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393">
+<meta name="twitter:image:alt" content="Tools that check AI work and render every medium, by Zain Dana Harper. A rendered sea under a clear sky, a small sun high on the right and its light running down the water.">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
 <link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -114,8 +114,6 @@ new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"
     </nav>
     <nav class="arrival-doors" aria-label="Start here">
       <a href="/person.html">Who I am</a>
-      <a href="/research.html">Research</a>
-      <a href="/publications.html">Writing</a>
       <a href="/architecture.html">Architecture</a>
       <a href="/hire.html">Hire &amp; CV</a>
       <a href="/security.html">Security</a>
@@ -155,7 +153,7 @@ new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"
             <p class="ds4-how" hidden>Or drop a picture here. It is read in this tab and never uploaded.</p>
             <p class="ds4-status" data-status role="status" aria-live="polite"></p>
           </div>
-          <p class="ds4-also">The same taking-apart runs in three places. <a href="/playground/#workbench">Distill, the page</a>, takes any file, archive or folder apart by its bytes. <a href="/gather.html">Gather</a> takes a file apart into a tree of parts and rebuilds it byte for byte. <a href="/cmmns.html">CMMNS</a> saves a post as its parts: the media, the words and the replies.</p>
+          <p class="ds4-also">The same taking-apart runs in three places. <a href="/playground/distill.html">Distill, the page</a>, takes any file, archive or folder apart by its bytes. <a href="/gather.html">Gather</a> takes a file apart into a tree of parts and rebuilds it byte for byte. <a href="/cmmns.html">CMMNS</a> saves a post as its parts: the media, the words and the replies.</p>
         </div></div><div class="w-state" data-state="1"><div class="w-wipe"><div class="w-wipe-frame">
             <img src="/media/raw-native/default-ao_rt.png" width="512" height="512" loading="lazy" decoding="async" alt="Ray-traced ambient occlusion: a soft dark halo on the ground around a box.">
             <img class="w-wipe-top" src="/media/raw-native/default-ao_ss.png" width="512" height="512" loading="lazy" decoding="async" alt="Screen-space ambient occlusion: almost all white, with a thin dark line along the box's bottom edges.">
@@ -182,7 +180,7 @@ new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"
           <li><b>Low Water.</b> The game made with it, as its full-scale demonstration.</li>
         </ul>
       </details>
-      <p class="w-go"><a class="w-try" href="/studio.html">Open Unified Super-Tool (34 Engines)</a> <a href="/playground/">The Playground</a> <a href="https://github.com/HarperZ9/superframe">Source</a></p>
+      <p class="w-go"><a class="w-try" href="/playground/">Open The Playground</a> <a href="https://github.com/HarperZ9/superframe">Source</a></p>
     </section>
     <section class="w-panel" id="w-buildlang" aria-labelledby="wh-buildlang">
       <h2 id="wh-buildlang" tabindex="-1">BuildLang</h2>
@@ -273,11 +271,11 @@ L1 MEDIUM worth-noting preamble</pre></div><div class="w-state" data-state="1"><
       <h2 id="h-buildlang" class="lm-word"><span class="d-3d" data-hue="bldlng">BuildLang</span> <span class="pf-mark">BLDLNG</span></h2><p class="lm-def"><dfn class="term" data-hue="bldlng">BuildLang</dfn> means the language, its compiler buildc and its package registry; it is not a build system.</p>
       <div class="pf" id="pf-buildlang">
         <div class="pf-words">
-          <h3 id="hpf-buildlang"><span class="pf-product">BuildLang <a class="pf-ver" href="https://github.com/HarperZ9/buildlang/releases/tag/v1.15.0">1.15.0</a></span></h3>
+          <h3 id="hpf-buildlang"><span class="pf-product">BuildLang <a class="pf-ver" href="https://github.com/HarperZ9/buildlang/releases/tag/v2.0.0">2.0.0</a></span></h3>
           <p class="pf-what">A compiled language where a function's type lists what it may touch. The compiler proves the laws you write beside the code, ships 8 verified 2026 SOTA native kernels (FA4 2.05x, H_64 NVFP4 +19.66 dB, 0.140 ms 1M PLATO/NSA, 608 B Titans/KDA), burns universe CHECK-FAILS down to 150, and builds native programs through C (AGPL-3.0-only core; MIT universe and suite).</p>
-          <p class="pf-run"><code>cargo install buildlang --version 1.15.0 --locked</code></p>
+          <p class="pf-run"><code>curl -fsSL https://github.com/HarperZ9/buildlang/releases/download/v2.0.0/install.sh | sh</code> <span class="pf-note">(Windows PowerShell: irm https://github.com/HarperZ9/buildlang/releases/download/v2.0.0/install.ps1 | iex)</span></p>
           <nav class="pf-ways" aria-labelledby="hpf-buildlang"><a class="pf-go" href="#w-buildlang">See it work</a><a href="/buildlang.html">The registry, laws and the C path</a><a href="https://github.com/HarperZ9/buildlang">Source</a></nav>
-          <p class="pf-verified"><b>Verified</b> 27 November 2026: version 1.15.0 is the latest GitHub release of HarperZ9/buildlang (14 November 2026) and the current crates.io version of buildlang.</p>
+          <p class="pf-verified"><b>Verified</b> 1 December 2026: version 2.0.0 is the latest GitHub release of HarperZ9/buildlang (28 November 2026); crates.io still lists buildlang 1.15.0.</p>
         </div>
       </div>
     </div></section>
@@ -289,7 +287,7 @@ L1 MEDIUM worth-noting preamble</pre></div><div class="w-state" data-state="1"><
           <p class="pf-what">An OSI MIT-licensed AI workstation and coding harness that you host yourself. It runs any model, hosted or local, behind one interface, with a desktop assistant, a coding agent, Data Forge proof-carrying distillation (1,792.8 rows/s, RFC 6962 Merkle Dataset Cards), and local model forge (JFC3P-14B-Oracle v5 66/84 Arm C = 78.57%, JFC3P-Titan-1M v2). What sets it apart: every step is kept as a <dfn class="term" data-hue="theflywheel">receipt</dfn>: a record of each step's inputs, output and hashes that anyone can recheck offline, not a log of what the model claimed.</p>
           <p class="pf-run"><code>pip install <span class="ident" translate="no">flywheel-verify</span></code>, then <code>flywheel up</code></p>
           <nav class="pf-ways" aria-labelledby="hpf-flywheel"><a class="pf-go" href="#w-flywheel">See it work</a><a href="/flywheel.html#demo-flywheel">Watch a check, a tamper and a refusal</a><a href="https://github.com/HarperZ9/flywheel">Source</a></nav>
-          <p class="pf-verified"><b>Verified</b> 27 November 2026: version 2.1.0 is the latest GitHub release of HarperZ9/flywheel (27 November 2026) and the current PyPI version of flywheel-verify.</p>
+          <p class="pf-verified"><b>Verified</b> 1 December 2026: version 2.1.0 is the latest GitHub release of HarperZ9/flywheel (27 November 2026) and the current PyPI version of flywheel-verify.</p>
         </div>
       </div>
       <div class="pf" id="pf-cmmns">
@@ -298,7 +296,7 @@ L1 MEDIUM worth-noting preamble</pre></div><div class="w-state" data-state="1"><
           <p class="pf-what">A browser extension that shows where a reply comes from, how it argues, and whether a fact-checker has looked at the claim.</p>
           <p class="pf-run">Download <span class="ident" translate="no">cmmns-chrome-3.11.0.zip</span>, then Load unpacked</p>
           <nav class="pf-ways" aria-labelledby="hpf-cmmns"><a class="pf-go" href="#w-commons">See it work</a><a href="/cmmns.html#try">Try it on your own words</a><a href="https://github.com/HarperZ9/cmmns">Source</a></nav>
-          <p class="pf-verified"><b>Verified</b> 27 November 2026: version 3.11.0 is the latest GitHub release of HarperZ9/cmmns (27 November 2026), and cmmns-chrome-3.11.0.zip is attached to it.</p>
+          <p class="pf-verified"><b>Verified</b> 1 December 2026: version 3.11.0 is the latest GitHub release of HarperZ9/cmmns (27 November 2026), and cmmns-chrome-3.11.0.zip is attached to it.</p>
         </div>
       </div>
       <div class="pf" id="pf-articulate">
@@ -307,7 +305,7 @@ L1 MEDIUM worth-noting preamble</pre></div><div class="w-state" data-state="1"><
           <p class="pf-what">Names each writing pattern in your prose with the line it is on, on your own computer.</p>
           <p class="pf-run"><code>pip install <span class="ident" translate="no">articulate-writing</span></code>, then <code>articulate check notes.md</code></p>
           <nav class="pf-ways" aria-labelledby="hpf-articulate"><a class="pf-go" href="#w-articulate">See it work</a><a href="/repo-explainers/articulate.html">How it works, animated</a><a href="https://github.com/HarperZ9/flywheel/tree/main/packages/articulate">Source</a></nav>
-          <p class="pf-verified"><b>Verified</b> 27 November 2026: version 0.19.1 is the latest GitHub release of HarperZ9/articulate (15 November 2026) and the current PyPI version of articulate-writing.</p>
+          <p class="pf-verified"><b>Verified</b> 1 December 2026: version 0.19.1 is the latest GitHub release of HarperZ9/articulate (15 November 2026) and the current PyPI version of articulate-writing.</p>
         </div>
       </div>
     </div></section>
@@ -319,7 +317,7 @@ L1 MEDIUM worth-noting preamble</pre></div><div class="w-state" data-state="1"><
           <p class="pf-what">The OSI MIT-licensed part of The Playground that renders frames in C++ on Direct3D 12, Vulkan and WebGPU (9 of 9 bit-exact C++ to BuildLang renderer modules, superframe #161), released as raw-native. It draws each frame twice, on the CPU reference and on the GPU, and certifies whether they agree. Its light comes from <dfn class="term" data-hue="theplygrnd">radiance cascades</dfn>: light gathered by rings of probes, each ring reaching farther at coarser detail, an approximation checked against a traced reference.</p>
           <p class="pf-run">Download <span class="ident" translate="no">raw-native-0.8.0-windows-x64.zip</span> from the release</p>
           <nav class="pf-ways" aria-labelledby="hpf-raw-native"><a class="pf-go" href="#w-engine">See it work</a><a href="/playground/#native">Render the frame, then check it</a><a href="https://github.com/HarperZ9/superframe/tree/main/native">Source</a></nav>
-          <p class="pf-verified"><b>Verified</b> 27 November 2026: version 0.8.0 is the latest GitHub release of HarperZ9/raw-native (14 October 2026), and raw-native-0.8.0-windows-x64.zip is attached to it.</p>
+          <p class="pf-verified"><b>Verified</b> 1 December 2026: version 0.8.0 is the latest GitHub release of HarperZ9/raw-native (14 October 2026), and raw-native-0.8.0-windows-x64.zip is attached to it.</p>
         </div>
       </div>
       <div class="pf" id="pf-superframe">
@@ -328,7 +326,7 @@ L1 MEDIUM worth-noting preamble</pre></div><div class="w-state" data-state="1"><
           <p class="pf-what">The OSI MIT-licensed core of The Playground (relicensed via superframe #162). One seed, written in plain words, comes back as paint, living type, lines, carved material, sound and touch. It is <dfn class="term" data-hue="theplygrnd">deterministic</dfn>: the same words and seed give the same bytes on every run, not just a similar picture.</p>
           <p class="pf-run"><code>git clone https://github.com/HarperZ9/superframe</code>, then <code>npm run make</code> <span class="pf-note">(Node 24 or later)</span></p>
           <nav class="pf-ways" aria-labelledby="hpf-superframe"><a class="pf-go" href="#w-engine">See it work</a><a href="/playground/#superframe">One recipe in every medium</a><a href="https://github.com/HarperZ9/superframe">Source</a></nav>
-          <p class="pf-verified"><b>Verified</b> 27 November 2026: version 0.4.0 is the latest GitHub release of HarperZ9/superframe (27 November 2026).</p>
+          <p class="pf-verified"><b>Verified</b> 1 December 2026: version 0.4.0 is the latest GitHub release of HarperZ9/superframe (27 November 2026).</p>
         </div>
       </div>
     </div></section>
@@ -340,7 +338,7 @@ L1 MEDIUM worth-noting preamble</pre></div><div class="w-state" data-state="1"><
           <p class="pf-what">A narrative game in five eras, made with The Playground as its full-scale demonstration.</p>
           
           <nav class="pf-ways" aria-labelledby="hpf-low-water"><a class="pf-go" href="#w-low-water">See it work</a><a href="/playground/#low-water">Low Water</a></nav>
-          <p class="pf-verified"><b>Verified</b> 27 November 2026: 4 pull requests are merged on main: raw-native #239 adds the fight timeline and its match against the game's JavaScript engine; raw-native #242 adds hit volumes and the timing of telegraphed strikes; buildlang #135 adds the game's rules module, written in BuildLang; buildlang #158 records 40 of 40 combat traces matching the game's own corpus.</p>
+          <p class="pf-verified"><b>Verified</b> 1 December 2026: 4 pull requests are merged on main: raw-native #239 adds the fight timeline and its match against the game's JavaScript engine; raw-native #242 adds hit volumes and the timing of telegraphed strikes; buildlang #135 adds the game's rules module, written in BuildLang; buildlang #158 records 40 of 40 combat traces matching the game's own corpus.</p>
         </div>
       </div>
     </div></section>

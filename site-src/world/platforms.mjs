@@ -64,7 +64,7 @@ const ROWS = {
   buildlang: { hue: "bldlng", product: "BuildLang",
     try: "#w-buildlang", what: "A compiled language where a function's type lists what it may touch. The compiler proves the laws you write beside the code, ships 8 verified 2026 SOTA native kernels (FA4 2.05x, H_64 NVFP4 +19.66 dB, 0.140 ms 1M PLATO/NSA, 608 B Titans/KDA), burns universe CHECK-FAILS down to 150, and builds native programs through C (AGPL-3.0-only core; MIT universe and suite).",
     see: ["/buildlang.html", "The registry, laws and the C path"], more: ["https://github.com/HarperZ9/buildlang/blob/main/docs/GETTING_STARTED.md", "The language guide"],
-    run: "cargo install buildlang --version {v} --locked", repo: "https://github.com/HarperZ9/buildlang" },
+    run: "curl -fsSL https://github.com/HarperZ9/buildlang/releases/download/v{v}/install.sh | sh", note: "Windows PowerShell: irm https://github.com/HarperZ9/buildlang/releases/download/v{v}/install.ps1 | iex", repo: "https://github.com/HarperZ9/buildlang" },
   flywheel: { hue: "theflywheel", product: "Flywheel",
     try: "#w-flywheel", what: "An OSI MIT-licensed AI workstation and coding harness that you host yourself. It runs any model, hosted or local, behind one interface, with a desktop assistant, a coding agent, Data Forge proof-carrying distillation (1,792.8 rows/s, RFC 6962 Merkle Dataset Cards), and local model forge (JFC3P-14B-Oracle v5 66/84 Arm C = 78.57%, JFC3P-Titan-1M v2). What sets it apart: every step is kept as a [[receipt]]: a record of each step's inputs, output and hashes that anyone can recheck offline, not a log of what the model claimed.",
     see: ["/flywheel.html#demo-flywheel", "Watch a check, a tamper and a refusal"], more: ["/flywheel.html", "Flywheel"],
@@ -127,5 +127,5 @@ export const MENU = [...LANDMARKS.map((l) => [l.href, l.tech, l.word, l.sub || [
 // Every piece of work in landmark order, each with its generated version and Verified line.
 export const PLATFORMS = LANDMARKS.flatMap((l) => l.rows.map((id) => {
   const r = ROWS[id], version = versionOf(id);
-  return { id, landmark: l.id, ...r, version, releaseUrl: R.products[id]?.github?.url || null, run: fill(r.run, id), verified: verifiedFor(id) };
+  return { id, landmark: l.id, ...r, version, releaseUrl: R.products[id]?.github?.url || null, run: fill(r.run, id), note: fill(r.note, id), verified: verifiedFor(id) };
 }));

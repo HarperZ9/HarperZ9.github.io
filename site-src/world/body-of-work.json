@@ -66,7 +66,7 @@
       "loc": 1917140,
       "test_files": 1178,
       "summary": "Compiled systems language where function types declare every external capability effect (filesystem, network, C FFI), emitting deterministic C, HLSL/GLSL shaders, experimental WASM/x86-64/RV64 targets, plus pure-BuildLang SQL database BDB, 5 Build suite tools, 268-file Universe corpus, editor grammars, and C-to-BuildLang port tool.",
-      "run": "cargo install buildlang --version 1.15.0 --locked && buildc check main.bld",
+      "run": "curl -fsSL https://github.com/HarperZ9/buildlang/releases/download/v2.0.0/install.sh | sh && buildc check main.bld",
       "gap": "Wave 1 (buildlang#327, #328) closed feature tests to 98/102 (GAPS.txt 6 to 4, while/loop soundness closed), BDB silent fuzz corruptions from 438/500 to 0/500 via 4 KiB FNV-1a page checksums (10,000/10,000 fault tests PASS), kcore_fast.bld to 462.9x vs Python bit-exact, and workstation_mcp.bld to 0.245 ms; open gaps: 187 of 268 universe/ .bld files still fail buildc check (81 pass; buildlang#290), BDB 100k-row RAM footprint, and compiler/src .unwrap() cleanup.",
       "links": [
         [

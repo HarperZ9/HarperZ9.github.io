@@ -168,7 +168,7 @@ const FEATURED = [
     href: "/buildlang.html",
     pillar: "platforms",
     kind: "Platform",
-    summary: "Effect-typed systems language (buildc 1.15.0) emitting deterministic C/HLSL/GLSL plus pure-BuildLang BDB SQL.",
+    summary: "Effect-typed systems language (buildc 2.0.0) emitting deterministic C/HLSL/GLSL plus pure-BuildLang BDB SQL.",
     keywords: "buildlang buildc bdb sql compiler effect rows kcore riscv",
     featured: 1,
   },

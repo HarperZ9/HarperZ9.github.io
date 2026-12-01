@@ -134,7 +134,7 @@
       "nodeTitle": "BuildLang",
       "mark": "BLDLNG",
       "hue": "bldlng",
-      "short": "buildc 1.15, BDB SQL, Universe, OS",
+      "short": "buildc 2.0, BDB SQL, Universe, OS",
       "repoLabel": "HarperZ9/buildlang",
       "what": "A compiled systems language whose function types declare every external capability they touch (files, network, C FFI). The compiler checks laws beside the code, emits deterministic C, HLSL, and GLSL, and hosts its own embedded SQL database (BDB), module universe, editor grammars, and RISC-V/OS experiments.",
       "consumes": "Typed source modules, DS-02 compiler and porting suites, and SQL logic test corpora.",
@@ -142,7 +142,7 @@
       "contract": "Declared effect-row manifests, repeatable SHA-256 build hashes, and C translation validation.",
       "parts": [
         [
-          "buildc 1.15.0",
+          "buildc 2.0.0",
           "Algebraic effect rows, checked pure par_for/par_map, 98/102 feature tests, kcore_fast.bld 462.9x vs Python, and repeatable C/shader codegen."
         ],
         [
@@ -158,22 +158,22 @@
           "emu-rv64 emulator and bare-metal scheduler experiments (os-pfa, os-runq)."
         ]
       ],
-      "run": "cargo install buildlang --version 1.15.0 --locked && buildc check main.bld",
+      "run": "curl -fsSL https://github.com/HarperZ9/buildlang/releases/download/v2.0.0/install.sh | sh && buildc check main.bld",
       "links": [
         [
           "/buildlang.html",
           "BuildLang"
         ],
         [
-          "https://crates.io/crates/buildlang",
-          "crates.io"
+          "https://github.com/HarperZ9/buildlang/releases/tag/v2.0.0",
+          "v2.0.0 Release"
         ],
         [
           "https://github.com/HarperZ9/buildlang",
           "Source"
         ]
       ],
-      "verified": "25 November 2026: buildlang v1.15.0 live on GitHub, crates.io, and PATH (buildlang#327..334, 13/13 CI); 147/147 repeatable hashes, 1,160 compiler lib tests, 98/102 feature tests (GAPS.txt 6 to 4), BDB v2 2.89 MB paging with 0/500 silent fuzz corruptions (176/176 crash points, 2,000/2,000 SQLite oracle), compiled native kernels procgen_forge.bld 2,132.3x, aerospace_ai_kernels.bld 1,008.5x, 12-equation kcore_fast.bld 356.5x vs Python bit-exact, 8-tool workstation_mcp.bld 69.92 us (0.0096 ms preflight); honest gap: 181 of 270 universe/ files still fail buildc check (89 pass, parse fails 21 to 12)."
+      "verified": "28 November 2026: buildlang v2.0.0 native release live on GitHub (x86_64-pc-windows-msvc, aarch64-apple-darwin, x86_64-unknown-linux-gnu + install.sh/install.ps1 + SHA256SUMS; crates.io 1.15.0); 147/147 repeatable hashes, 1,160 compiler lib tests, 98/102 feature tests (GAPS.txt 6 to 4), BDB v2 2.89 MB paging with 0/500 silent fuzz corruptions (176/176 crash points, 2,000/2,000 SQLite oracle), compiled native kernels procgen_forge.bld 2,132.3x, aerospace_ai_kernels.bld 1,008.5x, 12-equation kcore_fast.bld 356.5x vs Python bit-exact, 8-tool workstation_mcp.bld 69.92 us (0.0096 ms preflight); honest gap: 181 of 270 universe/ files still fail buildc check (89 pass, parse fails 21 to 12)."
     },
     {
       "id": "flywheel",
@@ -487,7 +487,7 @@
       "gap": "Automated GitHub Action replay of engine-receipt/1 on every release tag planned next"
     },
     {
-      "surface": "BuildLang 1.15.0 Repeatable Compiler & Native Kernels",
+      "surface": "BuildLang 2.0.0 Repeatable Compiler & Native Kernels",
       "platform": "BLDLNG",
       "hue": "bldlng",
       "check": "Repeatable build hashes, pure par_for, feature tests (buildlang#327..334), procgen_forge.bld, aerospace_ai_kernels.bld, kcore_fast.bld & workstation_mcp.bld",
@@ -582,7 +582,7 @@
       "name": "CAD, Optics, Physics, Nuclear, Robotics & Neuro â†’ BuildLang Kernels â†’ Verified Instruments",
       "hue": "bldlng",
       "platformLabel": "BLDLNG + RSRCH",
-      "chain": "FORMULAS.tsv (286 specs) + buildlang (buildc 1.15.0, 12-eq kcore_fast 356.5x bit-exact, BDB QDB2 0/500 silent corruptions) -> superframe (lenspipe, cosmo 512^3 P3M, crt, diagram, plot-sheet) + calibrate-pro -> Three-Plate Oracle + DS-03 -> interactive web explainers",
+      "chain": "FORMULAS.tsv (286 specs) + buildlang (buildc 2.0.0, 12-eq kcore_fast 356.5x bit-exact, BDB QDB2 0/500 silent corruptions) -> superframe (lenspipe, cosmo 512^3 P3M, crt, diagram, plot-sheet) + calibrate-pro -> Three-Plate Oracle + DS-03 -> interactive web explainers",
       "replaces": "Disconnected optical/CAD/calibration scripts and unchecked numerical notebooks",
       "output": "Bit-exact cross-OS deterministic kernel, tolerance/metrology certificate, and interactive web plate"
     },

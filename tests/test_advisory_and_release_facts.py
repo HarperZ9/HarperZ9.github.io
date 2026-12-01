@@ -165,5 +165,6 @@ def test_buildlang_separates_the_github_release_from_the_crates_io_version() -> 
     # and the crates.io version it read, whatever they are on the day of the build
     releases = json.loads(read("site-src/world/releases.json"))["products"]["buildlang"]
     page = read("buildlang.html")
-    assert f"cargo install buildlang --version {releases['github']['version']} --locked" in page
+    assert f"https://github.com/HarperZ9/buildlang/releases/download/{releases['github']['tag']}/install.sh" in page
+    assert f"https://github.com/HarperZ9/buildlang/releases/download/{releases['github']['tag']}/install.ps1" in page
     assert f"crates.io lists {releases['registry']['version']}" in page

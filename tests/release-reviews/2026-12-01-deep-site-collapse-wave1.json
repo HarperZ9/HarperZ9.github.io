@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "note": "Wave 1 deep site collapse: migrated 166 redundant satellite pages (112 universe proto places, 31 Night School lessons and Lantern Coast, 11 research working notes, 6 workflow demos, 4 redirect stubs, 2 standalone playground engines) onto their parent core pages with full content preserved and moved redirects in site-src/world/addresses.json.",
+  "note": "Wave 1 deep site collapse + BuildLang v2.0.0 release sync: migrated 166 redundant satellite pages onto their parent core pages with moved redirects in site-src/world/addresses.json, and updated BuildLang release metadata and native v2.0.0 installers across site-src/world/releases.json, index.html, buildlang.html, architecture.html, hire.html, and system/search-index.json.",
   "paths": {
     "a-witness-should-not-become-a-ruler.html": "95934337926377bf4f6ddd814cb161a9b16c355fd4a24de8715ded15cd821a4a",
     "brender-archival.html": "a61b8aeb6f4857ebeace7f31653b738d22c463397632094c1fcf042001f41dba",
@@ -12,10 +12,11 @@
     "flywheel.html": "4523e585f1de085cef45399191289db01337acdc1e8b56f72970ce67c16abbdb",
     "fonts.html": "2b6589fd790881a7da4a2c113dd6091016ec31a19d89abbff0fa877288c686b0",
     "gallery.html": "5b4b155f52cd240677dea94f49cfa2fb3af3bb46082651fe02a5f86690fa7949",
+    "hire.html": "0d2989d5f3a90a393fb1b1115470f13ce5813e975c3251b8ef41099f2725980c",
     "income-ledger.html": "5cb383bf495e37b6b2e47c4df3b4bbffb74cb84b5e34f87752d0f026dd98b9ac",
     "independence.html": "b7c3042ca353b196ec0ebe30f61932d8e69a5b320af1090e566ede63df46385b",
     "index-graph.html": "8575832837c088e213d290173443f0696c2441460a0969cfe891a6791e56ce85",
-    "index.html": "b4fe0cbf024b33b32fe22024758ef43cf9495d8338f481329529e0ab3584e0b1",
+    "index.html": "b898bdac4769056eff9e63d3ab5dd38d2e1e26b916a68e6f2ef748a76dfbfbb9",
     "loom.html": "9690260e3b192f2b987932ad58fd3da188b901b177fffc17f9700c351091a483",
     "overview.html": "8c515743de4c36469b47a5a8f47002a85f54864cbeadbd1bd628770c5ab3ef33",
     "publications.html": "c1213cfcc9459f1a1582c978c2481609112adad1f08e79a5559c5c961ecedc55",
