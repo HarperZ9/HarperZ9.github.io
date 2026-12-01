@@ -1,7 +1,9 @@
 {
   "date": "2026-12-01",
-  "note": "Added verified buildc port 12-language migration, Debuild N87, and PQC N86 sections to buildlang.html and research.html",
+  "note": "Added verified buildc port 12-language migration, Debuild N87, and PQC N86 sections to buildlang.html and research.html and synced route registry",
   "paths": {
-    "research.html": "c7f0bc0aa6306d71b2bcd8d88a50a6216e612dc165d81ca79b3347c0d56cf028"
+    "research.html": "c7f0bc0aa6306d71b2bcd8d88a50a6216e612dc165d81ca79b3347c0d56cf028",
+    "site-index.html": "c8c18fd87316b96995c31ecf406c2850f97710c3ef79030784bcab382a5c8c27",
+    "system/routes.js": "d1fdf4b1419cac521bf4247f0c37439be485e31146f8f48787d9012f740889cc"
   }
 }
