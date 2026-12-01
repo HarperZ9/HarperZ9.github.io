@@ -139,11 +139,15 @@ if (findRouteByHref("field-guide.html")) {
   moveRoute("field-guide.html", systems, "flywheel.html#service-desk").breadcrumbLabel = "Flywheel";
 }
 
-// Retired standalone routes consolidated into The Playground (#estuary, #native, #low-water, #superframe).
-for (const retiredHref of ["raw.html", "low-water.html", "superframe.html", "estuary.html"]) {
+// Retired standalone routes consolidated into The Playground (#estuary, #native, #low-water, #superframe) and Studio.
+for (const retiredHref of ["raw.html", "low-water.html", "superframe.html", "estuary.html", "atelier.html"]) {
   for (const family of registry.families) {
     family.routes = family.routes.filter((item) => item.href !== retiredHref);
   }
+}
+const studioEntry = findRouteByHref("studio.html");
+if (studioEntry) {
+  studioEntry.route.aliases = [...new Set([...(studioEntry.route.aliases || []), "atelier.html"])];
 }
 const rawSystem = systemRegistry.systems.find((system) => system.id === "raw");
 const rawDomain = systemRegistry.domains.find((domain) => domain.id === rawSystem?.primaryDomain);

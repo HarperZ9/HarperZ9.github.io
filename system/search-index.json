@@ -307,7 +307,7 @@
       "u": "/chorus.html",
       "p": "platforms",
       "k": "Tool / Package",
-      "s": "Chorus 0.3.1 produces deterministic discourse digests from captured comment corpora using literal lexicon sentiment, hashed-TF-IDF clustering, engagement...",
+      "s": "Chorus turns a captured comment thread or corpus into ranked, clustered theme digests, and checks whether a set of gathered sources has changed since a...",
       "q": "chorus flywheel python flagship integrated research"
     },
     {
@@ -626,40 +626,40 @@
       "t": "Index workflow",
       "u": "/demo-index.html",
       "p": "demos",
-      "k": "recorded workflow",
-      "s": "A sanitized three-repository map, a named dependency checked back to file-and-line evidence, a bounded context envelope, and an offline atlas. The page...",
+      "k": "Systems",
+      "s": "A real Index workflow over a sanitized three-repository system: local, deterministic, re-runnable, and verified edge by edge.",
       "q": "systems"
     },
     {
       "t": "Gather workflow",
       "u": "/demo-gather.html",
       "p": "demos",
-      "k": "recorded workflow",
-      "s": "Structured source blocks enter a content-addressed local corpus, both retained records re-check against their provenance, and a changed receipt is caught....",
+      "k": "Systems",
+      "s": "Research intake you can re-check: extract the source structure, keep the lineage, seal what survives, and re-hash the evidence later.",
       "q": "systems"
     },
     {
       "t": "Forum workflow",
       "u": "/demo-forum.html",
       "p": "demos",
-      "k": "recorded workflow",
-      "s": "One cross-domain request becomes three dependent execution waves with validator passes, checkpoints, payload handoffs, and a replayable ledger. The...",
+      "k": "Systems",
+      "s": "One cross-domain request turned into a dependency-aware plan, validated task waves, checkpoints, and a causal record you can replay.",
       "q": "systems"
     },
     {
       "t": "Crucible workflow",
       "u": "/demo-crucible.html",
       "p": "demos",
-      "k": "recorded workflow",
-      "s": "A three-claim brief moves from one measured match and two drifts to three matches without changing the thesis, followed by cleanroom reviews and a verdict...",
+      "k": "Systems",
+      "s": "A live demo: hold the criterion fixed, measure the artifact, name the drift, and recompute the verdict once the work has improved.",
       "q": "systems"
     },
     {
       "t": "EMET workflow",
       "u": "/demo-emet.html",
       "p": "demos",
-      "k": "live demo",
-      "s": "The one move emet makes, running entirely in your browser: re-derive the bytes of a file, compare against a claim, and report MATCH or DRIFT. Nothing is...",
+      "k": "Systems",
+      "s": "A live in-browser demo of the one move emet makes: re-derive a file's bytes, compare against a stored target, and report MATCH, DRIFT, or UNVERIFIABLE.",
       "q": "systems"
     },
     {
@@ -1194,112 +1194,112 @@
       "t": "Proof-Carrying Research Loops",
       "u": "/research-proof-carrying-research-loops.html",
       "p": "research",
-      "k": "working paper PROBE_MATCH",
-      "s": "A stricter publication format for using the tools themselves to advance research: source leads, bounded probes, evidence packets, verifier checks...",
+      "k": "Research",
+      "s": "A working paper draft defining proof-carrying research loops: source lead, bounded probe, packet, verifier, learning loop, and publication boundary.",
       "q": "research"
     },
     {
       "t": "Formal Replay Preflight for PDE Packets",
       "u": "/research-formal-replay-preflight.html",
       "p": "research",
-      "k": "working paper VECTOR_FINITE...",
-      "s": "A focused Navier-Stokes proof-packet preflight: a bounded periodic skew-symmetry witness, BuildLang parity output, Lean algebraic, finite cyclic-sum...",
+      "k": "Research",
+      "s": "Working paper draft on formal replay preflight for PDE packets: checking that a computation can be re-run before its result is relied on.",
       "q": "research"
     },
     {
       "t": "Biology Network Intelligence for Hyphal Context Protocols",
       "u": "/research-biology-network-intelligence.html",
       "p": "research",
-      "k": "working paper BIOLOGY_NETWO...",
-      "s": "A bounded biology/network-intelligence packet: verified source intake for fungal, mycorrhizal, and plant signaling literature, source-lead demotion for...",
+      "k": "Research",
+      "s": "Working paper draft on biology network intelligence for hyphal context protocols, with its claims and its open questions both stated.",
       "q": "research"
     },
     {
       "t": "Hyphal Context Benchmark for Receipt Routing",
       "u": "/research-hyphal-context-benchmark.html",
       "p": "research",
-      "k": "working paper HYPHAL_CONTEX...",
-      "s": "A deterministic dogfood fixture over the biology source corpus: full source-body routing versus gradient envelopes plus receipt retrieval. The hyphal...",
+      "k": "Research",
+      "s": "Working paper draft: a benchmark for receipt routing across hyphal context protocols, with its measurements and its open questions.",
       "q": "research"
     },
     {
       "t": "TI Morse Field Scope Integration",
       "u": "/research-ti-morse-field-intake.html",
       "p": "research",
-      "k": "source intake SOURCE_RECEIP...",
-      "s": "A receipt-only source pass over five videos and one Relentless channel queue, mapped into industrial science replay packets, causal research workbench...",
+      "k": "Research",
+      "s": "A source-intake note on TI Morse field scope integration: what was ingested, how it was recorded, and what remains unverified.",
       "q": "research"
     },
     {
       "t": "Causal Research Workbench",
       "u": "/research-causal-workbench.html",
       "p": "research",
-      "k": "preflight CAUSAL_DAG_FIXTUR...",
-      "s": "A replayable toy-DAG packet for causal claims: source receipts, graph assumptions, exact adjustment-set checks, negative controls, Crucible receipts, and...",
+      "k": "Research",
+      "s": "A proof-carrying research note on the causal workbench: what it tests, what it records, and what the result does not establish.",
       "q": "research"
     },
     {
       "t": "Embodied Sim-to-Real Proof Packets",
       "u": "/research-embodied-sim2real.html",
       "p": "research",
-      "k": "preflight EMBODIED_SIM2REAL...",
-      "s": "A replayable differential-drive robotics packet: source receipts, unit-checked command logs, predicted and observed traces, tolerance checks, safety...",
+      "k": "Research",
+      "s": "A proof-carrying robotics note on sim-to-real proof packets: what evidence has to travel with an action before it crosses into the physical world.",
       "q": "research"
     },
     {
       "t": "Quantum Error-Correction Proof Packets",
       "u": "/research-quantum-error-correction.html",
       "p": "research",
-      "k": "preflight QEC_STABILIZER_FI...",
-      "s": "A replayable 3-qubit bit-flip stabilizer packet: source receipts, logical states, stabilizers, syndrome table, correction map, negative controls, Crucible...",
+      "k": "Research",
+      "s": "A proof-carrying quantum note on error-correction proof packets: what a verifier can check, and what stays outside its reach.",
       "q": "research"
     },
     {
       "t": "C3: a thermodynamic SDE recovers a matrix inverse",
       "u": "/research-c3-thermodynamic.html",
       "p": "research",
-      "k": "witnessed result",
-      "s": "A claim from a research talk, turned into a self-checking simulation. The math leg returns a witnessed MATCH at about 0.99 percent mean error against a 5...",
+      "k": "Research",
+      "s": "Discovery Forge experiment C3: a thermodynamic stochastic differential equation recovers a matrix inverse, reported with its bounds.",
       "q": "research"
     },
     {
       "t": "Conferred Existence: research note",
       "u": "/research-conferred-existence.html",
       "p": "research",
-      "k": "long-form thesis",
-      "s": "The root argument: that existence, status, the moral ought , and legitimate authority are conferred and re-spoken rather than self-standing, and what that...",
+      "k": "Research",
+      "s": "Nothing we meet exists from itself; the paper asks what follows for those who make AI models and what a model's own reports can show.",
       "q": "research"
     },
     {
       "t": "The Conservation of Faithfulness",
       "u": "/research-conservation-of-faithfulness.html",
       "p": "research",
-      "k": "working paper",
-      "s": "What actually crosses between two minds: not bits, but faithfulness to a named criterion. The associated faithful-transpile prototype makes that narrow...",
+      "k": "Research",
+      "s": "When information crosses a lossy boundary, what can survive is faithfulness to a criterion named outside it, and no check settles which criterion is right.",
       "q": "research"
     },
     {
       "t": "The Discovery Forge",
       "u": "/research-discovery-forge.html",
       "p": "research",
-      "k": "v0 scaffold",
-      "s": "An assembly line that turns a witnessed research talk into a discovery card carrying its own re-check, then asks the verifier to decide. A v0 scaffold...",
+      "k": "Research",
+      "s": "The Discovery Forge at v0: how a candidate finding is proposed, measured against a substrate, and then either kept or refused.",
       "q": "research"
     },
     {
       "t": "The Learning Forge",
       "u": "/research-learning-forge.html",
       "p": "research",
-      "k": "v0 grounded",
-      "s": "Frontier AI talks and papers turned into claim cards, each carrying its own hashed evidence from a sealed corpus. Six cards are fully grounded, and five...",
+      "k": "Research",
+      "s": "Frontier AI papers and talks turned into falsifiable claim cards, each one carrying its own hashed evidence.",
       "q": "research"
     },
     {
       "t": "Witness and Verification Under Bounded Rationality",
       "u": "/research-witness-and-verification.html",
       "p": "research",
-      "k": "wrap-up thesis",
-      "s": "How far a verdict reaches: it binds only where its criterion is witnessed outside the system and can be re-derived. Past that line it is an unwitnessed...",
+      "k": "Research",
+      "s": "Asks when a checker's pass holds for someone who did not run it, tests the answer against its strongest objections, and reports where it loses.",
       "q": "research"
     },
     {
@@ -1354,24 +1354,24 @@
       "t": "Sourcehood Without a Source: The Arity Gap",
       "u": "/research-arity-gap.html",
       "p": "research",
-      "k": "philosophy paper",
-      "s": "The free will debate has been run as a search for self-origination, a source behind the source. Drop that demand and sourcehood is conferred, not...",
+      "k": "Research",
+      "s": "Argues that holding someone responsible addresses a person who can answer, and tests what survives without self-origination against its strongest rivals.",
       "q": "research"
     },
     {
       "t": "The Seam That Holds While It Is Crossed",
       "u": "/research-forcing-argument.html",
       "p": "research",
-      "k": "philosophy paper",
-      "s": "A disjunctive-transcendental argument that wherever conferral happens, sorting, naming, meaning, it occupies a seam in space and time. The sceptic who...",
+      "k": "Research",
+      "s": "Argues that any act of sorting or meaning, the sceptic's included, takes up a moment while it happens, and concedes the ultimate level to Madhyamaka.",
       "q": "research"
     },
     {
       "t": "Self-Given Is Not Self-Grounding",
       "u": "/research-self-given.html",
       "p": "research",
-      "k": "philosophy paper",
-      "s": "Five traditions claim consciousness grounds its own existence. Tested against one distinction, self-givenness (known from itself) versus self-grounding...",
+      "k": "Research",
+      "s": "Experience may be known from itself, yet no argument examined here shows that the everyday conscious subject exists from itself.",
       "q": "research"
     },
     {
@@ -1786,8 +1786,8 @@
       "t": "Frontier Safety Briefing",
       "u": "/frontier-safety.html",
       "p": "research",
-      "k": "daily source record baseline",
-      "s": "A dated evidence index for UK AISI, Anthropic, and frontier AI industry safety developments. It separates source roles and dates, records what changed...",
+      "k": "Briefing · 24 August 2026 U...",
+      "s": "A dated monitor of AISI, Anthropic, OpenAI and industry safety records. Each edition keeps reported facts, source roles and limits apart.",
       "q": "writing frontier-safety briefings"
     },
     {

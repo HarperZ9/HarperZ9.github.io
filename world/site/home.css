@@ -81,12 +81,17 @@ html.plain .lead-piece { -webkit-mask-image: none; mask-image: none; }
 .ident{display:inline-block;max-width:100%;overflow-wrap:anywhere;text-decoration:inherit}
 
 /* the arrival's introduction: who I am, what connects the five platforms, and the doors in */
-.arrival-lede { position: relative; margin: 0; max-width: 34ch; font: 500 var(--fs-4)/1.35 var(--face-text); color: var(--ink); padding: 0; justify-self: start; text-wrap: pretty; text-shadow: 0 0 14px var(--halo), 0 0 4px var(--halo), 0 0 1px var(--halo), 0 0 22px var(--halo); }
+.arrival-lede { position: relative; margin: 0; max-width: 52ch; font: 500 var(--fs-4)/1.35 var(--face-text); color: var(--ink); padding: 0; justify-self: start; text-wrap: pretty; text-shadow: 0 0 14px var(--halo), 0 0 4px var(--halo), 0 0 1px var(--halo), 0 0 22px var(--halo); }
+.arrival-loop { position: relative; margin: 4px 0 2px; padding: 10px 0; border-top: 1px solid var(--line, rgba(244, 239, 230, .32)); border-bottom: 1px solid var(--line, rgba(244, 239, 230, .32)); display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 24px; max-width: 1120px; text-shadow: 0 0 14px var(--halo), 0 0 4px var(--halo), 0 0 1px var(--halo), 0 0 22px var(--halo); }
+.arrival-loop > div { display: grid; gap: 2px; align-content: start; }
+.arrival-loop dt { margin: 0; font: 700 var(--fs-1)/1.2 var(--face-utility, var(--face-text)); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+.arrival-loop dd { margin: 0; font: 400 var(--fs-2)/1.4 var(--face-text); color: var(--ink); }
+.arrival-loop a { color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
 .arrival-doors { position: relative; display: flex; flex-wrap: wrap; gap: 2px 18px; }
 .arrival-doors a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; color: var(--ink); background: none; border: 0; text-decoration: underline dotted 1px; text-underline-offset: .3em; font: 600 var(--fs-1)/1 var(--face-utility, var(--face-text)); letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 0 14px var(--halo), 0 0 4px var(--halo), 0 0 1px var(--halo), 0 0 22px var(--halo); }
 .arrival-doors a:hover { text-decoration-style: solid; text-decoration-thickness: 2px; }
 .arrival-doors a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.arrival { grid-template-rows: 1fr auto auto auto auto; gap: 12px; }
+.arrival { grid-template-rows: 1fr auto auto auto auto auto; gap: 12px; }
 
 /* the work: one row per platform, a plate beside its words; the row is the way in */
 .platforms { position: relative; z-index: 2; padding: clamp(56px, 10vh, 120px) clamp(16px, 4vw, 56px) clamp(48px, 8vh, 96px); }

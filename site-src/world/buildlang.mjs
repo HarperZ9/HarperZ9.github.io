@@ -7,8 +7,8 @@ export const file = (p) => `${REPO}/blob/main/${p}`;
 
 export const INTRO = {
   title: "BuildLang",
-  description: "BuildLang is a compiled language where a function's type lists what it may touch. The compiler proves the laws written beside the code, checks parallel loops for safety, and builds native programs through C. Our own tools ship in it as packages.",
-  lede: "A function's type lists what it may touch. The compiler checks it, proves your laws and builds native code through C.",
+  description: "BuildLang is self-hosted in BuildLang (selfhost/, port/, universe/, suite/, BuildDB/BuildQL, 40/40 superframe/native/bld/ renderer modules, and 28/28 native workstation auditors), with only a historical Rust bootstrap seed in compiler/. Our entire tool ecosystem is compiling into native BuildLang 2.0.0.",
+  lede: "Self-hosted in BuildLang (with only a historical Rust bootstrap seed in compiler/): a function's type lists what it may touch, the compiler proves your laws, 12-language buildc port and Debuild N87 migrate code into native BuildLang 2.0.0, and 40/40 BLD renderer modules plus 28/28 native auditors (26/26 wire-check) compile cleanly.",
 };
 
 export const SECTIONS = [

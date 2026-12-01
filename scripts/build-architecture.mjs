@@ -573,6 +573,13 @@ function consolidationSection() {
   <td data-label="State">${esc(c.status)}</td>
 </tr>`).join("\n");
 
+  const pageRows = (DATA.pageConsolidation || []).map((p) => `<tr>
+  <th scope="row"><code>${esc(p.cluster)}</code></th>
+  <td data-label="Inventory">${esc(p.count)}</td>
+  <td data-label="Unified home"><code>${esc(p.target)}</code></td>
+  <td data-label="Consolidation status">${esc(p.state)}</td>
+</tr>`).join("\n");
+
   return `<section class="arch-sec" id="consolidation" aria-labelledby="h-consolidation">
   <h2 id="h-consolidation"><span class="d-3d" data-hue="bldlng">Repository Consolidation Map</span></h2>
   <p class="arch-sec-lede">${esc(DATA.consolidationLede)}</p>
@@ -580,6 +587,16 @@ function consolidationSection() {
     <table class="arch-table">
       <thead><tr><th scope="col">Former standalone repo</th><th scope="col">Live super-project home</th><th scope="col">Platform</th><th scope="col">State</th></tr></thead>
       <tbody>${rows}</tbody>
+    </table>
+  </div>
+</section>
+<section class="arch-sec" id="page-consolidation" aria-labelledby="h-page-consolidation">
+  <h2 id="h-page-consolidation"><span class="d-3d" data-hue="brass">Singular Site Consolidation Map (2026-12-01)</span></h2>
+  <p class="arch-sec-lede">${esc(DATA.pageConsolidationLede || "")}</p>
+  <div class="arch-table-wrap" tabindex="0" role="region" aria-label="Audited HTML page inventory and satellite consolidation plan">
+    <table class="arch-table">
+      <thead><tr><th scope="col">Satellite page cluster</th><th scope="col">Inventory</th><th scope="col">Unified home</th><th scope="col">Consolidation status</th></tr></thead>
+      <tbody>${pageRows}</tbody>
     </table>
   </div>
 </section>`;
