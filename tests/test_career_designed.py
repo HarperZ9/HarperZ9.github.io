@@ -104,7 +104,7 @@ def test_the_published_work_page_lists_every_inventory_item() -> None:
 def test_inventory_lists_only_published_sources() -> None:
     assert INVENTORY["schema"] == "harperz9-published-work/v1"
     for page in INVENTORY["site"]:
-        assert (ROOT / page["url"].removeprefix("https://harperz9.github.io/")).is_file(), page
+        assert (ROOT / page["url"].removeprefix("https://harperz9.github.io/").split("#")[0]).is_file(), page
 
 
 # Planted controls: each check must fail on a case built to fail it.

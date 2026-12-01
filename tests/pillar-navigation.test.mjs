@@ -127,7 +127,7 @@ test('full static index retains every catalogued destination', () => {
 
 test('route registry and full index cover the independent public sitemap inventory', () => {
   const expected = publicSitemapRoutes();
-  assert.ok(expected.includes('research-quantum-error-correction.html'));
+  assert.ok(expected.includes('research.html'));
   assert.ok(expected.includes('analytics/current-cross-harness-pilot.html'));
   assert.ok(expected.includes('systems/bulletin.html'));
   assert.ok(expected.includes('demos/crucible-cleanroom/'));
@@ -156,8 +156,8 @@ test('site index search includes reviewed route context beyond labels', () => {
   for (const [term, href] of [['contract', 'flywheel.html'], ['recall', 'systems/mneme.html'], ['bytes', 'emet.html']]) {
     assert.ok(indexMatches(term).includes(href), `${term} search should include ${href}`);
   }
-  assert.ok(indexMatches('quantum').includes('research-quantum-error-correction.html'));
-  assert.ok(indexMatches('benchmark').includes('research-hyphal-context-benchmark.html'));
+  assert.ok(indexMatches('quantum').includes('research.html#paper-quantum-error-correction'));
+  assert.ok(indexMatches('benchmark').includes('research.html#paper-hyphal-context-benchmark'));
   assert.ok(indexMatches('benchmark').includes('analytics/current-cross-harness-pilot.html'));
   assert.ok(indexMatches('benchmark').includes('analytics/flywheel-benchmark-record.html'));
 });

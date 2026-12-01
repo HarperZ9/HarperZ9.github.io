@@ -67,7 +67,7 @@ const ROWS = {
     run: "cargo install buildlang --version {v} --locked", repo: "https://github.com/HarperZ9/buildlang" },
   flywheel: { hue: "theflywheel", product: "Flywheel",
     try: "#w-flywheel", what: "An OSI MIT-licensed AI workstation and coding harness that you host yourself. It runs any model, hosted or local, behind one interface, with a desktop assistant, a coding agent, Data Forge proof-carrying distillation (1,792.8 rows/s, RFC 6962 Merkle Dataset Cards), and local model forge (JFC3P-14B-Oracle v5 66/84 Arm C = 78.57%, JFC3P-Titan-1M v2). What sets it apart: every step is kept as a [[receipt]]: a record of each step's inputs, output and hashes that anyone can recheck offline, not a log of what the model claimed.",
-    see: ["/demo-flywheel.html", "Watch a check, a tamper and a refusal"], more: ["/flywheel.html", "Flywheel"],
+    see: ["/flywheel.html#demo-flywheel", "Watch a check, a tamper and a refusal"], more: ["/flywheel.html", "Flywheel"],
     run: "pip install flywheel-verify", then: "flywheel up", repo: "https://github.com/HarperZ9/flywheel" },
   "raw-native": { hue: "theplygrnd", product: "The native renderer",
     try: "#w-engine", what: "The OSI MIT-licensed part of The Playground that renders frames in C++ on Direct3D 12, Vulkan and WebGPU (9 of 9 bit-exact C++ to BuildLang renderer modules, superframe #161), released as raw-native. It draws each frame twice, on the CPU reference and on the GPU, and certifies whether they agree. Its light comes from [[radiance cascades]]: light gathered by rings of probes, each ring reaching farther at coarser detail, an approximation checked against a traced reference.",

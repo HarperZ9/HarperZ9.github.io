@@ -1,7 +1,7 @@
 {
   "videos": [
     {
-      "page": "demo-crucible.html",
+      "page": "flywheel.html",
       "contentUrl": "https://harperz9.github.io/media/demos/crucible/crucible-workflow-short-30s.mp4",
       "name": "Crucible demo: 30-second proof",
       "description": "Thirty-second silent Crucible workflow with on-screen measurements and verdicts",
@@ -10,7 +10,7 @@
       "duration": "PT30S"
     },
     {
-      "page": "demo-crucible.html",
+      "page": "flywheel.html",
       "contentUrl": "https://harperz9.github.io/media/demos/crucible/crucible-workflow-full-94s.mp4",
       "name": "Crucible demo: full 94-second workflow",
       "description": "Full silent Crucible workflow with on-screen commands and results",
@@ -19,7 +19,7 @@
       "duration": "PT94S"
     },
     {
-      "page": "demo-forum.html",
+      "page": "flywheel.html",
       "contentUrl": "https://harperz9.github.io/media/demos/forum/forum-demo-short.mp4",
       "name": "Forum demo: 27-second proof",
       "description": "Twenty-seven-second silent Forum workflow with on-screen routing, plan, results, ledger, and verification",
@@ -28,7 +28,7 @@
       "duration": "PT27S"
     },
     {
-      "page": "demo-forum.html",
+      "page": "flywheel.html",
       "contentUrl": "https://harperz9.github.io/media/demos/forum/forum-demo-full.mp4",
       "name": "Forum demo: full 105-second workflow",
       "description": "Full silent Forum workflow with on-screen commands and results",
@@ -37,7 +37,7 @@
       "duration": "PT105S"
     },
     {
-      "page": "demo-gather.html",
+      "page": "flywheel.html",
       "contentUrl": "https://harperz9.github.io/media/demos/gather/gather-workflow-short.mp4",
       "name": "Gather demo: 29-second proof",
       "description": "Twenty-nine-second silent Gather workflow with on-screen commands and results",
@@ -46,7 +46,7 @@
       "duration": "PT29S"
     },
     {
-      "page": "demo-gather.html",
+      "page": "flywheel.html",
       "contentUrl": "https://harperz9.github.io/media/demos/gather/gather-workflow-full.mp4",
       "name": "Gather demo: full 116-second workflow",
       "description": "Full silent Gather workflow with on-screen commands and results",
@@ -55,7 +55,7 @@
       "duration": "PT116S"
     },
     {
-      "page": "demo-index.html",
+      "page": "flywheel.html",
       "contentUrl": "https://harperz9.github.io/media/demos/index/index-verified-workspace-short-30s.mp4",
       "name": "Index demo: 30-second proof",
       "description": "Thirty-second silent Index workflow with on-screen commands and results",
@@ -64,7 +64,7 @@
       "duration": "PT30S"
     },
     {
-      "page": "demo-index.html",
+      "page": "flywheel.html",
       "contentUrl": "https://harperz9.github.io/media/demos/index/index-verified-workspace-full-118s.mp4",
       "name": "Index demo: full 118-second workflow",
       "description": "Full silent Index workflow with on-screen commands and results",
@@ -262,7 +262,7 @@
       "duration": "PT177S"
     },
     {
-      "page": "night-school-attention.html",
+      "page": "night-school.html",
       "contentUrl": "https://harperz9.github.io/media/school/attention/narrated.mp4",
       "name": "Night School: Attention: how a language model decides what matters",
       "description": "A narrated film with captions. Attention: how a language model decides what matters.",
@@ -271,7 +271,7 @@
       "duration": "PT308S"
     },
     {
-      "page": "night-school-attention.html",
+      "page": "night-school.html",
       "contentUrl": "https://harperz9.github.io/media/school/attention/offers/explainer-kit/attention-explainer.mp4",
       "name": "Night School: A circuit, switched off",
       "description": "A 73-second narrated film: a small model's attention moves each character forward, then finds the earlier copy and reads what came next; switching heads off removes the effect",
@@ -280,7 +280,7 @@
       "duration": "PT73S"
     },
     {
-      "page": "night-school-backprop.html",
+      "page": "night-school.html",
       "contentUrl": "https://harperz9.github.io/media/school/backprop/narrated.mp4",
       "name": "Night School: Backpropagation: blame, passed backwards",
       "description": "A narrated film with captions. Backpropagation: blame, passed backwards.",
@@ -289,7 +289,7 @@
       "duration": "PT230S"
     },
     {
-      "page": "night-school-embeddings.html",
+      "page": "night-school.html",
       "contentUrl": "https://harperz9.github.io/media/school/embeddings/narrated.mp4",
       "name": "Night School: Embeddings: every token gets coordinates",
       "description": "A narrated film with captions. Embeddings: every token gets coordinates.",
@@ -298,7 +298,7 @@
       "duration": "PT173S"
     },
     {
-      "page": "night-school-gradients.html",
+      "page": "night-school.html",
       "contentUrl": "https://harperz9.github.io/media/school/gradients/narrated.mp4",
       "name": "Night School: Gradients: which way is downhill",
       "description": "A narrated film with captions. Gradients: which way is downhill.",
@@ -307,7 +307,7 @@
       "duration": "PT273S"
     },
     {
-      "page": "night-school-heldout.html",
+      "page": "night-school.html",
       "contentUrl": "https://harperz9.github.io/media/school/heldout/narrated.mp4",
       "name": "Night School: The held-out set: learning, or remembering?",
       "description": "A narrated film with captions. The held-out set: learning, or remembering?.",
@@ -316,7 +316,7 @@
       "duration": "PT247S"
     },
     {
-      "page": "night-school-matrices.html",
+      "page": "night-school.html",
       "contentUrl": "https://harperz9.github.io/media/school/matrices/narrated.mp4",
       "name": "Night School: Matrices move space",
       "description": "A narrated film with captions. Matrices move space.",
@@ -325,7 +325,7 @@
       "duration": "PT269S"
     },
     {
-      "page": "night-school-optimisers.html",
+      "page": "night-school.html",
       "contentUrl": "https://harperz9.github.io/media/school/optimisers/narrated.mp4",
       "name": "Night School: Optimisers: momentum, Adam and the step size",
       "description": "A narrated film with captions. Optimisers: momentum, Adam and the step size.",
@@ -334,7 +334,7 @@
       "duration": "PT270S"
     },
     {
-      "page": "night-school-tokens.html",
+      "page": "night-school.html",
       "contentUrl": "https://harperz9.github.io/media/school/tokens/narrated.mp4",
       "name": "Night School: Tokens: cutting text into crates",
       "description": "A narrated film with captions. Tokens: cutting text into crates.",
@@ -343,7 +343,7 @@
       "duration": "PT231S"
     },
     {
-      "page": "night-school-vectors.html",
+      "page": "night-school.html",
       "contentUrl": "https://harperz9.github.io/media/school/vectors/narrated.mp4",
       "name": "Night School: Vectors: a list of numbers is a place",
       "description": "A narrated film with captions. Vectors: a list of numbers is a place.",

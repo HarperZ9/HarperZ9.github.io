@@ -320,7 +320,7 @@ def test_current_independent_systems_are_not_missing_from_registry() -> None:
 
 def test_public_copy_has_no_false_universal_flywheel_hierarchy() -> None:
     pages = [
-        ROOT / "retro.html",
+        ROOT / "playground" / "index.html",
         ROOT / "engine-revival.html",
         ROOT / "brender-archival.html",
         ROOT / "security.html",

@@ -17,7 +17,7 @@ REQUIRED_ROUTES = (
     "phantom.html",
     "accountable-surface.html",
     "systems/behavior-transform.html",
-    "retro.html",
+    "playground/index.html",
     "engine-revival.html",
     "brender-archival.html",
     "publications.html",

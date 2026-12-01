@@ -68,7 +68,7 @@
    "repo": "https://github.com/HarperZ9/buildlang/tree/main/suite/build-finance",
    "release": "https://github.com/HarperZ9/build-finance/releases/tag/v1.0.1",
    "pages": [
-    "build-products.html"
+    "/floor.html#bldlng"
    ],
    "packages": [],
    "note": null
@@ -86,7 +86,7 @@
    "repo": "https://github.com/HarperZ9/buildlang/tree/main/suite/build-oracle",
    "release": "https://github.com/HarperZ9/build-oracle/releases/tag/v1.0.0",
    "pages": [
-    "build-products.html"
+    "/floor.html#bldlng"
    ],
    "packages": [
     {
@@ -111,7 +111,7 @@
    "repo": "https://github.com/HarperZ9/buildlang/tree/main/suite/build-engine",
    "release": "https://github.com/HarperZ9/build-engine/releases/tag/v1.0.0",
    "pages": [
-    "build-products.html"
+    "/floor.html#bldlng"
    ],
    "packages": [
     {
@@ -177,7 +177,7 @@
    "repo": "https://github.com/HarperZ9/buildlang/tree/main/suite/build-ui",
    "release": "https://github.com/HarperZ9/build-ui/releases/tag/v2.0.0",
    "pages": [
-    "build-products.html"
+    "/floor.html#bldlng"
    ],
    "packages": [
     {
@@ -202,7 +202,7 @@
    "repo": "https://github.com/HarperZ9/buildlang/tree/main/suite/build-ecosystem",
    "release": "https://github.com/HarperZ9/build-ecosystem/releases/tag/v1.0.0",
    "pages": [
-    "build-products.html"
+    "/floor.html#bldlng"
    ],
    "packages": [],
    "note": null
@@ -1451,7 +1451,7 @@
    "repo": "https://github.com/HarperZ9/superframe/tree/main/native",
    "release": "https://github.com/HarperZ9/raw-native/releases/tag/v0.8.0",
    "pages": [
-    "raw.html",
+    "/playground/#native",
     "repo-explainers/raw-native.html"
    ],
    "packages": [],
@@ -1668,7 +1668,7 @@
    "repo": "https://github.com/HarperZ9/superframe",
    "release": "https://github.com/HarperZ9/superframe/releases/tag/v0.2.0",
    "pages": [
-    "superframe.html"
+    "/playground/#superframe"
    ],
    "packages": [],
    "note": null
@@ -2121,7 +2121,7 @@
    "release": null,
    "pages": [
     "night-school.html",
-    "night-school-coast.html"
+    "/night-school.html#lantern-coast"
    ],
    "packages": [],
    "note": null
@@ -2239,7 +2239,7 @@
    "repo": null,
    "release": null,
    "pages": [
-    "low-water.html"
+    "/playground/#low-water"
    ],
    "packages": [],
    "note": null
@@ -2277,7 +2277,7 @@
    "pages": [
     "type-forge.html",
     "fonts.html",
-    "typeface.html"
+    "/accession.html"
    ],
    "packages": [],
    "note": null
@@ -2393,13 +2393,13 @@
    "repo": null,
    "release": null,
    "pages": [
-    "demonstrations.html",
-    "demo-flywheel.html",
-    "demo-forum.html",
-    "demo-gather.html",
-    "demo-index.html",
-    "demo-crucible.html",
-    "demo-emet.html",
+    "/floor.html",
+    "/flywheel.html#demo-flywheel",
+    "/flywheel.html#demo-forum",
+    "/flywheel.html#demo-gather",
+    "/flywheel.html#demo-index",
+    "/flywheel.html#demo-crucible",
+    "/flywheel.html#demo-emet",
     "guide.html"
    ],
    "packages": [],
@@ -2515,9 +2515,9 @@
    "repo": null,
    "release": null,
    "pages": [
-    "quantalang.html",
-    "quanta-products.html",
-    "quanta-color.html"
+    "/buildlang.html",
+    "/floor.html#bldlng",
+    "/build-color.html"
    ],
    "packages": [],
    "note": null
@@ -2553,7 +2553,7 @@
    "repo": null,
    "release": null,
    "pages": [
-    "daylight.html",
+    "/cmmns.html",
     "daylight-commons/index.html"
    ],
    "packages": [],
@@ -2572,7 +2572,7 @@
    "repo": null,
    "release": null,
    "pages": [
-    "atelier.html"
+    "/studio.html"
    ],
    "packages": [],
    "note": null
@@ -2590,7 +2590,7 @@
    "repo": null,
    "release": null,
    "pages": [
-    "tour.html"
+    "/floor.html"
    ],
    "packages": [],
    "note": null

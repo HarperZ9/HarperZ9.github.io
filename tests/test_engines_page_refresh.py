@@ -78,7 +78,7 @@ def test_engines_page_routes_to_products_evidence_and_work() -> None:
     required_routes = (
         "flywheel.html",
         "systems/telos.html",
-        "retro.html",
+        "/playground/?room=shader#shader",
         "engine-revival.html",
         "brender-archival.html",
         "floor.html",

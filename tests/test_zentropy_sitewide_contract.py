@@ -802,13 +802,13 @@ def test_product_and_system_routes_do_not_repeat_decorative_eyebrows() -> None:
         "overview.html",
         "proof-surface.html",
         "provenance-sensorium.html",
-        "typeface.html",
+        "accession.html",
         "why.html",
     )
     for rel in decorative_routes:
         assert 'class="eyebrow"' not in read(rel), rel
 
-    for rel in ("brender-archival.html", "engine-revival.html", "retro.html"):
+    for rel in ("brender-archival.html", "engine-revival.html"):
         assert "retro-lab-kicker" not in read(rel), rel
 
 

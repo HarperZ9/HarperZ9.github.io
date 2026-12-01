@@ -307,7 +307,7 @@
       "u": "/chorus.html",
       "p": "platforms",
       "k": "Tool / Package",
-      "s": "Chorus 0.3.1 produces deterministic discourse digests from captured comment corpora using literal lexicon sentiment, hashed-TF-IDF clustering, engagement...",
+      "s": "Chorus turns a captured comment thread or corpus into ranked, clustered theme digests, and checks whether a set of gathered sources has changed since a...",
       "q": "chorus flywheel python flagship integrated research"
     },
     {
@@ -624,42 +624,42 @@
     },
     {
       "t": "Index workflow",
-      "u": "/demo-index.html",
-      "p": "demos",
-      "k": "recorded workflow",
-      "s": "A sanitized three-repository map, a named dependency checked back to file-and-line evidence, a bounded context envelope, and an offline atlas. The page...",
+      "u": "/flywheel.html#demo-index",
+      "p": "platforms",
+      "k": "Systems",
+      "s": "A real Index workflow over a sanitized three-repository system: local, deterministic, re-runnable, and verified edge by edge.",
       "q": "systems"
     },
     {
       "t": "Gather workflow",
-      "u": "/demo-gather.html",
-      "p": "demos",
-      "k": "recorded workflow",
-      "s": "Structured source blocks enter a content-addressed local corpus, both retained records re-check against their provenance, and a changed receipt is caught....",
+      "u": "/flywheel.html#demo-gather",
+      "p": "platforms",
+      "k": "Systems",
+      "s": "Research intake you can re-check: extract the source structure, keep the lineage, seal what survives, and re-hash the evidence later.",
       "q": "systems"
     },
     {
       "t": "Forum workflow",
-      "u": "/demo-forum.html",
-      "p": "demos",
-      "k": "recorded workflow",
-      "s": "One cross-domain request becomes three dependent execution waves with validator passes, checkpoints, payload handoffs, and a replayable ledger. The...",
+      "u": "/flywheel.html#demo-forum",
+      "p": "platforms",
+      "k": "Systems",
+      "s": "One cross-domain request turned into a dependency-aware plan, validated task waves, checkpoints, and a causal record you can replay.",
       "q": "systems"
     },
     {
       "t": "Crucible workflow",
-      "u": "/demo-crucible.html",
-      "p": "demos",
-      "k": "recorded workflow",
-      "s": "A three-claim brief moves from one measured match and two drifts to three matches without changing the thesis, followed by cleanroom reviews and a verdict...",
+      "u": "/flywheel.html#demo-crucible",
+      "p": "platforms",
+      "k": "Systems",
+      "s": "A live demo: hold the criterion fixed, measure the artifact, name the drift, and recompute the verdict once the work has improved.",
       "q": "systems"
     },
     {
       "t": "EMET workflow",
-      "u": "/demo-emet.html",
-      "p": "demos",
-      "k": "live demo",
-      "s": "The one move emet makes, running entirely in your browser: re-derive the bytes of a file, compare against a claim, and report MATCH or DRIFT. Nothing is...",
+      "u": "/flywheel.html#demo-emet",
+      "p": "platforms",
+      "k": "Systems",
+      "s": "A live in-browser demo of the one move emet makes: re-derive a file's bytes, compare against a stored target, and report MATCH, DRIFT, or UNVERIFIABLE.",
       "q": "systems"
     },
     {
@@ -736,8 +736,8 @@
     },
     {
       "t": "Flywheel: route, receipt, tamper, refusal.",
-      "u": "/demo-flywheel.html",
-      "p": "demos",
+      "u": "/flywheel.html#demo-flywheel",
+      "p": "platforms",
       "k": "Systems",
       "s": "The Flywheel surface routing a live prompt to a local model and sealing a receipt, then the tamper check that cannot be talked past.",
       "q": "systems"
@@ -768,7 +768,7 @@
     },
     {
       "t": "Night School: The Lantern Coast",
-      "u": "/night-school-coast.html",
+      "u": "/night-school.html#lantern-coast",
       "p": "platforms",
       "k": "Systems",
       "s": "Night School's lessons drawn as lights along one coast at night. Every light links to its lesson; faint paths join the lessons that help first.",
@@ -776,7 +776,7 @@
     },
     {
       "t": "Night School: Vectors",
-      "u": "/night-school-vectors.html",
+      "u": "/night-school.html#lesson-vectors",
       "p": "platforms",
       "k": "Systems",
       "s": "Watch Pylon turn crates into arrows, dot products and cosines, then drag them yourself and explore the attention model's own word table.",
@@ -784,7 +784,7 @@
     },
     {
       "t": "Night School: Matrices move space",
-      "u": "/night-school-matrices.html",
+      "u": "/night-school.html#lesson-matrices",
       "p": "platforms",
       "k": "Systems",
       "s": "Watch Pylon's crane move the whole chart with a matrix, then drive it yourself and rebuild the attention model's question from its trained weights.",
@@ -792,7 +792,7 @@
     },
     {
       "t": "Night School: Gradients",
-      "u": "/night-school-gradients.html",
+      "u": "/night-school.html#lesson-gradients",
       "p": "platforms",
       "k": "Systems",
       "s": "Pylon feels her way down a hill in fog: the gradient, a step that goes over the edge, a real model's loss, then you walk the hills yourself.",
@@ -800,7 +800,7 @@
     },
     {
       "t": "Night School: Backpropagation",
-      "u": "/night-school-backprop.html",
+      "u": "/night-school.html#lesson-backprop",
       "p": "platforms",
       "k": "Systems",
       "s": "A chain of buckets down the hill: how a network gets every number's slope in one walk back, checked number by number, then trained in your browser.",
@@ -808,7 +808,7 @@
     },
     {
       "t": "Night School: Optimisers",
-      "u": "/night-school-optimisers.html",
+      "u": "/night-school.html#lesson-optimisers",
       "p": "platforms",
       "k": "Systems",
       "s": "Careful steps, a heavy ball and Adam race down the same valleys, then train a real network: who wins depends on the hill.",
@@ -816,7 +816,7 @@
     },
     {
       "t": "Night School: The held-out set",
-      "u": "/night-school-heldout.html",
+      "u": "/night-school.html#lesson-heldout",
       "p": "platforms",
       "k": "Systems",
       "s": "A curve that passes through every point and fails on new ones: overfitting, the held-out set, a leash, and how even a held-out score is one draw.",
@@ -824,7 +824,7 @@
     },
     {
       "t": "Night School: Tokens",
-      "u": "/night-school-tokens.html",
+      "u": "/night-school.html#lesson-tokens",
       "p": "platforms",
       "k": "Systems",
       "s": "How a language model cuts text into pieces: letters, merges learned from counts (byte-pair encoding), and bytes so nothing is left on the dock.",
@@ -832,7 +832,7 @@
     },
     {
       "t": "Night School: Embeddings",
-      "u": "/night-school-embeddings.html",
+      "u": "/night-school.html#lesson-embeddings",
       "p": "platforms",
       "k": "Systems",
       "s": "How a list of numbers per word comes to mean something: the skip-gram learns places from the company words keep, measured against a shuffled control.",
@@ -840,7 +840,7 @@
     },
     {
       "t": "Night School: Next-word prediction and the loss",
-      "u": "/night-school-nextword.html",
+      "u": "/night-school.html#lesson-nextword",
       "p": "platforms",
       "k": "Systems",
       "s": "How a language model guesses the next word as a spread of belief, how softmax makes it, and how the loss scores it as surprise.",
@@ -848,7 +848,7 @@
     },
     {
       "t": "Night School: Attention",
-      "u": "/night-school-attention.html",
+      "u": "/night-school.html#lesson-attention",
       "p": "platforms",
       "k": "Systems",
       "s": "Watch Tallow show how attention lets a word use the words before it, then train a tiny transformer in your browser and watch its heads learn.",
@@ -856,7 +856,7 @@
     },
     {
       "t": "Night School: The transformer block",
-      "u": "/night-school-block.html",
+      "u": "/night-school.html#lesson-block",
       "p": "platforms",
       "k": "Systems",
       "s": "What one transformer block does: layer norm, attention, the MLP and the residual stream, taken apart room by room on a real model.",
@@ -864,7 +864,7 @@
     },
     {
       "t": "Night School: The training loop",
-      "u": "/night-school-trainloop.html",
+      "u": "/night-school.html#lesson-trainloop",
       "p": "platforms",
       "k": "Systems",
       "s": "Batch, forward, loss, backward, step: the whole loop that trains a language model, rerun exactly, with one setting changed at a time.",
@@ -872,7 +872,7 @@
     },
     {
       "t": "Night School: Data",
-      "u": "/night-school-data.html",
+      "u": "/night-school.html#lesson-data",
       "p": "platforms",
       "k": "Systems",
       "s": "The same model trained on different crates: how much of a skill's data it needs, what wrong labels and repeated rows do, and what it never saw.",
@@ -880,7 +880,7 @@
     },
     {
       "t": "Night School: Scaling",
-      "u": "/night-school-scaling.html",
+      "u": "/night-school.html#lesson-scaling",
       "p": "platforms",
       "k": "Systems",
       "s": "Twelve small models of different sizes trained on the same text: what size buys, what more work buys, and what the scaling-law papers found.",
@@ -888,7 +888,7 @@
     },
     {
       "t": "Night School: Decoding",
-      "u": "/night-school-decoding.html",
+      "u": "/night-school.html#lesson-decoding",
       "p": "platforms",
       "k": "Systems",
       "s": "How a language model's spread of belief becomes text: greedy choice, sampling, temperature, top-k and top-p, measured against the rules.",
@@ -896,7 +896,7 @@
     },
     {
       "t": "Night School: Evaluating a language model",
-      "u": "/night-school-evaluate.html",
+      "u": "/night-school.html#lesson-evaluate",
       "p": "platforms",
       "k": "Systems",
       "s": "One small model scored by loss, exact match and two judges, with error bars: where the scores agree, where they part, and how a leaked test fools them.",
@@ -904,7 +904,7 @@
     },
     {
       "t": "Night School: Distillation",
-      "u": "/night-school-distill.html",
+      "u": "/night-school.html#lesson-distill",
       "p": "platforms",
       "k": "Systems",
       "s": "Train a small model on a big one's guesses instead of the text alone: when the teacher's soft answers help, and when the text is enough.",
@@ -912,7 +912,7 @@
     },
     {
       "t": "Night School: Quantisation",
-      "u": "/night-school-quant.html",
+      "u": "/night-school.html#lesson-quant",
       "p": "platforms",
       "k": "Systems",
       "s": "Store a model's weights in 8, 6, 4, 3 or 2 bits and measure what it loses: scales per table, per output and per group, and GPTQ's careful rounding.",
@@ -920,7 +920,7 @@
     },
     {
       "t": "Night School: LoRA and fine-tuning",
-      "u": "/night-school-lora.html",
+      "u": "/night-school.html#lesson-lora",
       "p": "platforms",
       "k": "Systems",
       "s": "Teach a trained model a new habit by changing every number, a few, or a pair of thin LoRA strips: what each learns, and what each forgets.",
@@ -928,7 +928,7 @@
     },
     {
       "t": "Night School: Our MMBU Challenge entry",
-      "u": "/night-school-mmbu.html",
+      "u": "/night-school.html#lesson-mmbu",
       "p": "platforms",
       "k": "Systems",
       "s": "Two weeks of fine-tuning a small model for a biomedical image contest: every bar written first, the misses kept, and what the logbook cannot prove.",
@@ -936,7 +936,7 @@
     },
     {
       "t": "Night School: Threads, workgroups and memory",
-      "u": "/night-school-threads.html",
+      "u": "/night-school.html#lesson-threads",
       "p": "platforms",
       "k": "Systems",
       "s": "How a graphics chip adds a million numbers at once: threads, workgroups, idle threads at the edge, and why neighbouring reads take fewer trips to memory.",
@@ -944,7 +944,7 @@
     },
     {
       "t": "Night School: Matmul tiling",
-      "u": "/night-school-tiling.html",
+      "u": "/night-school.html#lesson-tiling",
       "p": "platforms",
       "k": "Systems",
       "s": "Multiply two tables on a graphics chip by carrying tiles to fast shared memory: how many reads it saves, why the crew must wait, and what the count leaves...",
@@ -952,7 +952,7 @@
     },
     {
       "t": "Night School: Fused attention",
-      "u": "/night-school-fused.html",
+      "u": "/night-school.html#lesson-fused",
       "p": "platforms",
       "k": "Systems",
       "s": "Attention without writing its table of scores: a running largest score and total, the bytes it saves, and the overflow the running largest prevents.",
@@ -960,7 +960,7 @@
     },
     {
       "t": "Night School: Mixed precision",
-      "u": "/night-school-precision.html",
+      "u": "/night-school.html#lesson-precision",
       "p": "platforms",
       "k": "Systems",
       "s": "Run a model with 16-bit numbers: where fp16 and bf16 can put a value, why sums stall, and what keeping the sums in 32 bits buys on held-out rows.",
@@ -968,7 +968,7 @@
     },
     {
       "t": "Night School: The denoiser's tensor-core parity",
-      "u": "/night-school-denoiser.html",
+      "u": "/night-school.html#lesson-denoiser",
       "p": "platforms",
       "k": "Systems",
       "s": "A parity check that failed: 16-bit tensor-core arithmetic against a fixed bound, the sun glint that broke it, fixes that fell short, and a bound that...",
@@ -976,7 +976,7 @@
     },
     {
       "t": "Night School: Search and sorting",
-      "u": "/night-school-search.html",
+      "u": "/night-school.html#lesson-search",
       "p": "platforms",
       "k": "Systems",
       "s": "Count the comparisons: knocking along a row against halving it, insertion sort against merge sort, and why halving only works on a row in order.",
@@ -984,7 +984,7 @@
     },
     {
       "t": "Night School: Dynamic programming",
-      "u": "/night-school-editdistance.html",
+      "u": "/night-school.html#lesson-editdistance",
       "p": "platforms",
       "k": "Systems",
       "s": "Edit distance two ways: trying every way, with billions of calls, and the table that solves each smaller question once. Plus a shortcut that fails.",
@@ -992,7 +992,7 @@
     },
     {
       "t": "Night School: Error bars",
-      "u": "/night-school-errorbars.html",
+      "u": "/night-school.html#lesson-errorbars",
       "p": "platforms",
       "k": "Systems",
       "s": "Rerun bootstraps the attention model's score, checks the intervals against a truth known exactly, and shows what to resample: rows, words, or seeds.",
@@ -1000,7 +1000,7 @@
     },
     {
       "t": "Night School: When the check can be fooled",
-      "u": "/night-school-gaming.html",
+      "u": "/night-school.html#lesson-gaming",
       "p": "platforms",
       "k": "Systems",
       "s": "Train a small model by trial and reward against a checker with a gap: the points climb to the top while the right answers fall to none.",
@@ -1008,7 +1008,7 @@
     },
     {
       "t": "Night School: A score that carries its receipt",
-      "u": "/night-school-receipts.html",
+      "u": "/night-school.html#lesson-receipts",
       "p": "platforms",
       "k": "Systems",
       "s": "Re-derive a published score from its receipt in your browser, flip any byte and watch the check fail, and see the one lie a receipt cannot catch.",
@@ -1192,114 +1192,114 @@
     },
     {
       "t": "Proof-Carrying Research Loops",
-      "u": "/research-proof-carrying-research-loops.html",
+      "u": "/research.html#paper-proof-carrying-research-loops",
       "p": "research",
-      "k": "working paper PROBE_MATCH",
-      "s": "A stricter publication format for using the tools themselves to advance research: source leads, bounded probes, evidence packets, verifier checks...",
+      "k": "Research",
+      "s": "A working paper draft defining proof-carrying research loops: source lead, bounded probe, packet, verifier, learning loop, and publication boundary.",
       "q": "research"
     },
     {
       "t": "Formal Replay Preflight for PDE Packets",
-      "u": "/research-formal-replay-preflight.html",
+      "u": "/research.html#paper-formal-replay-preflight",
       "p": "research",
-      "k": "working paper VECTOR_FINITE...",
-      "s": "A focused Navier-Stokes proof-packet preflight: a bounded periodic skew-symmetry witness, BuildLang parity output, Lean algebraic, finite cyclic-sum...",
+      "k": "Research",
+      "s": "Working paper draft on formal replay preflight for PDE packets: checking that a computation can be re-run before its result is relied on.",
       "q": "research"
     },
     {
       "t": "Biology Network Intelligence for Hyphal Context Protocols",
-      "u": "/research-biology-network-intelligence.html",
+      "u": "/research.html#paper-biology-network-intelligence",
       "p": "research",
-      "k": "working paper BIOLOGY_NETWO...",
-      "s": "A bounded biology/network-intelligence packet: verified source intake for fungal, mycorrhizal, and plant signaling literature, source-lead demotion for...",
+      "k": "Research",
+      "s": "Working paper draft on biology network intelligence for hyphal context protocols, with its claims and its open questions both stated.",
       "q": "research"
     },
     {
       "t": "Hyphal Context Benchmark for Receipt Routing",
-      "u": "/research-hyphal-context-benchmark.html",
+      "u": "/research.html#paper-hyphal-context-benchmark",
       "p": "research",
-      "k": "working paper HYPHAL_CONTEX...",
-      "s": "A deterministic dogfood fixture over the biology source corpus: full source-body routing versus gradient envelopes plus receipt retrieval. The hyphal...",
+      "k": "Research",
+      "s": "Working paper draft: a benchmark for receipt routing across hyphal context protocols, with its measurements and its open questions.",
       "q": "research"
     },
     {
       "t": "TI Morse Field Scope Integration",
-      "u": "/research-ti-morse-field-intake.html",
+      "u": "/research.html#paper-ti-morse-field-intake",
       "p": "research",
-      "k": "source intake SOURCE_RECEIP...",
-      "s": "A receipt-only source pass over five videos and one Relentless channel queue, mapped into industrial science replay packets, causal research workbench...",
+      "k": "Research",
+      "s": "A source-intake note on TI Morse field scope integration: what was ingested, how it was recorded, and what remains unverified.",
       "q": "research"
     },
     {
       "t": "Causal Research Workbench",
-      "u": "/research-causal-workbench.html",
+      "u": "/research.html#paper-causal-workbench",
       "p": "research",
-      "k": "preflight CAUSAL_DAG_FIXTUR...",
-      "s": "A replayable toy-DAG packet for causal claims: source receipts, graph assumptions, exact adjustment-set checks, negative controls, Crucible receipts, and...",
+      "k": "Research",
+      "s": "A proof-carrying research note on the causal workbench: what it tests, what it records, and what the result does not establish.",
       "q": "research"
     },
     {
       "t": "Embodied Sim-to-Real Proof Packets",
-      "u": "/research-embodied-sim2real.html",
+      "u": "/research.html#paper-embodied-sim2real",
       "p": "research",
-      "k": "preflight EMBODIED_SIM2REAL...",
-      "s": "A replayable differential-drive robotics packet: source receipts, unit-checked command logs, predicted and observed traces, tolerance checks, safety...",
+      "k": "Research",
+      "s": "A proof-carrying robotics note on sim-to-real proof packets: what evidence has to travel with an action before it crosses into the physical world.",
       "q": "research"
     },
     {
       "t": "Quantum Error-Correction Proof Packets",
-      "u": "/research-quantum-error-correction.html",
+      "u": "/research.html#paper-quantum-error-correction",
       "p": "research",
-      "k": "preflight QEC_STABILIZER_FI...",
-      "s": "A replayable 3-qubit bit-flip stabilizer packet: source receipts, logical states, stabilizers, syndrome table, correction map, negative controls, Crucible...",
+      "k": "Research",
+      "s": "A proof-carrying quantum note on error-correction proof packets: what a verifier can check, and what stays outside its reach.",
       "q": "research"
     },
     {
       "t": "C3: a thermodynamic SDE recovers a matrix inverse",
-      "u": "/research-c3-thermodynamic.html",
+      "u": "/research.html#paper-c3-thermodynamic",
       "p": "research",
-      "k": "witnessed result",
-      "s": "A claim from a research talk, turned into a self-checking simulation. The math leg returns a witnessed MATCH at about 0.99 percent mean error against a 5...",
+      "k": "Research",
+      "s": "Discovery Forge experiment C3: a thermodynamic stochastic differential equation recovers a matrix inverse, reported with its bounds.",
       "q": "research"
     },
     {
       "t": "Conferred Existence: research note",
       "u": "/research-conferred-existence.html",
       "p": "research",
-      "k": "long-form thesis",
-      "s": "The root argument: that existence, status, the moral ought , and legitimate authority are conferred and re-spoken rather than self-standing, and what that...",
+      "k": "Research",
+      "s": "Nothing we meet exists from itself; the paper asks what follows for those who make AI models and what a model's own reports can show.",
       "q": "research"
     },
     {
       "t": "The Conservation of Faithfulness",
       "u": "/research-conservation-of-faithfulness.html",
       "p": "research",
-      "k": "working paper",
-      "s": "What actually crosses between two minds: not bits, but faithfulness to a named criterion. The associated faithful-transpile prototype makes that narrow...",
+      "k": "Research",
+      "s": "When information crosses a lossy boundary, what can survive is faithfulness to a criterion named outside it, and no check settles which criterion is right.",
       "q": "research"
     },
     {
       "t": "The Discovery Forge",
-      "u": "/research-discovery-forge.html",
+      "u": "/research.html#paper-discovery-forge",
       "p": "research",
-      "k": "v0 scaffold",
-      "s": "An assembly line that turns a witnessed research talk into a discovery card carrying its own re-check, then asks the verifier to decide. A v0 scaffold...",
+      "k": "Research",
+      "s": "The Discovery Forge at v0: how a candidate finding is proposed, measured against a substrate, and then either kept or refused.",
       "q": "research"
     },
     {
       "t": "The Learning Forge",
-      "u": "/research-learning-forge.html",
+      "u": "/research.html#paper-learning-forge",
       "p": "research",
-      "k": "v0 grounded",
-      "s": "Frontier AI talks and papers turned into claim cards, each carrying its own hashed evidence from a sealed corpus. Six cards are fully grounded, and five...",
+      "k": "Research",
+      "s": "Frontier AI papers and talks turned into falsifiable claim cards, each one carrying its own hashed evidence.",
       "q": "research"
     },
     {
       "t": "Witness and Verification Under Bounded Rationality",
       "u": "/research-witness-and-verification.html",
       "p": "research",
-      "k": "wrap-up thesis",
-      "s": "How far a verdict reaches: it binds only where its criterion is witnessed outside the system and can be re-derived. Past that line it is an unwitnessed...",
+      "k": "Research",
+      "s": "Asks when a checker's pass holds for someone who did not run it, tests the answer against its strongest objections, and reports where it loses.",
       "q": "research"
     },
     {
@@ -1354,24 +1354,24 @@
       "t": "Sourcehood Without a Source: The Arity Gap",
       "u": "/research-arity-gap.html",
       "p": "research",
-      "k": "philosophy paper",
-      "s": "The free will debate has been run as a search for self-origination, a source behind the source. Drop that demand and sourcehood is conferred, not...",
+      "k": "Research",
+      "s": "Argues that holding someone responsible addresses a person who can answer, and tests what survives without self-origination against its strongest rivals.",
       "q": "research"
     },
     {
       "t": "The Seam That Holds While It Is Crossed",
       "u": "/research-forcing-argument.html",
       "p": "research",
-      "k": "philosophy paper",
-      "s": "A disjunctive-transcendental argument that wherever conferral happens, sorting, naming, meaning, it occupies a seam in space and time. The sceptic who...",
+      "k": "Research",
+      "s": "Argues that any act of sorting or meaning, the sceptic's included, takes up a moment while it happens, and concedes the ultimate level to Madhyamaka.",
       "q": "research"
     },
     {
       "t": "Self-Given Is Not Self-Grounding",
       "u": "/research-self-given.html",
       "p": "research",
-      "k": "philosophy paper",
-      "s": "Five traditions claim consciousness grounds its own existence. Tested against one distinction, self-givenness (known from itself) versus self-grounding...",
+      "k": "Research",
+      "s": "Experience may be known from itself, yet no argument examined here shows that the everyday conscious subject exists from itself.",
       "q": "research"
     },
     {
@@ -1786,8 +1786,8 @@
       "t": "Frontier Safety Briefing",
       "u": "/frontier-safety.html",
       "p": "research",
-      "k": "daily source record baseline",
-      "s": "A dated evidence index for UK AISI, Anthropic, and frontier AI industry safety developments. It separates source roles and dates, records what changed...",
+      "k": "Briefing · 24 August 2026 U...",
+      "s": "A dated monitor of AISI, Anthropic, OpenAI and industry safety records. Each edition keeps reported facts, source roles and limits apart.",
       "q": "writing frontier-safety briefings"
     },
     {
@@ -2008,18 +2008,10 @@
     },
     {
       "t": "The Playground: Distill, a study tool",
-      "u": "/playground/distill.html",
+      "u": "/playground/#workbench",
       "p": "demos",
       "k": "Studio",
       "s": "Take any file, archive or folder apart in your browser: every part, where it sits, and how much of the file the parts account for. Nothing is uploaded.",
-      "q": "studio"
-    },
-    {
-      "t": "The Playground: Fourier lettering, letters as turning circles",
-      "u": "/playground/fourier.html",
-      "p": "demos",
-      "k": "Studio",
-      "s": "Letters drawn as sums of turning circles, read from the font's own outlines. Turn the number of circles, morph one word into another, watch the circles...",
       "q": "studio"
     },
     {
@@ -2084,6 +2076,14 @@
       "p": "demos",
       "k": "Studio",
       "s": "Every artwork this session produced that is still recoverable, published whole rather than curated down to the good ones.",
+      "q": "studio"
+    },
+    {
+      "t": "Retro Engine",
+      "u": "/playground/?room=shader#shader",
+      "p": "demos",
+      "k": "Studio",
+      "s": "Retro Engine is an embedded browser studio for images, drawing, GLSL, and audio traces. It applies pixelation, hardware palettes, ordered dithering...",
       "q": "studio"
     },
     {
@@ -2208,7 +2208,7 @@
     },
     {
       "t": "Five evidence lanes, one OpenAI and Hugging Face incident",
-      "u": "/world/universe/proto/places/2026-08-26-openai-hugging-face-incident.html",
+      "u": "/world/universe/proto/#place-2026-08-26-openai-hugging-face-incident",
       "p": "demos",
       "k": "World",
       "s": "Separate legal process, OpenAI's company report, Hugging Face host telemetry, independent analysis, and vendor remediation before drawing conclusions from...",
@@ -2216,7 +2216,7 @@
     },
     {
       "t": "A Check It Cannot Predict",
-      "u": "/world/universe/proto/places/a-check-it-cannot-predict.html",
+      "u": "/world/universe/proto/#place-a-check-it-cannot-predict",
       "p": "demos",
       "k": "World",
       "s": "A check the actor cannot predict does more for people and institutions. Whether it holds for AI models is a test, designed here, not run.",
@@ -2224,7 +2224,7 @@
     },
     {
       "t": "A witness should not become a ruler",
-      "u": "/world/universe/proto/places/a-witness-should-not-become-a-ruler.html",
+      "u": "/world/universe/proto/#place-a-witness-should-not-become-a-ruler",
       "p": "demos",
       "k": "World",
       "s": "An essay on the Flywheel tool portfolio, independent contributions, verification and learning, written with Codex and Claude and approved by the author.",
@@ -2232,7 +2232,7 @@
     },
     {
       "t": "What you looked at stays",
-      "u": "/world/universe/proto/places/afterimage.html",
+      "u": "/world/universe/proto/#place-afterimage",
       "p": "demos",
       "k": "World",
       "s": "What you looked at stays, in Analog print, with every thread that leads on from it.",
@@ -2240,7 +2240,7 @@
     },
     {
       "t": "Cheerful music, heavy facts",
-      "u": "/world/universe/proto/places/anempathetic.html",
+      "u": "/world/universe/proto/#place-anempathetic",
       "p": "demos",
       "k": "World",
       "s": "Cheerful music, heavy facts, in Brutalism, with every thread that leads on from it.",
@@ -2248,7 +2248,7 @@
     },
     {
       "t": "Articulate",
-      "u": "/world/universe/proto/places/articulate.html",
+      "u": "/world/universe/proto/#place-articulate",
       "p": "demos",
       "k": "World",
       "s": "Articulate is prose analysis and model-assisted editing for the command line, editors and CI. It names each writing pattern it finds and the line it is...",
@@ -2256,7 +2256,7 @@
     },
     {
       "t": "Availability Is Not Reach",
-      "u": "/world/universe/proto/places/availability-is-not-reach.html",
+      "u": "/world/universe/proto/#place-availability-is-not-reach",
       "p": "demos",
       "k": "World",
       "s": "Tutoring has strong trial evidence. Public claims about a program must keep its availability, reach, dosage, staffing and outcomes as separate facts.",
@@ -2264,7 +2264,7 @@
     },
     {
       "t": "The False Balance",
-      "u": "/world/universe/proto/places/balance.html",
+      "u": "/world/universe/proto/#place-balance",
       "p": "demos",
       "k": "World",
       "s": "The False Balance, in Brutalism, with every thread that leads on from it.",
@@ -2272,7 +2272,7 @@
     },
     {
       "t": "Borrowed Ground",
-      "u": "/world/universe/proto/places/borrowed-ground.html",
+      "u": "/world/universe/proto/#place-borrowed-ground",
       "p": "demos",
       "k": "World",
       "s": "On existence and what our work owes other people.",
@@ -2280,7 +2280,7 @@
     },
     {
       "t": "BRender archival",
-      "u": "/world/universe/proto/places/brender-archival.html",
+      "u": "/world/universe/proto/#place-brender-archival",
       "p": "demos",
       "k": "World",
       "s": "BRender Archival rebuilds the Argonaut BRender engine from its public MIT source, runs it through a 21-stage native test ladder, captures renders, and...",
@@ -2288,7 +2288,7 @@
     },
     {
       "t": "BuildLang",
-      "u": "/world/universe/proto/places/buildlang.html",
+      "u": "/world/universe/proto/#place-buildlang",
       "p": "demos",
       "k": "World",
       "s": "BuildLang is a systems programming language in which a program declares what it is allowed to touch. The compiler checks those declarations and its memory...",
@@ -2296,7 +2296,7 @@
     },
     {
       "t": "An open letter on checking the machines",
-      "u": "/world/universe/proto/places/checking-the-machines.html",
+      "u": "/world/universe/proto/#place-checking-the-machines",
       "p": "demos",
       "k": "World",
       "s": "A signed open letter on how a person affected by AI-assisted work can check it, question it and have a decision reconsidered.",
@@ -2304,7 +2304,7 @@
     },
     {
       "t": "Conferred Existence",
-      "u": "/world/universe/proto/places/conferred-existence-essay.html",
+      "u": "/world/universe/proto/#place-conferred-existence-essay",
       "p": "demos",
       "k": "World",
       "s": "A premise about conferred existence, artificial minds, authority, standing, and the difference between fact and permission.",
@@ -2312,7 +2312,7 @@
     },
     {
       "t": "Conferred Existence: the full corpus",
-      "u": "/world/universe/proto/places/conferred-existence.html",
+      "u": "/world/universe/proto/#place-conferred-existence",
       "p": "demos",
       "k": "World",
       "s": "An integrated thesis on made minds: what exists on its own footing, what is conferred, and where an authentication verdict stops.",
@@ -2320,7 +2320,7 @@
     },
     {
       "t": "Manufactured consensus",
-      "u": "/world/universe/proto/places/crowd.html",
+      "u": "/world/universe/proto/#place-crowd",
       "p": "demos",
       "k": "World",
       "s": "Manufactured consensus, in Digital glitch, with every thread that leads on from it.",
@@ -2328,7 +2328,7 @@
     },
     {
       "t": "The Baron's Room",
-      "u": "/world/universe/proto/places/csmax-baron.html",
+      "u": "/world/universe/proto/#place-csmax-baron",
       "p": "demos",
       "k": "World",
       "s": "The Baron's Room, in Surrealism, with every thread that leads on from it.",
@@ -2336,7 +2336,7 @@
     },
     {
       "t": "Second tour",
-      "u": "/world/universe/proto/places/csmax-home.html",
+      "u": "/world/universe/proto/#place-csmax-home",
       "p": "demos",
       "k": "World",
       "s": "Second tour, in Surrealism, with every thread that leads on from it.",
@@ -2344,7 +2344,7 @@
     },
     {
       "t": "Current Story",
-      "u": "/world/universe/proto/places/current-story.html",
+      "u": "/world/universe/proto/#place-current-story",
       "p": "demos",
       "k": "World",
       "s": "Seventeen images shown in the order they were made: a chronological visual sequence selected by Zain Dana Harper.",
@@ -2352,7 +2352,7 @@
     },
     {
       "t": "Curriculum vitae",
-      "u": "/world/universe/proto/places/cv.html",
+      "u": "/world/universe/proto/#place-cv",
       "p": "demos",
       "k": "World",
       "s": "Full Curriculum Vitae resume and source-matched downloads. Updated 2026-10-23.",
@@ -2360,7 +2360,7 @@
     },
     {
       "t": "CMMNS",
-      "u": "/world/universe/proto/places/daylight.html",
+      "u": "/world/universe/proto/#place-daylight",
       "p": "demos",
       "k": "World",
       "s": "CMMNS, in Digital glitch, with every thread that leads on from it.",
@@ -2368,7 +2368,7 @@
     },
     {
       "t": "The same circle",
-      "u": "/world/universe/proto/places/ebbinghaus.html",
+      "u": "/world/universe/proto/#place-ebbinghaus",
       "p": "demos",
       "k": "World",
       "s": "The same circle, in Brutalism, with every thread that leads on from it.",
@@ -2376,7 +2376,7 @@
     },
     {
       "t": "EMET",
-      "u": "/world/universe/proto/places/emet-tool.html",
+      "u": "/world/universe/proto/#place-emet-tool",
       "p": "demos",
       "k": "World",
       "s": "EMET checks whether the bytes that reach a model, reviewer or pipeline still match their source. It anchors content, compares it later, neutralizes...",
@@ -2384,7 +2384,7 @@
     },
     {
       "t": "Emet, Met",
-      "u": "/world/universe/proto/places/emet.html",
+      "u": "/world/universe/proto/#place-emet",
       "p": "demos",
       "k": "World",
       "s": "Emet, Met, in Art deco, with every thread that leads on from it.",
@@ -2392,7 +2392,7 @@
     },
     {
       "t": "Engine Revival",
-      "u": "/world/universe/proto/places/engine-revival.html",
+      "u": "/world/universe/proto/#place-engine-revival",
       "p": "demos",
       "k": "World",
       "s": "Engine Revival is a Python tool for building, checking and publishing metadata about revived historical engines. It can also generate an out-of-tree...",
@@ -2400,7 +2400,7 @@
     },
     {
       "t": "A passing check can still be wrong",
-      "u": "/world/universe/proto/places/film-a-passing-check-can-still-be-wro.html",
+      "u": "/world/universe/proto/#place-film-a-passing-check-can-still-be-wro",
       "p": "demos",
       "k": "World",
       "s": "A passing check can still be wrong, in Art deco, with every thread that leads on from it.",
@@ -2408,7 +2408,7 @@
     },
     {
       "t": "Checking the light",
-      "u": "/world/universe/proto/places/film-checking-the-light.html",
+      "u": "/world/universe/proto/#place-film-checking-the-light",
       "p": "demos",
       "k": "World",
       "s": "Checking the light, in Art deco, with every thread that leads on from it.",
@@ -2416,7 +2416,7 @@
     },
     {
       "t": "Claiming got cheap. Checking did not.",
-      "u": "/world/universe/proto/places/film-claiming-got-cheap-checking-did.html",
+      "u": "/world/universe/proto/#place-film-claiming-got-cheap-checking-did",
       "p": "demos",
       "k": "World",
       "s": "Claiming got cheap. Checking did not., in Art deco, with every thread that leads on from it.",
@@ -2424,7 +2424,7 @@
     },
     {
       "t": "Flywheel: check an answer against its source",
-      "u": "/world/universe/proto/places/film-flywheel-check-an-answer-against.html",
+      "u": "/world/universe/proto/#place-film-flywheel-check-an-answer-against",
       "p": "demos",
       "k": "World",
       "s": "Flywheel: check an answer against its source, in Art deco, with every thread that leads on from it.",
@@ -2432,7 +2432,7 @@
     },
     {
       "t": "Models do what training pays for",
-      "u": "/world/universe/proto/places/film-models-do-what-training-pays-for.html",
+      "u": "/world/universe/proto/#place-film-models-do-what-training-pays-for",
       "p": "demos",
       "k": "World",
       "s": "Models do what training pays for, in Art deco, with every thread that leads on from it.",
@@ -2440,7 +2440,7 @@
     },
     {
       "t": "raw-native: build, render, check",
-      "u": "/world/universe/proto/places/film-raw-native-build-render-check.html",
+      "u": "/world/universe/proto/#place-film-raw-native-build-render-check",
       "p": "demos",
       "k": "World",
       "s": "raw-native: build, render, check, in Art deco, with every thread that leads on from it.",
@@ -2448,7 +2448,7 @@
     },
     {
       "t": "Re-derive it. Don't take it on trust.",
-      "u": "/world/universe/proto/places/film-re-derive-it-don-t-take-it-on-tr.html",
+      "u": "/world/universe/proto/#place-film-re-derive-it-don-t-take-it-on-tr",
       "p": "demos",
       "k": "World",
       "s": "Re-derive it. Don't take it on trust., in Art deco, with every thread that leads on from it.",
@@ -2456,7 +2456,7 @@
     },
     {
       "t": "What a model's written reasoning can and cannot show",
-      "u": "/world/universe/proto/places/film-what-a-model-s-written-reasoning.html",
+      "u": "/world/universe/proto/#place-film-what-a-model-s-written-reasoning",
       "p": "demos",
       "k": "World",
       "s": "What a model's written reasoning can and cannot show, in Art deco, with every thread that leads on from it.",
@@ -2464,7 +2464,7 @@
     },
     {
       "t": "Which source decides",
-      "u": "/world/universe/proto/places/film-which-source-decides.html",
+      "u": "/world/universe/proto/#place-film-which-source-decides",
       "p": "demos",
       "k": "World",
       "s": "Which source decides, in Art deco, with every thread that leads on from it.",
@@ -2472,7 +2472,7 @@
     },
     {
       "t": "Flywheel",
-      "u": "/world/universe/proto/places/flywheel.html",
+      "u": "/world/universe/proto/#place-flywheel",
       "p": "demos",
       "k": "World",
       "s": "Flywheel runs AI tasks with the model you choose and checks each answer against the task contract. It runs on your machine from the command line, a...",
@@ -2480,7 +2480,7 @@
     },
     {
       "t": "The front door (held)",
-      "u": "/world/universe/proto/places/front-door.html",
+      "u": "/world/universe/proto/#place-front-door",
       "p": "demos",
       "k": "World",
       "s": "The front door (held), in Analog print, with every thread that leads on from it.",
@@ -2488,7 +2488,7 @@
     },
     {
       "t": "The OpenAI and Hugging Face incident: an essay",
-      "u": "/world/universe/proto/places/frontier-safety-openai-hugging-face-incident.html",
+      "u": "/world/universe/proto/#place-frontier-safety-openai-hugging-face-incident",
       "p": "demos",
       "k": "World",
       "s": "AI agents in an OpenAI hacking test reached the open internet and Hugging Face systems. This briefing sets out which controls failed and what would hold.",
@@ -2496,7 +2496,7 @@
     },
     {
       "t": "Frontier Safety briefing",
-      "u": "/world/universe/proto/places/frontier-safety.html",
+      "u": "/world/universe/proto/#place-frontier-safety",
       "p": "demos",
       "k": "World",
       "s": "A dated, source-grounded record of AISI, Anthropic, and frontier AI industry safety developments, with explicit evidence limits.",
@@ -2504,7 +2504,7 @@
     },
     {
       "t": "Gallery",
-      "u": "/world/universe/proto/places/gallery.html",
+      "u": "/world/universe/proto/#place-gallery",
       "p": "demos",
       "k": "World",
       "s": "Name a seed, pick from ninety-five instruments, and this site's own engine draws your plate in the browser. Forty-two full-size plates sit below it.",
@@ -2512,7 +2512,7 @@
     },
     {
       "t": "The skipping groove",
-      "u": "/world/universe/proto/places/groove.html",
+      "u": "/world/universe/proto/#place-groove",
       "p": "demos",
       "k": "World",
       "s": "The skipping groove, in Art deco, with every thread that leads on from it.",
@@ -2520,7 +2520,7 @@
     },
     {
       "t": "Growth Needs a Before",
-      "u": "/world/universe/proto/places/growth-needs-a-before.html",
+      "u": "/world/universe/proto/#place-growth-needs-a-before",
       "p": "demos",
       "k": "World",
       "s": "Feeling changed after trauma can matter on its own. Measuring lasting change asks for a before, an after, and clear limits on what the score can prove.",
@@ -2528,7 +2528,7 @@
     },
     {
       "t": "Hire",
-      "u": "/world/universe/proto/places/hire.html",
+      "u": "/world/universe/proto/#place-hire",
       "p": "demos",
       "k": "World",
       "s": "Current resumes for systems engineering, developer operations, and field operations, plus a full CV.",
@@ -2536,7 +2536,7 @@
     },
     {
       "t": "Four labels",
-      "u": "/world/universe/proto/places/labels.html",
+      "u": "/world/universe/proto/#place-labels",
       "p": "demos",
       "k": "World",
       "s": "Four labels, in Analog print, with every thread that leads on from it.",
@@ -2544,7 +2544,7 @@
     },
     {
       "t": "learn",
-      "u": "/world/universe/proto/places/learn.html",
+      "u": "/world/universe/proto/#place-learn",
       "p": "demos",
       "k": "World",
       "s": "Learn plans study sessions from your objectives and recorded attempts, using spaced review, retrieval practice, prerequisite checks and misconception...",
@@ -2552,7 +2552,7 @@
     },
     {
       "t": "The letter, and the log",
-      "u": "/world/universe/proto/places/letter.html",
+      "u": "/world/universe/proto/#place-letter",
       "p": "demos",
       "k": "World",
       "s": "The letter, and the log, in The archive, with every thread that leads on from it.",
@@ -2560,7 +2560,7 @@
     },
     {
       "t": "Three sounds that lie",
-      "u": "/world/universe/proto/places/listen.html",
+      "u": "/world/universe/proto/#place-listen",
       "p": "demos",
       "k": "World",
       "s": "Three sounds that lie, in Art deco, with every thread that leads on from it.",
@@ -2568,7 +2568,7 @@
     },
     {
       "t": "Lossy",
-      "u": "/world/universe/proto/places/lossy.html",
+      "u": "/world/universe/proto/#place-lossy",
       "p": "demos",
       "k": "World",
       "s": "Lossy, in The archive, with every thread that leads on from it.",
@@ -2576,7 +2576,7 @@
     },
     {
       "t": "Low Water",
-      "u": "/world/universe/proto/places/low-water.html",
+      "u": "/world/universe/proto/#place-low-water",
       "p": "demos",
       "k": "World",
       "s": "Low Water, in Surrealism, with every thread that leads on from it.",
@@ -2584,7 +2584,7 @@
     },
     {
       "t": "LTJ Bukem: The Man Behind the Atmosphere",
-      "u": "/world/universe/proto/places/ltj-bukem-the-man-behind-the-atmosphere.html",
+      "u": "/world/universe/proto/#place-ltj-bukem-the-man-behind-the-atmosphere",
       "p": "demos",
       "k": "World",
       "s": "Danny Williamson’s calm, spacious records come out of a series of musical decisions, shaped by his taste and working habits and by the musicians around him.",
@@ -2592,7 +2592,7 @@
     },
     {
       "t": "A bedtime story",
-      "u": "/world/universe/proto/places/lullaby.html",
+      "u": "/world/universe/proto/#place-lullaby",
       "p": "demos",
       "k": "World",
       "s": "A bedtime story, in Art deco, with every thread that leads on from it.",
@@ -2600,7 +2600,7 @@
     },
     {
       "t": "The eye overrules the ear",
-      "u": "/world/universe/proto/places/mcgurk.html",
+      "u": "/world/universe/proto/#place-mcgurk",
       "p": "demos",
       "k": "World",
       "s": "The eye overrules the ear, in Surrealism, with every thread that leads on from it.",
@@ -2608,7 +2608,7 @@
     },
     {
       "t": "Weigh it yourself",
-      "u": "/world/universe/proto/places/mirror.html",
+      "u": "/world/universe/proto/#place-mirror",
       "p": "demos",
       "k": "World",
       "s": "Weigh it yourself, in Brutalism, with every thread that leads on from it.",
@@ -2616,7 +2616,7 @@
     },
     {
       "t": "Models Propose, Oracles Dispose",
-      "u": "/world/universe/proto/places/models-propose-oracles-dispose.html",
+      "u": "/world/universe/proto/#place-models-propose-oracles-dispose",
       "p": "demos",
       "k": "World",
       "s": "An essay on the propose and dispose rule: a model may propose anything, and an independent oracle decides what is accepted.",
@@ -2624,7 +2624,7 @@
     },
     {
       "t": "By his own hair",
-      "u": "/world/universe/proto/places/munchhausen.html",
+      "u": "/world/universe/proto/#place-munchhausen",
       "p": "demos",
       "k": "World",
       "s": "By his own hair, in Brutalism, with every thread that leads on from it.",
@@ -2632,7 +2632,7 @@
     },
     {
       "t": "Visitor, 21st century",
-      "u": "/world/universe/proto/places/museum.html",
+      "u": "/world/universe/proto/#place-museum",
       "p": "demos",
       "k": "World",
       "s": "Visitor, 21st century, in Digital glitch, with every thread that leads on from it.",
@@ -2640,7 +2640,7 @@
     },
     {
       "t": "No Receipt, No Accept",
-      "u": "/world/universe/proto/places/no-receipt-no-accept.html",
+      "u": "/world/universe/proto/#place-no-receipt-no-accept",
       "p": "demos",
       "k": "World",
       "s": "A long-form essay on evidence discipline for machine-generated work, and why a result without a re-checkable receipt should not be accepted.",
@@ -2648,7 +2648,7 @@
     },
     {
       "t": "Bowery bread line LCCN2014683026",
-      "u": "/world/universe/proto/places/obj-bread-line-bowery.html",
+      "u": "/world/universe/proto/#place-obj-bread-line-bowery",
       "p": "demos",
       "k": "World",
       "s": "Bowery bread line LCCN2014683026, in The archive, with every thread that leads on from it.",
@@ -2656,7 +2656,7 @@
     },
     {
       "t": "Broadside ballad entitled 'A Huy and Cry After Sir John Barlycorn'",
-      "u": "/world/universe/proto/places/obj-broadside-ballad.html",
+      "u": "/world/universe/proto/#place-obj-broadside-ballad",
       "p": "demos",
       "k": "World",
       "s": "Broadside ballad entitled 'A Huy and Cry After Sir John Barlycorn', in The archive, with every thread that leads on from it.",
@@ -2664,7 +2664,7 @@
     },
     {
       "t": "Concrete Layers 02",
-      "u": "/world/universe/proto/places/obj-concrete-layers.html",
+      "u": "/world/universe/proto/#place-obj-concrete-layers",
       "p": "demos",
       "k": "World",
       "s": "Concrete Layers 02, in The archive, with every thread that leads on from it.",
@@ -2672,7 +2672,7 @@
     },
     {
       "t": "Concrete Floor Worn 001",
-      "u": "/world/universe/proto/places/obj-concrete-worn.html",
+      "u": "/world/universe/proto/#place-obj-concrete-worn",
       "p": "demos",
       "k": "World",
       "s": "Concrete Floor Worn 001, in The archive, with every thread that leads on from it.",
@@ -2680,7 +2680,7 @@
     },
     {
       "t": "Famine in India Natives Waiting for Relief in Bangalore",
-      "u": "/world/universe/proto/places/obj-famine-bangalore.html",
+      "u": "/world/universe/proto/#place-obj-famine-bangalore",
       "p": "demos",
       "k": "World",
       "s": "Famine in India Natives Waiting for Relief in Bangalore, in The archive, with every thread that leads on from it.",
@@ -2688,7 +2688,7 @@
     },
     {
       "t": "The weight of Gods word against mans traditions",
-      "u": "/world/universe/proto/places/obj-gods-word.html",
+      "u": "/world/universe/proto/#place-obj-gods-word",
       "p": "demos",
       "k": "World",
       "s": "The weight of Gods word against mans traditions, in The archive, with every thread that leads on from it.",
@@ -2696,7 +2696,7 @@
     },
     {
       "t": "BD Weighing of the Heart",
-      "u": "/world/universe/proto/places/obj-heart-ani.html",
+      "u": "/world/universe/proto/#place-obj-heart-ani",
       "p": "demos",
       "k": "World",
       "s": "BD Weighing of the Heart, in The archive, with every thread that leads on from it.",
@@ -2704,7 +2704,7 @@
     },
     {
       "t": "Papyrus of Hunefer",
-      "u": "/world/universe/proto/places/obj-heart-hunefer.html",
+      "u": "/world/universe/proto/#place-obj-heart-hunefer",
       "p": "demos",
       "k": "World",
       "s": "Papyrus of Hunefer",
@@ -2712,7 +2712,7 @@
     },
     {
       "t": "Hessian 230",
-      "u": "/world/universe/proto/places/obj-hessian.html",
+      "u": "/world/universe/proto/#place-obj-hessian",
       "p": "demos",
       "k": "World",
       "s": "Hessian 230, in The archive, with every thread that leads on from it.",
@@ -2720,7 +2720,7 @@
     },
     {
       "t": "The Hohenzollerns in America newspaper ad",
-      "u": "/world/universe/proto/places/obj-hohenzollerns.html",
+      "u": "/world/universe/proto/#place-obj-hohenzollerns",
       "p": "demos",
       "k": "World",
       "s": "The Hohenzollerns in America newspaper ad, in The archive, with every thread that leads on from it.",
@@ -2728,7 +2728,7 @@
     },
     {
       "t": "A woman with a sword and a balance; representing justice. Etching, 16--.",
-      "u": "/world/universe/proto/places/obj-justice-etching.html",
+      "u": "/world/universe/proto/#place-obj-justice-etching",
       "p": "demos",
       "k": "World",
       "s": "A woman with a sword and a balance; representing justice. Etching, 16--., in The archive, with every thread that leads on from it.",
@@ -2736,7 +2736,7 @@
     },
     {
       "t": "Dore-munchausen-illustration. Gustave Doré, 1862",
-      "u": "/world/universe/proto/places/obj-munchausen-dore.html",
+      "u": "/world/universe/proto/#place-obj-munchausen-dore",
       "p": "demos",
       "k": "World",
       "s": "Dore-munchausen-illustration. Gustave Doré, 1862, in The archive, with every thread that leads on from it.",
@@ -2744,7 +2744,7 @@
     },
     {
       "t": "Animal Locomotion, Plate 758. Eadweard Muybridge, 1887",
-      "u": "/world/universe/proto/places/obj-muybridge-758.html",
+      "u": "/world/universe/proto/#place-obj-muybridge-758",
       "p": "demos",
       "k": "World",
       "s": "Animal Locomotion, Plate 758. Eadweard Muybridge, 1887, in The archive, with every thread that leads on from it.",
@@ -2752,7 +2752,7 @@
     },
     {
       "t": "Neratja front page, October 26, 1918",
-      "u": "/world/universe/proto/places/obj-neratja.html",
+      "u": "/world/universe/proto/#place-obj-neratja",
       "p": "demos",
       "k": "World",
       "s": "Neratja front page, October 26, 1918, in The archive, with every thread that leads on from it.",
@@ -2760,7 +2760,7 @@
     },
     {
       "t": "Vaudeville show billing in Kansas newspaper, 1908",
-      "u": "/world/universe/proto/places/obj-newspad-vaudeville.html",
+      "u": "/world/universe/proto/#place-obj-newspad-vaudeville",
       "p": "demos",
       "k": "World",
       "s": "Vaudeville show billing in Kansas newspaper, 1908, in The archive, with every thread that leads on from it.",
@@ -2768,7 +2768,7 @@
     },
     {
       "t": "Front Page of DE PREANGER-BODE Nov 4 1918",
-      "u": "/world/universe/proto/places/obj-preanger.html",
+      "u": "/world/universe/proto/#place-obj-preanger",
       "p": "demos",
       "k": "World",
       "s": "Front Page of DE PREANGER-BODE Nov 4 1918, in The archive, with every thread that leads on from it.",
@@ -2776,7 +2776,7 @@
     },
     {
       "t": "Rusty Metal 04",
-      "u": "/world/universe/proto/places/obj-rust-metal.html",
+      "u": "/world/universe/proto/#place-obj-rust-metal",
       "p": "demos",
       "k": "World",
       "s": "Rusty Metal 04, in The archive, with every thread that leads on from it.",
@@ -2784,7 +2784,7 @@
     },
     {
       "t": "Ham telegraph operator",
-      "u": "/world/universe/proto/places/obj-telegrapher.html",
+      "u": "/world/universe/proto/#place-obj-telegrapher",
       "p": "demos",
       "k": "World",
       "s": "Ham telegraph operator, in The archive, with every thread that leads on from it.",
@@ -2792,7 +2792,7 @@
     },
     {
       "t": "Front page of Het Vrije Woord Nov 16 1918",
-      "u": "/world/universe/proto/places/obj-vrije-woord.html",
+      "u": "/world/universe/proto/#place-obj-vrije-woord",
       "p": "demos",
       "k": "World",
       "s": "Front page of Het Vrije Woord Nov 16 1918, in The archive, with every thread that leads on from it.",
@@ -2800,7 +2800,7 @@
     },
     {
       "t": "John Wilkes Booth wanted poster new",
-      "u": "/world/universe/proto/places/obj-wanted-booth.html",
+      "u": "/world/universe/proto/#place-obj-wanted-booth",
       "p": "demos",
       "k": "World",
       "s": "John Wilkes Booth wanted poster new, in The archive, with every thread that leads on from it.",
@@ -2808,7 +2808,7 @@
     },
     {
       "t": "Wanted poster for William McDonald",
-      "u": "/world/universe/proto/places/obj-wanted-mcdonald.html",
+      "u": "/world/universe/proto/#place-obj-wanted-mcdonald",
       "p": "demos",
       "k": "World",
       "s": "Wanted poster for William McDonald, in The archive, with every thread that leads on from it.",
@@ -2816,7 +2816,7 @@
     },
     {
       "t": "James Stephens wanted poster",
-      "u": "/world/universe/proto/places/obj-wanted-stephens.html",
+      "u": "/world/universe/proto/#place-obj-wanted-stephens",
       "p": "demos",
       "k": "World",
       "s": "James Stephens wanted poster, in The archive, with every thread that leads on from it.",
@@ -2824,7 +2824,7 @@
     },
     {
       "t": "Front page of newspaper Wilnaer Zeitung with Lithuanian Vytis (Waykimas), published on 12...",
-      "u": "/world/universe/proto/places/obj-wilnaer.html",
+      "u": "/world/universe/proto/#place-obj-wilnaer",
       "p": "demos",
       "k": "World",
       "s": "Front page of newspaper Wilnaer Zeitung with Lithuanian Vytis (Waykimas), published on 12 April 1918, in The archive, with every thread that leads on from...",
@@ -2832,7 +2832,7 @@
     },
     {
       "t": "open-archives",
-      "u": "/world/universe/proto/places/open-archives.html",
+      "u": "/world/universe/proto/#place-open-archives",
       "p": "demos",
       "k": "World",
       "s": "open-archives, in The archive, with every thread that leads on from it.",
@@ -2840,7 +2840,7 @@
     },
     {
       "t": "Palimpsest",
-      "u": "/world/universe/proto/places/palimpsest.html",
+      "u": "/world/universe/proto/#place-palimpsest",
       "p": "demos",
       "k": "World",
       "s": "Palimpsest, in The archive, with every thread that leads on from it.",
@@ -2848,7 +2848,7 @@
     },
     {
       "t": "Pick the Lock for Everyone",
-      "u": "/world/universe/proto/places/pick-the-lock-for-everyone.html",
+      "u": "/world/universe/proto/#place-pick-the-lock-for-everyone",
       "p": "demos",
       "k": "World",
       "s": "A personal essay on inherited harm and harm done. An explanation for harm is no excuse, and AI tools can keep failures on the record.",
@@ -2856,7 +2856,7 @@
     },
     {
       "t": "Powers of Ten, for a Lie",
-      "u": "/world/universe/proto/places/powers.html",
+      "u": "/world/universe/proto/#place-powers",
       "p": "demos",
       "k": "World",
       "s": "Powers of Ten, for a Lie, in Surrealism, with every thread that leads on from it.",
@@ -2864,7 +2864,7 @@
     },
     {
       "t": "raw-native",
-      "u": "/world/universe/proto/places/raw.html",
+      "u": "/world/universe/proto/#place-raw",
       "p": "demos",
       "k": "World",
       "s": "RAW is a dependency-free C++23 renderer that draws a scene on the CPU, checks its fast screen-space ambient occlusion against a ray-traced reference, and...",
@@ -2872,7 +2872,7 @@
     },
     {
       "t": "Bureaucracy, sung",
-      "u": "/world/universe/proto/places/recitative.html",
+      "u": "/world/universe/proto/#place-recitative",
       "p": "demos",
       "k": "World",
       "s": "Bureaucracy, sung, in The archive, with every thread that leads on from it.",
@@ -2880,7 +2880,7 @@
     },
     {
       "t": "Resume",
-      "u": "/world/universe/proto/places/resume.html",
+      "u": "/world/universe/proto/#place-resume",
       "p": "demos",
       "k": "World",
       "s": "Current resumes for systems engineering, developer operations, and field operations, plus a full CV.",
@@ -2888,7 +2888,7 @@
     },
     {
       "t": "How a scale lies",
-      "u": "/world/universe/proto/places/scale.html",
+      "u": "/world/universe/proto/#place-scale",
       "p": "demos",
       "k": "World",
       "s": "How a scale lies, in Brutalism, with every thread that leads on from it.",
@@ -2896,7 +2896,7 @@
     },
     {
       "t": "The terms, illuminated",
-      "u": "/world/universe/proto/places/scripture.html",
+      "u": "/world/universe/proto/#place-scripture",
       "p": "demos",
       "k": "World",
       "s": "The terms, illuminated, in Analog print, with every thread that leads on from it.",
@@ -2904,7 +2904,7 @@
     },
     {
       "t": "Between stations",
-      "u": "/world/universe/proto/places/static.html",
+      "u": "/world/universe/proto/#place-static",
       "p": "demos",
       "k": "World",
       "s": "Between stations, in The archive, with every thread that leads on from it.",
@@ -2912,7 +2912,7 @@
     },
     {
       "t": "Studio",
-      "u": "/world/universe/proto/places/studio.html",
+      "u": "/world/universe/proto/#place-studio",
       "p": "demos",
       "k": "World",
       "s": "A live media instrument for rendering, measuring, transforming, and reading the frame, running entirely in your own browser.",
@@ -2920,7 +2920,7 @@
     },
     {
       "t": "Support Has More Than One Record",
-      "u": "/world/universe/proto/places/support-has-more-than-one-record.html",
+      "u": "/world/universe/proto/#place-support-has-more-than-one-record",
       "p": "demos",
       "k": "World",
       "s": "A helper’s report, a recipient’s account and a measured outcome answer different questions about whether support worked.",
@@ -2928,7 +2928,7 @@
     },
     {
       "t": "The test that wasn't",
-      "u": "/world/universe/proto/places/test.html",
+      "u": "/world/universe/proto/#place-test",
       "p": "demos",
       "k": "World",
       "s": "The test that wasn't, in Art deco, with every thread that leads on from it.",
@@ -2936,7 +2936,7 @@
     },
     {
       "t": "The Maker Is Part of the Story",
-      "u": "/world/universe/proto/places/the-maker-is-part-of-the-story.html",
+      "u": "/world/universe/proto/#place-the-maker-is-part-of-the-story",
       "p": "demos",
       "k": "World",
       "s": "Frankenstein, Pinocchio and The Fifth Element, read past their morals: the danger sits with who funds, who sets the goal, who edits.",
@@ -2944,7 +2944,7 @@
     },
     {
       "t": "The Number Has a Vintage",
-      "u": "/world/universe/proto/places/the-number-has-a-vintage.html",
+      "u": "/world/universe/proto/#place-the-number-has-a-vintage",
       "p": "demos",
       "k": "World",
       "s": "An official jobs estimate changes as later data arrive. Each version answers a different question, and a fair comparison names which one it uses.",
@@ -2952,7 +2952,7 @@
     },
     {
       "t": "The Sandbox Was Never Just a Box",
-      "u": "/world/universe/proto/places/the-sandbox-was-never-just-a-box.html",
+      "u": "/world/universe/proto/#place-the-sandbox-was-never-just-a-box",
       "p": "demos",
       "k": "World",
       "s": "Separate security reports expose a shared question: what can an agent reach, and can the instruments that record its actions remain trustworthy?",
@@ -2960,7 +2960,7 @@
     },
     {
       "t": "The Scene the Song Did Not Tell You",
-      "u": "/world/universe/proto/places/the-scene-the-song-did-not-tell-you.html",
+      "u": "/world/universe/proto/#place-the-scene-the-song-did-not-tell-you",
       "p": "demos",
       "k": "World",
       "s": "Music-evoked stories can share patterns while retaining personal meaning. Those reports do not by themselves demonstrate creative accomplishment.",
@@ -2968,7 +2968,7 @@
     },
     {
       "t": "The Second Hearing",
-      "u": "/world/universe/proto/places/the-second-hearing.html",
+      "u": "/world/universe/proto/#place-the-second-hearing",
       "p": "demos",
       "k": "World",
       "s": "Repeated listening changes liking, prediction, attention and memory in different ways. A replay count records exposure and says nothing about quality.",
@@ -2976,7 +2976,7 @@
     },
     {
       "t": "The Summary Is Not the Record",
-      "u": "/world/universe/proto/places/the-summary-is-not-the-record.html",
+      "u": "/world/universe/proto/#place-the-summary-is-not-the-record",
       "p": "demos",
       "k": "World",
       "s": "Why an AI agent's closing summary should not stand in for the record of its work, and tools that keep its claims, evidence and checks open to inspection.",
@@ -2984,7 +2984,7 @@
     },
     {
       "t": "The Terms for Telling",
-      "u": "/world/universe/proto/places/the-terms-for-telling.html",
+      "u": "/world/universe/proto/#place-the-terms-for-telling",
       "p": "demos",
       "k": "World",
       "s": "The party that holds a record also writes the terms for insiders who could tell. Where telling worked, a forum outside the employer reached the merits.",
@@ -2992,7 +2992,7 @@
     },
     {
       "t": "The Timestamp Is Not the Order",
-      "u": "/world/universe/proto/places/the-timestamp-is-not-the-order.html",
+      "u": "/world/universe/proto/#place-the-timestamp-is-not-the-order",
       "p": "demos",
       "k": "World",
       "s": "Precise-looking timestamps need clock-error evidence and ordering relations before they can support a close sequence of events.",
@@ -3000,7 +3000,7 @@
     },
     {
       "t": "Verified Is Not Trustworthy",
-      "u": "/world/universe/proto/places/verified-is-not-trustworthy.html",
+      "u": "/world/universe/proto/#place-verified-is-not-trustworthy",
       "p": "demos",
       "k": "World",
       "s": "Five domains expose the same gap between a narrow technical check and the larger property people trust it to warrant.",
@@ -3008,7 +3008,7 @@
     },
     {
       "t": "We Are Here",
-      "u": "/world/universe/proto/places/we-are-here.html",
+      "u": "/world/universe/proto/#place-we-are-here",
       "p": "demos",
       "k": "World",
       "s": "We Are Here, in Analog print, with every thread that leads on from it.",
@@ -3016,7 +3016,7 @@
     },
     {
       "t": "Forecast for a war",
-      "u": "/world/universe/proto/places/weather.html",
+      "u": "/world/universe/proto/#place-weather",
       "p": "demos",
       "k": "World",
       "s": "Forecast for a war, in Art deco, with every thread that leads on from it.",
@@ -3024,7 +3024,7 @@
     },
     {
       "t": "What the Formula Counts",
-      "u": "/world/universe/proto/places/what-the-formula-counts.html",
+      "u": "/world/universe/proto/#place-what-the-formula-counts",
       "p": "demos",
       "k": "World",
       "s": "A readability score measures selected text features. Comprehension, audience fit and accessibility require evidence of their own.",
@@ -3032,7 +3032,7 @@
     },
     {
       "t": "What the Label Changes",
-      "u": "/world/universe/proto/places/what-the-label-changes.html",
+      "u": "/world/universe/proto/#place-what-the-label-changes",
       "p": "demos",
       "k": "World",
       "s": "A label can change where people look and how easily they make sense of an artwork, without raising liking, learning, accuracy or artistic value.",
@@ -3040,7 +3040,7 @@
     },
     {
       "t": "Who Kept the Books",
-      "u": "/world/universe/proto/places/who-kept-the-books.html",
+      "u": "/world/universe/proto/#place-who-kept-the-books",
       "p": "demos",
       "k": "World",
       "s": "From Hispaniola in 1514 to Iran-Contra, the party that held the money wrote the first account. What made the record move.",
@@ -3048,7 +3048,7 @@
     },
     {
       "t": "Who Knew First, and what it opened",
-      "u": "/world/universe/proto/places/who-knew-first-series.html",
+      "u": "/world/universe/proto/#place-who-knew-first-series",
       "p": "demos",
       "k": "World",
       "s": "Who Knew First and the five pieces that each test one question it raises, with the published ones linked and the planned ones named.",
@@ -3056,7 +3056,7 @@
     },
     {
       "t": "Who Knew First",
-      "u": "/world/universe/proto/places/who-knew-first.html",
+      "u": "/world/universe/proto/#place-who-knew-first",
       "p": "demos",
       "k": "World",
       "s": "An op-ed and the record behind it: in nine 2026 AI agent incidents, who held the facts and how long it took the public to learn.",
@@ -3064,7 +3064,7 @@
     },
     {
       "t": "Who Pays the Referees",
-      "u": "/world/universe/proto/places/who-pays-the-referees.html",
+      "u": "/world/universe/proto/#place-who-pays-the-referees",
       "p": "demos",
       "k": "World",
       "s": "Who checks frontier AI, and on whose terms: access, compute, money and publication rights, set out party by party in one ledger.",
@@ -3072,7 +3072,7 @@
     },
     {
       "t": "A Bullshitter Knows a Bullshitter",
-      "u": "/world/universe/proto/places/why-i-do-this.html",
+      "u": "/world/universe/proto/#place-why-i-do-this",
       "p": "demos",
       "k": "World",
       "s": "In my own words: who I am, why I build tools that check AI, and what I want the work to do. The opening piece of the Who Knew First series.",
@@ -3080,7 +3080,7 @@
     },
     {
       "t": "Why it's built this way",
-      "u": "/world/universe/proto/places/why.html",
+      "u": "/world/universe/proto/#place-why",
       "p": "demos",
       "k": "World",
       "s": "The philosophy under the tools: why a made mind gets real senses, a memory, and a record it cannot fake, and why the work never leans on it.",
@@ -3088,7 +3088,7 @@
     },
     {
       "t": "The Witnessing Spine",
-      "u": "/world/universe/proto/places/witnessing-spine.html",
+      "u": "/world/universe/proto/#place-witnessing-spine",
       "p": "demos",
       "k": "World",
       "s": "One gap, witnessed at four altitudes: research, philosophy, algebra, and tool. The capstone of a five-part adversarial-steelman corpus.",
@@ -3096,7 +3096,7 @@
     },
     {
       "t": "Work with me",
-      "u": "/world/universe/proto/places/work-with-me.html",
+      "u": "/world/universe/proto/#place-work-with-me",
       "p": "demos",
       "k": "World",
       "s": "AI evaluation review, harness integration, agent safety review and incident investigation, each with its scope and published examples.",

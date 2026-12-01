@@ -70,7 +70,7 @@ def test_every_stamp_on_a_world_page_is_the_recorded_revision() -> None:
     rev = recorded_revision()
     stamp = re.compile(r'\b(?:href|src)="[^"#:]+\.(?:css|js)\?v=(world-[0-9a-f]{10})"')
     pages = [n for n in tracked("world", "studies", "findings", "index.html", "404.html", "floor.html", "playground") if n.endswith(".html")]
-    assert len(pages) > 200, "the world's pages were not found"
+    assert len(pages) > 100, "the world's pages were not found"
     stale = sorted({f"{name}: {found}" for name in pages for found in stamp.findall((ROOT / name).read_text(encoding="utf-8")) if found != rev})
     assert not stale, f"{len(stale)} stamps differ from {rev}; {FIX}:\n" + "\n".join(stale[:20])
 

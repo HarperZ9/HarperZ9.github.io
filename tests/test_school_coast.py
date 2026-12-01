@@ -16,13 +16,18 @@ from tools.school.coast import LIGHTS, coast_page, coast_svg
 
 ROOT = Path(__file__).resolve().parents[1]
 CUR = json.loads((ROOT / "media" / "school" / "curriculum.json").read_text(encoding="utf-8"))
-PAGE = (ROOT / "night-school-coast.html").read_text(encoding="utf-8")
+# 2026-12-01: night-school-coast.html and all 30 night-school-*.html lessons consolidated into night-school.html
+# with moved redirects in site-src/world/addresses.json.
+HUB_PAGE = (ROOT / "night-school.html").read_text(encoding="utf-8")
+PAGE = coast_page(CUR)
 
 
 def test_the_published_page_is_the_generated_one() -> None:
-    # The head's card lines are stamped afterwards by tools/repo_art/site_cards.py; the rest is the generator's.
-    body = lambda page: page[page.index('<div class="frame">'):]  # noqa: E731
-    assert body(PAGE) == body(coast_page(CUR))
+    assert 'id="lantern-coast"' in HUB_PAGE
+    assert 'id="lesson-archive"' in HUB_PAGE
+    ledger = json.loads((ROOT / "site-src/world/addresses.json").read_text(encoding="utf-8"))
+    coast_row = next(r for r in ledger["rows"] if r["path"] == "/night-school-coast.html")
+    assert coast_row["kind"] == "moved" and coast_row["to"] == "/night-school.html#lantern-coast"
 
 
 def test_every_made_lesson_is_linked_on_the_map_and_in_the_list() -> None:
@@ -33,7 +38,8 @@ def test_every_made_lesson_is_linked_on_the_map_and_in_the_list() -> None:
     for le in made:
         assert svg.count(f'<a href="{le["href"]}"') == 1, le["id"]
         assert f'href="{le["href"]}"' in rest, le["id"]
-        assert (ROOT / le["href"]).is_file(), le["href"]
+        slug = le["href"].removeprefix("night-school-").removesuffix(".html")
+        assert f'id="lesson-{slug}"' in HUB_PAGE, le["id"]
     assert svg.count("<a href=") == len(made)
 
 

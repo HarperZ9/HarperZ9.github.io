@@ -23,12 +23,12 @@
 <meta name="twitter:title" content="Flywheel: an AI workstation and coding harness for any model | Zain Dana Harper">
 <meta name="twitter:description" content="Flywheel is an AI workstation and coding harness that you host yourself and run with any model, hosted or local. It has a desktop app with an assistant, a coding agent that works in your own folders with your permission, and connected tools for research, memory and writing. Every run leaves a record that can be rechecked offline.">
 <link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
-<script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
-<link rel="stylesheet" href="/world/site/landmark.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-05dd143744">
+<link rel="stylesheet" href="/studies/studies.css?v=world-05dd143744">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-05dd143744">
+<script type="module" src="/world/ui/shell/shell.js?v=world-05dd143744"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-05dd143744"></script>
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-05dd143744">
 <link rel="stylesheet" href="/system/notebook-sheet.css?v=20260925-void-sheets">
 <style>
   html.ptr:not(.plain) article.fw-ocean[data-hue="theflywheel"] { --p-pressed: -webkit-image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADvUlEQVR42u2XX2xTVRzH79Y/a+/93QcTDJpoJDEYFR7AKCEmCzFaUOTGhEy6AXNjTcd0LmysawcbzrEhVIvbKrUjhdFuUg1lq9Ns9lpA6czosrlLioIEt0EWgZlpXdyeCPmaU2jiuznzhd/bPQ/n+zm/3/f3O+cKwoP4VxDJeiK5mkgeIpKvEckRInntYorHFUVBNBpFIpGA1+sFkXyHSC5YDIBqJj49PY35+XnMzs5ibm4OqqoyiL+J5CW8AYbYyZl4KBRiorBYLNA0DQyMSC7kDXCNpX1iYiIj7jk7idaTX2bE7XY7W3PwBoiwmk9NTWUADpxOoa3/PA6G+zLfRPL7vAHWMsOxmjMQxb4Pdd4BeM9eQdeQhmeee4FBtDGz8oQoYIbLz8/PnPrQKQ1FVR4Efkwj8tNveKWgkK3HuRqSbS6KYpUkSZP21hBaj34La60XwZ/voH9yHrvcHdmuWMW1IkZjXsuyZ5+HJzKKlmMjOHbxLoYuXMH18ST2HgkyiFtE8iO8AHIEQXhRIrrt9MfQ5O7C8Y4QxkIe3Bw8gaupFGwNHzAIjUgmXhAPm0ym7tdtjajZH0Tt1i3oc9fjUrgDM2oI46nL2Fy+KwvBJRM6g8Gwg4ju7glcQJFixYGKEqgdTbga8WE20YfY9QWU1e9jEJ/zysIKs1lU17xajD1H4ijeqODTugrEjndjfHIBUzfTUMcu47Enn2IQpTwADDk5OQrzQllTD3bWeFBbUY79npOInh7G7eFB/J6MofPr77OdsZIHxBKj0dicmQvhEdQ7HWissCF6yIGLPR78OXYGN8aTqPZ0Zv1g4tERqyVJ+tW6+zBcH/fDuv41uCtLEGtvwC+9nfhrVM2Y0mJ9i0H4eWThIb1eX0lEc7bmMHbWtqF0kwJ/XTnO+5txI/4F0skBDIxcyvqBy835qNFobGFd4fQnULSlHO++uRk9TVUY6TqImeEBzCRVfBI9wwDSRPIyHqVYYTabe5evWoeGwDAKNryBvSWF6GN++Oxwxg8T2ijK7g2pHh5ZYDfhOlGSUi8X7oazffCeH97J+sGPW98E0DX4AwOY5jUbxNzc3K1E9EdpYxBvu3wo2aTA57Ah3l4HLfge/L0JrgAslhoMhkbmB4fvO2zf4ULxxg34qLII4e5+bKtxg4jCvN+xT7O7Yunjy1H54Vdw+s7B5TuH7a6jTHxBFMWVvAF0giCsycszBYgoff/ZBkmSNJPZvH6x/mUYxBOCILyk1+u36XQ6CyvP/Y5Z9PhfRB/Ef45/ALUsAHwYuJAdAAAAAElFTkSuQmCC") 1x, url("data:image/png;base64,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") 2x) 6 6 !important; }
@@ -66,9 +66,12 @@
   .fw-ocean .ns-sheet a { color: #0b4a5e; }
   .fw-ocean details.how-we-know { margin: 14px 0; padding: 10px 0; border-top: 1px solid var(--line); }
   .fw-ocean details.how-we-know summary { cursor: pointer; font-weight: 700; min-height: 44px; line-height: 44px; }
+  .fw-ocean .fw-demo-entry { padding: 18px 0; border-top: 1px solid var(--line); }
+  .fw-ocean .fw-demo-entry h3 { margin: 0 0 6px; font: 700 var(--fs-4)/1.2 var(--face-display); }
+  .fw-ocean .fw-demo-body { padding-top: 10px; border-top: 1px solid var(--line); }
 </style>
 <!-- structured-data:begin (tools/structured_data.py) -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://harperz9.github.io/flywheel.html#software","name":"Flywheel","description":"Flywheel is an AI workstation and coding harness that you host yourself and run with any model, hosted or local. It has a desktop app with an assistant, a coding agent that works in your own folders with your permission, and connected tools for research, memory and writing. Every run leaves a record that can be rechecked offline.","url":"https://harperz9.github.io/flywheel.html","codeRepository":"https://github.com/HarperZ9/flywheel","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://harperz9.github.io/"},{"@type":"ListItem","position":2,"name":"Catalog","item":"https://harperz9.github.io/catalog.html"},{"@type":"ListItem","position":3,"name":"Flywheel","item":"https://harperz9.github.io/flywheel.html"}]},{"@type":"SoftwareApplication","@id":"https://harperz9.github.io/flywheel.html#application","name":"Flywheel","url":"https://harperz9.github.io/flywheel.html","softwareVersion":"2.1.0","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","downloadUrl":"https://pypi.org/project/flywheel-verify/","license":"https://github.com/HarperZ9/flywheel/blob/main/LICENSE","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"isAccessibleForFree":true,"sameAs":"https://github.com/HarperZ9/flywheel","installUrl":"https://pypi.org/project/flywheel-verify/"},{"@type":"VideoObject","@id":"https://harperz9.github.io/media/flywheel-output-check-20260905/short.mp4#video","name":"Check one number against its record","description":"Flywheel checks a synthetic summary, 36 seconds","contentUrl":"https://harperz9.github.io/media/flywheel-output-check-20260905/short.mp4","uploadDate":"2026-09-05","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"thumbnailUrl":"https://harperz9.github.io/media/flywheel-output-check-20260905/poster.png","duration":"PT36S"},{"@type":"VideoObject","@id":"https://harperz9.github.io/media/explainers/receipt-loop/receipt-loop.mp4#video","name":"Walk the loop yourself","description":"From a proposed answer to a kept receipt, a 65-second explainer","contentUrl":"https://harperz9.github.io/media/explainers/receipt-loop/receipt-loop.mp4","uploadDate":"2026-10-03","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"thumbnailUrl":"https://harperz9.github.io/media/explainers/receipt-loop/poster.png","duration":"PT65S"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://harperz9.github.io/flywheel.html#software","name":"Flywheel","description":"Flywheel is an AI workstation and coding harness that you host yourself and run with any model, hosted or local. It has a desktop app with an assistant, a coding agent that works in your own folders with your permission, and connected tools for research, memory and writing. Every run leaves a record that can be rechecked offline.","url":"https://harperz9.github.io/flywheel.html","codeRepository":"https://github.com/HarperZ9/flywheel","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://harperz9.github.io/"},{"@type":"ListItem","position":2,"name":"Catalog","item":"https://harperz9.github.io/catalog.html"},{"@type":"ListItem","position":3,"name":"Flywheel","item":"https://harperz9.github.io/flywheel.html"}]},{"@type":"SoftwareApplication","@id":"https://harperz9.github.io/flywheel.html#application","name":"Flywheel","url":"https://harperz9.github.io/flywheel.html","softwareVersion":"2.1.0","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","downloadUrl":"https://pypi.org/project/flywheel-verify/","license":"https://github.com/HarperZ9/flywheel/blob/main/LICENSE","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"isAccessibleForFree":true,"sameAs":"https://github.com/HarperZ9/flywheel","installUrl":"https://pypi.org/project/flywheel-verify/"},{"@type":"VideoObject","@id":"https://harperz9.github.io/media/demos/crucible/crucible-workflow-short-30s.mp4#video","name":"Crucible demo: 30-second proof","description":"Thirty-second silent Crucible workflow with on-screen measurements and verdicts","contentUrl":"https://harperz9.github.io/media/demos/crucible/crucible-workflow-short-30s.mp4","uploadDate":"2026-07-12","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"thumbnailUrl":"https://harperz9.github.io/media/demos/crucible/crucible-workflow-short-poster.png","duration":"PT30S"},{"@type":"VideoObject","@id":"https://harperz9.github.io/media/demos/crucible/crucible-workflow-full-94s.mp4#video","name":"Crucible demo: full 94-second workflow","description":"Full silent Crucible workflow with on-screen commands and results","contentUrl":"https://harperz9.github.io/media/demos/crucible/crucible-workflow-full-94s.mp4","uploadDate":"2026-07-12","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"thumbnailUrl":"https://harperz9.github.io/media/demos/crucible/crucible-workflow-full-poster.png","duration":"PT94S"},{"@type":"VideoObject","@id":"https://harperz9.github.io/media/demos/forum/forum-demo-short.mp4#video","name":"Forum demo: 27-second proof","description":"Twenty-seven-second silent Forum workflow with on-screen routing, plan, results, ledger, and verification","contentUrl":"https://harperz9.github.io/media/demos/forum/forum-demo-short.mp4","uploadDate":"2026-07-12","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"thumbnailUrl":"https://harperz9.github.io/media/demos/forum/forum-demo-short-poster.png","duration":"PT27S"},{"@type":"VideoObject","@id":"https://harperz9.github.io/media/demos/forum/forum-demo-full.mp4#video","name":"Forum demo: full 105-second workflow","description":"Full silent Forum workflow with on-screen commands and results","contentUrl":"https://harperz9.github.io/media/demos/forum/forum-demo-full.mp4","uploadDate":"2026-07-12","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"thumbnailUrl":"https://harperz9.github.io/media/demos/forum/forum-demo-full-poster.png","duration":"PT105S"},{"@type":"VideoObject","@id":"https://harperz9.github.io/media/demos/gather/gather-workflow-short.mp4#video","name":"Gather demo: 29-second proof","description":"Twenty-nine-second silent Gather workflow with on-screen commands and results","contentUrl":"https://harperz9.github.io/media/demos/gather/gather-workflow-short.mp4","uploadDate":"2026-07-12","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"thumbnailUrl":"https://harperz9.github.io/media/demos/gather/gather-workflow-short-poster.png","duration":"PT29S"},{"@type":"VideoObject","@id":"https://harperz9.github.io/media/demos/gather/gather-workflow-full.mp4#video","name":"Gather demo: full 116-second workflow","description":"Full silent Gather workflow with on-screen commands and results","contentUrl":"https://harperz9.github.io/media/demos/gather/gather-workflow-full.mp4","uploadDate":"2026-07-12","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"thumbnailUrl":"https://harperz9.github.io/media/demos/gather/gather-workflow-full-poster.png","duration":"PT116S"},{"@type":"VideoObject","@id":"https://harperz9.github.io/media/demos/index/index-verified-workspace-short-30s.mp4#video","name":"Index demo: 30-second proof","description":"Thirty-second silent Index workflow with on-screen commands and results","contentUrl":"https://harperz9.github.io/media/demos/index/index-verified-workspace-short-30s.mp4","uploadDate":"2026-07-12","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"thumbnailUrl":"https://harperz9.github.io/media/demos/index/index-demo-poster.png","duration":"PT30S"},{"@type":"VideoObject","@id":"https://harperz9.github.io/media/demos/index/index-verified-workspace-full-118s.mp4#video","name":"Index demo: full 118-second workflow","description":"Full silent Index workflow with on-screen commands and results","contentUrl":"https://harperz9.github.io/media/demos/index/index-verified-workspace-full-118s.mp4","uploadDate":"2026-07-12","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"thumbnailUrl":"https://harperz9.github.io/media/demos/index/workbench-map-1920x1080.png","duration":"PT118S"},{"@type":"VideoObject","@id":"https://harperz9.github.io/media/flywheel-output-check-20260905/short.mp4#video","name":"Check one number against its record","description":"Flywheel checks a synthetic summary, 36 seconds","contentUrl":"https://harperz9.github.io/media/flywheel-output-check-20260905/short.mp4","uploadDate":"2026-09-05","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"thumbnailUrl":"https://harperz9.github.io/media/flywheel-output-check-20260905/poster.png","duration":"PT36S"},{"@type":"VideoObject","@id":"https://harperz9.github.io/media/explainers/receipt-loop/receipt-loop.mp4#video","name":"Walk the loop yourself","description":"From a proposed answer to a kept receipt, a 65-second explainer","contentUrl":"https://harperz9.github.io/media/explainers/receipt-loop/receipt-loop.mp4","uploadDate":"2026-10-03","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"thumbnailUrl":"https://harperz9.github.io/media/explainers/receipt-loop/poster.png","duration":"PT65S"}]}</script>
 <!-- structured-data:end -->
 </head>
 <body class="reading landmark fw-page">
@@ -341,12 +344,447 @@ service-desk-incident-env review RETURNED_ARTIFACT_DIR --html-out ./review-outpu
   </div>
 </section>
 
+
+<section class="mv" id="demo-suite" aria-labelledby="demo-suite-h">
+  <h2 id="demo-suite-h">Recorded workflow demos and browser witness (6)</h2>
+  <p>Every standalone Flywheel and lane demo (Crucible, emet byte witness, Flywheel route and tamper check, Forum, Gather, and Index) is consolidated below with its full walkthrough, commands, transcripts, and explicit claim boundaries.</p>
+<article id="demo-crucible" class="fw-demo-entry">
+  <h3>Measure. Refine. Re-check.</h3>
+  <p>A live demo: hold the criterion fixed, measure the artifact, name the drift, and recompute the verdict once the work has improved.</p>
+  <details class="how-we-know"><summary>Full walkthrough, commands, transcript, and claim boundaries</summary>
+    <div class="fw-demo-body"><article class="sheet">
+<header class="mast">
+
+<p class="role">Keep the criterion fixed, measure the artifact, name the drift, and recompute the verdict after the work improves.</p>
+<p class="contact">Crucible 1.2.0 <span class="sep">/</span> local fixture <span class="sep">/</span> deterministic verdict <span class="sep">/</span> sanitized capture <span class="sep">/</span> <a href="https://github.com/HarperZ9/flywheel/tree/main/packages/crucible" translate="no">source</a></p>
+</header>
+<section>
+<h4>The 30-second proof</h4>
+<p class="demo-form" data-demo="crucible-workflow" data-form="captured"><b>Captured.</b> Recorded on 12 July 2026 and shown as recorded. Nothing on this page runs the tool. The record is <a href="/media/demos/crucible/transcript.txt">transcript.txt</a>, SHA-256 <code>70e41be8880f9dd9</code>.</p>
+<p class="lead">A draft release brief satisfies one of three measured claims. Crucible records the two concrete drifts, the worker artifact is refined without moving the criterion, and the same thesis reaches three measured matches.</p>
+<video aria-label="Thirty-second silent Crucible workflow with on-screen measurements and verdicts" class="demo-video" controls="" poster="media/demos/crucible/crucible-workflow-short-poster.png" preload="metadata">
+<source src="media/demos/crucible/crucible-workflow-short-30s.mp4" type="video/mp4"/>
+      Your browser cannot play this video. <a href="media/demos/crucible/crucible-workflow-short-30s.mp4">Open the MP4 directly.</a>
+</video>
+<p class="quiet">Silent, captioned on screen. The exact sanitized transcript, thesis, artifact receipts, and machine-readable evidence are linked below.</p>
+</section>
+<section>
+<h4>The observed conversion</h4>
+<div aria-label="Verified workflow metrics" class="demo-grid">
+<div class="demo-metric"><b>3</b><span>claims measured</span></div>
+<div class="demo-metric"><b>1 / 2</b><span>draft MATCH / DRIFT</span></div>
+<div class="demo-metric"><b>3 / 0</b><span>refined MATCH / DRIFT</span></div>
+<div class="demo-metric"><b>2 PASS</b><span>cleanroom reviews</span></div>
+</div>
+<ul class="bul">
+<li><b>Register:</b> one three-claim thesis defines the release criterion before either artifact is judged.</li>
+<li><b>Measure the draft:</b> one claim holds; two measured axes return DRIFT rather than an invented pass.</li>
+<li><b>Hold the boundary:</b> the cleanroom reviewer receives the spec and artifact packet, not worker context or reasoning traces.</li>
+<li><b>Refine:</b> the artifact changes while the thesis stays fixed.</li>
+<li><b>Re-check:</b> the refined run returns 3 MATCH / 0 DRIFT, and the verdict is re-derived from disk.</li>
+</ul>
+</section>
+<section>
+<h4>The full 94-second workflow</h4>
+<p class="lead">The long cut preserves all seven successful commands: build draft evidence, run and review the draft, build refined evidence, run and review the refined artifact, then verify the recorded verdicts. Every displayed count, receipt, seal, return code, and verdict comes from the captured evidence package.</p>
+<video aria-label="Full silent Crucible workflow with on-screen commands and results" class="demo-video" controls="" poster="media/demos/crucible/crucible-workflow-full-poster.png" preload="metadata">
+<source src="media/demos/crucible/crucible-workflow-full-94s.mp4" type="video/mp4"/>
+      Your browser cannot play this video. <a href="media/demos/crucible/crucible-workflow-full-94s.mp4">Open the MP4 directly.</a>
+</video>
+</section>
+<section>
+<h4>Run path</h4>
+<pre class="command"><code>python make_substrate.py worker-draft.md substrate-draft.json artifact-evidence-draft.json
+python -m crucible run thesis.json --substrate substrate-draft.json --registry registry-draft --bundle bundle-draft
+python -m crucible review bundle-draft
+python make_substrate.py worker-refined.md substrate-refined.json artifact-evidence-refined.json
+python -m crucible run thesis.json --substrate substrate-refined.json --registry registry-refined --bundle bundle-refined
+python -m crucible review bundle-refined
+python -m crucible verdicts registry-refined --verify</code></pre>
+<div class="proof-links">
+<a href="media/demos/crucible/transcript.txt">Sanitized transcript</a>
+<a href="media/demos/crucible/evidence.json">Machine-readable evidence</a>
+<a href="media/demos/crucible/verification.json">Independent capture verification</a>
+<a href="media/demos/crucible/thesis.json">Fixed three-claim thesis</a>
+<a href="media/demos/crucible/README.md">Reproduction guide and checksums</a>
+<a download="" href="media/demos/crucible/crucible-workflow-short-30s.mp4">Download 30-second MP4</a>
+<a download="" href="media/demos/crucible/crucible-workflow-full-94s.mp4">Download full MP4</a>
+</div>
+</section>
+<section>
+<h4>Claim boundary</h4>
+<p class="lead">This is a local, sanitized fixture built to make the measurement loop inspectable. It demonstrates the register, run, cleanroom review, refinement, witnessed assessment, and disk re-verification paths shown here. It does not claim that an evaluation criterion is automatically well-designed, that all claims can be reduced to numeric measures, or that a passing fixture proves production fitness.</p>
+<p class="entry-note">Recorded and verified 2026-07-12 from the public Crucible 1.2.0 source revision shown in the evidence package. Both videos are H.264, 1920 x 1080, 30 fps, and contain no audio. They decoded successfully end to end, and the package passed path and credential hygiene checks.</p>
+</section>
+</article></div>
+  </details>
+</article>
+<article id="demo-emet" class="fw-demo-entry">
+  <h3>The byte witness</h3>
+  <p>A live in-browser demo of the one move emet makes: re-derive a file&#x27;s bytes, compare against a stored target, and report MATCH, DRIFT, or UNVERIFIABLE.</p>
+  <details class="how-we-know"><summary>Full walkthrough, commands, transcript, and claim boundaries</summary>
+    <div class="fw-demo-body"><article class="sheet">
+<header class="mast">
+
+<p class="role">A live demo of the one move emet makes · re-derive the bytes, compare, never say trusted.</p>
+<p class="contact">Runs entirely in your browser <span class="sep">/</span> nothing is uploaded or sent anywhere <span class="sep">/</span> <a href="emet.html">read about emet</a> <span class="sep">/</span> <a href="https://github.com/HarperZ9/flywheel/tree/main/packages/emet" translate="no">github.com/HarperZ9/flywheel/tree/main/packages/emet</a></p>
+</header>
+<section>
+<h4>What this demo does</h4>
+<p class="lead">emet checks a file by re-deriving its fingerprint and comparing that to a fingerprint it saved earlier. This page does the real version of that move, right here, with no server in the loop. You give it some text or a small file. It computes the actual SHA-256 of those exact bytes using your browser's own cryptography (<code class="k">window.crypto.subtle.digest</code>), then compares the result to a stored target. It reports one of three honest answers and nothing else.</p>
+<p class="lead">The fingerprint is a SHA-256 digest: a short code that is unique to those exact bytes. Move a single character and the whole code changes. There is no fourth answer that just means trust me. The verdict you see below is driven entirely by the hash this page actually computed, never by anything written into the markup.</p>
+</section>
+<section>
+<h4>The three answers</h4>
+<ul class="bul">
+<li><b>MATCH.</b> The fingerprint of your input equals the stored target. It means nothing moved, not that the input is good or safe.</li>
+<li><b>DRIFT.</b> The fingerprint differs from the target. Something changed. The tool reports that and does not decide whose fault it is.</li>
+<li><b>UNVERIFIABLE.</b> There is nothing to check yet, or your browser cannot run the cryptography (for example on an insecure origin where <code class="k">crypto.subtle</code> is unavailable). It says so plainly, with a reason, rather than guessing.</li>
+</ul>
+</section>
+<section aria-labelledby="dm-emet-try-h">
+<h4 id="dm-emet-try-h">Try it</h4>
+<p class="demo-form" data-demo="emet-witness" data-form="live"><b>Live.</b> This runs in your browser now, on what you give it.</p>
+<p class="lead">Type or paste below, or pick a small file. Set what you have as the target, then change a single character and witness again. The verdict will flip from MATCH to DRIFT, because it follows the bytes and nothing else.</p>
+<div class="witness">
+<div class="field">
+<label for="dm-emet-text-in">Your input (text)</label>
+<textarea class="input" id="dm-emet-text-in" placeholder="Paste or type some text here, then press Witness." spellcheck="false"></textarea>
+<p class="hint">Whatever you type here is hashed exactly as written. A file, if you choose one below, takes the place of this text.</p>
+</div>
+<div class="field">
+<label for="dm-emet-file-in">Or a small file (optional)</label>
+<input class="input" id="dm-emet-file-in" type="file"/>
+<p class="hint">Read locally and hashed in your browser. Nothing is uploaded. Keep it small, since the whole file is held in memory to hash it.</p>
+</div>
+<div class="controls">
+<button class="btn" id="dm-emet-btn-witness" type="button">Witness</button>
+<button class="btn ghost" id="dm-emet-btn-settarget" type="button">Set this as the target</button>
+<button class="btn ghost" id="dm-emet-btn-clear" type="button">Clear</button>
+</div>
+<div aria-label="Witness readout" class="readout" role="group">
+<dl style="margin:0">
+<div class="readout-row">
+<dt>Source</dt>
+<dd class="empty" id="dm-emet-out-source">no input yet</dd>
+</div>
+<div class="readout-row">
+<dt>Computed</dt>
+<dd class="empty" id="dm-emet-out-computed">SHA-256 of your input appears here</dd>
+</div>
+<div class="readout-row">
+<dt>Target</dt>
+<dd class="empty" id="dm-emet-out-target">no target set yet</dd>
+</div>
+</dl>
+<div aria-atomic="true" aria-live="polite" class="verdict is-unverifiable" id="dm-emet-verdict">
+<span class="tag" id="dm-emet-verdict-tag" translate="no">UNVERIFIABLE</span>
+<span class="say" id="dm-emet-verdict-say">No input yet. Type or pick a file, then press Witness.</span>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h4>Why this is the real move</h4>
+<p class="lead">A witness is not a judge. It re-derives the bytes itself and tells you what it compared. It never speaks for the thing it is checking, and it never hands out a verdict of trusted, because it was never given any trust to pass along. That is the whole discipline, in your browser, with no backend to take on faith.</p>
+<p class="lead">The stored target here is just a number you choose by pressing set the target. In the real tool, that saved fingerprint comes from an earlier known-good state, and the file is read straight off the disk. The shape of the check is the same: compute the fingerprint again from scratch, compare, and report MATCH, DRIFT, or UNVERIFIABLE.</p>
+</section>
+<section>
+<h4>Honest limits</h4>
+<ul class="bul">
+<li>This page proves the move, not the product. It witnesses input you give it in the browser. It does not read your filesystem on its own, and it keeps no history.</li>
+<li>SHA-256 detects change. It does not tell you whether a change was intended or whether the content is correct. MATCH means unchanged, never approved.</li>
+<li>If your browser does not expose <code class="k">crypto.subtle</code> (some insecure origins withhold it), the demo reports UNVERIFIABLE rather than faking a result. That is the honest answer when it cannot check.</li>
+<li>The full tool lives at <a class="inline" href="https://github.com/HarperZ9/flywheel/tree/main/packages/emet" translate="no">github.com/HarperZ9/flywheel/tree/main/packages/emet</a> (v1.0, on PyPI: <code>pip install emet</code>): one spec, four independent language implementations, run yourself and checked on every push. The one claim it still owes is an implementation built by a hand with no tie to mine, a different author.</li>
+</ul>
+<p class="note">No data leaves your machine. The verdict is computed from the actual SHA-256 of your input and compared to a target you set; it is never hardcoded. Updated 2026-06-30.</p>
+</section>
+</article></div>
+  </details>
+</article>
+<article id="demo-flywheel" class="fw-demo-entry">
+  <h3>Flywheel: route, receipt, tamper, refusal.</h3>
+  <p>The Flywheel surface routing a live prompt to a local model and sealing a receipt, then the tamper check that cannot be talked past.</p>
+  <details class="how-we-know"><summary>Full walkthrough, commands, transcript, and claim boundaries</summary>
+    <div class="fw-demo-body"><article class="sheet">
+<header class="mast">
+
+<p class="role">The orchestration engine's own surface, then the check that cannot be talked past.</p>
+</header>
+<section>
+<h4>The surface</h4>
+<p class="demo-form" data-demo="flywheel-surface" data-form="captured"><b>Captured.</b> Shown as recorded. Nothing on this page runs the tool. The full record of the run (date, command, file and hash) is not published with it yet.</p>
+<p class="lead">The gateway serves one page on one local origin. Below, captured 2026-08-04: the endpoint table reads 34 endpoints with 11 usable right now and records credential presence only, never a value. The prompt routes to a local model (<span translate="no">telos-coder-14b</span> through <span translate="no">ollama</span>) and the answer comes back with the sealed receipt's identifier beside it.</p>
+<img alt="Flywheel gateway page: an endpoint table reporting 34 endpoints with 11 usable, a prompt routed to a local model through ollama, and the answer shown with its sealed receipt identifier" class="shot" height="900" src="media/demos/flywheel/flywheel-app-console.png" width="1440"/>
+</section>
+<section>
+<h4>The tamper demonstration</h4>
+<p class="demo-form" data-demo="flywheel-tamper" data-form="captured"><b>Captured.</b> Recorded on 4 August 2026 and shown as recorded. Nothing on this page runs the tool. The record is <a href="/artifacts/flywheel-tamper-demo-2026-08-04.txt">flywheel-tamper-demo-2026-08-04.txt</a>, SHA-256 <code>47cc1e7fda31e803</code>.</p>
+<p class="lead">Recorded terminal transcript, 2026-08-04, from the public repository at its default branch. Two chained tool-call receipts are sealed and verified, one byte of the second receipt's admission decision is corrupted, and the verifier answers <span translate="no">TAMPERED / SEAL_MISMATCH</span> with the recomputed hash named. The chain check refuses too. The verifier is Python standard library only: no key, no network, no dependency on the runtime that emitted the receipt.</p>
+<pre class="transcript">$ tamper-demo  (flywheel harness, stdlib only, offline)
+
+STEP 1 -- seal two chained tool-call receipts
+  receipt 1: seal e4cb1ba6daf5e1c3...  (read_file, builtin-read, allow)
+  receipt 2: seal 63a2f2d838e693ae...  (run_tests, builtin-exec, allow, chained to 1)
+
+STEP 2 -- verify both, untouched (recomputes every seal from the record alone)
+  receipt 1: <span class="ok">verdict MATCH</span>   seal e4cb1ba6daf5e1c30701860bbd440b6e2fb3fe7b7a4e4d6d9af68279fdcd196d
+  receipt 2: <span class="ok">verdict MATCH</span>   seal 63a2f2d838e693ae2077792d08f76ab5abb73f027301cf11c208898932aa8819
+  chain:     <span class="ok">verdict MATCH</span>   n=2
+
+STEP 3 -- corrupt ONE byte: receipt 2's admission 'allow' -&gt; 'aIlow'
+  tampered receipt 2: <span class="bad">verdict TAMPERED</span>
+  failure_class: SEAL_MISMATCH
+  detail: seal sha256:63a2f2d838e6, recomputed sha256:6885189a7439
+
+STEP 4 -- the chain refuses too
+  chain: <span class="bad">verdict TAMPERED</span>  n=2  (receipt 1 MATCH, receipt 2 TAMPERED)</pre>
+<p class="entry-note">Raw transcript: <a href="artifacts/flywheel-tamper-demo-2026-08-04.txt">artifacts/flywheel-tamper-demo-2026-08-04.txt</a></p>
+</section>
+<section>
+<h4>METR count_odds reviewer packet</h4>
+<p class="lead">A public-safe packet for Flywheel PR234 preserves one METR <code>count_odds</code> task-image interoperability check, with source pins, runner receipts, and bounded limits.</p>
+<p class="entry-note"><a href="metr-count-odds-reviewer-packet.html">Open the METR count_odds reviewer packet</a>. It is interop evidence, not METR endorsement, a model benchmark, or a Flywheel 1.0 release claim.</p>
+</section>
+<section>
+<h4>Run it yourself</h4>
+<p class="lead">One line from PyPI, or from a clone of <a href="https://github.com/HarperZ9/flywheel" translate="no">github.com/HarperZ9/flywheel</a>:</p>
+<pre class="transcript">pip install <span class="ident" translate="no">flywheel-verify</span>                         # the PyPI name; the command is `flywheel`
+flywheel up                                         # the surface above
+
+# or, from a clone:
+git clone https://github.com/HarperZ9/flywheel
+cd flywheel
+pip install -e .
+python scripts/run_harness_cli.py app --port 8799   # the surface above
+python -m harness.cli tasks/example_pass            # ends in FAIL, deliberately:
+                                                    # the default proposer offers a
+                                                    # wrong candidate and the engine
+                                                    # refuses to accept it</pre>
+<p class="lead">The rejection is the feature: acceptance you cannot forge is what makes the acceptance worth having.</p>
+</section>
+<section>
+<h4>Claim boundary</h4>
+<p class="lead">This page demonstrates that a sealed receipt refuses tampering and that the gateway routes and seals on one surface. It does not demonstrate model quality, capability uplift, or that a verified answer is true in the world; a passing check proves the check passed, and each verdict says so.</p>
+<p class="entry-note">Captured and verified 2026-08-04. The screenshot was reviewed for private paths and credential-shaped strings before publication; the endpoint table records presence labels only.</p>
+</section>
+</article></div>
+  </details>
+</article>
+<article id="demo-forum" class="fw-demo-entry">
+  <h3>Route it. Run it. Prove it.</h3>
+  <p>One cross-domain request turned into a dependency-aware plan, validated task waves, checkpoints, and a causal record you can replay.</p>
+  <details class="how-we-know"><summary>Full walkthrough, commands, transcript, and claim boundaries</summary>
+    <div class="fw-demo-body"><article class="sheet">
+<header class="mast">
+
+<p class="role">Turn one cross-domain request into a dependency-aware plan, validated task waves, checkpoints, and a replayable causal record.</p>
+<p class="contact">Forum 1.13.0 <span class="sep">/</span> deterministic offline fixture <span class="sep">/</span> real CLI <span class="sep">/</span> sanitized receipts <span class="sep">/</span> <a href="https://github.com/HarperZ9/flywheel/tree/main/packages/forum" translate="no">source</a></p>
+</header>
+<section>
+<h4>The 27-second proof</h4>
+<p class="demo-form" data-demo="forum-workflow" data-form="captured"><b>Captured.</b> Recorded on 12 July 2026 and shown as recorded. Nothing on this page runs the tool. The record is <a href="/media/demos/forum/transcript.txt">transcript.txt</a>, SHA-256 <code>507a167629f1ce7c</code>.</p>
+<p class="lead">Forum routes a backend-and-documentation request, turns it into three dependent waves, validates each result, and leaves behind a content-addressed ledger that can be independently rechecked.</p>
+<video aria-label="Twenty-seven-second silent Forum workflow with on-screen routing, plan, results, ledger, and verification" class="demo-video" controls="" poster="media/demos/forum/forum-demo-short-poster.png" preload="metadata">
+<source src="media/demos/forum/forum-demo-short.mp4" type="video/mp4"/>
+      Your browser cannot play this video. <a href="media/demos/forum/forum-demo-short.mp4">Open the MP4 directly.</a>
+</video>
+<p class="quiet">Silent, captioned on screen. The exact sanitized transcript, raw ledger, structured evidence, and capture verification are linked below.</p>
+</section>
+<section>
+<h4>The observed run</h4>
+<div aria-label="Verified workflow metrics" class="demo-grid">
+<div class="demo-metric"><b>3</b><span>dependency waves</span></div>
+<div class="demo-metric"><b>3</b><span>validator passes</span></div>
+<div class="demo-metric"><b>19</b><span>ledger entries</span></div>
+<div class="demo-metric"><b>3</b><span>checkpoints</span></div>
+</div>
+<ul class="bul">
+<li><b>Route:</b> the request selects the backend track without escalation.</li>
+<li><b>Plan:</b> backend design, code review, and technical writing become three dependency-ordered waves.</li>
+<li><b>Run:</b> upstream results cross typed data edges into the next task, and every wave closes with a checkpoint.</li>
+<li><b>Validate:</b> 3 task results receive 3 validator passes and zero failures.</li>
+<li><b>Prove:</b> 19 ledger entries, 3 checkpoints, and their content-addressed bodies pass both chain and deep-payload verification.</li>
+</ul>
+</section>
+<section>
+<h4>The full 105-second workflow</h4>
+<p class="lead">The long cut shows the original request, route, dependency plan, each task result, synthesized answer, causal ledger, summary, independent ledger verification, and the operator-room projection. The commands, counts, verdicts, checkpoints, hashes, and success state come from the captured run.</p>
+<video aria-label="Full silent Forum workflow with on-screen commands and results" class="demo-video" controls="" poster="media/demos/forum/forum-demo-full-poster.png" preload="metadata">
+<source src="media/demos/forum/forum-demo-full.mp4" type="video/mp4"/>
+      Your browser cannot play this video. <a href="media/demos/forum/forum-demo-full.mp4">Open the MP4 directly.</a>
+</video>
+</section>
+<section>
+<h4>Run path</h4>
+<pre class="command"><code>python -m forum route --json "Build the backend API endpoint and database schema; review the code and write technical docs."
+python -m forum submit "..." --cmd "python &lt;DEMO_DIR&gt;/mock_forum_model.py" --ledger "&lt;DEMO_DIR&gt;/ledger" --checkpoint-each-wave --delivery-profile engineer --max-model-calls 12 --json
+python -m forum ledger show --ledger "&lt;DEMO_DIR&gt;/ledger" --limit 30
+python -m forum ledger summary --ledger "&lt;DEMO_DIR&gt;/ledger" --json
+python -m forum ledger verify --ledger "&lt;DEMO_DIR&gt;/ledger"
+python -m forum ledger room --ledger "&lt;DEMO_DIR&gt;/ledger" --brief</code></pre>
+<div class="proof-links">
+<a href="media/demos/forum/transcript.txt">Sanitized transcript</a>
+<a href="media/demos/forum/evidence.json">Structured workflow evidence</a>
+<a href="media/demos/forum/ledger-entries.jsonl">Raw ledger entries</a>
+<a href="media/demos/forum/ledger-payloads.jsonl">Raw payload ledger</a>
+<a href="media/demos/forum/verification.json">Capture verification</a>
+<a href="media/demos/forum/README.md">Reproduction guide and checksums</a>
+<a download="" href="media/demos/forum/forum-demo-short.mp4">Download 27-second MP4</a>
+<a download="" href="media/demos/forum/forum-demo-full.mp4">Download full MP4</a>
+</div>
+</section>
+<section>
+<h4>Claim boundary</h4>
+<p class="lead">This is a disclosed deterministic offline model fixture. It demonstrates Forum's routing, dependency planning, task-wave execution, data-edge injection, checkpoints, validation, synthesis, delivery checks, ledger construction, operator-room projection, and verification mechanics. It does not benchmark production-model quality, latency, or cost.</p>
+<p class="entry-note">Recorded and verified 2026-07-12 from the source revision shown in the evidence package. Both videos are H.264, 1920 x 1080, 30 fps, and contain no audio. They decoded successfully end to end, and the package passed path, credential, scene-dimension, and transcript checks.</p>
+</section>
+</article></div>
+  </details>
+</article>
+<article id="demo-gather" class="fw-demo-entry">
+  <h3>Research intake you can re-check.</h3>
+  <p>Research intake you can re-check: extract the source structure, keep the lineage, seal what survives, and re-hash the evidence later.</p>
+  <details class="how-we-know"><summary>Full walkthrough, commands, transcript, and claim boundaries</summary>
+    <div class="fw-demo-body"><article class="sheet">
+<header class="mast">
+
+<p class="role">Extract source structure, keep the lineage, seal what survives, and re-hash the evidence later.</p>
+<p class="contact">Gather 1.6.1 <span class="sep">/</span> local fixture <span class="sep">/</span> no network <span class="sep">/</span> hashes unchanged <span class="sep">/</span> <a href="https://github.com/HarperZ9/flywheel/tree/main/packages/gather" translate="no">source</a></p>
+</header>
+<section>
+<h4>The 29-second proof</h4>
+<p class="demo-form" data-demo="gather-workflow" data-form="captured"><b>Captured.</b> Recorded on 12 July 2026 and shown as recorded. Nothing on this page runs the tool. The record is <a href="/media/demos/gather/transcript.txt">transcript.txt</a>, SHA-256 <code>4f5d0f46fd7258ca</code>.</p>
+<p class="lead">Gather converts local source material into addressable, content-hashed blocks, scopes the useful documents into a corpus, and verifies that the stored bodies still match their provenance records.</p>
+<video aria-label="Twenty-nine-second silent Gather workflow with on-screen commands and results" class="demo-video" controls="" poster="media/demos/gather/gather-workflow-short-poster.png" preload="metadata">
+<source src="media/demos/gather/gather-workflow-short.mp4" type="video/mp4"/>
+      Your browser cannot play this video. <a href="media/demos/gather/gather-workflow-short.mp4">Open the MP4 directly.</a>
+</video>
+<p class="quiet">Silent, captioned on screen. The path-sanitized command transcript and machine-readable evidence are linked below.</p>
+</section>
+<section>
+<h4>The observed result</h4>
+<div aria-label="Verified workflow metrics" class="demo-grid">
+<div class="demo-metric"><b>7</b><span>extracted blocks</span></div>
+<div class="demo-metric"><b>2</b><span>records stored</span></div>
+<div class="demo-metric"><b>0</b><span>documents dropped</span></div>
+<div class="demo-metric"><b>2 / 2</b><span>MATCH</span></div>
+</div>
+<ul class="bul">
+<li><b>Extract:</b> 7 extracted blocks retain source-node paths and SHA-256 fingerprints.</li>
+<li><b>Scope and store:</b> two local notes added, 0 deduplicated, and 0 dropped.</li>
+<li><b>Recall:</b> corpus search returns both relevant bodies with their fingerprints attached.</li>
+<li><b>Re-check:</b> corpus verification re-reads both stored bodies and returns 2 / 2 MATCH.</li>
+<li><b>Failure path:</b> the bundled integrity drill changes one receipt, returns False, and the workflow shows TAMPER CAUGHT.</li>
+</ul>
+</section>
+<section>
+<h4>The full 116-second workflow</h4>
+<p class="lead">The long cut preserves all seven real commands: version, extraction, scoped document intake, corpus search, corpus verification, digest creation, and the tamper drill. Every displayed hash, count, seal, return code, and verdict comes from the captured evidence file.</p>
+<video aria-label="Full silent Gather workflow with on-screen commands and results" class="demo-video" controls="" poster="media/demos/gather/gather-workflow-full-poster.png" preload="metadata">
+<source src="media/demos/gather/gather-workflow-full.mp4" type="video/mp4"/>
+      Your browser cannot play this video. <a href="media/demos/gather/gather-workflow-full.mp4">Open the MP4 directly.</a>
+</video>
+</section>
+<section>
+<h4>Run path</h4>
+<pre class="command"><code>python -m gather extract &lt;DEMO_DIR&gt;/source.html
+python -m gather docs &lt;DEMO_DIR&gt;/notes --scope receipt,verification,provenance --store &lt;DEMO_DIR&gt;/corpus --json
+python -m gather corpus search &lt;DEMO_DIR&gt;/corpus --terms receipt,verification --json
+python -m gather corpus verify &lt;DEMO_DIR&gt;/corpus --json
+python -m gather corpus digest &lt;DEMO_DIR&gt;/corpus --json
+python examples/demo.py</code></pre>
+<div class="proof-links">
+<a href="media/demos/gather/transcript.txt">Sanitized transcript</a>
+<a href="media/demos/gather/evidence.json">Machine-readable evidence</a>
+<a href="media/demos/gather/README.md">Reproduction guide and checksums</a>
+<a href="media/demos/gather/source.html">Safe source fixture</a>
+<a download="" href="media/demos/gather/gather-workflow-short.mp4">Download 29-second MP4</a>
+<a download="" href="media/demos/gather/gather-workflow-full.mp4">Download full MP4</a>
+</div>
+</section>
+<section>
+<h4>Claim boundary</h4>
+<p class="lead">This is a local, sanitized fixture designed to make the evidence easy to inspect. It proves the extraction, scoping, content-addressed storage, recall, verification, digest, and tamper-detection paths shown here. It does not claim coverage of every live web source, authenticated route, OCR engine, or document format.</p>
+<p class="entry-note">Recorded and verified 2026-07-12. Both videos are H.264, 1920 x 1080, 30 fps, and contain no audio. They decoded successfully end to end, and the evidence package passed path and credential hygiene checks.</p>
+</section>
+</article></div>
+  </details>
+</article>
+<article id="demo-index" class="fw-demo-entry">
+  <h3>Map the workspace. Verify every edge.</h3>
+  <p>A real Index workflow over a sanitized three-repository system: local, deterministic, re-runnable, and verified edge by edge.</p>
+  <details class="how-we-know"><summary>Full walkthrough, commands, transcript, and claim boundaries</summary>
+    <div class="fw-demo-body"><article class="sheet">
+<header class="mast">
+
+<p class="role">A real Index workflow over a sanitized three-repository system: local, deterministic, and re-runnable.</p>
+<p class="contact">Recorded with Index 2.9.0 <span class="sep">/</span> current package 2.13.0 <span class="sep">/</span> source commit 46247e2 <span class="sep">/</span> no model <span class="sep">/</span> no network <span class="sep">/</span> <a href="https://github.com/HarperZ9/flywheel/tree/main/packages/index" translate="no">source</a></p>
+</header>
+<section>
+<h4>The 30-second proof</h4>
+<p class="demo-form" data-demo="index-workflow" data-form="captured"><b>Captured.</b> Recorded on 12 July 2026 and shown as recorded. Nothing on this page runs the tool. The record is <a href="/media/demos/index/raw-terminal-sanitized.txt">raw-terminal-sanitized.txt</a>, SHA-256 <code>487784968077e8f8</code>.</p>
+<p class="lead">Index turns an unfamiliar workspace into a dependency graph, checks a named relationship back to file-and-line evidence, fits the relevant system into a bounded context envelope, and renders the result as an offline workbench.</p>
+<video aria-label="Thirty-second silent Index workflow with on-screen commands and results" class="demo-video" controls="" poster="media/demos/index/index-demo-poster.png" preload="metadata">
+<source src="media/demos/index/index-verified-workspace-short-30s.mp4" type="video/mp4"/>
+      Your browser cannot play this video. <a href="media/demos/index/index-verified-workspace-short-30s.mp4">Open the MP4 directly.</a>
+</video>
+<p class="quiet">Silent, captioned on screen. The exact terminal text is available in the sanitized transcript below.</p>
+</section>
+<section>
+<h4>The observed result</h4>
+<div aria-label="Verified workflow metrics" class="demo-grid">
+<div class="demo-metric"><b>3</b><span>repositories mapped</span></div>
+<div class="demo-metric"><b>3</b><span>high-confidence edges</span></div>
+<div class="demo-metric"><b>738</b><span>tokens retained</span></div>
+<div class="demo-metric"><b>0</b><span>items omitted</span></div>
+</div>
+<ul class="bul">
+<li><b>Graph:</b> three internal dependencies, each supported by independent import and manifest signals.</li>
+<li><b>Verification:</b> MATCH for <span translate="no">operator-console -&gt; routing-service</span>, witnessed at <span translate="no">pyproject.toml:5</span>.</li>
+<li><b>Context envelope:</b> MATCH at 738 of 1,200 tokens, with all three repositories retained and 0 omitted.</li>
+<li><b>Offline atlas:</b> 3 repositories, 4 authored documents, and 12 knowledge edges in one self-contained artifact.</li>
+</ul>
+</section>
+<section>
+<h4>The full 118-second workflow</h4>
+<p class="lead">The long cut preserves the fixture, graph, check, context envelope, workbench, map, context lens, and atlas handoff. It is a visual edit assembled from the exact transcript and real generated Index screenshots, not a simulated shell session.</p>
+<video aria-label="Full silent Index workflow with on-screen commands and results" class="demo-video" controls="" poster="media/demos/index/workbench-map-1920x1080.png" preload="metadata">
+<source src="media/demos/index/index-verified-workspace-full-118s.mp4" type="video/mp4"/>
+      Your browser cannot play this video. <a href="media/demos/index/index-verified-workspace-full-118s.mp4">Open the MP4 directly.</a>
+</video>
+</section>
+<section>
+<h4>Run path</h4>
+<pre class="command"><code>python -m index_graph graph --root .\workspace
+python -m index_graph verify --root .\workspace --depends "operator-console -&gt; routing-service"
+python -m index_graph context-envelope --root .\workspace --focus operator-console --budget 1200
+python -m index_graph workbench --root .\workspace --budget 1200 --out .\index-workbench.html
+python -m index_graph atlas --root .\workspace --format html --out .\index-atlas.html</code></pre>
+<div class="proof-links">
+<a href="media/demos/index/raw-terminal-sanitized.txt">Sanitized transcript</a>
+<a href="media/demos/index/README.md">Reproduction guide and checksums</a>
+<a href="media/demos/index/index-atlas.html">Generated offline atlas</a>
+<a download="" href="media/demos/index/index-verified-workspace-short-30s.mp4">Download 30-second MP4</a>
+<a download="" href="media/demos/index/index-verified-workspace-full-118s.mp4">Download full MP4</a>
+</div>
+</section>
+<section>
+<h4>Claim boundary</h4>
+<p class="lead">This fixture is deliberately small enough to inspect by hand. It proves the workflow, evidence model, bounded-context path, and generated workbench. It is not a scale benchmark and does not claim that every repository language or dependency shape is covered. Re-running the documented commands is the final check.</p>
+<p class="entry-note">Recorded and verified 2026-07-12. Both videos are H.264, 1920 x 1080, 30 fps, and contain no audio. The publication package was scanned for private paths and credential-shaped strings.</p>
+</section>
+</article></div>
+  </details>
+</article>
+</section>
+
 <section class="mv" id="vision" aria-labelledby="vision-h">
   <h2 id="vision-h">What stays stable</h2>
   <p>You can swap the model, the route or the external check. Your acceptance criteria and run history stay the same, so you can compare a later run with an earlier one on the same task.</p>
 </section>
 
-<footer class="page-footer"><div class="page-footer-line" data-export-slot><a href="https://github.com/HarperZ9/flywheel" rel="noopener">Source on GitHub</a><a href="overview.html">The engine room</a><a href="site-index.html">Site index</a></div><p class="page-footer-line fw-related" id="retro-systems-lab">Related retro products, maintained on their own: <a href="retro.html">Retro Engine</a><a href="engine-revival.html">Engine Revival</a><a href="brender-archival.html">BRender Archival</a></p></footer>
+<footer class="page-footer"><div class="page-footer-line" data-export-slot><a href="https://github.com/HarperZ9/flywheel" rel="noopener">Source on GitHub</a><a href="overview.html">The engine room</a><a href="site-index.html">Site index</a></div><p class="page-footer-line fw-related" id="retro-systems-lab">Related retro products, maintained on their own: <a href="/playground/?room=shader#shader">Retro Engine</a><a href="engine-revival.html">Engine Revival</a><a href="brender-archival.html">BRender Archival</a></p></footer>
 </article>
 <script type="module">
 document.addEventListener("click", async (ev) => {

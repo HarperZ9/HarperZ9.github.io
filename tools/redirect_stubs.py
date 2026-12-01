@@ -28,9 +28,8 @@ STUBS: dict[str, dict] = {}
 # Consolidation of 2 November 2026 (the author: "I think that the non-destructive rules should start being favored
 # less than consolidation and reintegration."). The list pages folded into the one index of the work on floor.html
 # (their addresses are moved rows now); the type pages into the Accession page; the second contact page into Work. Git history keeps every retired page.
-for _page in ("typeface.html",):
-    STUBS[_page] = {"target": "/accession.html", "note": "The site's type now lives on one page: Accession and the faces the site draws on.", "title": "Moved to the Accession page", "link": "Open the Accession page", "fragments": {}}
-STUBS["work-with-me.html"] = {"target": "/hire.html", "note": "Working with me is now on the Work page.", "title": "Moved to the Work page", "link": "Open the Work page", "fragments": {}, "keep_hash": True}
+# Wave 1 deep site collapse (2026-12-01): typeface.html, work-with-me.html, retro.html, and atelier.html
+# moved to kind="moved" rows in site-src/world/addresses.json; 404.html redirects them directly.
 
 LABELS = {
     "verified-is-not-trustworthy.html": "Verified Is Not Trustworthy",

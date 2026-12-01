@@ -72,7 +72,7 @@ def test_key_pages_exist() -> None:
     for page in (
         "overview.html", "studio.html", "gallery.html", "catalog.html",
         "guide.html", "research.html", "publications.html",
-        "demo-index.html", "cv.html", "typeface.html", "why.html",
+        "flywheel.html", "cv.html", "accession.html", "why.html",
         "frontier-safety.html",
     ):
         assert (ROOT / page).is_file(), page

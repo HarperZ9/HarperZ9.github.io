@@ -44,7 +44,7 @@ def test_fonts_page_publishes_limited_preview_collection_without_checkout_claims
     assert 'data-commerce-enabled="false"' in source
     assert 'href="system/font-marketplace.css' in source
     assert 'src="system/font-specimen.js' in source
-    assert 'href="typeface.html"' in source
+    assert 'href="/accession.html"' in source
     assert 'href="#font-lab"' in source
     assert 'href="mailto:zaindharper@gmail.com?subject=Font%20licensing%20enquiry"' in source
     assert "Type with a point of view." in source
@@ -85,7 +85,7 @@ def test_fonts_page_publishes_limited_preview_collection_without_checkout_claims
     assert "public page honest" not in collection
     assert 'type/preview/zain-editorial-regular.woff2' in source
     fallback = source.split("<noscript>", 1)[1].split("</noscript>", 1)[0]
-    for href in ("flywheel.html", "bulletin.html", "typeface.html"):
+    for href in ("flywheel.html", "bulletin.html", "/accession.html"):
         assert f'href="{href}"' in fallback
 
     forbidden_text = (

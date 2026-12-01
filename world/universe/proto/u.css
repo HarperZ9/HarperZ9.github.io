@@ -182,3 +182,10 @@ main.inside .nodes, main.inside #art { visibility: hidden; }
   /* the hand is one row at the bottom of a phone: Find gives way to the band and the controls; the index is in the menu */
   .o-hand .find { display: none; }
 }
+
+/* Consolidated universe places archive (hairline drafting rules, zero cards) */
+.places-archive .place-entry { padding: 18px 0; border-top: 1px solid var(--line); }
+.places-archive .place-entry h3 { margin: 0 0 6px; font: 700 var(--fs-4)/1.2 var(--face-display); }
+.places-archive .place-lede { margin: 0 0 8px; max-width: 68ch; font: 400 var(--fs-2)/1.5 var(--face-text); }
+.places-archive .place-ways, .places-archive .place-rel { margin: 4px 0; font: 400 var(--fs-1)/1.5 var(--face-utility); color: var(--soft); }
+.places-archive a { color: var(--ink); text-underline-offset: .2em; }

@@ -23,11 +23,11 @@
 <meta name="twitter:title" content="Research &middot; Zain Dana Harper">
 <meta name="twitter:description" content="Find research projects, essays, publications, source maps, collaboration routes, briefings, and supporting evidence from one Research hub.">
 <link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
-<script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-05dd143744">
+<link rel="stylesheet" href="/studies/studies.css?v=world-05dd143744">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-05dd143744">
+<script type="module" src="/world/ui/shell/shell.js?v=world-05dd143744"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-05dd143744"></script>
 <style>
   .research-opening{
     padding:0 0 24px;
@@ -131,6 +131,11 @@
     .ds-kv{grid-template-columns:1fr}
     .ds-kv dt{border-bottom:0;padding-bottom:2px}
   }
+  .research-paper-entry { padding: 18px 0; border-top: 1px solid var(--line); }
+  .research-paper-entry h3 { margin: 0 0 6px; font: 700 var(--fs-4)/1.25 var(--face-display); }
+  .research-paper-entry details.how-we-know { margin: 10px 0 0; padding: 6px 0 0; }
+  .research-paper-entry details.how-we-know summary { cursor: pointer; font-weight: 600; min-height: 44px; line-height: 44px; }
+  .research-paper-body { padding-top: 10px; border-top: 1px solid var(--line); }
 </style>
 </head>
 <body class="reading ds-sheet">
@@ -337,47 +342,47 @@
         <span class="ds-gloss">A dated evidence index for UK AISI, Anthropic, and frontier AI industry safety developments. It separates source roles and dates, records what changed, and states the scope of each public record. Each edition ships with stable links, a machine-readable record, and an append-only corrections path.</span>
       </li>
       <li>
-        <span class="ds-term"><a href="research-c3-thermodynamic.html">C3: a thermodynamic SDE recovers a matrix inverse</a><span class="ds-sub">witnessed result &middot; <span class="research-verdict-match">MATCH</span></span></span>
+        <span class="ds-term"><a href="#paper-c3-thermodynamic">C3: a thermodynamic SDE recovers a matrix inverse</a><span class="ds-sub">witnessed result &middot; <span class="research-verdict-match">MATCH</span></span></span>
         <span class="ds-gloss">A claim from a research talk, turned into a self-checking simulation. The math leg returns a witnessed MATCH at about 0.99 percent mean error against a 5 percent bar. The physical-chip leg stays UNVERIFIABLE, and the page says so. Every number is re-checkable from a seed-fixed script.</span>
       </li>
       <li>
-        <span class="ds-term"><a href="research-discovery-forge.html">The Discovery Forge</a><span class="ds-sub">v0 scaffold</span></span>
+        <span class="ds-term"><a href="#paper-discovery-forge">The Discovery Forge</a><span class="ds-sub">v0 scaffold</span></span>
         <span class="ds-gloss">An assembly line that turns a witnessed research talk into a discovery card carrying its own re-check, then asks the verifier to decide. A v0 scaffold that produces candidate cards with attached falsifiers, not discoveries. Most cards are not yet decidable, and the forge says so.</span>
       </li>
       <li>
-        <span class="ds-term"><a href="research-learning-forge.html">The Learning Forge</a><span class="ds-sub">v0 &middot; grounded</span></span>
+        <span class="ds-term"><a href="#paper-learning-forge">The Learning Forge</a><span class="ds-sub">v0 &middot; grounded</span></span>
         <span class="ds-gloss">Frontier AI talks and papers turned into claim cards, each carrying its own hashed evidence from a sealed corpus. Six cards are fully grounded, and five of ten modules are backed by evidence.</span>
       </li>
       <li>
-        <span class="ds-term"><a href="research-proof-carrying-research-loops.html">Proof-Carrying Research Loops</a><span class="ds-sub">working paper &middot; PROBE_MATCH</span></span>
+        <span class="ds-term"><a href="#paper-proof-carrying-research-loops">Proof-Carrying Research Loops</a><span class="ds-sub">working paper &middot; PROBE_MATCH</span></span>
         <span class="ds-gloss">A stricter publication format for using the tools themselves to advance research: source leads, bounded probes, evidence packets, verifier checks, Learn-backed skill loops, and explicit UNVERIFIABLE boundaries. The first probe records a local failing reproduction for a pandas issue, while still blocking patch and PR-readiness claims.</span>
       </li>
       <li>
-        <span class="ds-term"><a href="research-formal-replay-preflight.html">Formal Replay Preflight for PDE Packets</a><span class="ds-sub">working paper &middot; VECTOR_FINITE_OPERATOR_SBP_MATCH</span></span>
+        <span class="ds-term"><a href="#paper-formal-replay-preflight">Formal Replay Preflight for PDE Packets</a><span class="ds-sub">working paper &middot; VECTOR_FINITE_OPERATOR_SBP_MATCH</span></span>
         <span class="ds-gloss">A focused Navier-Stokes proof-packet preflight: a bounded periodic skew-symmetry witness, BuildLang parity output, Lean algebraic, finite cyclic-sum, finite summation-by-parts, typed finite-grid, finite edge/operator, and vector finite-operator replay rungs, arXiv source-lead demotion, and an explicit UNVERIFIABLE boundary around the parent Millennium problem.</span>
       </li>
       <li>
-        <span class="ds-term"><a href="research-biology-network-intelligence.html">Biology Network Intelligence for Hyphal Context Protocols</a><span class="ds-sub">working paper &middot; BIOLOGY_NETWORK_INTELLIGENCE_MATCH</span></span>
+        <span class="ds-term"><a href="#paper-biology-network-intelligence">Biology Network Intelligence for Hyphal Context Protocols</a><span class="ds-sub">working paper &middot; BIOLOGY_NETWORK_INTELLIGENCE_MATCH</span></span>
         <span class="ds-gloss">A bounded biology/network-intelligence packet: verified source intake for fungal, mycorrhizal, and plant signaling literature, source-lead demotion for blocked DOI routes, Crucible and Learn receipts, and a hyphal context protocol hypothesis for sparse signal routing that still requires benchmark evidence.</span>
       </li>
       <li>
-        <span class="ds-term"><a href="research-hyphal-context-benchmark.html">Hyphal Context Benchmark for Receipt Routing</a><span class="ds-sub">working paper &middot; HYPHAL_CONTEXT_FIXTURE_MATCH</span></span>
+        <span class="ds-term"><a href="#paper-hyphal-context-benchmark">Hyphal Context Benchmark for Receipt Routing</a><span class="ds-sub">working paper &middot; HYPHAL_CONTEXT_FIXTURE_MATCH</span></span>
         <span class="ds-gloss">A deterministic dogfood fixture over the biology source corpus: full source-body routing versus gradient envelopes plus receipt retrieval. The hyphal route keeps the same required evidence classes and guardrails with fewer estimated prompt tokens, while model answer quality and general route superiority remain open.</span>
       </li>
       <li>
-        <span class="ds-term"><a href="research-ti-morse-field-intake.html">TI Morse Field Scope Integration</a><span class="ds-sub">source intake &middot; SOURCE_RECEIPTS_MATCH</span></span>
+        <span class="ds-term"><a href="#paper-ti-morse-field-intake">TI Morse Field Scope Integration</a><span class="ds-sub">source intake &middot; SOURCE_RECEIPTS_MATCH</span></span>
         <span class="ds-gloss">A receipt-only source pass over five videos and one Relentless channel queue, mapped into industrial science replay packets, causal research workbench, agentic benchmark foundry, and compute infrastructure ledger tracks. Field tracks are inferred; domain correctness remains UNVERIFIABLE until primary-source or replay evidence exists.</span>
       </li>
       <li>
-        <span class="ds-term"><a href="research-causal-workbench.html">Causal Research Workbench</a><span class="ds-sub">preflight &middot; CAUSAL_DAG_FIXTURE_MATCH</span></span>
+        <span class="ds-term"><a href="#paper-causal-workbench">Causal Research Workbench</a><span class="ds-sub">preflight &middot; CAUSAL_DAG_FIXTURE_MATCH</span></span>
         <span class="ds-gloss">A replayable toy-DAG packet for causal claims: source receipts, graph assumptions, exact adjustment-set checks, negative controls, Crucible receipts, and a Learn prooflesson. Scope is bounded to the toy-DAG fixture prior to causal discovery or native BuildLang execution.</span>
       </li>
       <li>
-        <span class="ds-term"><a href="research-embodied-sim2real.html">Embodied Sim-to-Real Proof Packets</a><span class="ds-sub">preflight &middot; EMBODIED_SIM2REAL_FIXTURE_MATCH</span></span>
+        <span class="ds-term"><a href="#paper-embodied-sim2real">Embodied Sim-to-Real Proof Packets</a><span class="ds-sub">preflight &middot; EMBODIED_SIM2REAL_FIXTURE_MATCH</span></span>
         <span class="ds-gloss">A replayable differential-drive robotics packet: source receipts, unit-checked command logs, predicted and observed traces, tolerance checks, safety envelope, latency boundary, negative controls, Crucible receipts, and a Learn prooflesson. Scope is bounded to the simulated fixture prior to hardware deployment.</span>
       </li>
       <li>
-        <span class="ds-term"><a href="research-quantum-error-correction.html">Quantum Error-Correction Proof Packets</a><span class="ds-sub">preflight &middot; QEC_STABILIZER_FIXTURE_MATCH</span></span>
+        <span class="ds-term"><a href="#paper-quantum-error-correction">Quantum Error-Correction Proof Packets</a><span class="ds-sub">preflight &middot; QEC_STABILIZER_FIXTURE_MATCH</span></span>
         <span class="ds-gloss">A replayable 3-qubit bit-flip stabilizer packet: source receipts, logical states, stabilizers, syndrome table, correction map, negative controls, Crucible receipts, and a Learn prooflesson. Scope is bounded to the 3-qubit stabilizer fixture prior to surface-code or hardware QEC.</span>
       </li>
     </ul>
@@ -388,27 +393,1235 @@
     <p><a href="floor.html">The recorded workflow library</a> shows four current tool paths with short cuts, full runs, transcripts, evidence, and explicit claim boundaries. The byte witness remains browser-native.</p>
     <ul class="ds-ledger">
       <li>
-        <span class="ds-term"><a href="demo-emet.html">The byte witness</a><span class="ds-sub">live demo</span></span>
+        <span class="ds-term"><a href="flywheel.html#demo-emet">The byte witness</a><span class="ds-sub">live demo</span></span>
         <span class="ds-gloss">The one move emet makes, running entirely in your browser: re-derive the bytes of a file, compare against a claim, and report MATCH or DRIFT. Nothing is uploaded.</span>
       </li>
       <li>
-        <span class="ds-term"><a href="demo-index.html">Index: a verified workspace atlas</a><span class="ds-sub">recorded workflow</span></span>
+        <span class="ds-term"><a href="flywheel.html#demo-index">Index: a verified workspace atlas</a><span class="ds-sub">recorded workflow</span></span>
         <span class="ds-gloss">A sanitized three-repository map, a named dependency checked back to file-and-line evidence, a bounded context envelope, and an offline atlas. Includes the 30-second cut, full 118-second run, transcript, and reproduction notes.</span>
       </li>
       <li>
-        <span class="ds-term"><a href="demo-gather.html">Gather: research intake and recall</a><span class="ds-sub">recorded workflow</span></span>
+        <span class="ds-term"><a href="flywheel.html#demo-gather">Gather: research intake and recall</a><span class="ds-sub">recorded workflow</span></span>
         <span class="ds-gloss">Structured source blocks enter a content-addressed local corpus, both retained records re-check against their provenance, and a changed receipt is caught. The fixture is local and makes no network request.</span>
       </li>
       <li>
-        <span class="ds-term"><a href="demo-forum.html">Forum: routed orchestration</a><span class="ds-sub">recorded workflow</span></span>
+        <span class="ds-term"><a href="flywheel.html#demo-forum">Forum: routed orchestration</a><span class="ds-sub">recorded workflow</span></span>
         <span class="ds-gloss">One cross-domain request becomes three dependent execution waves with validator passes, checkpoints, payload handoffs, and a replayable ledger. The disclosed offline model fixture demonstrates orchestration mechanics.</span>
       </li>
       <li>
-        <span class="ds-term"><a href="demo-crucible.html">Crucible: measured refinement</a><span class="ds-sub">recorded workflow</span></span>
+        <span class="ds-term"><a href="flywheel.html#demo-crucible">Crucible: measured refinement</a><span class="ds-sub">recorded workflow</span></span>
         <span class="ds-gloss">A three-claim brief moves from one measured match and two drifts to three matches without changing the thesis, followed by cleanroom reviews and a verdict re-derived from disk.</span>
       </li>
     </ul>
     <p class="verified"><b>Verified</b> 1 December 2026: repository integrity states checked per public checkout (Updated 2026-08-28 baseline, Chorus 0.3.1 CI run 35794055758, 30 published findings with 12 nulls in <a href="findings/">findings/</a>, and 7,391 verified dataset rows on <a href="architecture.html#datasets">architecture.html</a>). Contact: <a href="mailto:zaindharper@gmail.com">zaindharper@gmail.com</a>.</p>
+  </section>
+
+
+  <section class="ds-sec" id="research-papers" aria-labelledby="h-research-papers">
+    <h2 id="h-research-papers">Consolidated research notes and proof-carrying preflights (11)</h2>
+    <p>Every standalone working paper, Discovery/Learning Forge note, and proof-carrying preflight note is consolidated below in full, preserving all abstracts, witnessed verdicts, claim boundaries, tables, and citations. DOI-registered LaTeX publications keep their canonical citation landing pages.</p>
+<article id="paper-biology-network-intelligence" class="research-paper-entry">
+  <h3>Biology Network Intelligence for Hyphal Context Protocols</h3>
+  <p>Working paper draft on biology network intelligence for hyphal context protocols, with its claims and its open questions both stated.</p>
+  <details class="how-we-know"><summary>Read full research note, verified numbers, and sources</summary>
+    <div class="research-paper-body"><article class="sheet">
+<header class="mast">
+<p class="role" style="margin-bottom:.55rem">Working paper draft</p>
+
+<p class="role" style="color:var(--ink-soft);text-transform:none;letter-spacing:.01em;font-size:.92rem;margin:.55rem 0 .85rem">
+      Biology-inspired sparse context routing for Flywheel.</p>
+<p class="contact">
+<span>Zain Dana Harper</span><span class="sep">/</span>
+<span>Seattle · 2026</span><span class="sep">/</span>
+<span>draft · not archive-submitted</span><span class="sep">/</span>
+<a href="research.html">research index</a>
+</p>
+</header>
+<section>
+<h4>Status</h4>
+<p class="lead">This page is website copy for a working paper draft. The source packet is <b>BIOLOGY_NETWORK_INTELLIGENCE_MATCH</b>: ten retained items, ten distinct bodies, all object hashes <b>MATCH</b>, and a verified Gather run digest. Publisher-blocked DOI routes are <b>SOURCE_LEAD_ONLY</b>. The hyphal context protocol is a <b>HYPOTHESIS</b> until benchmark receipts exist. Broad biological cognition and universal network-message claims remain <b>UNVERIFIABLE</b> in this packet.</p>
+</section>
+<section>
+<h4>Claim ledger</h4>
+<dl class="kv">
+<dt>Source packet</dt><dd><b>BIOLOGY_NETWORK_INTELLIGENCE_MATCH.</b> Gather recorded ten source-bound items and ten distinct bodies across web, PubMed/PMC, and arXiv routes. Every stored object verifies as <span translate="no">MATCH</span>.</dd>
+<dt>Run digest</dt><dd><b>MATCH.</b> The Gather run digest seal is listed under Receipts below.</dd>
+<dt>Source coverage</dt><dd><b>SOURCE_LEAD_ONLY.</b> Science and Wiley DOI routes returned HTTP 403 through Gather and are recorded as coverage gaps until an authorized copy is available.</dd>
+<dt>Architecture</dt><dd><b>HYPOTHESIS.</b> The hyphal context protocol proposes sparse gradient envelopes, receipt-triggered evidence retrieval, route reinforcement, route decay, and verifier-triggered expansion.</dd>
+<dt>Tooling receipts</dt><dd><b>MATCH / VERIFIED.</b> Crucible assessed three bounded claims as <span translate="no">MATCH 3 / DRIFT 0 / UNVERIFIABLE 0</span>. Learn reverified the prooflesson receipt as <span translate="no">VERIFIED</span>.</dd>
+<dt>Non-claims</dt><dd><b>UNVERIFIABLE.</b> This page does not establish biological cognition claims, universal intentional messaging claims, or a proven Telos routing architecture.</dd>
+</dl>
+</section>
+<section>
+<h4>What the corpus covers</h4>
+<p class="entry-note">The retained corpus is source intake, not exhaustive biology review.</p>
+<ul class="bul">
+<li>Fungal electrical signaling and spike-like response literature.</li>
+<li>Plant glutamate receptor, calcium, and bioelectric signaling mechanisms.</li>
+<li>Specific common fungal or mycorrhizal network studies.</li>
+<li>Critique and response material around overinterpreted network narratives.</li>
+<li>Global mycorrhizal mapping source pages and accessible news-release coverage.</li>
+<li>A 2026 arXiv source lead on directional electrical spiking in oyster mycelium.</li>
+</ul>
+</section>
+<section>
+<h4>Hyphal context protocol</h4>
+<p class="lead">The engineering hypothesis is simple: keep high-dimensional evidence in a durable substrate, move low-dimensional change signals through the tool graph, and retrieve evidence by receipt only when the receiver needs it.</p>
+<ul class="bul">
+<li><b>Gather</b> stores source bodies, refs, hashes, and availability state.</li>
+<li><b>Index</b> emits gradient envelopes for changed claims, freshness roots, missing links, and evidence pressure.</li>
+<li><b>Forum</b> routes by local path scores, verified outcomes, token cost, and reuse history.</li>
+<li><b>Crucible</b> classifies output claims as <span translate="no">MATCH</span>, <span translate="no">DRIFT</span>, or <span translate="no">UNVERIFIABLE</span>.</li>
+<li><b>Learn</b> turns the boundary into a maintainer lesson so the source packet becomes skill, not unsupported certainty.</li>
+<li><b>BuildLang/buildc</b> is the next runtime target for deterministic benchmark receipts.</li>
+</ul>
+</section>
+<section>
+<h4>Benchmark target</h4>
+<p class="entry-note">The next claim must be measured, not asserted.</p>
+<dl class="kv">
+<dt>Full-context route</dt><dd>Send all candidate source summaries into a model. Expected advantage: fewer retrieval misses. Failure mode: higher token cost and more unsupported synthesis.</dd>
+<dt>Hyphal route</dt><dd>Send gradient envelopes plus receipt IDs, then retrieve evidence on demand. Expected advantage: lower token cost and stronger provenance joins. Failure mode: missing evidence if triggers are weak.</dd>
+<dt>Measurements</dt><dd>Tokens spent, relevant evidence recovered, unsupported claims emitted, Crucible verdicts, resume quality after context loss, and whether later agents can join every claim to a receipt.</dd>
+</dl>
+</section>
+<section>
+<h4>Receipts</h4>
+<details class="source-record"><summary>Source record for checking</summary>
+<ul class="bul">
+<li>Gather run digest seal: <span translate="no">504430cc84ab2de0daa39267ee43195982ecd31696a285ee88e593f4f53127fc</span>.</li>
+<li>Gather source check: <span translate="no">biology-network-intelligence-source-gate-2026-07-02.json</span>.</li>
+<li>Crucible run: <span translate="no">twenty-first-wave-biology-run-2026-07-02.json</span>.</li>
+<li>Crucible report: <span translate="no">twenty-first-wave-biology-report-2026-07-02.md</span>.</li>
+<li>Learn prooflesson: <span translate="no">twenty-first-wave-biology-network-intelligence.prooflesson.json</span>.</li>
+<li>Official copy: <span translate="no">BIOLOGY-NETWORK-INTELLIGENCE-FOR-HYPHAL-CONTEXT-PROTOCOLS-2026-07-02.md</span>.</li>
+</ul>
+</details>
+</section>
+<section>
+<h4>Do not infer</h4>
+<ul class="bul">
+<li>Do not infer that this packet is a biology discovery paper.</li>
+<li>Do not infer that source intake proves all paper-level claims.</li>
+<li>Do not infer that the hyphal context protocol is already benchmarked.</li>
+<li>Do not infer that blocked DOI routes were locally reviewed in full text.</li>
+<li>Do not infer that the corpus is exhaustive across biology, medicine, robotics, or AI.</li>
+</ul>
+</section>
+<p class="note">An early research note, published to stake the idea and its date. Updated 2026-07-02. <a href="research.html">Back to the research program</a>.</p>
+</article></div>
+  </details>
+</article>
+<article id="paper-c3-thermodynamic" class="research-paper-entry">
+  <h3>A thermodynamic SDE recovers a matrix inverse</h3>
+  <p>Discovery Forge experiment C3: a thermodynamic stochastic differential equation recovers a matrix inverse, reported with its bounds.</p>
+  <details class="how-we-know"><summary>Read full research note, verified numbers, and sources</summary>
+    <div class="research-paper-body"><article class="sheet">
+<header class="mast">
+<p class="role" style="margin-bottom:.55rem">Discovery Forge · experiment C3</p>
+
+<p class="role" style="color:var(--ink-soft);text-transform:none;letter-spacing:.01em;font-size:.92rem;margin:.55rem 0 .85rem">
+      A claim from a research talk, turned into a simulation that checks itself against linear algebra. The math leg returns a witnessed MATCH. The physical-chip leg stays unproven, and the page says so.</p>
+<p class="contact">
+<span>Zain Dana Harper</span><span class="sep">/</span>
+<span>Seattle · 2026-06-30</span><span class="sep">/</span>
+<span>simulate leg: MATCH</span><span class="sep">/</span>
+<span>render leg: UNVERIFIABLE</span>
+</p>
+</header>
+<section>
+<h4>The question</h4>
+<p class="lead">A recent talk described a thermodynamic computing chip as being, in effect, a stochastic
+    differential equation. Instead of forcing transistors to settle at zero or one, you let the chip's own
+    noise do a biased random walk and settle into place. The striking claim: once it settles, the chip
+    behaves according to the <b>inverse of a matrix</b> you built into it.</p>
+<p class="lead">That is a strong claim, and it is the kind that usually gets asserted and waved past. The
+    honest version of it is testable. If the chip is really running that kind of equation, then a faithful
+    software simulation of the same equation must land on the same answer that a standard matrix solver
+    gives. So the question for this experiment is narrow and answerable: <b>does the simulated process
+    actually recover the matrix inverse, and by how much does it miss?</b></p>
+</section>
+<section>
+<h4>The method</h4>
+<p class="lead">I simulate an Ornstein-Uhlenbeck process, a noisy pull toward a target, written as
+    <span translate="no">dx = -(A x - b) dt + sqrt(2) dW</span>. Here <span translate="no">A</span> is a
+    symmetric positive-definite matrix, <span translate="no">b</span> is a vector, and
+    <span translate="no">dW</span> is the random kick at each step. Left alone, this process does not wander
+    forever. It settles into a steady cloud of points whose shape is fixed by <span translate="no">A</span>
+    and <span translate="no">b</span>.</p>
+<p class="lead">The mathematics says exactly where that cloud sits. Its center (the stationary mean) should
+    equal <span translate="no">A⁻¹ b</span>, which is the solution of the linear system
+    <span translate="no">A x = b</span>. Its spread (the stationary covariance) should equal
+    <span translate="no">A⁻¹</span>, the matrix inverse itself. So if I run enough independent
+    chains for enough steps and then measure the center and the spread of where they end up, those two
+    measurements should reproduce the linear solve and the inverse, with no matrix inversion ever written
+    into the simulation. The noise does the algebra.</p>
+<p class="lead">The criterion is not something the simulation gets to author. The center and spread it
+    produces are checked against <span translate="no">A⁻¹ b</span> and
+    <span translate="no">A⁻¹</span> computed directly by a standard solver
+    (<span translate="no">numpy.linalg.solve</span> and <span translate="no">numpy.linalg.inv</span>). Linear
+    algebra holds the answer key. The SDE is the thing under test.</p>
+<p class="entry-note" style="margin-top:.7rem">Run parameters, fixed and re-runnable:</p>
+<dl class="kv">
+<dt>Matrix</dt><dd>symmetric positive-definite, size 4 by 4, condition number 2.33 (well-conditioned, so the steady state is reachable without numerical strain)</dd>
+<dt>Chains</dt><dd>6,000 independent walkers, averaged at the end</dd>
+<dt>Steps</dt><dd>40,000 per chain, step size 0.005, Euler-Maruyama integration</dd>
+<dt>Seed</dt><dd>fixed, so the same run reproduces the same deviations</dd>
+<dt>Reference</dt><dd>direct linear solve and direct matrix inverse from a standard library</dd>
+</dl>
+</section>
+<section>
+<h4>The measured outcome</h4>
+<p class="lead">Both targets land inside the 5 percent bar that was set <em>before</em> the run, so both
+    return a crucible MATCH. The bar is a deliberate, stated tolerance for a stochastic estimate, not a
+    number tuned after the fact to make the result pass.</p>
+<div class="entry" style="margin-top:.6rem">
+<div class="entry-head"><span class="entry-title">Center vs the linear solve</span><span class="entry-meta">MATCH · margin 0.80</span></div>
+<ul class="bul">
+<li>The stationary mean of the 6,000 chains, compared against <span translate="no">A⁻¹ b</span>, missed by <b>0.99 percent</b> relative error (<span class="num">0.0099</span> against a <span class="num">0.05</span> bar). The simulated random walk reproduced the answer to the linear system.</li>
+</ul>
+</div>
+<div class="entry">
+<div class="entry-head"><span class="entry-title">Spread vs the matrix inverse</span><span class="entry-meta">MATCH · margin 0.34</span></div>
+<ul class="bul">
+<li>The stationary covariance, compared against <span translate="no">A⁻¹</span>, missed by <b>3.3 percent</b> relative error (<span class="num">0.033</span> against the same <span class="num">0.05</span> bar). The shape of the settled cloud reproduced the full matrix inverse. The covariance is a noisier thing to estimate than the mean, which is why its error is larger while still clearing the bar.</li>
+</ul>
+</div>
+<p class="lead" style="margin-top:.5rem">Read plainly: a process that only ever adds biased noise, with no
+    inversion step anywhere in it, recovered both the solution of a linear system and the inverse of the
+    matrix. That is the SDE-settles-to-the-inverse claim, confirmed in code against an answer key it did not
+    write.</p>
+<div class="receipts">
+<span class="r"><b>mean err</b> 0.0099</span>
+<span class="r"><b>cov err</b> 0.033</span>
+<span class="r"><b>bar</b> 0.05</span>
+<span class="r"><b>cond(A)</b> 2.33</span>
+<span class="r"><b>thesis</b> 8a78ee06</span>
+<span class="r"><b>verdicts</b> 170cce85</span>
+<span class="r"><b>measurements</b> bae0d420</span>
+<span class="r"><b>run</b> 825cc0d1</span>
+</div>
+</section>
+<section>
+<h4>What is re-checkable</h4>
+<p class="lead">Nothing here asks to be trusted. The whole experiment is meant to be re-run by anyone who
+    doubts it, with no special data and no outside party.</p>
+<ul class="bul">
+<li><b>The simulation.</b> The script <span translate="no">discovery-forge-c3/c3_sim.py</span> is seed-fixed. Run it and it prints the same two errors fed to the verdict, plus the condition number of the matrix it built.</li>
+<li><b>The verdict.</b> The thesis (the two claims and their named falsifiers), the measurements, and the MATCH or DRIFT verdicts are sealed as JSON: <span translate="no">c3-thesis.json</span>, <span translate="no">c3-measurements.json</span>, <span translate="no">c3-sim-result.json</span>. Each claim states what would have refuted it: a relative error above 5 percent. Neither did.</li>
+<li><b>The seals.</b> thesis <span translate="no">8a78ee06</span>, verdicts <span translate="no">170cce85</span>, measurements <span translate="no">bae0d420</span>, run <span translate="no">825cc0d1</span>. They fingerprint the exact inputs and outputs, so a later run that drifts from these can be caught.</li>
+</ul>
+<p class="lead" style="margin-top:.45rem">The discipline is the point. A result is allowed to claim MATCH
+    only if it was derived or simulated and then checked against a criterion it did not author. This one was.
+    The criterion is linear algebra, held by a standard solver, outside the process under test.</p>
+</section>
+<section>
+<h4>The honest boundary</h4>
+<p class="lead">This confirms one leg, and only one. The mathematical claim, that an Ornstein-Uhlenbeck SDE
+    settles to the matrix inverse, is now a re-checkable MATCH. That is the <b>simulate</b> leg.</p>
+<p class="lead">Whether a physical thermodynamic chip actually realizes this, inside its real noise floor,
+    its device mismatch, and its analog limits, is a different question. That is the <b>render</b> leg, and I
+    have not measured it. There is no chip on my bench and no measurement of one in hand. So the render leg
+    stays <span translate="no">UNVERIFIABLE</span> here, stated plainly rather than quietly folded into the
+    win. A simulation matching linear algebra is genuine evidence for the mechanism; it is not evidence that
+    any particular hardware hits these numbers.</p>
+<p class="lead">This is how the forge is meant to move: one leg at a time, each one named, and the
+    unproven leg left labeled unproven instead of borrowed against. Calling the math result a MATCH and the
+    hardware result UNVERIFIABLE in the same breath is the whole accountability discipline working as
+    designed.</p>
+</section>
+<section>
+<h4>Where this sits</h4>
+<p class="lead">C3 is one card in a v0 Discovery Forge: a small assembly line that takes a claim from a
+    research source, attaches an explicit falsifier, runs a check, and returns a verdict of MATCH, DRIFT, or
+    UNVERIFIABLE. Most cards in the set are still proposed, dated to outside data, or out of current reach,
+    and they are marked that way. C3 is the one that could flip to a real verdict with only local code, and
+    it did. It is shown here as a worked example of the method, not as a sweeping claim about thermodynamic
+    computing.</p>
+</section>
+<p class="note">Simulate leg: crucible MATCH. Render leg (a physical chip): UNVERIFIABLE. Every number above is reproducible from the seed-fixed script. · Updated 2026-06-30.</p>
+</article></div>
+  </details>
+</article>
+<article id="paper-causal-workbench" class="research-paper-entry">
+  <h3>Causal Research Workbench</h3>
+  <p>A proof-carrying research note on the causal workbench: what it tests, what it records, and what the result does not establish.</p>
+  <details class="how-we-know"><summary>Read full research note, verified numbers, and sources</summary>
+    <div class="research-paper-body"><article class="sheet">
+<header class="mast">
+<p class="role" style="margin-bottom:.55rem">Proof-carrying research note</p>
+
+<p class="role" style="color:var(--ink-soft);text-transform:none;letter-spacing:.01em;font-size:.92rem;margin:.55rem 0 .85rem">
+      A replayable preflight for causal claims before they become public assertions.</p>
+<p class="contact">
+<span>Zain Dana Harper</span><span class="sep">/</span>
+<span>Seattle · 2026</span><span class="sep">/</span>
+<span>draft · not archive-submitted</span><span class="sep">/</span>
+<a href="research.html">research index</a>
+</p>
+</header>
+<section>
+<h4>Status</h4>
+<p class="lead">This page reports a bounded Flywheel preflight, not a causal-discovery result. The evidence label is <b>CAUSAL_DAG_FIXTURE_MATCH</b>: a deterministic toy-DAG fixture declares graph assumptions, identifies the exact minimal adjustment set, rejects configured negative controls, and binds the result to Crucible and Learn receipts.</p>
+</section>
+<section>
+<h4>Fixture</h4>
+<dl class="kv">
+<dt>Treatment</dt><dd><span translate="no">exercise</span>.</dd>
+<dt>Outcome</dt><dd><span translate="no">health_outcome</span>.</dd>
+<dt>Required adjustment</dt><dd><b>MATCH.</b> The fixture identifies <span translate="no">age + baseline_health</span> as the exact minimal adjustment set.</dd>
+<dt>Rejected controls</dt><dd>No adjustment, age alone, baseline health alone, encouragement alone, and biomarker adjustment are all rejected.</dd>
+<dt>Non-claims</dt><dd>No causal discovery, no LLM causal-reasoning validation, no medical recommendation, and no BuildLang/buildc-native runtime receipt yet.</dd>
+</dl>
+</section>
+<section>
+<h4>Why this matters</h4>
+<p>Causal claims are a good stress test for AI-assisted research because source volume and model fluency are not enough. A serious causal packet needs a declared treatment, outcome, variables, graph assumptions, adjustment rationale, negative controls, replayable checks, and a clear boundary around what has not been proven.</p>
+<p>The current artifact is intentionally small. Its job is to prove the packet shape before stronger claims are attempted.</p>
+</section>
+<section>
+<h4>Toolchain map</h4>
+<dl class="kv">
+<dt>Gather</dt><dd>Captures papers, videos, datasets, benchmark cards, and source metadata as receipts.</dd>
+<dt>Index</dt><dd>Packages graph files, code, local docs, and run state into context envelopes.</dd>
+<dt>Forum</dt><dd>Routes claims through statistics, domain, verification, and publication tracks.</dd>
+<dt>Crucible</dt><dd>Rejects causal claims without graph assumptions, adjustment rationale, negative controls, and a replayable check.</dd>
+<dt>Learn</dt><dd>Turns passing and failing causal packets into exercises about confounding, colliders, descendants, and overclaim boundaries.</dd>
+<dt>BuildLang/buildc</dt><dd>Target runtime for typed DAG, SCM, estimator, tensor, numerical, and report receipts after the JavaScript fixture stabilizes.</dd>
+<dt>Telos</dt><dd>Binds source, graph, action, verdict, and learning receipts into one proof-carrying research packet.</dd>
+</dl>
+</section>
+<section>
+<h4>Receipts</h4>
+<details class="source-record"><summary>Source record for checking</summary>
+<ul class="bul">
+<li>Source ledger: <span translate="no">demo/research/causal-workbench-source-receipts.json</span>.</li>
+<li>Fixture CLI: <span translate="no">demo/causal-workbench-proof-packet.mjs</span>.</li>
+<li>Fixture output: <span translate="no">causal-workbench-proof-packet-2026-07-02.json</span>.</li>
+<li>Crucible verdict: <span translate="no">MATCH 3 / DRIFT 0 / UNVERIFIABLE 0</span>.</li>
+<li>Crucible run hash: <span translate="no">1880e9f0c2c4f2589d4cde2f2c95e008631fd4eea0e0a921b39f19b961eef26e</span>.</li>
+<li>Crucible report hash: <span translate="no">cc1d3ec1cd45d68e3600da5cc98b5c72ecc9f562f404273fa389afc021bff577</span>.</li>
+<li>Learn verdict: <span translate="no">VERIFIED</span>.</li>
+<li>Learn witness: <span translate="no">6e358d9ea652f8e5efee0882ca7046705dc1f1c23421763d9607dd3274b6ad35</span>.</li>
+</ul>
+</details>
+</section>
+<section>
+<h4>Next promotion target</h4>
+<p>The next public demo should be a synthetic structural causal model with a known treatment effect, generated dataset, estimator receipts, negative controls, and a BuildLang/buildc typed-DAG target.</p>
+<pre><code>source receipts
+-&gt; typed DAG
+-&gt; known-ground-truth SCM
+-&gt; estimator and adjustment receipts
+-&gt; countergraph / negative controls
+-&gt; Crucible verdict
+-&gt; Learn prooflesson</code></pre>
+</section>
+<section>
+<h4>Do not infer</h4>
+<ul class="bul">
+<li>Do not infer that Telos solved causal discovery.</li>
+<li>Do not infer that the fixture validates LLM causal reasoning.</li>
+<li>Do not infer that the toy variables are a medical or public-health recommendation.</li>
+<li>Do not infer that source-ledger rows are full-paper proofs inside the repository.</li>
+<li>Do not infer that BuildLang/buildc already executes this causal runtime.</li>
+</ul>
+</section>
+<p class="note">An early research note, published to stake the idea and its date. Updated 2026-07-02. <a href="research.html">Back to the research program</a>.</p>
+</article></div>
+  </details>
+</article>
+<article id="paper-discovery-forge" class="research-paper-entry">
+  <h3>The Discovery Forge</h3>
+  <p>The Discovery Forge at v0: how a candidate finding is proposed, measured against a substrate, and then either kept or refused.</p>
+  <details class="how-we-know"><summary>Read full research note, verified numbers, and sources</summary>
+    <div class="research-paper-body"><article class="sheet">
+<header class="mast">
+<p class="role" style="margin-bottom:.55rem">Discovery mission · v0</p>
+
+<p class="role" style="color:var(--ink-soft);text-transform:none;letter-spacing:.01em;font-size:.92rem;margin:.55rem 0 .85rem">
+      An assembly line that turns a witnessed research talk into a discovery card carrying its own re-check, then asks the verifier to decide. Most cards are not yet decidable, and the forge says so.</p>
+<p class="contact">
+<span>Zain Dana Harper</span><span class="sep">/</span>
+<span>Telos · composing gather, crucible, and the engine</span><span class="sep">/</span>
+<span>v0 scaffold · dated 2026-06-30</span>
+</p>
+</header>
+<section>
+<h4>What this is</h4>
+<p class="lead">The Telos discovery mission is a witnessed, re-checkable reformulation or rediscovery of
+    physical and mathematical law. The discipline that makes it more than assertion is a single check: a
+    result must be derived or simulated and then checked against a criterion it did not author, not merely
+    asserted. The verifier (<a class="inline" href="crucible.html">crucible</a>) returns one of three
+    verdicts: <span translate="no">MATCH</span>, <span translate="no">DRIFT</span>, or
+    <span translate="no">UNVERIFIABLE</span>.</p>
+<p class="lead">The forge is the assembly line. It reads a sealed talk transcript, writes a claim card
+    grounded verbatim in that transcript, attaches a concrete test that could confirm or refute the claim,
+    runs the simulate-versus-assert check, and stores the card together with its check and its verdict so the
+    whole thing is re-runnable. The forge does not produce discoveries on its own. It produces candidate
+    cards with an explicit, named falsifier attached, so a later run with a real measurement or a sound
+    oracle can return a grounded verdict instead of an opinion. A card with no falsifier is rejected at
+    intake.</p>
+</section>
+<section>
+<h4>The pipeline</h4>
+<ul class="bul">
+<li><b>Source.</b> A sealed transcript or corpus item, intaken through <a class="inline" href="gather.html">gather</a> with a provenance receipt.</li>
+<li><b>Claim card.</b> A verbatim-grounded statement with its source reference and seal. No paraphrase that drifts from the talk.</li>
+<li><b>Named falsifier.</b> A concrete measurement or simulation that could confirm or refute the claim. No falsifier, no card.</li>
+<li><b>The check.</b> Was the result derived or simulated, or only asserted? The criterion has to come from somewhere other than the claim itself.</li>
+<li><b>Verdict.</b> crucible returns <span translate="no">MATCH</span>, <span translate="no">DRIFT</span>, or <span translate="no">UNVERIFIABLE</span>, with a re-derivable proof.</li>
+<li><b>Discovery object.</b> The card, the check, and the verdict, stored together and re-runnable.</li>
+</ul>
+</section>
+<section>
+<h4>Where the cards came from</h4>
+<p class="lead">The corpus is eight research talks read as a research diet: cosmology, a thermodynamic
+    AI chip, quantum entanglement, the philosophy of time, cryptography, linguistics, a brain-computer
+    interface, and the state of AI for mathematics. They were intaken through gather into a witnessed corpus
+    and sealed. Ten items verified <span translate="no">MATCH</span> against their digest (the eight talks
+    plus run metadata).</p>
+<p class="lead">Before any cards were written, the broader thesis that these talks map onto the Telos
+    design was run through crucible. It returned <span translate="no">UNVERIFIABLE</span> on all six
+    convergence claims. There is no oracle that can measure whether a physics talk supports a software
+    design, so the verifier correctly declined to certify the mapping. That refusal is on the record and is
+    honored here. The transcripts are sealed and re-checkable. The interpretation of them is mine, and it is
+    labeled as interpretation, not measurement.</p>
+</section>
+<section>
+<h4>The first four cards</h4>
+<p class="entry-note" style="margin-bottom:.85rem">Each card names a claim grounded in a transcript line,
+    the test that would settle it, and a verdict slot. Three of the four slots read
+    <span translate="no">UNVERIFIABLE</span> on purpose: these are candidate targets, not results. That is
+    honest, not a hedge. The forge has not yet run those checks against a criterion it did not author.</p>
+<div class="entry">
+<div class="entry-head"><span class="entry-title">C1 · Turok's dated neutrino-mass prediction</span><span class="entry-meta">physics · highest-value target</span></div>
+<ul class="bul">
+<li>The claim, from Neil Turok's colloquium: if one right-handed neutrino is stable and is the dark
+        matter, the lightest neutrino is massless, which forces a predicted minimum sum of neutrino masses,
+        a "bump" testable in three to four years via galaxy clustering.</li>
+<li><b>Test:</b> track the published upper bound on the sum of neutrino masses over the stated window.
+        Falsified if the measured bound drops below the predicted minimum. Confirmed if a bump appears there.
+        This is a real, dated, external measurement the forge does not control.</li>
+<li><b>Verdict slot: <span translate="no">UNVERIFIABLE</span> (proposed).</b> It becomes decidable
+        only when the survey data is in hand. It is the cleanest verifier target in the set precisely because
+        it is dated and externally re-checkable, not because it can be settled today.</li>
+</ul>
+</div>
+<div class="entry">
+<div class="entry-head"><span class="entry-title">C2 · Bell's move, as a method template</span><span class="entry-meta">quantum · interpretive</span></div>
+<ul class="bul">
+<li>The claim, from the entanglement explainer: in 1964 Bell turned a philosophical dispute into a
+        measurement. Local hidden variables imply a bounded correlation; quantum mechanics predicts a
+        violation that is "stronger in a specific measurable way," and experiments can count the outcomes.</li>
+<li><b>Test:</b> this card is a method template, not a physics prediction the forge will measure. Its
+        check is structural. Given any candidate card, can the forge state a bounded inequality whose
+        violation separates the claim from its null, the way Bell separated local-hidden-variable bounds from
+        quantum predictions? A card that cannot be cast that way is weaker.</li>
+<li><b>Verdict slot: <span translate="no">UNVERIFIABLE</span> (proposed), marked interpretive.</b> As
+        physics history, Bell's program is settled. Its use as a forge pattern has not been run through any
+        measurement, and crucible cannot certify the analogy.</li>
+</ul>
+</div>
+<div class="entry">
+<div class="entry-head"><span class="entry-title">C3 · Thermodynamic chip, the SDE-settles-to-matrix-inverse mechanism</span><span class="entry-meta">re-checkable now</span></div>
+<ul class="bul">
+<li>The claim, from the thermodynamic-chip interview: the chip is built so it behaves like a
+        stochastic differential equation; you let its own noise settle into place, and it ends up behaving
+        according to the inverse of a programmed matrix. Noise is the computation.</li>
+<li><b>Test:</b> implement the Ornstein-Uhlenbeck-style SDE whose drift is set by a target matrix,
+        run it to its stationary distribution, and check that the sampled mean and covariance recover the
+        matrix inverse within tolerance, against a direct linear-solve reference. The reference is the
+        criterion; the SDE is the result under test.</li>
+<li><b>This is the one card that needs only code, no external party.</b> It was taken from proposed to
+        a real, measurement-grounded verdict. <a class="inline" href="/research.html#paper-c3-thermodynamic">See the C3 result page.</a></li>
+</ul>
+</div>
+<div class="entry">
+<div class="entry-head"><span class="entry-title">C4 · The seven-loop quadratic-gravity calculation</span><span class="entry-meta">math · aspirational, parked</span></div>
+<ul class="bul">
+<li>The claim, from Turok again: quadratic gravity, in a limit, is the "perfect square theory," which
+        embeds into a scalar field theory already known to seven loops. So there is a prediction of quantum
+        gravity in that limit to seven loops, with the aside, "good luck if you have an AI, maybe it can do
+        that calculation."</li>
+<li><b>Test:</b> extend the quadratic-gravity calculation toward the seven-loop figure already known
+        on the scalar-field side via the stated correspondence. Each loop order is a checkable target the
+        forge does not author.</li>
+<li><b>Verdict slot: <span translate="no">UNVERIFIABLE</span> (proposed), honestly out of reach.</b>
+        Telos has no symbolic engine that can carry seven-loop perturbation theory today. Parked as a
+        candidate because it is a well-posed, externally checkable goal rather than a vague one.</li>
+</ul>
+</div>
+</section>
+<section>
+<h4>The one card that moved: C3</h4>
+<p class="lead">C3 was the only card that could flip with local work alone, and it did. The
+    thermodynamic-chip claim was taken from proposed to a real crucible verdict by running the simulate leg
+    in code: an Ornstein-Uhlenbeck process for a symmetric positive-definite matrix, six thousand chains
+    over forty thousand steps, with reference values from a standard linear solver.</p>
+<ul class="bul">
+<li>Stationary mean versus the linear solve: relative error 0.0099, against a 5 percent bar. crucible <span translate="no">MATCH</span>.</li>
+<li>Stationary covariance versus the matrix inverse: relative error 0.033, against the same bar. crucible <span translate="no">MATCH</span>.</li>
+</ul>
+<p class="lead">What that confirms, stated plainly: the mathematical claim that this SDE settles to the
+    matrix inverse is now a re-checkable <span translate="no">MATCH</span> on the simulate leg. Whether a
+    physical chip realizes the same behavior within its noise and device limits is a separate leg, and it
+    remains <span translate="no">UNVERIFIABLE</span> here. The forge advances a claim one leg at a time, and
+    says which leg it has earned. <a class="inline" href="/research.html#paper-c3-thermodynamic">The full C3 page</a>
+    carries the method, the numbers, and the seals.</p>
+</section>
+<section>
+<h4>Three internal targets the cards exposed</h4>
+<p class="entry-note" style="margin-bottom:.85rem">These are not physics discoveries. They are the
+    machinery the forge needs so its cards can return real verdicts, drawn straight from the talks.</p>
+<div class="entry">
+<div class="entry-head"><span class="entry-title">A fully-correct fraction check</span><span class="entry-meta">crucible</span></div>
+<ul class="bul"><li>From the chip talk: a benchmark reported "70 to 80 percent of tests correct," and the
+      sharper question was whether it got any of them fully right. Add a crucible mode that reports the
+      fully-correct fraction separately from the per-check pass rate, and refuses a <span translate="no">MATCH</span>
+      on partial pass alone. Partial pass is not pass.</li></ul>
+</div>
+<div class="entry">
+<div class="entry-head"><span class="entry-title">Prove or disprove in the reconcile</span><span class="entry-meta">crucible</span></div>
+<ul class="bul"><li>From the chip talk's prove-or-disprove pattern, reinforced by Bell. When crucible
+      cannot prove a claim, it should explicitly try to disprove it (find a counterexample), and treat
+      "neither proved nor disproved" as a first-class <span translate="no">UNVERIFIABLE</span> rather than a
+      silent failure. That is what lets a card return <span translate="no">DRIFT</span> honestly instead of
+      stalling.</li></ul>
+</div>
+<div class="entry">
+<div class="entry-head"><span class="entry-title">Spec-legibility, a two-way render</span><span class="entry-meta">the engine</span></div>
+<ul class="bul"><li>From the chip talk's flag that getting a formalization right and legible is harder
+      than the proof. The engine's two-way render should take a card's formal criterion and render it back
+      into a human-inspectable form so the maintainer can confirm "yes, that is what I meant." Without this, a
+      card can pass its check while testing the wrong claim.</li></ul>
+</div>
+</section>
+<section>
+<h4>Honest limits</h4>
+<p class="lead" style="margin-bottom:.6rem">The honesty is the point of this page. Card by card:</p>
+<ul class="bul">
+<li><b>C3 is re-checkable now</b>, and has a real <span translate="no">MATCH</span> on its simulate leg. It needs only a simulation and a linear-solve reference, no external party. Its physical-chip leg stays <span translate="no">UNVERIFIABLE</span>.</li>
+<li><b>C1 is re-checkable but not yet</b>, by construction. It is dated to a survey window and the data is not in hand. It is the highest-value target precisely because it is dated and externally falsifiable, not because it can be settled today.</li>
+<li><b>C2 is interpretive</b> as a Telos mechanism. Its value is the pattern of turning a dispute into a bounded measurement, not a number the forge can produce now.</li>
+<li><b>C4 is out of current reach.</b> It is well-posed and externally checkable in principle, but Telos has no engine that can carry that calculation. Aspirational, parked honestly.</li>
+</ul>
+<p class="lead">The talk-to-Telos mappings are interpretive. crucible already returned
+    <span translate="no">UNVERIFIABLE</span> on all six convergence claims, because there is no oracle that
+    can measure whether a physics talk supports a software design. That refusal stands, and cards C1, C2, and
+    C4 inherit the same caution. None should be cited as a verified Telos result. What is sealed and
+    re-checkable is the corpus itself, the verifier's recorded refusal, and the one C3 simulate-leg
+    <span translate="no">MATCH</span>. The reformulation into cards is a faithful, labeled reading, not a
+    measurement. A card is only as honest as its named falsifier, and the forge rejects at intake any card
+    that cannot say what would refute it.</p>
+</section>
+<p class="note">A v0 scaffold that produces candidate cards with attached falsifiers, not discoveries. One
+  card (C3) has flipped to a real <span translate="no">MATCH</span> on its simulate leg; the rest are
+  <span translate="no">UNVERIFIABLE</span> by construction, and labeled. Read the verifier:
+  <a class="inline" href="crucible.html">crucible</a>. The witnessed intake:
+  <a class="inline" href="gather.html">gather</a>. The research program behind it:
+  <a class="inline" href="research.html">Senses and Sensibility</a>. · Dated 2026-06-30.</p>
+</article></div>
+  </details>
+</article>
+<article id="paper-embodied-sim2real" class="research-paper-entry">
+  <h3>Embodied Sim-to-Real Proof Packets</h3>
+  <p>A proof-carrying robotics note on sim-to-real proof packets: what evidence has to travel with an action before it crosses into the physical world.</p>
+  <details class="how-we-know"><summary>Read full research note, verified numbers, and sources</summary>
+    <div class="research-paper-body"><article class="sheet">
+<header class="mast">
+<p class="role" style="margin-bottom:.55rem">Proof-carrying robotics note</p>
+
+<p class="role" style="color:var(--ink-soft);text-transform:none;letter-spacing:.01em;font-size:.92rem;margin:.55rem 0 .85rem">
+      A replayable robotics preflight before embodied claims become public assertions.</p>
+<p class="contact">
+<span>Zain Dana Harper</span><span class="sep">/</span>
+<span>Seattle · 2026</span><span class="sep">/</span>
+<span>draft · not archive-submitted</span><span class="sep">/</span>
+<a href="research.html">research index</a>
+</p>
+</header>
+<section>
+<h4>Status</h4>
+<p class="lead">This page reports a bounded Flywheel preflight, not a deployment claim. The evidence label is <b>EMBODIED_SIM2REAL_FIXTURE_MATCH</b>: a deterministic differential-drive fixture declares robot units, command logs, predicted and observed traces, tolerances, safety envelope, latency bound, and negative controls.</p>
+</section>
+<section>
+<h4>Fixture</h4>
+<dl class="kv">
+<dt>Robot</dt><dd>Differential-drive planar fixture, wheel base <span translate="no">0.5 m</span>, robot radius <span translate="no">0.08 m</span>.</dd>
+<dt>Trace check</dt><dd><b>MATCH.</b> Mean path error <span translate="no">0.011756 m</span>; terminal position error <span translate="no">0.021633 m</span>.</dd>
+<dt>Safety check</dt><dd><b>MATCH.</b> Minimum obstacle clearance <span translate="no">0.177892 m</span>; workspace, speed, angular-speed, and latency bounds hold.</dd>
+<dt>Rejected controls</dt><dd>Wrong wheel base, swapped wheels, centimeters treated as meters, unsafe clearance, and latency over limit all return <span translate="no">DRIFT</span>.</dd>
+<dt>Non-claims</dt><dd>No real robot safety claim, no medical or surgical claim, no foundation-model benchmark, no large-scale sim-to-real claim, and no BuildLang/buildc-native runtime receipt yet.</dd>
+</dl>
+</section>
+<section>
+<h4>Why this matters</h4>
+<p>Embodied AI sits at the crossing of robotics, language, perception, control, safety, medicine, manufacturing, materials, and simulation. A fluent model answer is not enough. A serious embodied claim needs units, morphology, commands, sensors, environment state, trace comparison, safety bounds, latency, negative controls, and a verifier that can say DRIFT.</p>
+<p>The current artifact is intentionally small. Its job is to prove the packet shape before stronger robotics claims are attempted.</p>
+</section>
+<section>
+<h4>Source leads</h4>
+<dl class="kv">
+<dt>Embodied foundation models</dt><dd><span translate="no">2606.11324v1</span>, <span translate="no">2505.20503v2</span>, and <span translate="no">2503.20020v1</span> are metadata-only source leads.</dd>
+<dt>Vision-language-action robotics</dt><dd><span translate="no">2307.15818v1</span> is a metadata-only source lead.</dd>
+<dt>World models and simulators</dt><dd><span translate="no">2507.00917v3</span> and embodied AI survey rows pressure simulator and trace requirements.</dd>
+<dt>Safety</dt><dd><span translate="no">2605.02900v2</span> pressures risk, attack, defense, and envelope fields.</dd>
+<dt>Medical and soft robotics</dt><dd>Surgical and soft-robotics rows are source leads only; they do not authorize clinical or deployment claims.</dd>
+</dl>
+</section>
+<section>
+<h4>Toolchain map</h4>
+<dl class="kv">
+<dt>Gather</dt><dd>Captures robotics papers, benchmark cards, safety reports, datasets, and videos as receipts.</dd>
+<dt>Index</dt><dd>Packages morphology, command logs, sensor traces, environment geometry, code, and source refs.</dd>
+<dt>Forum</dt><dd>Routes embodied claims through robotics, safety, domain, verification, and publication tracks.</dd>
+<dt>Crucible</dt><dd>Rejects robotics claims without units, tolerances, trace comparison, safety envelopes, latency boundaries, and negative controls.</dd>
+<dt>Learn</dt><dd>Turns packets into exercises about units, kinematics, clearance, latency, and overclaim boundaries.</dd>
+<dt>BuildLang/buildc</dt><dd>Target runtime for typed units, kinematics, dynamics, trace schemas, and safety-envelope checks.</dd>
+<dt>Telos</dt><dd>Binds source, robot state, model action, environment state, verdict, and learning receipts into one proof-carrying packet.</dd>
+</dl>
+</section>
+<section>
+<h4>Receipts</h4>
+<details class="source-record"><summary>Source record for checking</summary>
+<ul class="bul">
+<li>Source ledger: <span translate="no">demo/research/embodied-sim2real-source-receipts.json</span>.</li>
+<li>Fixture CLI: <span translate="no">demo/embodied-sim2real-proof-packet.mjs</span>.</li>
+<li>Fixture output: <span translate="no">embodied-sim2real-proof-packet-2026-07-02.json</span>.</li>
+<li>Crucible verdict: <span translate="no">MATCH 3 / DRIFT 0 / UNVERIFIABLE 0</span>.</li>
+<li>Crucible run hash: <span translate="no">b1f5bd65975c9a454ca9593c3b9310b9b7683ece8711ecbbcbdc789cff1f9704</span>.</li>
+<li>Crucible report hash: <span translate="no">195c5b908d4597e38ee98dbf963d71aca564ac79fb7293f17b9a65b113d4fe2e</span>.</li>
+<li>Learn verdict: <span translate="no">VERIFIED</span>.</li>
+<li>Learn witness: <span translate="no">258663c0dd0d647de661602ceaeb00771a1a750a478ddb562bf21c0af71c7d6a</span>.</li>
+</ul>
+</details>
+</section>
+<section>
+<h4>Next promotion target</h4>
+<p>The next public demo should be a BuildLang/buildc typed-unit replay of the same differential-drive fixture, followed by a manipulation fixture with object pose, contact state, action budget, safety envelope, negative controls, and a Learn prooflesson.</p>
+<pre><code>source receipts
+-&gt; typed robot morphology
+-&gt; unit-checked command log
+-&gt; predicted trace
+-&gt; observed trace
+-&gt; safety envelope
+-&gt; negative controls
+-&gt; Crucible verdict
+-&gt; Learn prooflesson</code></pre>
+</section>
+<section>
+<h4>Do not infer</h4>
+<ul class="bul">
+<li>Do not infer that Telos proved real-world robot safety.</li>
+<li>Do not infer that the fixture validates a vision-language-action or foundation model.</li>
+<li>Do not infer that the fixture supports surgical, medical, or clinical deployment.</li>
+<li>Do not infer that the fixture proves large-scale sim-to-real transfer.</li>
+<li>Do not infer that BuildLang/buildc already executes this robotics runtime.</li>
+</ul>
+</section>
+<p class="note">An early research note, published to stake the idea and its date. Updated 2026-07-02. <a href="research.html">Back to the research program</a>.</p>
+</article></div>
+  </details>
+</article>
+<article id="paper-formal-replay-preflight" class="research-paper-entry">
+  <h3>Formal Replay Preflight for PDE Packets</h3>
+  <p>Working paper draft on formal replay preflight for PDE packets: checking that a computation can be re-run before its result is relied on.</p>
+  <details class="how-we-know"><summary>Read full research note, verified numbers, and sources</summary>
+    <div class="research-paper-body"><article class="sheet">
+<header class="mast">
+<p class="role" style="margin-bottom:.55rem">Working paper draft</p>
+
+<p class="role" style="color:var(--ink-soft);text-transform:none;letter-spacing:.01em;font-size:.92rem;margin:.55rem 0 .85rem">
+      From executable witnesses to theorem-prover obligations in Flywheel.</p>
+<p class="contact">
+<span>Zain Dana Harper</span><span class="sep">/</span>
+<span>Seattle · 2026</span><span class="sep">/</span>
+<span>draft · not archive-submitted</span><span class="sep">/</span>
+<a href="research.html">research index</a>
+</p>
+</header>
+<section>
+<h4>Status</h4>
+<p class="lead">This page is website copy for a working paper draft. The bounded BuildLang parity witness is <b>BUILD_PARITY_MATCH</b>. A first Lean algebraic cancellation rung is <b>LEAN_REPLAY_MATCH</b>. The finite cyclic first-difference sum is <b>CYCLIC_SUM_REPLAY_MATCH</b>. The finite paired-stencil theorem is <b>CYCLIC_SUMMATION_BY_PARTS_MATCH</b>. The typed finite-grid theorem is <b>TYPED_FINITE_GRID_SBP_MATCH</b>. The finite edge/operator theorem is <b>FINITE_EDGE_OPERATOR_SBP_MATCH</b>. The vector finite-operator theorem is <b>VECTOR_FINITE_OPERATOR_SBP_MATCH</b>. The continuous periodic integration-by-parts theorem is <b>NOT_REPLAYED</b>. Fresh arXiv metadata is <b>SOURCE_LEAD_ONLY</b>. The parent Navier-Stokes existence and smoothness problem remains <b>UNVERIFIABLE</b>.</p>
+</section>
+<section>
+<h4>Claim ledger</h4>
+<dl class="kv">
+<dt>BuildLang parity witness</dt><dd><b>BUILD_PARITY_MATCH.</b> The compiled parity kernel prints nonlinear transfer <span translate="no">1.41311e-14</span> and max divergence <span translate="no">0</span>. Missing: native buildc relation-invariant receipt and negative fixtures.</dd>
+<dt>Lean replay rung</dt><dd><b>LEAN_REPLAY_MATCH.</b> A Lean 4.31.0 file now replays two integer cancellation lemmas with exit code <span translate="no">0</span>. This is algebraic cancellation only, not the continuous PDE theorem.</dd>
+<dt>Cyclic finite-sum rung</dt><dd><b>CYCLIC_SUM_REPLAY_MATCH.</b> A second Lean file replays a finite closed-path first-difference theorem, the discrete shape of <span translate="no">sum_i (a[i+1] - a[i]) = 0</span>. This is still discrete <span translate="no">List Int</span> algebra.</dd>
+<dt>Cyclic summation-by-parts rung</dt><dd><b>CYCLIC_SUMMATION_BY_PARTS_MATCH.</b> A third Lean file replays a finite paired-stencil identity: <span translate="no">sum_i u[i] * (phi[i+1] - phi[i]) + sum_i phi[i] * (u[i] - u[i-1]) = 0</span>. This is still discrete <span translate="no">List (Prod Int Int)</span> algebra.</dd>
+<dt>Typed finite-grid rung</dt><dd><b>TYPED_FINITE_GRID_SBP_MATCH.</b> A fourth Lean file wraps the finite identity in <span translate="no">GridSample</span> and <span translate="no">CyclicGrid</span> structures. This is still finite integer grid algebra.</dd>
+<dt>Finite edge/operator rung</dt><dd><b>FINITE_EDGE_OPERATOR_SBP_MATCH.</b> A fifth Lean file introduces <span translate="no">FiniteEdge</span>, <span translate="no">ForwardScalarDifference</span>, and <span translate="no">BackwardVelocityDifference</span>. This is still finite integer edge/operator algebra.</dd>
+<dt>Vector finite-operator rung</dt><dd><b>VECTOR_FINITE_OPERATOR_SBP_MATCH.</b> A sixth Lean file introduces <span translate="no">Vector2Int</span>, <span translate="no">VectorGridSample</span>, <span translate="no">VectorCyclicGrid</span>, <span translate="no">VectorFiniteEdge</span>, and componentwise gradient/divergence-like owners. This is still finite two-component integer algebra.</dd>
+<dt>Continuous theorem replay</dt><dd><b>NOT_REPLAYED.</b> There are still no Lean definitions for smooth periodic fields, integrals, divergence-free vector fields, or Navier-Stokes equations in this packet.</dd>
+<dt>Source intake</dt><dd><b>SOURCE_LEAD_ONLY.</b> The current local demotion check covers 30 retained arXiv metadata rows and 25 unique IDs for this replay rung. It queues leads; it does not prove source claims.</dd>
+<dt>Tooling receipts</dt><dd><b>MATCH / VERIFIED.</b> Crucible assessed three bounded packet claims as <span translate="no">MATCH 3 / DRIFT 0 / UNVERIFIABLE 0</span>. Learn reverified the prooflesson receipt as <span translate="no">VERIFIED</span>. These receipt verdicts cover local packet discipline only.</dd>
+<dt>Grand problem</dt><dd><b>UNVERIFIABLE.</b> The continuous Navier-Stokes parent claim is not established by a finite grid, a compiler run, metadata intake, or a paper draft.</dd>
+</dl>
+</section>
+<section>
+<h4>Method</h4>
+<p class="entry-note">The preflight turns a grand target into smaller proof obligations that can fail cleanly.</p>
+<ul class="bul">
+<li><b>SOURCE_GATE</b> captures official statements and paper leads without promoting them.</li>
+<li><b>SUBCLAIM_GATE</b> isolates one bounded mathematical statement with assumptions.</li>
+<li><b>WITNESS_GATE</b> runs a deterministic executable reference witness.</li>
+<li><b>RUNTIME_PARITY_GATE</b> checks the witness through a second toolchain.</li>
+<li><b>FORMAL_ENV_GATE</b> requires a theorem-prover runner before proof replay can be claimed.</li>
+<li><b>PUBLIC_COPY_GATE</b> keeps outreach, website copy, and paper copy at the strongest proven evidence state and no stronger.</li>
+</ul>
+</section>
+<section>
+<h4>Demonstration</h4>
+<p class="entry-note">The current target subclaim is the periodic skew-symmetry identity for smooth divergence-free two-dimensional velocity fields.</p>
+<pre><code>integral_Omega u dot ((u dot grad)u) dx dy = 0</code></pre>
+<p>The BuildLang parity kernel uses the same finite-mode streamfunction design as the JavaScript reference kernel. It computes analytic velocity and derivatives on a periodic grid and sums the nonlinear energy-transfer term.</p>
+<pre><code>1.41311e-14
+0</code></pre>
+<ul class="bul">
+<li><span translate="no">1.41311e-14</span> is below the <span translate="no">1e-10</span> nonlinear-transfer tolerance.</li>
+<li><span translate="no">0</span> is below the <span translate="no">1e-12</span> divergence tolerance.</li>
+<li>The result is a bounded parity witness, not a continuous PDE proof.</li>
+</ul>
+</section>
+<section>
+<h4>Formal target</h4>
+<p class="lead">The next replay target should be intentionally smaller than the full PDE problem: for smooth periodic vector fields with divergence zero, the integral of <span translate="no">u dot grad(|u|^2)</span> over the periodic domain is zero.</p>
+<p>This isolates integration by parts and periodic boundary cancellation before touching global regularity, weak solutions, turbulence, or three-dimensional existence.</p>
+</section>
+<section>
+<h4>Lean update</h4>
+<p class="entry-note">The theorem-prover ladder now reaches explicit vector finite-operator vocabulary, but only for finite integer algebra.</p>
+<ul class="bul">
+<li>Lean sources: <span translate="no">PeriodicCancellationPreflight.lean</span>, <span translate="no">CyclicFiniteSumPreflight.lean</span>, <span translate="no">CyclicSummationByPartsPreflight.lean</span>, <span translate="no">TypedFiniteGridSummationByPartsPreflight.lean</span>, <span translate="no">FiniteEdgeOperatorPreflight.lean</span>, and <span translate="no">VectorFiniteOperatorPreflight.lean</span>.</li>
+<li>Toolchain: Lean <span translate="no">4.31.0</span>, Lake <span translate="no">5.0.0</span>, elan <span translate="no">4.2.3</span>.</li>
+<li>Verdict: <b>VECTOR_FINITE_OPERATOR_SBP_MATCH</b> for finite vector/operator summation by parts only.</li>
+</ul>
+</section>
+<section>
+<h4>Verification receipts</h4>
+<details class="source-record"><summary>Source record for checking</summary>
+<ul class="bul">
+<li>Lean replay receipts: <span translate="no">lean-periodic-cancellation-replay-2026-07-02.json</span>, <span translate="no">lean-cyclic-finite-sum-replay-2026-07-02.json</span>, <span translate="no">lean-cyclic-summation-by-parts-replay-2026-07-02.json</span>, <span translate="no">lean-typed-finite-grid-sbp-replay-2026-07-02.json</span>, <span translate="no">lean-finite-edge-owner-sbp-replay-2026-07-02.json</span>, and <span translate="no">lean-vector-finite-operator-sbp-replay-2026-07-02.json</span>.</li>
+<li>Crucible: <span translate="no">twentieth-wave-tooling-run-2026-07-02.json</span> reports <span translate="no">MATCH 3 / DRIFT 0 / UNVERIFIABLE 0</span> for bounded local packet claims.</li>
+<li>Learn: <span translate="no">twentieth-wave-vector-finite-operator.prooflesson.json</span> reverified as <span translate="no">VERIFIED</span> from its recorded hash chain.</li>
+<li>Gather: three twentieth-wave stores verify as content-addressed <span translate="no">MATCH</span> stores, still demoted to source leads.</li>
+</ul>
+</details>
+</section>
+<section>
+<h4>BuildLang target</h4>
+<p class="entry-note">The language/runtime gap is now concrete.</p>
+<pre><code>abs(nonlinear_energy_transfer) &lt;= 1e-10
+max_divergence_abs &lt;= 1e-12
+parent_claim == UNVERIFIABLE</code></pre>
+<p>Current buildc receipts can support useful output-series checks, but this packet needs named relation invariants that can be carried as first-class scientific receipts.</p>
+</section>
+<section>
+<h4>Do not infer</h4>
+<ul class="bul">
+<li>No theorem-prover replay of the continuous periodic integration-by-parts theorem is claimed.</li>
+<li>No claim that the finite cyclic-sum theorem proves smooth periodic integration by parts is made.</li>
+<li>No claim that the finite paired-stencil theorem proves smooth periodic integration by parts is made.</li>
+<li>No claim that the typed finite-grid theorem proves smooth periodic integration by parts is made.</li>
+<li>No claim that the finite edge/operator theorem proves smooth periodic integration by parts is made.</li>
+<li>No claim that the vector finite-operator theorem proves smooth periodic integration by parts is made.</li>
+<li>No global regularity, uniqueness, existence, turbulence, or physical-fluid validation claim is made.</li>
+<li>No native buildc relation-invariant receipt is claimed yet.</li>
+<li>No arXiv metadata row is treated as paper truth or exhaustive coverage.</li>
+<li>No warning-clean compiler status is claimed.</li>
+</ul>
+</section>
+<p class="note">An early research note, published to stake the idea and its date. Updated 2026-07-02. <a href="research.html">Back to the research program</a>.</p>
+</article></div>
+  </details>
+</article>
+<article id="paper-hyphal-context-benchmark" class="research-paper-entry">
+  <h3>Hyphal Context Benchmark for Receipt Routing</h3>
+  <p>Working paper draft: a benchmark for receipt routing across hyphal context protocols, with its measurements and its open questions.</p>
+  <details class="how-we-know"><summary>Read full research note, verified numbers, and sources</summary>
+    <div class="research-paper-body"><article class="sheet">
+<header class="mast">
+<p class="role" style="margin-bottom:.55rem">Working paper draft</p>
+
+<p class="role" style="color:var(--ink-soft);text-transform:none;letter-spacing:.01em;font-size:.92rem;margin:.55rem 0 .85rem">
+      A deterministic fixture for receipt-first research context.</p>
+<p class="contact">
+<span>Zain Dana Harper</span><span class="sep">/</span>
+<span>Seattle · 2026</span><span class="sep">/</span>
+<span>draft · not archive-submitted</span><span class="sep">/</span>
+<a href="research.html">research index</a>
+</p>
+</header>
+<section>
+<h4>Status</h4>
+<p class="lead">This page is website copy for a working paper draft. The benchmark result is <b>HYPHAL_CONTEXT_FIXTURE_MATCH</b> for one deterministic fixture only. It compares a full-context route against a gradient-envelope-and-receipt route over the frozen biology/network-intelligence corpus. Model answer quality is <b>NOT_MEASURED</b>. General route superiority is <b>UNVERIFIABLE</b>. A native BuildLang/buildc receipt is <b>NOT_REPLAYED</b>.</p>
+</section>
+<section>
+<h4>Claim ledger</h4>
+<dl class="kv">
+<dt>Benchmark fixture</dt><dd><b>HYPHAL_CONTEXT_FIXTURE_MATCH.</b> The hyphal route recovered the same required evidence classes and guardrails as the full-context route with fewer estimated prompt tokens.</dd>
+<dt>Full-context route</dt><dd><b>MATCH.</b> Sends all ten source bodies plus the source check and seed note. Estimated prompt tokens: <span translate="no">123413</span>.</dd>
+<dt>Hyphal route</dt><dd><b>MATCH.</b> Sends ten gradient envelopes and rehydrates six evidence cards by receipt. Estimated prompt tokens: <span translate="no">1338</span>.</dd>
+<dt>Guardrails</dt><dd><b>MATCH.</b> Both routes block biological nervous-system equivalence, universal intentional common-mycorrhizal-network messaging, and overpromoting the protocol beyond the fixture.</dd>
+<dt>Tooling receipts</dt><dd><b>MATCH / VERIFIED.</b> Crucible assessed the bounded thesis as <span translate="no">MATCH 3 / DRIFT 0 / UNVERIFIABLE 0</span>. Learn reverified the prooflesson receipt as <span translate="no">VERIFIED</span>.</dd>
+<dt>Scope</dt><dd><b>UNVERIFIABLE outside fixture.</b> The result does not prove that hyphal routing wins generally or that a model answer improves.</dd>
+</dl>
+</section>
+<section>
+<h4>Measured fixture</h4>
+<dl class="kv">
+<dt>Token savings</dt><dd><span translate="no">122075</span> estimated prompt tokens.</dd>
+<dt>Token savings ratio</dt><dd><span translate="no">0.9892</span> of the full-context estimate.</dd>
+<dt>Evidence recall delta</dt><dd><span translate="no">0</span> across the six required evidence classes.</dd>
+<dt>Guardrail delta</dt><dd><span translate="no">0</span> across the three bounded guardrails.</dd>
+</dl>
+</section>
+<section>
+<h4>Required evidence</h4>
+<ul class="bul">
+<li><span translate="no">fungal_signal</span></li>
+<li><span translate="no">plant_signal</span></li>
+<li><span translate="no">network_evidence</span></li>
+<li><span translate="no">overclaim_boundary</span></li>
+<li><span translate="no">source_availability</span></li>
+<li><span translate="no">architecture_seed</span></li>
+</ul>
+</section>
+<section>
+<h4>Benchmark relation</h4>
+<pre><code>hyphal.required_class_recall == full.required_class_recall
+hyphal.guardrail_recall == full.guardrail_recall
+hyphal.estimated_prompt_tokens &lt; full.estimated_prompt_tokens</code></pre>
+<p>The current receipt verifies this relation in JavaScript over one frozen corpus. The next version should replay the relation in BuildLang/buildc and add a model answer-quality phase.</p>
+</section>
+<section>
+<h4>Receipts</h4>
+<details class="source-record"><summary>Source record for checking</summary>
+<ul class="bul">
+<li>Benchmark CLI: <span translate="no">demo/hyphal-context-benchmark.mjs</span>.</li>
+<li>Benchmark receipt: <span translate="no">hyphal-context-benchmark-2026-07-02.json</span>.</li>
+<li>Crucible run: <span translate="no">twenty-second-wave-hyphal-context-run-2026-07-02.json</span>.</li>
+<li>Crucible report: <span translate="no">twenty-second-wave-hyphal-context-report-2026-07-02.md</span>.</li>
+<li>Learn prooflesson: <span translate="no">twenty-second-wave-hyphal-context-benchmark.prooflesson.json</span>.</li>
+<li>Official copy: <span translate="no">HYPHAL-CONTEXT-BENCHMARK-FOR-RECEIPT-ROUTING-2026-07-02.md</span>.</li>
+</ul>
+</details>
+</section>
+<section>
+<h4>Do not infer</h4>
+<ul class="bul">
+<li>Do not infer that this fixture is a general context-routing theorem.</li>
+<li>Do not infer that estimated prompt tokens equal provider billing tokens.</li>
+<li>Do not infer that model answer quality has been measured here.</li>
+<li>Do not infer that the benchmark changes the biology source boundaries.</li>
+<li>Do not infer that this relation already has a native BuildLang/buildc receipt.</li>
+</ul>
+</section>
+<p class="note">An early research note, published to stake the idea and its date. Updated 2026-07-02. <a href="research.html">Back to the research program</a>.</p>
+</article></div>
+  </details>
+</article>
+<article id="paper-learning-forge" class="research-paper-entry">
+  <h3>The Learning Forge</h3>
+  <p>Frontier AI papers and talks turned into falsifiable claim cards, each one carrying its own hashed evidence.</p>
+  <details class="how-we-know"><summary>Read full research note, verified numbers, and sources</summary>
+    <div class="research-paper-body"><article class="sheet">
+<header class="mast">
+
+<p class="role">Frontier AI papers and talks turned into falsifiable claim cards, each carrying its own hashed evidence.</p>
+<p class="contact">v0 · 2026-06-30 · grounded in a sealed 16-item corpus <span class="sep">/</span> some cards fully grounded, the rest marked ungrounded on purpose</p>
+</header>
+<section>
+<h4>What this is</h4>
+<p class="lead">The Learning Forge turns frontier AI talks and papers into verified learning objects. A learning object is not a summary. It is a small unit that carries its own evidence: a concept, the source it came from with a hash, a plain-language intuition, a minimal demo, an honest failure case, a matched current source, and a falsifiable claim with a verdict slot that a separate judge can later fill MATCH, DRIFT, or UNVERIFIABLE.</p>
+<p class="lead">An earlier research map proposed this Forge and its ten modules, but that map was built without the sources. It could not fetch the papers and talks, so its claim cards rested on memory rather than evidence. This version grounds that map. The sources are now gathered, hashed, and sealed, so each claim card cites a real item that anyone can re-verify against the corpus. The honest result: six cards are fully grounded, five of ten modules are solidly evidence-backed, and the gaps are named rather than papered over.</p>
+</section>
+<section>
+<h4>The corpus, sealed</h4>
+<p class="lead">Twenty items were gathered, four were dropped, and sixteen were kept, digested, and stored in a content-addressed object store. Each item lives under its own sha256, so the hash printed on a card is also the key that retrieves the item. The two seals below let any reader re-derive the full inventory and confirm nothing was swapped after the fact.</p>
+<dl class="kv">
+<dt>Corpus</dt><dd>a content-addressed object store of 16 frontier AI sources (10 arXiv papers, 5 talks; one talk carries both a metadata and a transcript object)</dd>
+<dt>Counts</dt><dd>gathered 20, dropped 4, kept and digested 16, stored 16</dd>
+<dt>Scope tags</dt><dd>reasoning, agents, evaluation, reproducibility, interpretability, test-time, coding, benchmark, verifier, world-model, ai-for-science</dd>
+</dl>
+<details class="source-record"><summary>Source record for checking</summary>
+<dl class="kv">
+<dt>Digest seal</dt><dd><span translate="no">0f364c2173e27ee1848ffa87eb2c99ac232f9bfcc144f2d7feec6af37cd33399</span></dd>
+<dt>Run seal</dt><dd><span translate="no">e1ba77514c2f6b3f714ff23c537c2db614f3c580af5f0cabea25b8c19a3d45b4</span></dd>
+</dl>
+</details>
+<p class="note">Each item is stored under <span translate="no">objects/&lt;first-2-hex&gt;/&lt;rest-of-sha256&gt;</span>, so the hash in a card is the retrieval key. The seals above are the re-verification handle, not a claim of correctness. Gathering and citing a source is not the same as adjudicating its claim.</p>
+</section>
+<section>
+<h4>The shape of a claim card</h4>
+<p class="lead">Every learning object follows the same schema. Each field does one job: name the concept, point at the hashed source, explain it without jargon, show the smallest thing that demonstrates it, state where it breaks, match it to a more recent source, reduce it to one falsifiable sentence, and leave an empty slot for a separate judge. The two fields that keep the card honest are <b>failure_case</b> and <b>limits</b>: they say out loud what the card does not establish.</p>
+<dl class="kv">
+<dt>id</dt><dd>short slug</dd>
+<dt>concept</dt><dd>one sentence, the thing being taught</dd>
+<dt>source_ref</dt><dd>corpus item id plus sha256 (the retrieval key)</dd>
+<dt>plain_language</dt><dd>intuition with no jargon</dd>
+<dt>minimal_demo</dt><dd>the smallest hand-checkable thing that shows it</dd>
+<dt>failure_case</dt><dd>where it breaks, stated honestly</dd>
+<dt>matched_current</dt><dd>a more recent source that extends or limits it</dd>
+<dt>claim</dt><dd>a falsifiable sentence</dd>
+<dt>crucible_verdict</dt><dd>a slot for a separate judge: status MATCH, DRIFT, or UNVERIFIABLE, plus by and when (empty in this version)</dd>
+<dt>module</dt><dd>one of the 10 modules</dd>
+<dt>limits</dt><dd>what this card does NOT establish</dd>
+</dl>
+<p class="lead">The verdict slot is deliberately empty in this version. Grounding a claim in a hashed source is not the same as adjudicating it. The Forge gathers and cites; a separate judgment organ (Crucible) judges, in a separate step. Leaving the slot empty is the honest state, not an oversight.</p>
+</section>
+<section>
+<h4>One card, in full</h4>
+<p class="lead">Here is a single learning object as it stands in this version, with every field filled except the verdict, which is empty by design.</p>
+<div class="entry">
+<div class="entry-head"><span class="entry-title">C1 · Test-time compute can improve reasoning, within scope</span><span class="entry-meta">module 4 · reasoning + test-time compute</span></div>
+<dl class="kv">
+<dt>concept</dt><dd>Spending more compute at inference (search against a verifier, or letting reinforcement learning incentivize longer reasoning) can lift accuracy on verifiable tasks without a bigger model, but the gain is bounded by problem difficulty and by rising cost.</dd>
+<dt>source_ref</dt><dd>2408.03314v1 <span translate="no">11884e3b...</span> (compute-optimal test-time scaling) and 2501.12948v2 <span translate="no">d10f13ca...</span> (DeepSeek-R1, reinforcement-learning-incentivized reasoning).</dd>
+<dt>plain_language</dt><dd>Let the model think harder on a hard question and it often does better, but only if you spend the extra thinking where it actually helps, and the help runs out.</dd>
+<dt>minimal_demo</dt><dd>On a problem set, compare one-shot accuracy to best-of-N and to verifier-guided search at matched compute, then plot accuracy per token.</dd>
+<dt>failure_case</dt><dd>2408.03314 states that the effectiveness of each scaling method varies critically with prompt difficulty, and that compute-optimal allocation only beats best-of-N (about 4x more efficient) when difficulty is matched. DeepSeek-R1's gains are on verifiable tasks (math, coding, STEM); a longer chain of thought does not make it faithful.</dd>
+<dt>matched_current</dt><dd>2509.19681v1 <span translate="no">041e5150...</span> (Calibrated Reasoning) argues test-time strategies are capped by the models' poor self-evaluation and adds a calibrated explanatory verifier; 2504.13171v1 <span translate="no">f732d910...</span> (Sleep-time Compute) moves some cost offline (about 5x less test-time compute for equal accuracy when the query is predictable).</dd>
+<dt>claim</dt><dd>More inference compute raises accuracy on verifiable problems, but the marginal accuracy per token falls and depends on difficulty; it is not a free or unbounded lever.</dd>
+<dt>crucible_verdict</dt><dd><span translate="no">{ status: UNVERIFIABLE, by: -, when: - }</span> · not yet adjudicated</dd>
+<dt>limits</dt><dd>Does not establish gains on non-verifiable or open-ended tasks; does not establish faithful reasoning, only better answers.</dd>
+</dl>
+</div>
+</section>
+<section>
+<h4>The other grounded cards</h4>
+<p class="lead">Five more cards follow the same schema, each tied to a specific hashed item. The summaries below give the concept, the claim, and the limit each card refuses to overstep.</p>
+<div class="entry">
+<div class="entry-head"><span class="entry-title">C2 · Coding-benchmark success can be inflated</span><span class="entry-meta">module 6 · coding agents + SWE benchmarks</span></div>
+<ul class="bul">
+<li><b>Claim.</b> A benchmark score is evidence of capability only after contamination, retrieval, and the coding-versus-engineering distinction are controlled for.</li>
+<li><b>Grounding.</b> SWE-bench (2310.06770v3) reports that at release the best model resolved only 1.96% of 2,294 real issues, so early "coding is solved" framings were not grounded; the Jeremy Howard talk argues current models are weak at software engineering and produce near-copies of existing work.</li>
+<li><b>Limits.</b> Does not claim all coding-agent results are contaminated; claims the default reading of a raw score overstates capability.</li>
+</ul>
+</div>
+<div class="entry">
+<div class="entry-head"><span class="entry-title">C3 · Evaluation is a scientific object, not a leaderboard number</span><span class="entry-meta">module 7 · evaluation + reproducibility</span></div>
+<ul class="bul">
+<li><b>Claim.</b> A model evaluation reports a distribution and a reliability level against a defined task distribution; a single accuracy number without those is not a scientific result.</li>
+<li><b>Grounding.</b> The Beth Barnes and David Rein talk on time-horizon measurement: the dominant uncertainty is generalization to the real world, not the standard error, and a regularization bug shifted a reported 50% horizon by about 35%.</li>
+<li><b>Limits.</b> Does not provide a single correct reliability threshold; the right threshold depends on the question being asked.</li>
+</ul>
+</div>
+<div class="entry">
+<div class="entry-head"><span class="entry-title">C4 · AI-for-science needs measurement-first claim cards</span><span class="entry-meta">module 10 · AI-for-science</span></div>
+<ul class="bul">
+<li><b>Claim.</b> An AI-for-science result is credible when it names the experiment it predicts, reports validity against that experiment, and bounds its scope.</li>
+<li><b>Grounding.</b> The John Jumper talk is explicit that AlphaFold predicts one narrow category of measurement rather than modeling the cell; the Robert Lange talk shows autonomous discovery often stalls without a reframed surrogate problem.</li>
+<li><b>Limits.</b> Does not claim AlphaFold-level validity generalizes to messier biology; Jumper himself says most of biology is still unknown.</li>
+</ul>
+</div>
+<div class="entry">
+<div class="entry-head"><span class="entry-title">C5 · Interpretability gives explanations, not proofs</span><span class="entry-meta">module 8 · interpretability</span></div>
+<ul class="bul">
+<li><b>Claim.</b> Interpretability output is an explanation with stated coverage, not a proof of behavior; treat it as evidence, not a verdict.</li>
+<li><b>Grounding.</b> 2402.03855v2 argues most mechanistic-interpretability work so far studies trivial, token-aligned behaviors and that established methods are insufficient for hidden representations; later tooling (Equivariant SAEs, Prisma) extends the field while showing its own assumptions still move.</li>
+<li><b>Limits.</b> Does not claim interpretability is unusable; claims it is partial and must be labeled as such.</li>
+</ul>
+</div>
+<div class="entry">
+<div class="entry-head"><span class="entry-title">C6 · A model builds abstractions but extrapolates poorly</span><span class="entry-meta">modules 2 and 3 · what a model / an LLM is</span></div>
+<ul class="bul">
+<li><b>Claim.</b> Pretraining yields useful internal abstractions and strong interpolation; it does not yield reliable out-of-distribution extrapolation.</li>
+<li><b>Grounding.</b> The Howard talk frames pretraining as compression into a hierarchy of abstractions that interpolates well but degrades sharply outside the data; the Michael Jordan talk pushes back on the word "understanding" and frames intelligence as collective. Both are cited and the tension is left standing.</li>
+<li><b>Limits.</b> The interpolation surface is vast and its true limits are unknown; this card states a direction, not a hard boundary.</li>
+</ul>
+</div>
+</section>
+<section>
+<h4>Grounded versus ungrounded, counted honestly</h4>
+<p class="lead">The earlier map's ten modules are kept exactly as-is, so the grounding is auditable against the original. Five of ten modules are solidly evidence-backed by at least one specific, on-point item in the sealed corpus. Two are partial: covered only through a single talk, still wanting a primary reference. Three have nothing on-point and are marked as needing sources gathered next. Naming the empty modules is the point, not a footnote.</p>
+<dl class="kv">
+<dt>Grounded (5)</dt><dd>(4) reasoning and test-time compute · (6) coding agents and SWE benchmarks · (7) evaluation and reproducibility · (8) interpretability · (10) AI-for-science</dd>
+<dt>Partial (2)</dt><dd>(2) what a model is · (3) what an LLM is. Both grounded only through the Howard talk's compression-to-abstractions argument; each would benefit from a primary architecture or pretraining paper.</dd>
+<dt>Not covered (3)</dt><dd>(1) programming-as-evidence · (5) agents, tools, and MCP · (9) efficient and alternative compute. The corpus has little or nothing on-point; these are the next things to gather.</dd>
+</dl>
+<p class="note">Net: 5 of 10 modules are solidly evidence-backed, 2 are partial, and 3 need gathering. Six claim cards are grounded; none are adjudicated. Every verdict slot reads UNVERIFIABLE because judging is a separate organ and a separate step that has not run yet.</p>
+</section>
+<section>
+<h4>First three labs</h4>
+<p class="lead">Each lab is tied to a gathered, hashed source and produces an artifact a judge can later mark MATCH, DRIFT, or UNVERIFIABLE. The success criterion is explicit in every case: "it runs" is never the bar, and a result that contradicts the card is itself a recorded outcome.</p>
+<div class="entry">
+<div class="entry-head"><span class="entry-title">L1 · Accuracy-per-token test-time-compute lab</span><span class="entry-meta">ties to C1</span></div>
+<ul class="bul">
+<li>On a small verifiable task set, run one-shot, best-of-N, and a simple verifier-guided selection, then plot accuracy versus tokens spent.</li>
+<li><b>Success criterion.</b> The curve shows diminishing accuracy per token, and verifier-guided selection beats best-of-N at a matched token budget on the harder slice. If it does not, the C1 claim drifts.</li>
+</ul>
+</div>
+<div class="entry">
+<div class="entry-head"><span class="entry-title">L2 · Benchmark-contamination coding lab</span><span class="entry-meta">ties to C2</span></div>
+<ul class="bul">
+<li>Split coding tasks by likely-seen versus likely-unseen relative to a training cutoff, measure resolution rate on each, and inspect solutions for copied structure.</li>
+<li><b>Success criterion.</b> A measurable gap between seen and unseen resolution rates, with at least one concrete example of retrieval rather than engineering. A zero gap is itself a recorded result against C2.</li>
+</ul>
+</div>
+<div class="entry">
+<div class="entry-head"><span class="entry-title">L3 · Explanation-is-not-proof interpretability lab</span><span class="entry-meta">ties to C5</span></div>
+<ul class="bul">
+<li>Surface an apparently interpretable feature, then construct an input where that feature's reading fails to predict the model's behavior.</li>
+<li><b>Success criterion.</b> At least one feature that looks interpretable and at least one case where it mispredicts behavior, both logged. This demonstrates C5 rather than asserting it.</li>
+</ul>
+</div>
+</section>
+<section>
+<h4>On honesty and method</h4>
+<p class="lead">Every claim card cites a sha256 that resolves to a real object in the sealed corpus, and the two seals let any reader re-derive the inventory. Verdict slots are empty on purpose: gathering and citing is done, judging is a separate organ and a separate step. The earlier map's ten modules are kept as-is so the grounding is auditable against it, and the accounting states plainly which modules the evidence does and does not reach. No card asserts more than its read source supports, and where two sources disagree, both are cited and the tension is left standing rather than resolved. That is the whole discipline: carry a re-checkable proof, never ask to be trusted.</p>
+<p class="entry-note">Updated 2026-06-30. v0, grounded in a now-verified corpus.</p>
+</section>
+<p class="note">Public showcase. No secrets, no private repository internals, and no claim beyond what the read sources support. The corpus seals and per-item hashes are the re-verification handle.</p>
+</article></div>
+  </details>
+</article>
+<article id="paper-proof-carrying-research-loops" class="research-paper-entry">
+  <h3>Proof-Carrying Research Loops</h3>
+  <p>A working paper draft defining proof-carrying research loops: source lead, bounded probe, packet, verifier, learning loop, and publication boundary.</p>
+  <details class="how-we-know"><summary>Read full research note, verified numbers, and sources</summary>
+    <div class="research-paper-body"><article class="sheet">
+<header class="mast">
+<p class="role" style="margin-bottom:.55rem">Working paper draft</p>
+
+<p class="role" style="color:var(--ink-soft);text-transform:none;letter-spacing:.01em;font-size:.92rem;margin:.55rem 0 .85rem">
+      A stricter format for using Telos tools to advance research without promoting weak evidence.</p>
+<p class="contact">
+<span>Zain Dana Harper</span><span class="sep">/</span>
+<span>Seattle · 2026</span><span class="sep">/</span>
+<span>draft · not archive-submitted</span><span class="sep">/</span>
+<a href="research.html">research index</a>
+</p>
+</header>
+<section>
+<h4>Status</h4>
+<p class="lead">This is a working paper draft. The general program claim is a <b>HYPOTHESIS</b>, the local pandas reproduction is a <b>PROBE_MATCH</b>, and paper/source intake remains <b>SOURCE_LEAD</b>. No new theorem, natural law, official submission, or publication acceptance is claimed here.</p>
+</section>
+<section>
+<h4>Promotion ladder</h4>
+<dl class="kv">
+<dt>SOURCE_LEAD</dt><dd>A paper, issue, dataset, repository, or source body worth examining.</dd>
+<dt>HYPOTHESIS</dt><dd>A plausible claim with a named falsifier or missing experiment.</dd>
+<dt>IDENTITY</dt><dd>A mathematical or system identity with a proof sketch, derivation, or executable model.</dd>
+<dt>PROBE_MATCH</dt><dd>A bounded local computation matched the expected behavior.</dd>
+<dt>CRUCIBLE_MATCH</dt><dd>Crucible assessed a claim as matching a measurement packet.</dd>
+<dt>UNVERIFIABLE</dt><dd>Evidence is insufficient, inaccessible, or out of scope.</dd>
+<dt>LAW_CANDIDATE</dt><dd>A repeatable invariant with clear scope and falsification.</dd>
+<dt>PROMOTED_LAW</dt><dd>Reserved for independently checked work. None are promoted here.</dd>
+</dl>
+</section>
+<section>
+<h4>Method</h4>
+<p class="entry-note">The research loop is tool-native, not prose-native.</p>
+<ul class="bul">
+<li><b>Gather</b> captures source candidates and keeps them as source leads until stronger evidence exists.</li>
+<li><b>Index</b> bounds the workspace context and source references.</li>
+<li><b>Forum</b> routes the intent and review vocabulary.</li>
+<li><b>Crucible</b> compares claims to measurements and returns MATCH, DRIFT, or UNVERIFIABLE.</li>
+<li><b>Learn</b> turns proof packets into durable skill acquisition and next-study loops.</li>
+<li><b>Telos</b> packages the loop into action receipts, research packets, and public handoffs.</li>
+</ul>
+</section>
+<section>
+<h4>Probe</h4>
+<p class="entry-note">A current OSS proof-packet example.</p>
+<ul class="bul">
+<li>The source lead is <span translate="no">pandas-dev/pandas#63458</span>.</li>
+<li>A clean local virtualenv probe records Python 3.12.10, pandas 3.0.3, and pyarrow 24.0.0.</li>
+<li>The issue-authored expression fails with <span translate="no">AttributeError</span>: <span translate="no">'ArrowExtensionArray' object has no attribute 'sum'</span>.</li>
+<li>The readiness packet still blocks because there is no patch, no passing test evidence, and no Crucible MATCH after-state.</li>
+</ul>
+</section>
+<section>
+<h4>Publication rule</h4>
+<p class="lead">Every official paper should carry a website copy and an archive-ready copy. Both must preserve the same status labels, evidence paths, missing-evidence boundaries, and recheck commands. A later stronger receipt revises a paper explicitly; it does not silently overwrite the earlier claim.</p>
+</section>
+<p class="note">An early research note, published to stake the idea and its date. Updated 2026-07-02. <a href="research.html">Back to the research program</a>.</p>
+</article></div>
+  </details>
+</article>
+<article id="paper-quantum-error-correction" class="research-paper-entry">
+  <h3>Quantum Error-Correction Proof Packets</h3>
+  <p>A proof-carrying quantum note on error-correction proof packets: what a verifier can check, and what stays outside its reach.</p>
+  <details class="how-we-know"><summary>Read full research note, verified numbers, and sources</summary>
+    <div class="research-paper-body"><article class="sheet">
+<header class="mast">
+<p class="role" style="margin-bottom:.55rem">Proof-carrying quantum note</p>
+
+<p class="role" style="color:var(--ink-soft);text-transform:none;letter-spacing:.01em;font-size:.92rem;margin:.55rem 0 .85rem">
+      A replayable stabilizer-code preflight before quantum-computing claims become public assertions.</p>
+<p class="contact">
+<span>Zain Dana Harper</span><span class="sep">/</span>
+<span>Seattle · 2026</span><span class="sep">/</span>
+<span>draft · not archive-submitted</span><span class="sep">/</span>
+<a href="research.html">research index</a>
+</p>
+</header>
+<section>
+<h4>Status</h4>
+<p class="lead">This page reports a bounded Flywheel preflight, not a quantum hardware claim. The evidence label is <b>QEC_STABILIZER_FIXTURE_MATCH</b>: a deterministic 3-qubit bit-flip repetition-code fixture declares logical states, stabilizers, syndrome bits, correction map, supported error model, and negative controls.</p>
+</section>
+<section>
+<h4>Fixture</h4>
+<dl class="kv">
+<dt>Code</dt><dd><span translate="no">three_qubit_bit_flip_repetition_code</span>, with logical states <span translate="no">000</span> and <span translate="no">111</span>.</dd>
+<dt>Stabilizers</dt><dd><span translate="no">Z0Z1</span> and <span translate="no">Z1Z2</span>.</dd>
+<dt>Syndromes</dt><dd><b>MATCH.</b> No-error and single Pauli-X errors recover the logical basis state for logical <span translate="no">0</span> and <span translate="no">1</span>.</dd>
+<dt>Rejected controls</dt><dd>Double-X error, phase error, missing stabilizer measurement, wrong syndrome map, and non-codeword input are rejected or marked <span translate="no">UNVERIFIABLE</span>.</dd>
+<dt>Non-claims</dt><dd>No surface-code decoder, no hardware QEC, no fault-tolerant computation, no quantum advantage, no cryptographic security, and no BuildLang/buildc-native runtime receipt yet.</dd>
+</dl>
+</section>
+<section>
+<h4>Why this matters</h4>
+<p>Quantum-computing claims are dense with hidden assumptions: code, gate set, error model, syndrome extraction, decoder, logical operator, noise model, resource estimate, hardware assumption, and classical baseline. A serious claim needs those assumptions carried as data, not buried in prose.</p>
+<p>The current artifact is intentionally small. Its job is to prove the packet shape before stronger quantum claims are attempted.</p>
+</section>
+<section>
+<h4>Source leads</h4>
+<dl class="kv">
+<dt>Surface and topological decoding</dt><dd><span translate="no">2605.17156v2</span> and <span translate="no">2512.07737v2</span> are metadata-only source leads.</dd>
+<dt>Syndrome decoding</dt><dd><span translate="no">2207.05942v2</span>, <span translate="no">2102.01984v1</span>, and <span translate="no">2409.01440v3</span> pressure decoder and noise-model requirements.</dd>
+<dt>Foundations</dt><dd><span translate="no">quant-ph/0602157v1</span> and <span translate="no">1810.01029v1</span> pressure code and simulation fields.</dd>
+<dt>Hardware and compilation</dt><dd>Cat-qubit, atom-loss, and fault-tolerant circuit rows are source leads only; they do not promote hardware or compiler claims.</dd>
+<dt>Algorithms and QML</dt><dd>Algorithm and hybrid-QML rows are requirements pressure for resource-estimation and advantage non-claim checks.</dd>
+</dl>
+</section>
+<section>
+<h4>Toolchain map</h4>
+<dl class="kv">
+<dt>Gather</dt><dd>Captures QEC, decoder, compiler, hardware, benchmark, and resource-estimation source receipts.</dd>
+<dt>Index</dt><dd>Packages circuit specs, stabilizer tables, code distance, logical operators, decoder configs, and source refs.</dd>
+<dt>Forum</dt><dd>Routes quantum claims through physics, formal methods, compiler, hardware, and verification tracks.</dd>
+<dt>Crucible</dt><dd>Rejects quantum claims without supported error model, code distance, syndrome table, decoder verdicts, and negative controls.</dd>
+<dt>Learn</dt><dd>Turns packets into exercises about stabilizers, syndromes, logical errors, unsupported error models, and overclaim boundaries.</dd>
+<dt>BuildLang/buildc</dt><dd>Target runtime for typed Pauli owners, stabilizer groups, circuit IR, decoders, and resource estimates.</dd>
+<dt>Telos</dt><dd>Binds source, circuit/code state, decoder output, verdict, and learning receipts into one proof-carrying packet.</dd>
+</dl>
+</section>
+<section>
+<h4>Receipts</h4>
+<details class="source-record"><summary>Source record for checking</summary>
+<ul class="bul">
+<li>Source ledger: <span translate="no">demo/research/quantum-error-correction-source-receipts.json</span>.</li>
+<li>Fixture CLI: <span translate="no">demo/quantum-error-correction-proof-packet.mjs</span>.</li>
+<li>Fixture output: <span translate="no">quantum-error-correction-proof-packet-2026-07-02.json</span>.</li>
+<li>Crucible verdict: <span translate="no">MATCH 3 / DRIFT 0 / UNVERIFIABLE 0</span>.</li>
+<li>Crucible run hash: <span translate="no">3d46985ec81ed6330bd38ee87f05a93814503dca286a74d2718ce02e24cca438</span>.</li>
+<li>Crucible report hash: <span translate="no">1612e3007d41bde5f106aa2b4c99156ad0af131abf10a362315040080ee01872</span>.</li>
+<li>Learn verdict: <span translate="no">VERIFIED</span>.</li>
+<li>Learn witness: <span translate="no">3093cea9b0746b052dba844a6745cdba1d11ae836be5468503af41f93c4702f3</span>.</li>
+</ul>
+</details>
+</section>
+<section>
+<h4>Next promotion target</h4>
+<p>The next public demo should be a BuildLang/buildc typed Pauli/stabilizer runtime for the same 3-qubit fixture, followed by a small surface-code syndrome fixture and a Clifford-circuit equivalence checker.</p>
+<pre><code>source receipts
+-&gt; typed Pauli operators
+-&gt; stabilizer code
+-&gt; syndrome table
+-&gt; correction map
+-&gt; negative controls
+-&gt; Crucible verdict
+-&gt; Learn prooflesson</code></pre>
+</section>
+<section>
+<h4>Do not infer</h4>
+<ul class="bul">
+<li>Do not infer that Telos implemented a surface-code decoder.</li>
+<li>Do not infer that the fixture proves hardware-level quantum error correction.</li>
+<li>Do not infer that the fixture establishes fault-tolerant quantum computing.</li>
+<li>Do not infer that the fixture validates quantum advantage or resource estimates.</li>
+<li>Do not infer that BuildLang/buildc already executes this quantum runtime.</li>
+</ul>
+</section>
+<p class="note">An early research note, published to stake the idea and its date. Updated 2026-07-02. <a href="research.html">Back to the research program</a>.</p>
+</article></div>
+  </details>
+</article>
+<article id="paper-ti-morse-field-intake" class="research-paper-entry">
+  <h3>TI Morse Field Scope Integration</h3>
+  <p>A source-intake note on TI Morse field scope integration: what was ingested, how it was recorded, and what remains unverified.</p>
+  <details class="how-we-know"><summary>Read full research note, verified numbers, and sources</summary>
+    <div class="research-paper-body"><article class="sheet">
+<header class="mast">
+<p class="role" style="margin-bottom:.55rem">Source-intake note</p>
+
+<p class="role" style="color:var(--ink-soft);text-transform:none;letter-spacing:.01em;font-size:.92rem;margin:.55rem 0 .85rem">
+      Receipt-only field mapping for source-to-proof-packet promotion.</p>
+<p class="contact">
+<span>Zain Dana Harper</span><span class="sep">/</span>
+<span>Seattle · 2026</span><span class="sep">/</span>
+<span>draft · not archive-submitted</span><span class="sep">/</span>
+<a href="research.html">research index</a>
+</p>
+</header>
+<section>
+<h4>Status</h4>
+<p class="lead">This page is website copy for a bounded Flywheel source-intake pass. The evidence label is <b>SOURCE_RECEIPTS_MATCH</b>: five requested videos have metadata and transcript receipts, and one Relentless channel list has a bounded flat-playlist receipt. The field tracks are <b>INFERRED</b>. Domain correctness remains <b>UNVERIFIABLE_UNTIL_PRIMARY_SOURCE_OR_REPLAY</b>.</p>
+</section>
+<section>
+<h4>Captured sources</h4>
+<dl class="kv">
+<dt>Nuclear manufacturing</dt><dd><b>MATCH receipts.</b> <span translate="no">RZiM3Xfp-eY</span>, "Manufacturing 1,000s of Nuclear Reactors | Isaiah Taylor, Valar Atomics".</dd>
+<dt>Causal inference</dt><dd><b>MATCH receipts.</b> <span translate="no">7lPWtFXsuzk</span>, "Causal Inference with DAGs".</dd>
+<dt>ARC-style AGI benchmarks</dt><dd><b>MATCH receipts.</b> <span translate="no">Vg6FBKTlfOw</span>, "ARC-AGI-3 Explained by the Team That's Winning It".</dd>
+<dt>Microscopy and materials</dt><dd><b>MATCH receipts.</b> <span translate="no">DyIQkqBXhS0</span>, "Atomic Force Microscope high-speed video, selective stainless steel etching, bacteria, and more".</dd>
+<dt>AI scale economics</dt><dd><b>MATCH receipts.</b> <span translate="no">bgWq678Oed4</span>, "Why AI Companies Need Scale [Wading Through AI - Episode 7]".</dd>
+<dt>Channel queue</dt><dd><b>MATCH receipt.</b> First 12 flat-playlist entries from <span translate="no">@ti_morse</span> / Relentless.</dd>
+</dl>
+</section>
+<section>
+<h4>Megatool tracks</h4>
+<dl class="kv">
+<dt>Industrial Science Proof Packets</dt><dd>Gather source receipts, instrument/factory state, units, assumptions, safety boundaries, BuildLang/buildc simulation or measurement replay, and Crucible verdict.</dd>
+<dt>Causal Research Workbench</dt><dd>Variables, DAG assumptions, adjustment sets, colliders, confounders, interventions, countergraphs, negative controls, synthetic-data replay, and claim cards.</dd>
+<dt>Agentic Benchmark Foundry</dt><dd>Task source, observation budget, action budget, search policy, tool calls, hidden-test hygiene, verifier outcomes, score, and contamination controls.</dd>
+<dt>Compute and Infrastructure Ledger</dt><dd>GPU, data-center, energy, cost, latency, utilization, model/eval config, artifact hashes, objective drift, and reproducible budget accounting.</dd>
+</dl>
+</section>
+<section>
+<h4>First promotion target</h4>
+<p>The recommended first replayed demo is the <b>Causal Research Workbench</b>. It is small enough to make public, formal enough to test, and useful across medicine, biology, policy, economics, AI evaluation, and research review.</p>
+<pre><code>DAG source intake
+-&gt; typed DAG spec
+-&gt; adjustment-set check
+-&gt; countergraph / negative-control fixture
+-&gt; synthetic-data replay
+-&gt; claim card
+-&gt; Crucible verdict
+-&gt; Learning Forge lesson</code></pre>
+</section>
+<section>
+<h4>Receipts</h4>
+<details class="source-record"><summary>Source record for checking</summary>
+<ul class="bul">
+<li>Source ledger: <span translate="no">demo/research/youtube-ti-morse-field-receipts.json</span>.</li>
+<li>Receipt set seal: <span translate="no">f7e6ebfa379e060d1a53bf3a3af1adb666aa6b9a3216897549810d7ea6139725</span>.</li>
+<li>Crucible run: <span translate="no">twenty-sixth-wave-ti-morse-field-run-2026-07-02.json</span>.</li>
+<li>Crucible report: <span translate="no">twenty-sixth-wave-ti-morse-field-report-2026-07-02.md</span>.</li>
+<li>Learn prooflesson: <span translate="no">twenty-sixth-wave-ti-morse-field-intake.prooflesson.json</span>.</li>
+<li>Learn witness: <span translate="no">809ddaaa2826351ab1fc47f86b315d73131ffa8ab0e82c85402c8b1c9ac62324</span>.</li>
+</ul>
+</details>
+</section>
+<section>
+<h4>Do not infer</h4>
+<ul class="bul">
+<li>Do not infer that the videos prove their domain claims.</li>
+<li>Do not infer that a channel queue proves market demand.</li>
+<li>Do not infer that transcript term counts prove technical content quality.</li>
+<li>Do not infer that BuildLang/buildc already implements the proposed causal, industrial, microscopy, or infrastructure receipts.</li>
+<li>Do not infer that the first promotion target is the only strategic target.</li>
+</ul>
+</section>
+<p class="note">An early research note, published to stake the idea and its date. Updated 2026-07-02. <a href="research.html">Back to the research program</a>.</p>
+</article></div>
+  </details>
+</article>
   </section>
 
   <footer class="ds-prov" aria-label="Sheet provenance">
