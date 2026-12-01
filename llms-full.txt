@@ -172,7 +172,7 @@ next release. Python 3.8 or newer, no dependencies. Ports in Rust, Node.js and G
 
 ## BuildLang
 
-Version 1.15.0 (crates.io Stage-0 Rust bootstrap). Licence AGPL-3.0-only core / MIT libs. Self-hosting compiler written in BuildLang with Stage-2 zero-C 5-ISA self-compilation.
+Version 2.0.0 (crates.io Stage-0 Rust bootstrap). Licence AGPL-3.0-only core / MIT libs. Self-hosting compiler written in BuildLang with Stage-2 zero-C 5-ISA self-compilation.
 
 - What it does: a compiled language where a function's type lists its side
   effects, such as file, network and C access, so a call that reads a file
@@ -199,7 +199,7 @@ Version 1.15.0 (crates.io Stage-0 Rust bootstrap). Licence AGPL-3.0-only core / 
   keeping core `buildc` AGPL-3.0-only; buildlang #351 (14a5260c, 15/15 CI green)
   added certified 2026 SOTA kernel rewrites (-70.5% online-softmax op-cost,
   -42.1% Gated-DeltaNet + block-scaled dot, -33.3% FA4 Horner exp2, plus live
-  `buildc 1.15.0 --superopt` dogfooding cutting MIR cost by -70.31% across 265
+  `buildc 2.0.0 --superopt` dogfooding cutting MIR cost by -70.31% across 265
   certified rewrites with 0.0 drift, #68529) and GPU TV across WGSL, HLSL, MSL,
   and SPIR-V; Stage 2 == Stage 3 self-hosting reached a byte-identical fixed
   point (91,649 B C99, #68483) and Zero-C direct `.wasm` self-hosting emitted

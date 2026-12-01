@@ -76,10 +76,10 @@ BuildLang core buildc and CMMNS remain AGPL-3.0-only; docs/essays CC BY 4.0):
   (Waves 74-92: 96/96 live Skyrim SE moving-camera pass, 159/159 RTX 4090
   heuristics, CS-040 16 km fog shadow cache, dark_mo=0.001633 all-time
   Note: published releases are Flywheel 2.1.0 on PyPI, Superframe 0.4.0, CMMNS
-  3.11.0, Articulate 0.19.1, learn 2.3.0, and BuildLang 1.15.0 on crates.io (v2.0.0 tagged on GitHub); newer
+  3.11.0, Articulate 0.19.1, learn 2.3.0, and BuildLang 2.0.0 on crates.io (v2.0.0 tagged on GitHub); newer
   verified milestones above are merged on origin/main ahead of the next release cut).
   best, 79/79 DXC).
-- [BuildLang](https://harperz9.github.io/buildlang.html): self-hosting compiled systems and GPU language written in BuildLang (Stage-2 zero-C 5-ISA self-compilation, Stage-0 Rust bootstrap 1.15.0 on crates.io),
+- [BuildLang](https://harperz9.github.io/buildlang.html): self-hosting compiled systems and GPU language written in BuildLang (Stage-2 zero-C 5-ISA self-compilation, Stage-0 Rust bootstrap 2.0.0 on crates.io),
   systems language (AGPL-3.0-only core buildc; pure OSI MIT universe/ and suite/
   via buildlang #350, c3b2e5dd) with typed capability effects, 12 targets (C,
   HLSL, GLSL, WGSL, Metal, SPIR-V, x86-64, RISC-V, WASM, Verilog-2001 RTL),
@@ -205,7 +205,7 @@ what it does not do.
 - [EMET](https://harperz9.github.io/emet.html) 1.3.1: checks whether a file still
   matches the SHA-256 you recorded and answers MATCH, DRIFT or UNVERIFIABLE.
   `python -m pip install emet`
-- [BuildLang](https://harperz9.github.io/buildlang.html) 1.15.0: a compiled
+- [BuildLang](https://harperz9.github.io/buildlang.html) 2.0.0: a compiled
   language whose function types list side effects such as file, network and C
   access. `cargo install buildlang`
 - [The Playground](https://harperz9.github.io/playground/index.html): a rendering engine
