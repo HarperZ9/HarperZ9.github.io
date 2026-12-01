@@ -1,27 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="stock">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Studio &middot; Live media instrument &middot; Zain Dana Harper</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>The Studio · Live media instrument · Zain Dana Harper</title>
 <meta name="description" content="A live media instrument for rendering, measuring, transforming, and reading the frame, running entirely in your own browser.">
 <link rel="canonical" href="https://harperz9.github.io/studio.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zain Dana Harper">
-<meta property="og:title" content="The Studio &middot; Live media instrument &middot; Zain Dana Harper">
+<meta property="og:title" content="The Studio · Live media instrument · Zain Dana Harper">
 <meta property="og:description" content="A live media instrument for rendering, measuring, transforming, and reading the frame, running entirely in your own browser.">
 <meta property="og:url" content="https://harperz9.github.io/studio.html">
 <meta property="og:image" content="https://harperz9.github.io/img/og/p/studio.jpg?v=51898f4eb49e">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Studio, Live media instrument, by Zain Dana Harper. A bright core inside a ring that breaks into offset slices, like a glitching signal.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://harperz9.github.io/img/og/p/studio.jpg?v=51898f4eb49e">
-<meta name="twitter:image:alt" content="The Studio, Live media instrument, by Zain Dana Harper. A bright core inside a ring that breaks into offset slices, like a glitching signal.">
-<meta name="twitter:title" content="The Studio &middot; Live media instrument &middot; Zain Dana Harper">
+<meta name="twitter:title" content="The Studio · Live media instrument · Zain Dana Harper">
 <meta name="twitter:description" content="A live media instrument for rendering, measuring, transforming, and reading the frame, running entirely in your own browser.">
-<meta name="color-scheme" content="dark light">
+<link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
+<link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
 <link rel="preload" href="system/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="system/system.css?v=20260927-copy-pass">
 <link rel="stylesheet" href="system/instrument-forms.css?v=20260925-void-plates">
@@ -32,17 +31,12 @@
 <link rel="stylesheet" href="system/studio-modes.css?v=20261003-engine">
 <link rel="stylesheet" href="system/media-engine/risk.css?v=20261003-engine">
 <link rel="stylesheet" href="system/studio-shell.css?v=20261116-studio-reach">
-<!-- Snapshot the source and hero query params before any module or deferred script runs. The
-     Atelier engine rewrites location.search to its own state on boot (history.replaceState),
-     which would erase ?source=showcase before studio.js reads it, so the Studio reads these
-     globals, not the live URL. ASCII only. -->
 <script>(function(){var p=new URLSearchParams(location.search);window.__studioBootSearch=location.search||"";window.__studioBootSource=p.get("source")||"";window.__studioBootHero=p.get("hero")==="1";window.__studioBootSeed=p.get("seed")||"";window.__studioBootWorld=p.get("world")||"";window.__studioBootScene=p.get("scene")||"";})();</script>
 </head>
-<body class="studio-page instrument-surface" data-defer-generative-field="true">
-
+<body class="studio-page instrument-surface" data-hue="theplygrnd" data-compiled-by="buildlang-2.0.0" data-defer-generative-field="true">
 <a class="skip-link" href="#studio-viewport">Skip to the canvas</a>
 <div id="site-nav" class="site-nav"></div>
-<noscript><nav class="site-nav"><a href="catalog.html">Catalog</a> <a href="studio.html">The Studio</a> <a href="overview.html">Flagships</a> <a href="research.html">Research</a> <a href="explainers.html">Explainers</a> <a href="repo-explainers.html">Repository explainers</a> <a href="cv.html">About</a></nav></noscript>
+<noscript><nav class="site-nav"><a href="/portfolio.html">Catalog</a> <a href="/studio.html">The Studio</a> <a href="/portfolio.html">Flagships</a> <a href="/research.html">Research</a> <a href="/explainers.html">Explainers</a> <a href="/tools.html">Repository explainers</a> <a href="/cv.html">About</a></nav></noscript>
 
 <!-- The Studio app shell: one viewport, menu-driven. On desktop (≥900px) this is a fixed-height
      CSS grid (rail · canvas · panel) and the PAGE never scrolls; each region scrolls inside itself.
@@ -54,7 +48,7 @@
     <div class="rail-head">
       <h1 translate="no">The Studio</h1>
       <p class="rail-lede">A live media instrument for rendering, measuring, transforming, and reading the frame.</p>
-      <p class="rail-lede"><a href="elements.html">The element bench</a> is the studio's front room: pigments, grounds and brushes from the element table, with this page's plot and relief writers.</p>
+      <p class="rail-lede"><a href="/elements.html">The element bench</a> is the studio's front room: pigments, grounds and brushes from the element table, with this page's plot and relief writers.</p>
     </div>
 
     <!-- The source switch (studio-shell.js): names the source on stage and folds the 24-source menu
@@ -1392,7 +1386,7 @@
           <button class="btn" id="viewer-hall" type="button" title="Render raw-hall, the owned hall scene">raw-hall</button>
         </div>
         <div id="viewer-status" class="studio-readout" aria-live="polite">not started</div>
-        <p class="src-hint">Everything else is on the stage: open your own glTF or GLB file, choose the size, add the ray-traced AO reference and set the error scale there. raw-hall takes longer, since the CPU reference draws every column. <a href="media/raw-native/viewer-0.8.0/web/viewer/index.html">Open the viewer on its own page</a>.</p>
+        <p class="src-hint">Everything else is on the stage: open your own glTF or GLB file, choose the size, add the ray-traced AO reference and set the error scale there. raw-hall takes longer, since the CPU reference draws every column. <a href="/superframe.html">Open the viewer on its own page</a>.</p>
       </section>
       <section class="src-block" id="src-showcase" role="tabpanel" aria-label="Engine showcase controls" hidden>
         <div class="fractal-source" id="showcase-source">
@@ -1699,7 +1693,7 @@
          (system/studio-films.js); nothing loads until play, and nothing plays on its own. -->
     <details class="engine-status studio-films" id="studio-films">
       <summary>Films</summary>
-      <p class="studio-films-more">Longer films with sources and recall questions are on <a href="explainers.html">Explainers</a>. Their hosts, Tallow, Pylon and Rerun, introduce themselves on <a href="guides.html">The guides</a>. Each tool, step by step with real commands: <a href="repo-explainers.html">Repository explainers and walkthroughs</a>.</p>
+      <p class="studio-films-more">Longer films with sources and recall questions are on <a href="/explainers.html">Explainers</a>. Their hosts, Tallow, Pylon and Rerun, introduce themselves on <a href="/guides.html">The guides</a>. Each tool, step by step with real commands: <a href="/tools.html">Repository explainers and walkthroughs</a>.</p>
     </details>
     <details class="engine-status">
       <summary>Engine status</summary>
@@ -1827,13 +1821,13 @@
           </article>
         </div>
         <div class="feature-links" aria-label="Flagship links">
-          <a href="overview.html">Flagships</a>
-          <a href="gather.html">Gather</a>
-          <a href="index-graph.html">Index</a>
-          <a href="forum.html">Forum</a>
-          <a href="crucible.html">Crucible</a>
-          <a href="explainers.html">Explainer films</a>
-          <a href="repo-explainers.html">Repository explainers</a>
+          <a href="/portfolio.html">Flagships</a>
+          <a href="/flywheel.html#src-gather">Gather</a>
+          <a href="/flywheel.html#src-index-graph">Index</a>
+          <a href="/flywheel.html#src-forum">Forum</a>
+          <a href="/flywheel.html#src-crucible">Crucible</a>
+          <a href="/explainers.html">Explainer films</a>
+          <a href="/tools.html">Repository explainers</a>
           <a href="https://github.com/HarperZ9/telos">Telos repo</a>
           <a href="https://github.com/HarperZ9/studio-engine">Studio Engine repo</a>
         </div>
@@ -1911,5 +1905,6 @@
 <script type="module" src="system/studio-supertool-bridge.js?v=20260902-creative-chassis"></script>
 <!-- Music reactive engine (reactive.js + reactive-music-ui.js): lazy-loaded by studio.js on the
      first entry into the Music source, so it is no longer a static tag here. -->
+
 </body>
 </html>

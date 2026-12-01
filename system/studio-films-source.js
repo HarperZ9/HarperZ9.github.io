@@ -10,7 +10,7 @@
 
 import { FILMS, filmUrl, posterUrl, aboutNote } from "./studio-films.js?v=20261004-films";
 
-const PAGE = "explainers.html?v=20261009-films-source";
+const PAGE = "system/explainers-panel.htm?v=20261201-panel";
 const STYLES = ["system/explainer/explainer.css?v=20261003-explainers", "system/explainer/film.css?v=20261009-motion"];
 const SCOPE = "#films-mount, #films-stage";
 

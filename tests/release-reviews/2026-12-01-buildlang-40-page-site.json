@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-01",
+  "note": "BuildLang 2.0.0 native site compiler compiles 40/40 canonical HTML pages (including 404.html, isomorph.html, sofer.html) with Security primary pillar, 0 dead addresses, and live BuildLang WASM verifier",
+  "paths": {
+    "cv.html": "887d4e1f0326cfa092600a9823a88b173f87674a3b5c0d87bff8ec5e1128dd95",
+    "flywheel.html": "86fd3e5d143f4f43c932fa4d88e1a871298e14877b42ac7987e1d00d3e0c349e",
+    "hire.html": "84986ed3da27e14a1ed75bef94112efaf70381b55adfc898d69203e413f8fc43",
+    "index.html": "8d859e2ce371b61eb4404b0704f9d6a09797ad10404b32e93633ecb6b68f1966",
+    "publications.html": "ea4b004b904c0c4866e956d350701c347cf51a0a7d6dbd62bda55a67fcd915ea",
+    "research.html": "b3650fd6cb021b95ad492db31a431a80abd3cf801c757a726d07e20c7fff217c",
+    "site-index.html": "ef8a7fc66d253e98c77d98a10b1431e26ca284a89b23102870397107b333f79d",
+    "studio.html": "1b4fbb566779581dcbafc316151dff9238595dc86118d161006acdae15c78011",
+    "sitemap.xml": "f31e7758ce32f06a3d410f8baa76755cfbb607c543752d363ab48e98e3e6f5de"
+  }
+}

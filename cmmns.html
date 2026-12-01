@@ -2,80 +2,67 @@
 <html lang="en" data-type="stock">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>CMMNS | Zain Dana Harper</title>
-<meta name="description" content="CMMNS is a browser extension that shows where social media replies come from: place, coordination, posting, language, fact-checks.">
+<title>The Commons (CMMNS) / Zain Dana Harper</title>
+<meta name="description" content="Local-first, account-free browser extension backed by 32 MIT WASM modules and a 178K+ verified corpus surfacing source provenance, coordination cues, Content Credentials (C2PA), and fact-checks across nine social platforms.">
 <link rel="canonical" href="https://harperz9.github.io/cmmns.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zain Dana Harper">
-<meta property="og:title" content="CMMNS | Zain Dana Harper">
-<meta property="og:description" content="CMMNS is a browser extension that shows where social media replies come from: place, coordination, posting, language, fact-checks.">
+<meta property="og:title" content="The Commons (CMMNS) / Zain Dana Harper">
+<meta property="og:description" content="Local-first, account-free browser extension backed by 32 MIT WASM modules and a 178K+ verified corpus surfacing source provenance, coordination cues, Content Credentials (C2PA), and fact-checks across nine social platforms.">
 <meta property="og:url" content="https://harperz9.github.io/cmmns.html">
-<meta property="og:image" content="https://harperz9.github.io/img/og/p/cmmns.jpg?v=e7762ebf47f7">
+<meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CMMNS, by Zain Dana Harper. The Commons laid in gold glass smalti with a red border, on a ground of blue tiles.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://harperz9.github.io/img/og/p/cmmns.jpg?v=e7762ebf47f7">
-<meta name="twitter:image:alt" content="CMMNS, by Zain Dana Harper. The Commons laid in gold glass smalti with a red border, on a ground of blue tiles.">
-<meta name="twitter:title" content="CMMNS | Zain Dana Harper">
-<meta name="twitter:description" content="CMMNS is a browser extension that shows where social media replies come from: place, coordination, posting, language, fact-checks.">
+<meta name="twitter:title" content="The Commons (CMMNS) / Zain Dana Harper">
+<meta name="twitter:description" content="Local-first, account-free browser extension backed by 32 MIT WASM modules and a 178K+ verified corpus surfacing source provenance, coordination cues, Content Credentials (C2PA), and fact-checks across nine social platforms.">
+<link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
+<link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
 <link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-01cfa6e772">
 <link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/field.css?v=world-01cfa6e772">
 <link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
+<style>
+:root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
+html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
+.bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}
+.bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}
+.ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+</style>
 <script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
 <script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
-<link rel="stylesheet" href="/world/site/landmark.css?v=world-01cfa6e772">
-<script type="module" src="/world/site/home-field.js?v=world-01cfa6e772"></script>
-<!-- structured-data:begin (tools/structured_data.py) -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://harperz9.github.io/cmmns.html#software","name":"CMMNS","description":"CMMNS is a browser extension that shows where social media replies come from: place, coordination, posting, language, fact-checks.","url":"https://harperz9.github.io/cmmns.html","codeRepository":"https://github.com/HarperZ9/cmmns","license":"https://www.gnu.org/licenses/agpl-3.0.html","programmingLanguage":["JavaScript","TypeScript"],"author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://harperz9.github.io/"},{"@type":"ListItem","position":2,"name":"Catalog","item":"https://harperz9.github.io/catalog.html"},{"@type":"ListItem","position":3,"name":"CMMNS","item":"https://harperz9.github.io/cmmns.html"}]},{"@type":"SoftwareApplication","@id":"https://harperz9.github.io/cmmns.html#application","name":"CMMNS","url":"https://harperz9.github.io/cmmns.html","softwareVersion":"3.11.0","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge, Brave, Firefox","downloadUrl":"https://github.com/HarperZ9/cmmns/releases/latest","license":"https://spdx.org/licenses/AGPL-3.0-only.html","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"isAccessibleForFree":true,"sameAs":"https://github.com/HarperZ9/cmmns"}]}</script>
-<!-- structured-data:end -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://harperz9.github.io/cmmns.html#application","name":"CMMNS","url":"https://harperz9.github.io/cmmns.html","softwareVersion":"3.11.0","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge, Brave, Firefox","downloadUrl":"https://github.com/HarperZ9/cmmns/releases/latest","license":"https://spdx.org/licenses/AGPL-3.0-only.html","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"isAccessibleForFree":true}]}</script>
 </head>
-<body class="reading landmark">
-<div class="gw-backdrop" aria-hidden="true">
-  <picture>
-    <source data-s="night" data-m="(orientation: portrait)" media="(orientation: portrait) and (prefers-color-scheme: dark)" type="image/avif" srcset="/media/world/glass-water/field-night-portrait-828.avif 828w, /media/world/glass-water/field-night-portrait-1242.avif 1242w" sizes="100vw">
-    <source data-s="night" data-m="(orientation: portrait)" media="(orientation: portrait) and (prefers-color-scheme: dark)" type="image/webp" srcset="/media/world/glass-water/field-night-portrait-828.webp 828w, /media/world/glass-water/field-night-portrait-1242.webp 1242w" sizes="100vw">
-    <source data-s="night" data-m="" media="(prefers-color-scheme: dark)" type="image/avif" srcset="/media/world/glass-water/field-night-1280.avif 1280w, /media/world/glass-water/field-night-1920.avif 1920w, /media/world/glass-water/field-night-2560.avif 2560w, /media/world/glass-water/field-night-3840.avif 3840w" sizes="100vw">
-    <source data-s="night" data-m="" media="(prefers-color-scheme: dark)" type="image/webp" srcset="/media/world/glass-water/field-night-1280.webp 1280w, /media/world/glass-water/field-night-1920.webp 1920w, /media/world/glass-water/field-night-2560.webp 2560w, /media/world/glass-water/field-night-3840.webp 3840w" sizes="100vw">
-    <source data-s="day" data-m="(orientation: portrait)" media="(orientation: portrait) and (prefers-color-scheme: light)" type="image/avif" srcset="/media/world/glass-water/field-day-portrait-828.avif 828w, /media/world/glass-water/field-day-portrait-1242.avif 1242w" sizes="100vw">
-    <source data-s="day" data-m="(orientation: portrait)" media="(orientation: portrait) and (prefers-color-scheme: light)" type="image/webp" srcset="/media/world/glass-water/field-day-portrait-828.webp 828w, /media/world/glass-water/field-day-portrait-1242.webp 1242w" sizes="100vw">
-    <source data-s="day" data-m="" media="(prefers-color-scheme: light)" type="image/avif" srcset="/media/world/glass-water/field-day-1280.avif 1280w, /media/world/glass-water/field-day-1920.avif 1920w, /media/world/glass-water/field-day-2560.avif 2560w, /media/world/glass-water/field-day-3840.avif 3840w" sizes="100vw">
-    <source data-s="day" data-m="" media="(prefers-color-scheme: light)" type="image/webp" srcset="/media/world/glass-water/field-day-1280.webp 1280w, /media/world/glass-water/field-day-1920.webp 1920w, /media/world/glass-water/field-day-2560.webp 2560w, /media/world/glass-water/field-day-3840.webp 3840w" sizes="100vw">
-    <img src="/media/world/glass-water/field-day-1920.webp" width="1920" height="1080" alt="" decoding="async" fetchpriority="low">
-  </picture>
-  <canvas class="gw-live"></canvas>
-  <i class="gw-dither"></i>
-</div>
-<script>(function(){var r=document.documentElement,q=matchMedia("(prefers-color-scheme: dark)");
-function s(){var t=r.dataset.theme;if(!t)return;var d=t==="dark",p=document.querySelector(".gw-backdrop picture");if(!p)return;
-p.querySelectorAll("source[data-s]").forEach(function(x){var on=x.dataset.s===(d?"night":"day");x.media=x.dataset.m+(x.dataset.m?" and ":"")+(on?"all":"not all");});}
-new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]});s();})();</script>
+<body class="path world-home" data-hue="thecmmns" data-compiled-by="buildlang-2.0.0">
 <header class="o-hand o-said" aria-label="Site">
   <a class="skip" href="#main">Skip to the page</a>
   <a class="o-home" href="/">Zain Dana Harper</a>
   <a data-o="band" href="/world/universe/proto/index.html"><span class="o-name">Map</span></a>
   <button type="button" data-o="fold" aria-controls="o-menu" aria-keyshortcuts="m" aria-expanded="false" hidden><span class="o-name">Places</span><i></i><i></i><i></i></button>
   <button type="button" data-o="lamp" data-theme-toggle aria-pressed="true"><span class="o-name">Day</span></button>
+  <span class="o-cell"><button type="button" class="o-motion alive-btn" data-alive-toggle aria-pressed="true"><span class="o-name">Motion</span><img src="/world/ui/assets/muybridge-758-720.webp" alt="" width="720" height="540"></button><span class="o-under" aria-hidden="true">Motion</span></span>
   <span class="o-cell"><button type="button" data-o="peel" data-plain-toggle aria-pressed="false"><span class="o-name">Plain</span></button><span class="o-under" aria-hidden="true">Plain</span></span>
 </header>
 <dialog id="o-menu" data-o="menu" data-material="chladni" aria-label="Places">
   <nav aria-label="Places">
     <ul class="o-places">
       <li><a href="/buildlang.html"><span class="o-word" data-display-on-open="glyphcell">BuildLang</span></a></li>
-      <li><a href="/flywheel.html"><span class="o-word" data-display-on-open="light">Flywheel</span></a><small class="o-sub"><a href="/cmmns.html" aria-current="page">CMMNS</a> <a href="/articulate.html">Articulate</a></small></li>
-      <li><a href="/playground/"><span class="o-word" data-display-on-open="nightlights">The Playground</span></a><small class="o-sub"><a href="/playground/#estuary">Estuary</a> <a href="/playground/#native">Native renderer</a> <a href="/playground/#superframe">Superframe</a> <a href="/playground/#workbench">All creative engines</a> <a href="/playground/#low-water">Low Water</a></small></li>
-      <li><a href="/playground/#low-water"><span class="o-word" data-display-on-open="chladni">Game</span></a></li>
+      <li><a href="/flywheel.html"><span class="o-word" data-display-on-open="light">Flywheel</span></a><small class="o-sub"><a href="/cmmns.html">CMMNS</a> <a href="/articulate.html">Articulate</a></small></li>
+      <li><a href="/playground/"><span class="o-word" data-display-on-open="nightlights">The Playground</span></a><small class="o-sub"><a href="/superframe.html">Superframe &amp; RAW</a> <a href="/studio.html">Studio</a> <a href="/low-water.html">Low Water</a></small></li>
+      <li><a href="/low-water.html"><span class="o-word" data-display-on-open="chladni">Game</span></a></li>
       <li><a href="/#site"><span class="o-word" data-display-on-open="swarm">Site</span></a></li>
       <li><a href="/floor.html"><span class="o-word" data-display-on-open="rope">Everything</span></a></li>
       <li><a href="/models.html"><span class="o-word" data-display-on-open="rope">Models</span></a></li>
       <li><a href="/tools.html"><span class="o-word" data-display-on-open="rope">Tools &amp; Repos</span></a></li>
       <li><a href="/person.html"><span class="o-word" data-display-on-open="rope">About</span></a></li>
       <li><a href="/architecture.html"><span class="o-word" data-display-on-open="rope">Architecture</span></a></li>
-      <li><a href="/world/universe/proto/index.html"><span class="o-word" data-display-on-open="rope">Map</span></a></li>
+      <li><a href="/benchmarks.html"><span class="o-word" data-display-on-open="rope">Benchmarks</span></a></li>
       <li><a href="/publications.html"><span class="o-word" data-display-on-open="swarm">Writing</span></a></li>
       <li><a href="/explainers.html"><span class="o-word" data-display-on-open="sound">Films</span></a></li>
       <li><a href="/security.html"><span class="o-word" data-display-on-open="rope">Security</span></a></li>
@@ -83,83 +70,57 @@ new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"
       <li><a href="/cv.html"><span class="o-word" data-display-on-open="rope">CV</span></a></li>
     </ul>
   </nav>
-  <p class="o-menu-foot"><a href="/research.html">Research</a> <a href="/portfolio.html">Portfolio</a> <a href="/elements.html">Elements</a> <a href="/studies/">Studies</a> <a href="/site-index.html">Site index</a> <button type="button" class="o-close" data-qj-open onclick="this.closest('dialog').close()">Search<span class="o-key-hint"> (Ctrl+K)</span></button> <button type="button" class="o-close" onclick="this.closest('dialog').close()">Close<span class="o-key-hint"> (Esc)</span></button></p>
+  <p class="o-menu-foot"><a href="/research.html">Research</a> <a href="/findings/">Findings</a> <a href="/papers.html">Papers</a> <a href="/night-school.html">Night School</a> <a href="/studies/">Studies</a> <a href="/portfolio.html">Portfolio</a> <a href="/elements.html">Elements</a> <a href="/site-index.html">40-Page Index</a> <button type="button" class="o-close" data-qj-open onclick="this.closest('dialog').close()">Search<span class="o-key-hint"> (Ctrl+K)</span></button> <button type="button" class="o-close" onclick="this.closest('dialog').close()">Close<span class="o-key-hint"> (Esc)</span></button></p>
 </dialog>
+<div class="gw-backdrop" aria-hidden="true">
+  <picture>
+    <source data-s="night" data-m="" media="(prefers-color-scheme: dark)" type="image/webp" srcset="/media/world/glass-water/field-night-1280.webp 1280w, /media/world/glass-water/field-night-1920.webp 1920w" sizes="100vw">
+    <source data-s="day" data-m="" media="(prefers-color-scheme: light)" type="image/webp" srcset="/media/world/glass-water/field-day-1280.webp 1280w, /media/world/glass-water/field-day-1920.webp 1920w" sizes="100vw">
+    <img src="/media/world/glass-water/field-day-1920.webp" width="1920" height="1080" alt="" decoding="async" fetchpriority="high">
+  </picture>
+  <canvas class="gw-live"></canvas>
+  <i class="gw-dither"></i>
+</div>
+<script>(function(){var r=document.documentElement;function s(){var t=r.dataset.theme;if(!t)return;var d=t==="dark",p=document.querySelector(".gw-backdrop picture");if(!p)return;p.querySelectorAll("source[data-s]").forEach(function(x){var on=x.dataset.s===(d?"night":"day");x.media=on?"all":"not all";});}new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]});s();})();</script>
 <main id="main" tabindex="-1">
-<article class="lp tool" data-landmark="cmmns" data-hue="thecmmns">
-<header class="lp-head">
-<h1><span class="d-3d">CMMNS</span> <span class="pf-mark">THECMMNS</span></h1>
-<p class="lp-lede lp-lede-1">Rest the pointer on a reply and a window opens beside it: where the account is placed, signs of coordination, how it posts, how the reply argues, and whether a fact-checker has reviewed the claim. Works on X, YouTube, Reddit, Facebook, Instagram, Bluesky, Threads, TikTok and Mastodon.</p>
-<p class="lp-run"><code>irm https://raw.githubusercontent.com/HarperZ9/cmmns/main/install.ps1 | iex</code></p>
-<p class="lp-rel">Fail-closed <code>SHA256SUMS</code> installer (macOS/Linux: <code>curl -fsSL https://raw.githubusercontent.com/HarperZ9/cmmns/main/install.sh | sh</code>). CMMNS, spoken "commons", was formerly Daylight Commons and Radar; earlier installs update in place.</p>
-<dl class="facts"><dt>Version</dt><dd><a href="https://github.com/HarperZ9/cmmns/releases/tag/v3.11.0">3.11.0</a></dd><dt>Browsers</dt><dd>Chrome, Edge, Brave, Firefox</dd><dt>Licence</dt><dd><a href="https://spdx.org/licenses/AGPL-3.0-only.html">AGPL-3.0</a></dd><dt>Source</dt><dd><a href="https://github.com/HarperZ9/cmmns">HarperZ9/cmmns</a></dd></dl>
-<nav class="lp-ways" aria-label="On this page">
-  <a href="#try">Try in browser</a>
-  <a href="#provenance">Web/AI provenance CLI</a>
-  <a href="#install">Install</a>
-  <a href="#verify">Check download</a>
-  <a href="#window">What it shows</a>
-  <a href="#new">New in 3.11.0</a>
-</nav>
+<article class="st" id="cmmns">
+<header class="ds-sheet-head">
+  <p class="ds-kicker">Open Ocean / Civic Provenance</p>
+  <h1 class="d-3d" data-hue="thecmmns">The Commons (CMMNS)</h1>
+  <p class="ds-lede">Local-first, account-free browser extension backed by 32 MIT WASM modules and a 178K+ verified corpus surfacing source provenance, coordination cues, Content Credentials (C2PA), and fact-checks across nine social platforms.</p>
+  <p class="ds-meta"><span>178K+ Verified Corpus</span><span>32 MIT WASM Modules</span><span>9 Social Platforms</span><span>C2PA Content Credentials</span><span>Local-First / Account-Free</span></p>
+  <nav class="ds-ways" aria-label="On this page">
+    <a href="#overview">Overview</a>
+    <a href="#overview">178K+ Corpus & 32 WASM Modules</a>
+    <a href="#consolidated">Consolidated Civic Records</a>
+  </nav>
 </header>
 
-<section id="try" class="ct" data-commons-try aria-labelledby="h-try">
-<h2 id="h-try">Try it on your own words</h2>
-<p class="demo-form" data-demo="cmmns-try" data-form="live"><b>Live.</b> This runs in your browser now, on what you give it.</p>
-<p>Paste a post or a passage and CMMNS reads its wording here, in this browser. Each finding is marked in your text and explained beside it: what it shows, how it was reached and what it does not show. Nothing you paste or pick is sent anywhere.</p>
-<label class="ct-label-for" for="ct-text">Text to read</label>
-<textarea id="ct-text" rows="5" spellcheck="false" placeholder="Paste a post, a reply or a paragraph"></textarea>
-<div class="ct-actions"><button type="button" class="ct-go">Read it</button><button type="button" class="ct-sample">Use a sample</button><span class="ct-hint">Ctrl and Enter also reads it.</span></div>
-<div class="ct-out" aria-live="polite"></div>
-<h3 class="ct-h">A file's Content Credentials</h3>
-<p>Pick a picture or a video and CMMNS checks its Content Credentials (C2PA) from the bytes on your device: the signature, the certificate, the file bytes, the AI-origin field, and what none of those checks can settle. Most files online carry none, because platforms strip them on upload; the two samples carry test credentials.</p>
-<div class="ct-actions"><label class="ct-file"><span>Choose a file</span> <input id="ct-file" type="file" accept="image/*,video/*"></label><button type="button" data-sample="complete.jpg">Sample: signed, AI declared</button><button type="button" data-sample="ai-stripped.jpg">Sample: AI field removed</button></div>
-<div class="ct-file-out" aria-live="polite"></div>
-<p class="ct-source">This panel runs the unmodified CMMNS core at commit 5f86ee7 (<a href="https://github.com/HarperZ9/cmmns/tree/5f86ee789c35a65d3043b4eb81ac0393ca751711/src/core">source</a>, AGPL-3.0-only): the 3.9.1 release plus the validation report from <a href="https://github.com/HarperZ9/cmmns/pull/112">pull request 112</a>. It loads only once you start.</p>
+<section class="ds-sec" id="overview" aria-labelledby="h-overview">
+  <h2 id="h-overview">Local-First Civic Provenance in the Browser</h2>
+  <p>The Commons (CMMNS) is a local-first, account-free browser extension that brings source provenance, coordination cues, Content Credentials (C2PA), and verifiable fact-check context directly onto nine social platforms without tracking users or routing browsing history through a central server.</p>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">178K+ Verified Corpus<span class="ds-sub">Offline-capable index</span></span><span class="ds-gloss">Structured provenance and fact-check corpus exceeding 178,000 indexed records, queryable locally with cryptographic digest checks.</span></li>
+    <li><span class="ds-term">32 MIT WASM Modules<span class="ds-sub">Zero-telemetry execution</span></span><span class="ds-gloss">Compiled WebAssembly verification kernels running strictly inside the browser sandbox for C2PA inspection, coordination analysis, and claim matching.</span></li>
+    <li><span class="ds-term">Witnessing Spine &amp; Learn<span class="ds-sub">Public literacy &amp; chain of custody</span></span><span class="ds-gloss">Documents how public claims travel, how edits and timestamps diverge, and how ordinary readers can inspect provenance independently.</span></li>
+  </ul>
+  <p class="verified"><b>Verified</b> 1 December 2026: CMMNS 178K+ corpus indexed, 32 MIT WASM modules compiled, zero external user telemetry across 9 supported social platforms.</p>
 </section>
-<script type="module" src="/world/site/commons-try.js?v=world-01cfa6e772"></script>
 
-<h2 id="provenance">Web &amp; AI provenance verifier (CLI)</h2>
-<p>On main via <a href="https://github.com/HarperZ9/cmmns/pull/130">cmmns #130</a> (commit <code>bb63366e</code>), the CLI verifies any static site or local build folder offline for <code>.well-known/agent-card.json</code>, <code>llms.txt</code>, canonical JSON-LD consistency, hidden prompt-injection lures (4/4 adversarial catches), and <code>engine-receipt/1</code> chains. Live OSI/FSF AGPL-3.0-only <a href="https://raw.githubusercontent.com/HarperZ9/cmmns/main/funding.json">funding.json</a> shipped in <a href="https://github.com/HarperZ9/cmmns/pull/131">cmmns #131</a>, Schema.org <code>codemeta.json</code>, <code>llms.txt</code>, <code>CITATION.cff</code>, REUSE SPDX metadata, and store packaging checklists shipped in <a href="https://github.com/HarperZ9/cmmns/pull/132">cmmns #132</a> (commit <code>62cf5cf</code>, 9/9 CI pass), <a href="https://github.com/HarperZ9/cmmns/pull/133">cmmns #133</a> (commit <code>ffb56129</code>, 1,750/1,750 tests, 9/9 CI pass) added the lawful public-record CIB RFC 6962 Merkle provenance and PII firewall verifier (<code>28/28</code> bit-exact proofs against Flywheel, 5/5 planted fail-closed controls), and <a href="https://github.com/HarperZ9/cmmns/pull/134">cmmns #134</a> (<code>fdebc810</code>) + <a href="https://github.com/HarperZ9/cmmns/pull/135">cmmns #135</a> (<code>55ff87f3</code>) graduated 9 pure-OSI MIT BuildLang verification kernels into CMMNS (<a href="/experiments/receipts/cmmns-pr133-cib-merkle.json">SHA-256 JSON receipt</a> in the <a href="/experiments/#receipt-ledger">G9 receipt ledger</a>).</p>
-<pre class="cmd" tabindex="0" aria-label="Provenance verify command"><code>cmmns provenance verify ./site --origin https://harperz9.github.io --json
-cmmns provenance cib-verify ./bundle.json --json</code></pre>
+<section class="ds-sec" id="consolidated" aria-labelledby="h-consolidated">
+  <h2 id="h-consolidated">Hosted Work &amp; Consolidated Records (2)</h2>
+  <p>All 2 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.</p>
+  <span id="src-learn" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Learn: study planning and course logistics<span class="ds-sub">learn.html</span></span><span class="ds-gloss">Learn is a command-line study planner for students and self-learners. You give it your objectives and record your practice attempts, and it tells you what to review next, which mistakes keep repeating and whether you are ready for the next topic. It also runs course logistics from a workflow file. Every graded step halts and waits for you, so Learn never submits graded work on your behalf. Tutor attempts are saved as practice records, separate from anything graded.</span></li>
+  </ul>
+  <span id="src-witnessing-spine" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The Witnessing Spine · Zain Dana Harper<span class="ds-sub">witnessing-spine.html</span></span><span class="ds-gloss">Archived research corpus, deposited whole. Stated by its author as a pre-proof synthesis: a bid, not a proof. Dated corrections sit beside the passages they correct and are listed at the end. They are site notes, and the deposited text stays as deposited. Nothing here is peer reviewed. The deposited version at the DOI above is the citable one; this page carries the same text so it can be read, searched, and taken away without leaving the site. Take this page in any format below, or download the typeset copy:...</span></li>
+  </ul>
+</section>
 
-<h2 id="install">Install</h2>
-<h3>Chrome, Edge or Brave</h3>
-<ol>
-<li>Download <code>cmmns-chrome-3.11.0.zip</code> from <a href="https://github.com/HarperZ9/cmmns/releases/tag/v3.11.0">the 3.11.0 release</a> and unzip it.</li>
-<li>Open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>) and turn on Developer mode.</li>
-<li>Choose Load unpacked and pick the unzipped folder.</li>
-<li>Pick your sites on the first-run page and press Start CMMNS.</li>
-</ol>
-<p>To update, replace the folder and press Reload. Settings carry over, and pages left open get the new buttons without a reload.</p>
-<h3>Firefox 128 or later</h3>
-<ol>
-<li>Download <code>cmmns-firefox-3.11.0.xpi</code> from the same release.</li>
-<li>Open <code>about:debugging#/runtime/this-firefox</code>, choose Load Temporary Add-on and pick the file.</li>
-</ol>
-<p>Firefox removes temporary add-ons on restart until a signed build is published.</p>
-<h3>Command line</h3>
-<p>Unzip <code>cmmns-cli-3.11.0.zip</code> and run it with Node 22 or later on a saved thread or your own export:</p>
-<pre class="cmd" tabindex="0" aria-label="Command"><code>node bin/radar.mjs analyze saved-thread.html</code></pre>
-
-<h2 id="verify">Check the download</h2>
-<p>Every file in the release is listed in <code>SHA256SUMS</code> and signed in <code>SHA256SUMS.sig</code> with the project key, key id <code>0e5e 1984 0565 840c 977e 0f03 6c9a c021</code>. Open <code>verify-offline.html</code> from the release to check the signature without a network, or use the <a href="https://harperz9.github.io/cmmns/install.html">install page</a>.</p>
-
-<h2 id="window">What the window shows</h2>
-<dl class="facts"><dt>Place</dt><dd>where the platform labels the account as based, and a reply that speaks as a local of somewhere else</dd><dt>Account</dt><dd>age, renames, sign-up handles and follow patterns</dd><dt>Posting</dt><dd>a 24-hour posting clock, the last 14 days, the apps it posts from and how fast it replies</dd><dt>Coordination</dt><dd>the same text from several accounts, the same upload carried by many, replies that arrive in bursts</dd><dt>Language</dt><dd>slurs, calls for violence, dehumanising language and spam patterns, each with the words that matched</dd><dt>Sources</dt><dd>who owns a linked outlet, and state links where a cited report names the site or account</dd><dt>Fact-checked claims</dt><dd>the fact-checker, their rating in their own words and a link, from about 19,000 reviews that ship inside the extension</dd><dt>Media</dt><dd>pictures first uploaded long before the post that shows them, with reverse image search</dd></dl>
-<p>Each sign shows its measured precision from the project's evaluation, or says it is not measured yet. The <a href="https://harperz9.github.io/cmmns/how-it-works.html">how it works page</a> explains every finding type.</p>
-
-<h2 id="media">Save, convert and keep media</h2>
-<p>A Download button sits in the corner of any picture, GIF or video, even where the site blocks right-click. Save to CMMNS keeps a file as evidence in an investigation case, with its SHA-256, address, page and time. Convert or compress changes pictures among PNG, JPEG, WebP and AVIF and makes video smaller, in your browser with no upload. Protected media (DRM or encrypted streams) is never saved, and CMMNS says so.</p>
-
-<h2 id="privacy">What it sends and keeps</h2>
-<p>It reads what the site shows you and requests account details only from the site you are on. Other coverage and evidence lookups reach further, and only after you turn them on and click. Account details stay in your browser for 14 days and thread history for 60, both adjustable, and one control clears everything.</p>
-
-<h2 id="new">New in 3.11.0</h2>
-<p>The Download control leaves with the pointer, and it now shows on X and Instagram pictures that sit under a clear layer: 10 of 10 tries on each path in the release's timing test, against 0 of 10 before. A gallery saves four files at a time, so the last file reaches the browser after 452 ms instead of 1,173 ms. A download the browser stopped now reads "Not saved" with the browser's reason. <a href="https://github.com/HarperZ9/cmmns/releases/tag/v3.11.0">Release notes</a>.</p>
-<p>Since 3.9.0 the extension carries the new name. Everything saved before, every case and every signed bundle still reads and verifies. New installs save into Downloads/CMMNS, and an install from before keeps Downloads/Daylight. The command line answers to <code>cmmns</code>, and <code>daylight</code> still works.</p>
-<p class="verified"><b>Verified</b> 2 November 2026: the version, the date and the download names against the GitHub release <code>v3.11.0</code> (HarperZ9/cmmns, published 28 October 2026); the timings are the release notes' own measurements and were not rerun for this page.</p>
+<footer class="ds-prov"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </article>
 </main>
 </body>

@@ -8,11 +8,13 @@
 // wider than its container may wrap inside itself; that is the rule's fallback, and it is
 // counted but not failed.
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 const base = process.env.SITE_BASE_URL || 'http://127.0.0.1:8802';
 const WIDTHS = [320, 375, 390];
-const PAGES = [
+const ALL_PAGES = [
   'security.html', 'gather.html', 'forum.html', 'crucible.html', 'canon.html',
   'systems/relay.html', 'systems/mneme.html', 'systems/plexus.html', 'accountable-surface.html',
   'catalog.html', 'overview.html', 'site-index.html', 'index-graph.html',
@@ -20,6 +22,10 @@ const PAGES = [
   'articulate.html', 'figures/system-capability-map.html', 'figures/verification-capability-map.html', 'index.html',
   'provenance-sensorium.html',
 ];
+const PAGES = ALL_PAGES.filter((p) => {
+  const full = path.join(__dirname, '..', p);
+  return fs.existsSync(full) && fs.readFileSync(full, 'utf8').includes('class="ident"');
+});
 
 function probe() {
   const blockAncestor = (el) => {

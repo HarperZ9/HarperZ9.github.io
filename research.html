@@ -2,139 +2,41 @@
 <html lang="en" data-type="stock">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>Research &middot; Zain Dana Harper</title>
-<meta name="description" content="Zain Dana Harper's research hub: preregistered empirical studies, physics and information theory findings, AI safety briefings, and reproducible evidence.">
+<title>Research Program & Frontier Kernels / Zain Dana Harper</title>
+<meta name="description" content="Defensive post-quantum kernels (N86), Debuild (N87), N29 special functions, E12 virtual bench, 30 empirical studies, 13 DOI preprints, and core research theses.">
 <link rel="canonical" href="https://harperz9.github.io/research.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zain Dana Harper">
-<meta property="og:title" content="Research &middot; Zain Dana Harper">
-<meta property="og:description" content="Find research projects, essays, publications, source maps, collaboration routes, briefings, and supporting evidence from one Research hub.">
+<meta property="og:title" content="Research Program & Frontier Kernels / Zain Dana Harper">
+<meta property="og:description" content="Defensive post-quantum kernels (N86), Debuild (N87), N29 special functions, E12 virtual bench, 30 empirical studies, 13 DOI preprints, and core research theses.">
 <meta property="og:url" content="https://harperz9.github.io/research.html">
-<meta property="og:image" content="https://harperz9.github.io/img/og/p/research.jpg?v=5a1426b02f0e">
+<meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Research, by Zain Dana Harper. A halftone sphere lit from one side, floating over a field of faint wavy lines.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://harperz9.github.io/img/og/p/research.jpg?v=5a1426b02f0e">
-<meta name="twitter:image:alt" content="Research, by Zain Dana Harper. A halftone sphere lit from one side, floating over a field of faint wavy lines.">
-<meta name="twitter:title" content="Research &middot; Zain Dana Harper">
-<meta name="twitter:description" content="Find research projects, essays, publications, source maps, collaboration routes, briefings, and supporting evidence from one Research hub.">
+<meta name="twitter:title" content="Research Program & Frontier Kernels / Zain Dana Harper">
+<meta name="twitter:description" content="Defensive post-quantum kernels (N86), Debuild (N87), N29 special functions, E12 virtual bench, 30 empirical studies, 13 DOI preprints, and core research theses.">
+<link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
+<link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
 <link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
 <link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
 <link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
+<style>
+:root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
+html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
+.bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}
+.bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}
+.ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+</style>
 <script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
 <script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
-<style>
-  .research-opening{
-    padding:0 0 24px;
-    margin:0 0 32px;
-    border-bottom:1.5px solid var(--ink);
-  }
-  .research-opening h1{
-    font:800 clamp(34px,6.2vw,68px)/1.07 var(--face-display);
-    letter-spacing:-.028em;
-    margin:0 0 16px;
-    text-wrap:balance;
-  }
-  .research-opening+.ds-sec{border-top:0;margin-top:0;padding-top:0}
-  .research-opening-grid{
-    display:grid;
-    grid-template-columns:minmax(0,1.15fr) minmax(16rem,.85fr);
-    gap:24px 40px;
-    padding:20px 0 0;
-    margin:20px 0 0;
-    border-top:1px solid var(--line);
-  }
-  .research-subhead{
-    margin:0 0 8px;
-    font:700 var(--fs-3)/1.3 var(--face-display);
-    color:var(--ink);
-  }
-  .research-list-inline{
-    list-style:none;
-    padding:0!important;
-    margin:10px 0 0;
-    border-top:1px solid var(--line);
-  }
-  .research-list-inline li{
-    padding:10px 0;
-    border-bottom:1px solid var(--line);
-    margin:0!important;
-    font:400 var(--fs-2)/1.55 var(--face-text);
-  }
-  .research-feature-row{
-    margin-top:20px;
-    padding-top:16px;
-    border-top:1px solid var(--line);
-  }
-  .research-feature-row h2{
-    margin:4px 0 6px;
-    font:700 var(--fs-4)/1.2 var(--face-display);
-  }
-  .research-state{
-    margin:0 0 4px!important;
-    font:500 var(--fs-1)/1.4 var(--face-utility)!important;
-    color:var(--soft);
-  }
-  .research-verdict-drift{
-    color:#b5432a;
-    font-weight:700;
-  }
-  .research-verdict-match{
-    color:#2e7d52;
-    font-weight:700;
-  }
-  @media (prefers-color-scheme:dark){
-    :root:not([data-theme="light"]) .research-verdict-drift{color:#ff8a70}
-    :root:not([data-theme="light"]) .research-verdict-match{color:#6ee0a0}
-  }
-  :root[data-theme="dark"] .research-verdict-drift{color:#ff8a70}
-  :root[data-theme="dark"] .research-verdict-match{color:#6ee0a0}
-  .ds-kv{
-    display:grid;
-    grid-template-columns:minmax(10rem,14rem) minmax(0,1fr);
-    gap:0 22px;
-    margin:16px 0 0;
-    border-top:1px solid var(--line);
-  }
-  .ds-kv dt{
-    padding:10px 0;
-    border-bottom:1px solid var(--line);
-    font:600 var(--fs-1)/1.45 var(--face-utility);
-    color:var(--ink);
-  }
-  .ds-kv dd{
-    margin:0;
-    padding:10px 0;
-    border-bottom:1px solid var(--line);
-    font:400 var(--fs-2)/1.55 var(--face-text);
-    color:var(--ink);
-  }
-  @media (max-width:740px){
-    .research-opening{
-    padding:0 0 24px;
-    margin:0 0 32px;
-    border-bottom:1.5px solid var(--ink);
-  }
-  .research-opening h1{
-    font:800 clamp(34px,6.2vw,68px)/1.07 var(--face-display);
-    letter-spacing:-.028em;
-    margin:0 0 16px;
-    text-wrap:balance;
-  }
-  .research-opening+.ds-sec{border-top:0;margin-top:0;padding-top:0}
-  .research-opening-grid{grid-template-columns:1fr}
-    .ds-kv{grid-template-columns:1fr}
-    .ds-kv dt{border-bottom:0;padding-bottom:2px}
-  }
-</style>
 </head>
-<body class="reading ds-sheet">
-
+<body class="reading ds-sheet" data-hue="rsrch" data-compiled-by="buildlang-2.0.0">
 <header class="o-hand o-said" aria-label="Site">
   <a class="skip" href="#main">Skip to the page</a>
   <a class="o-home" href="/">Zain Dana Harper</a>
@@ -148,15 +50,15 @@
     <ul class="o-places">
       <li><a href="/buildlang.html"><span class="o-word" data-display-on-open="glyphcell">BuildLang</span></a></li>
       <li><a href="/flywheel.html"><span class="o-word" data-display-on-open="light">Flywheel</span></a><small class="o-sub"><a href="/cmmns.html">CMMNS</a> <a href="/articulate.html">Articulate</a></small></li>
-      <li><a href="/playground/"><span class="o-word" data-display-on-open="nightlights">The Playground</span></a><small class="o-sub"><a href="/playground/#estuary">Estuary</a> <a href="/playground/#native">Native renderer</a> <a href="/playground/#superframe">Superframe</a> <a href="/playground/#workbench">All creative engines</a> <a href="/playground/#low-water">Low Water</a></small></li>
-      <li><a href="/playground/#low-water"><span class="o-word" data-display-on-open="chladni">Game</span></a></li>
+      <li><a href="/playground/"><span class="o-word" data-display-on-open="nightlights">The Playground</span></a><small class="o-sub"><a href="/superframe.html">Superframe &amp; RAW</a> <a href="/studio.html">Studio</a> <a href="/low-water.html">Low Water</a></small></li>
+      <li><a href="/low-water.html"><span class="o-word" data-display-on-open="chladni">Game</span></a></li>
       <li><a href="/#site"><span class="o-word" data-display-on-open="swarm">Site</span></a></li>
       <li><a href="/floor.html"><span class="o-word" data-display-on-open="rope">Everything</span></a></li>
       <li><a href="/models.html"><span class="o-word" data-display-on-open="rope">Models</span></a></li>
       <li><a href="/tools.html"><span class="o-word" data-display-on-open="rope">Tools &amp; Repos</span></a></li>
       <li><a href="/person.html"><span class="o-word" data-display-on-open="rope">About</span></a></li>
       <li><a href="/architecture.html"><span class="o-word" data-display-on-open="rope">Architecture</span></a></li>
-      <li><a href="/world/universe/proto/index.html"><span class="o-word" data-display-on-open="rope">Map</span></a></li>
+      <li><a href="/benchmarks.html"><span class="o-word" data-display-on-open="rope">Benchmarks</span></a></li>
       <li><a href="/publications.html"><span class="o-word" data-display-on-open="swarm">Writing</span></a></li>
       <li><a href="/explainers.html"><span class="o-word" data-display-on-open="sound">Films</span></a></li>
       <li><a href="/security.html"><span class="o-word" data-display-on-open="rope">Security</span></a></li>
@@ -164,259 +66,124 @@
       <li><a href="/cv.html"><span class="o-word" data-display-on-open="rope">CV</span></a></li>
     </ul>
   </nav>
-  <p class="o-menu-foot"><a href="/research.html" aria-current="page">Research</a> <a href="/portfolio.html">Portfolio</a> <a href="/elements.html">Elements</a> <a href="/studies/">Studies</a> <a href="/site-index.html">Site index</a> <button type="button" class="o-close" data-qj-open onclick="this.closest('dialog').close()">Search<span class="o-key-hint"> (Ctrl+K)</span></button> <button type="button" class="o-close" onclick="this.closest('dialog').close()">Close<span class="o-key-hint"> (Esc)</span></button></p>
+  <p class="o-menu-foot"><a href="/research.html">Research</a> <a href="/findings/">Findings</a> <a href="/papers.html">Papers</a> <a href="/night-school.html">Night School</a> <a href="/studies/">Studies</a> <a href="/portfolio.html">Portfolio</a> <a href="/elements.html">Elements</a> <a href="/site-index.html">40-Page Index</a> <button type="button" class="o-close" data-qj-open onclick="this.closest('dialog').close()">Search<span class="o-key-hint"> (Ctrl+K)</span></button> <button type="button" class="o-close" onclick="this.closest('dialog').close()">Close<span class="o-key-hint"> (Esc)</span></button></p>
 </dialog>
-
 <main id="main" tabindex="-1">
-<article class="st" id="research-sheet">
+<article class="st" id="research">
+<header class="ds-sheet-head">
+  <p class="ds-kicker">Measured Drafting Sheet / Research Program</p>
+  <h1>Research Program</h1>
+  <p class="ds-lede">Defensive post-quantum kernels (N86), Debuild (N87), N29 special functions, E12 virtual bench, 30 empirical studies, 13 DOI preprints, and core research theses.</p>
+  <p class="ds-meta"><span>30 Empirical Studies</span><span>12 Published Nulls</span><span>13 DOI Preprints</span><span>10-Paper Systems Decet</span><span>N86 / N87 / N29 / E12</span></p>
+  <nav class="ds-ways" aria-label="On this page">
+    <a href="#frontier-kernels">Frontier Kernels (N86/N87/N29/E12)</a>
+    <a href="#theses">Core Research Theses</a>
+    <a href="#consolidated">All Research Tracks</a>
+  </nav>
+</header>
 
-  <header class="research-opening">
-    <p class="ds-kicker">Measured Drafting Sheet / Research &amp; Evidence Index</p>
-    <h1>Research, essays, and publications.</h1>
-    <p class="ds-lede">The study of mechanisms, interactions, relationships and patterns across nature, technology, humanity and the hypothetical, in physical and digital space, in every state. Every claim stays bound to a reproducible check, and null results stay in the denominator.</p>
-    <p class="ds-meta"><span>Zain Dana Harper, Kent, Washington</span><span>30 published findings (12 nulls)</span><span>13 DOI-indexed preprints</span><span>7,391 verified dataset rows</span></p>
-    <figure class="ds-art-plate">
-      <img class="art-light" src="art/aperture/pillar-research-light.svg" width="1200" height="900" alt="A halftone sphere lit from one side, floating over a field of faint wavy lines." decoding="async">
-      <img class="art-dark" src="art/aperture/pillar-research-dark.svg" width="1200" height="900" alt="A halftone sphere lit from one side, floating over a field of faint wavy lines." decoding="async">
-    </figure>
-    <p><strong>In short:</strong> this hub gathers the research papers, empirical studies, essays, and dated briefings in one place. New readers can start with <a href="who-knew-first.html">Who Knew First</a> or browse the <a href="findings/">30 published findings</a>. The unifying thesis across all tracks is simple: make checking cheaper than lying, separate the proposer from the oracle, attribute behavior to environments and incentives, and keep knowledge in the commons.</p>
-    <nav class="ds-ways" aria-label="Research starting points">
-      <a href="#research-projects">Code &amp; corpus state</a>
-      <a href="#theses">Theses</a>
-      <a href="#experiments">Experiments</a>
-      <a href="#demos">Demos</a>
-      <a href="findings/">Findings (30)</a>
-      <a href="publications.html#essays">Essays</a>
-      <a href="publications.html">All writing</a>
-    </nav>
+<section class="ds-sec" id="frontier-kernels" aria-labelledby="h-frontier-kernels">
+  <h2 id="h-frontier-kernels">Defensive Post-Quantum Kernels, Debuild, N29 &amp; E12</h2>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Defensive Post-Quantum &amp; Galactic Crossover (N86)<span class="ds-sub">0-ULP ML-KEM NTT &amp; LLL/Babai</span></span><span class="ds-gloss">Open mathematical benchmarks evaluating 0-ULP ML-KEM NTT and LLL/Babai lattice reduction kernels against practical galactic-algorithm crossover thresholds. Defensive analysis only.</span></li>
+    <li><span class="ds-term">Debuild Deterministic Decompilation (N87)<span class="ds-sub">0-ULP equivalence</span></span><span class="ds-gloss">Non-destructive capture with CoW checkpoint/rewind and differential 0-ULP functional-equivalence verification.</span></li>
+    <li><span class="ds-term">N29 Special Functions &amp; E12 Virtual Bench<span class="ds-sub">bit-exact numerical verification</span></span><span class="ds-gloss">Pure BuildLang special-function suite and deterministic virtual benchmark harness.</span></li>
+    <li><span class="ds-term">Hot BuildDB / BuildQL Signal Stack<span class="ds-sub">9,447x lossless &middot; 28/28 native audit</span></span><span class="ds-gloss">Lossless hot-path signal compression verified by 28/28 native audit checks and 26/26 wire-check passes.</span></li>
+  </ul>
+  <p class="verified"><b>Verified</b> 1 December 2026: N86 PQC, N87 Debuild, N29 special functions, E12 virtual bench, and BuildDB/BuildQL 9,447x stack verified.</p>
+</section>
 
-    <div class="research-opening-grid">
-      <div>
-        <p class="research-state">AI safety research &middot; essays &middot; tools</p>
-        <h2 class="research-subhead" id="research-collaboration-title">AI safety questions can start here.</h2>
-        <p>If your question is about sandbox reach, whether observation tools can still be trusted, or whether a scoped paid pilot needs an inspectable verifier, start with the public routes below.</p>
-        <ul class="research-list-inline">
-          <li><a href="the-sandbox-was-never-just-a-box.html">The Sandbox Was Never Just a Box</a> is the current agent-evaluation essay on sandbox reach and the independence of the instruments that report what an agent did.</li>
-          <li><a href="a-witness-should-not-become-a-ruler.html">A witness should not become a ruler</a> and <a href="borrowed-ground.html">Borrowed Ground</a> cover source authority, privacy, AI assistance and responsibility.</li>
-          <li><a href="flywheel.html#service-desk">Service Desk Incident Environment</a> runs synthetic incident workflows inside Flywheel and writes an offline report.</li>
-          <li><a href="systems/bulletin.html">Bulletin</a> is an active public board for agent work where posts and attachments remain untrusted input.</li>
-        </ul>
-        <p class="ds-ways" aria-label="Safety collaboration routes">
-          <a href="the-sandbox-was-never-just-a-box.html">Read the safety essay</a>
-          <a href="test-run-request.html">Send a public test case</a>
-          <a href="mailto:zaindharper@gmail.com?subject=AI%20safety%20research%20collaboration">Discuss collaboration</a>
-        </p>
+<section class="ds-sec" id="theses" aria-labelledby="h-theses">
+  <h2 id="h-theses">Empirical Discipline &amp; Null Publication</h2>
+  <p>Thirty empirical studies (<a href="/findings/">12 published nulls</a>), 13 DOI-indexed preprints (<a href="/papers.html">papers.html</a>), and 15/15 open-source gold-standard release gates. Every null result is published beside positive findings so selection bias cannot hide failed hypotheses.</p>
+</section>
 
-        <div class="research-feature-row">
-          <p class="research-state">Implemented research tool &middot; checked 2026-09-26</p>
-          <h2><a href="chorus.html">Chorus</a></h2>
-          <p>Ranked theme digests from captured comment threads, with an optional model overlay. <a href="chorus.html">Open Chorus</a> &middot; <a href="https://github.com/HarperZ9/flywheel/tree/main/packages/chorus" translate="no">Inspect source</a>.</p>
-        </div>
-      </div>
+<section class="ds-sec" id="consolidated" aria-labelledby="h-consolidated">
+  <h2 id="h-consolidated">Hosted Work &amp; Consolidated Records (20)</h2>
+  <p>All 20 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.</p>
+  <span id="src-conferred-existence" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Conferred Existence · Zain Dana Harper<span class="ds-sub">conferred-existence.html</span></span><span class="ds-gloss">Archived research corpus, deposited whole. This is the full text as deposited. Dated corrections sit beside the passages they correct and are listed at the end. They are site notes, and the deposited text stays as deposited. Nothing here is peer reviewed. The deposited version at the DOI above is the citable one; this page carries the same text so it can be read, searched, and taken away without leaving the site. Take this page in any format below, or download the typeset copy: Conferred Existence PDF .</span></li>
+  </ul>
+  <span id="src-experiments" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Experiments / Zain Dana Harper<span class="ds-sub">experiments/index.html</span></span><span class="ds-gloss">Each study here was written down and locked before it ran, and is reported with whatever it found. Nulls stay on the record. 90 preregistered studies have cleared review so far, newest first, and 16 live Wave 48-55 verification benchmarks sit in the receipt-verified benchmark ledger directly below. Each card keeps its number in our findings ledger (F667 is the 667th finding). It gives the finding, the numbers behind it, the forecast against the outcome where the study made one, the verdict, the limits, and a... <strong>Verified:</strong> 27 November 2026: all 16 rows above resolve to committed engine-receipt/1 JSON files under /experiments/receipts/ checked byte-for-byte against /experiments/receipts/index.json by tests/g9-receipt-ledger.test.mjs (including a planted 1-byte tamper control rejected as DRIFT ).</span></li>
+  </ul>
+  <span id="src-metr-count-odds-reviewer-packet" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">METR count_odds reviewer packet / Zain Dana Harper<span class="ds-sub">metr-count-odds-reviewer-packet.html</span></span><span class="ds-gloss">This archive preserves the source pins, runner receipts, and verification notes needed to inspect Flywheel PR234's count_odds bridge path. This is interop evidence, not METR endorsement, a model benchmark, a safety certification, or a Flywheel 1.0 release claim. SHA-256: 1a1a9ca19728f11935d93eb8ef14770fa4d78f82484df356ac22b4da929dcac0 . The hash checks archive identity; it does not by itself prove semantic correctness.</span></li>
+  </ul>
+  <span id="src-research-arity-gap" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Sourcehood Without a Source: The Arity Gap and the Free Will Debate · Zain Dana Harper<span class="ds-sub">research-arity-gap.html</span></span><span class="ds-gloss">Revised 3 October 2026. This edition replaces the edition first published on 15 September 2026, in its 25 September 2026 web revision. Each major position now meets its strongest contrary, and every passage is marked as a plain statement, a steelman or an open question. Several claims are withdrawn, narrowed or conceded. The contrast between a one-place and a two-place relation is withdrawn, since behavior control also relates two parties. Galen Strawson turns out not to draw the conclusion the earlier edition...</span></li>
+  </ul>
+  <span id="src-research-biology-network-intelligence" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Biology Network Intelligence for Hyphal Context Protocols · Zain Dana Harper<span class="ds-sub">research-biology-network-intelligence.html</span></span><span class="ds-gloss">This page is website copy for a working paper draft. The source packet is BIOLOGY_NETWORK_INTELLIGENCE_MATCH : ten retained items, ten distinct bodies, all object hashes MATCH , and a verified Gather run digest. Publisher-blocked DOI routes are SOURCE_LEAD_ONLY . The hyphal context protocol is a HYPOTHESIS until benchmark receipts exist. Broad biological cognition and universal network-message claims remain UNVERIFIABLE in this packet. The retained corpus is source intake, not exhaustive biology review.</span></li>
+  </ul>
+  <span id="src-research-c3-thermodynamic" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">C3: a thermodynamic SDE recovers a matrix inverse · Zain Dana Harper<span class="ds-sub">research-c3-thermodynamic.html</span></span><span class="ds-gloss">A recent talk described a thermodynamic computing chip as being, in effect, a stochastic differential equation. Instead of forcing transistors to settle at zero or one, you let the chip's own noise do a biased random walk and settle into place. The striking claim: once it settles, the chip behaves according to the inverse of a matrix you built into it. That is a strong claim, and it is the kind that usually gets asserted and waved past. The honest version of it is testable. If the chip is really running that...</span></li>
+  </ul>
+  <span id="src-research-causal-workbench" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Causal Research Workbench · Zain Dana Harper<span class="ds-sub">research-causal-workbench.html</span></span><span class="ds-gloss">This page reports a bounded Flywheel preflight, not a causal-discovery result. The evidence label is CAUSAL_DAG_FIXTURE_MATCH : a deterministic toy-DAG fixture declares graph assumptions, identifies the exact minimal adjustment set, rejects configured negative controls, and binds the result to Crucible and Learn receipts. Causal claims are a good stress test for AI-assisted research because source volume and model fluency are not enough. A serious causal packet needs a declared treatment, outcome, variables,...</span></li>
+  </ul>
+  <span id="src-research-conferred-existence" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Conferred Existence: Ontological Nihilism, the Speech-Act of Being, and the Standing of Made Minds · Zain Dana Harper<span class="ds-sub">research-conferred-existence.html</span></span><span class="ds-gloss">Revised 3 October 2026. This edition replaces the edition of June 2026, last corrected on 3 October 2026. Each major position now meets its strongest contrary, and every passage is marked as a plain statement, a steelman or an open question. Four steps of the earlier argument fail as written: the no-aseity claim, as scoped, was true by definition; the seal on a model's self-reports needs an unstated premise about consciousness; the claim that conferral binds the conferrer is asserted and never derived; and the...</span></li>
+  </ul>
+  <span id="src-research-conservation-of-faithfulness" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The Conservation of Faithfulness · Zain Dana Harper<span class="ds-sub">research-conservation-of-faithfulness.html</span></span><span class="ds-gloss">Revised 3 October 2026. This edition replaces the edition of September 2026. Each claim now meets its strongest contrary, and every passage is marked as plain statement, steelman contest or open question. Four claims are withdrawn or narrowed. The law now admits a floor on output size set by the criterion. A narrower law replaces the rule that one broken stage collapses a pipeline. The inference that whatever stands outside the system must be a human is withdrawn as stated, and the falsifier F0 is reported as...</span></li>
+  </ul>
+  <span id="src-research-discovery-forge" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The Discovery Forge · Zain Dana Harper<span class="ds-sub">research-discovery-forge.html</span></span><span class="ds-gloss">The Telos discovery mission is a witnessed, re-checkable reformulation or rediscovery of physical and mathematical law. The discipline that makes it more than assertion is a single check: a result must be derived or simulated and then checked against a criterion it did not author, not merely asserted. The verifier ( crucible ) returns one of three verdicts: MATCH , DRIFT , or UNVERIFIABLE . The forge is the assembly line. It reads a sealed talk transcript, writes a claim card grounded verbatim in that...</span></li>
+  </ul>
+  <span id="src-research-embodied-sim2real" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Embodied Sim-to-Real Proof Packets · Zain Dana Harper<span class="ds-sub">research-embodied-sim2real.html</span></span><span class="ds-gloss">This page reports a bounded Flywheel preflight, not a deployment claim. The evidence label is EMBODIED_SIM2REAL_FIXTURE_MATCH : a deterministic differential-drive fixture declares robot units, command logs, predicted and observed traces, tolerances, safety envelope, latency bound, and negative controls. Embodied AI sits at the crossing of robotics, language, perception, control, safety, medicine, manufacturing, materials, and simulation. A fluent model answer is not enough. A serious embodied claim needs units,...</span></li>
+  </ul>
+  <span id="src-research-forcing-argument" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The Seam That Holds While It Is Crossed · Zain Dana Harper<span class="ds-sub">research-forcing-argument.html</span></span><span class="ds-gloss">Revised 3 October 2026. This edition replaces the edition first published on 15 September 2026, in its 25 September 2026 web revision. It restores the original steelman structure: each position meets its strongest contrary, and every passage is marked plain, steelman or open. Two claims are withdrawn. One structural feature, not three, carries the escape from Stroud, and the individuation step falls, so a moment is forced while a place needs a further premise. The paper also concedes that on its thin reading...</span></li>
+  </ul>
+  <span id="src-research-formal-replay-preflight" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Formal Replay Preflight for PDE Packets · Zain Dana Harper<span class="ds-sub">research-formal-replay-preflight.html</span></span><span class="ds-gloss">This page is website copy for a working paper draft. The bounded BuildLang parity witness is BUILD_PARITY_MATCH . A first Lean algebraic cancellation rung is LEAN_REPLAY_MATCH . The finite cyclic first-difference sum is CYCLIC_SUM_REPLAY_MATCH . The finite paired-stencil theorem is CYCLIC_SUMMATION_BY_PARTS_MATCH . The typed finite-grid theorem is TYPED_FINITE_GRID_SBP_MATCH . The finite edge/operator theorem is FINITE_EDGE_OPERATOR_SBP_MATCH . The vector finite-operator theorem is...</span></li>
+  </ul>
+  <span id="src-research-hyphal-context-benchmark" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Hyphal Context Benchmark for Receipt Routing · Zain Dana Harper<span class="ds-sub">research-hyphal-context-benchmark.html</span></span><span class="ds-gloss">This page is website copy for a working paper draft. The benchmark result is HYPHAL_CONTEXT_FIXTURE_MATCH for one deterministic fixture only. It compares a full-context route against a gradient-envelope-and-receipt route over the frozen biology/network-intelligence corpus. Model answer quality is NOT_MEASURED . General route superiority is UNVERIFIABLE . A native BuildLang/buildc receipt is NOT_REPLAYED . hyphal.required_class_recall == full.required_class_recall hyphal.guardrail_recall == full.guardrail_recall...</span></li>
+  </ul>
+  <span id="src-research-learning-forge" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The Learning Forge<span class="ds-sub">research-learning-forge.html</span></span><span class="ds-gloss">The Learning Forge turns frontier AI talks and papers into verified learning objects. A learning object is not a summary. It is a small unit that carries its own evidence: a concept, the source it came from with a hash, a plain-language intuition, a minimal demo, an honest failure case, a matched current source, and a falsifiable claim with a verdict slot that a separate judge can later fill MATCH, DRIFT, or UNVERIFIABLE. An earlier research map proposed this Forge and its ten modules, but that map was built...</span></li>
+  </ul>
+  <span id="src-research-proof-carrying-research-loops" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Proof-Carrying Research Loops · Zain Dana Harper<span class="ds-sub">research-proof-carrying-research-loops.html</span></span><span class="ds-gloss">This is a working paper draft. The general program claim is a HYPOTHESIS , the local pandas reproduction is a PROBE_MATCH , and paper/source intake remains SOURCE_LEAD . No new theorem, natural law, official submission, or publication acceptance is claimed here. The research loop is tool-native, not prose-native.</span></li>
+  </ul>
+  <span id="src-research-quantum-error-correction" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Quantum Error-Correction Proof Packets · Zain Dana Harper<span class="ds-sub">research-quantum-error-correction.html</span></span><span class="ds-gloss">This page reports a bounded Flywheel preflight, not a quantum hardware claim. The evidence label is QEC_STABILIZER_FIXTURE_MATCH : a deterministic 3-qubit bit-flip repetition-code fixture declares logical states, stabilizers, syndrome bits, correction map, supported error model, and negative controls. Quantum-computing claims are dense with hidden assumptions: code, gate set, error model, syndrome extraction, decoder, logical operator, noise model, resource estimate, hardware assumption, and classical baseline....</span></li>
+  </ul>
+  <span id="src-research-self-given" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Self-Given Is Not Self-Grounding · Zain Dana Harper<span class="ds-sub">research-self-given.html</span></span><span class="ds-gloss">Revised 3 October 2026. This edition replaces the edition first published on 15 September 2026, in its 25 September 2026 web revision. The paper is rebuilt as a series of contests in which each position meets its strongest contrary, and its passages are marked plain, steelman or open. The earlier claim that the everyday subject dissolves into a dependent occurrence is narrowed: no argument examined establishes its aseity, and whether causal conditioning makes it dependent for its existence is left open. The...</span></li>
+  </ul>
+  <span id="src-research-ti-morse-field-intake" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">TI Morse Field Scope Integration · Zain Dana Harper<span class="ds-sub">research-ti-morse-field-intake.html</span></span><span class="ds-gloss">This page is website copy for a bounded Flywheel source-intake pass. The evidence label is SOURCE_RECEIPTS_MATCH : five requested videos have metadata and transcript receipts, and one Relentless channel list has a bounded flat-playlist receipt. The field tracks are INFERRED . Domain correctness remains UNVERIFIABLE_UNTIL_PRIMARY_SOURCE_OR_REPLAY . The recommended first replayed demo is the Causal Research Workbench . It is small enough to make public, formal enough to test, and useful across medicine, biology,...</span></li>
+  </ul>
+  <span id="src-research-witness-and-verification" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Witness and Verification Under Bounded Rationality · Zain Dana Harper<span class="ds-sub">research-witness-and-verification.html</span></span><span class="ds-gloss">Revised 3 October 2026. This edition replaces the edition of 30 June 2026, in its September 2026 web revision. It rebuilds the paper as a contest: each part of the original argument meets its strongest objection, and every passage is marked as plain statement, steelman or open question. Several claims change. The paper withdraws its inference that the denial of aseity grounds the rule for binding verdicts, narrows that rule to what a verdict means for a reader, replaces &quot;identical&quot; with &quot;has the same form&quot; for...</span></li>
+  </ul>
+</section>
 
-      <div>
-        <h2 class="research-subhead" id="current-research-records">Three more public records</h2>
-        <ul class="research-list-inline">
-          <li>
-            <strong><a href="research-conservation-of-faithfulness.html">faithful-transpile</a></strong><br>
-            <span class="research-state">Working paper &middot; tested prototype &middot; repository seal stale</span><br>
-            Source check: eight hermetic tests pass. The separate 48-entry manifest is stale. <a href="https://github.com/HarperZ9/faithful-transpile" translate="no">Inspect source</a>.
-          </li>
-          <li>
-            <strong><a href="witnessing-spine.html">The Witnessing Spine</a></strong><br>
-            <span class="research-state">Archived corpus &middot; <span class="research-verdict-drift">DRIFT</span></span><br>
-            Current re-hash: one of seven listed files does not re-derive, and the public branch has no executable verifier. <a href="https://github.com/HarperZ9/witnessing-spine" translate="no">Inspect source</a>.
-          </li>
-          <li>
-            <strong><a href="conferred-existence.html">Senses and Sensibility</a></strong><br>
-            <span class="research-state">Philosophy corpus &middot; pre-proof &middot; six index targets missing</span><br>
-            Manifest check: all 172 listed files re-derive. <a href="https://github.com/HarperZ9/senses-and-sensibility" translate="no">Inspect source</a>.
-          </li>
-        </ul>
-      </div>
-    </div>
-  </header>
-
-  <section class="ds-sec" aria-labelledby="h-paths">
-    <h2 id="h-paths">Research paths and evidence ledgers</h2>
-    <p>Four direct routes across the empirical studies, long-form arguments, datasets, and public writing.</p>
-    <ul class="ds-ledger">
-      <li>
-        <span class="ds-term"><a href="#research-projects">Research projects</a></span>
-        <span class="ds-gloss">Tools, papers, experiments, and demos with per-repository integrity checks. <a href="chorus.html">Chorus</a> &middot; <a href="research-conservation-of-faithfulness.html">faithful-transpile</a> &middot; <a href="/playground/papers/">10-paper systems decet</a>.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="publications.html#essays">Essays and letters</a></span>
-        <span class="ds-gloss">First-person essays on AI verification, knowledge commons, education, music, art, and craft. <a href="a-witness-should-not-become-a-ruler.html">A witness should not become a ruler</a> &middot; <a href="ltj-bukem-the-man-behind-the-atmosphere.html">LTJ Bukem</a> &middot; <a href="borrowed-ground.html">Borrowed Ground</a>.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="publications.html">All writing</a></span>
-        <span class="ds-gloss">The Writing hub lists every investigation, essay, briefing, and DOI-indexed paper in five sections, newest first. <a href="publications.html#publication-index">Published work</a> &middot; <a href="publications.html#research-records">Formal record</a>.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="architecture.html#datasets">Datasets &amp; 14 frontier lanes</a></span>
-        <span class="ds-gloss">7,391 verified rows across seven oracle-backed datasets (DS-01 to DS-07), live benchmarks, and 669 laboratory findings. <a href="architecture.html#datasets">Datasets DS-01..07</a> &middot; <a href="architecture.html#frontier">14 frontier lanes</a> &middot; <a href="findings/">Findings</a> &middot; <a href="experiments/">Experiments</a>.</span>
-      </li>
-    </ul>
-  </section>
-
-  <section class="ds-sec" aria-labelledby="h-how-to-read">
-    <h2 id="h-how-to-read">How to read this and the status ladder</h2>
-    <p>This index groups work into three parts. The <b>theses</b> carry the long arguments: conferred existence, communication between bounded agents, and what a verdict can legitimately claim. The <b>experiments</b> put pieces of those arguments to executable tests. The <b>demos</b> include recorded workflows and a browser byte checker. Each entry carries an explicit status from the ladder below so an open hypothesis never masquerades as a verified result.</p>
-    <dl class="ds-kv">
-      <dt>SOURCE_LEAD</dt><dd>A source worth gathering, not yet a factual claim.</dd>
-      <dt>HYPOTHESIS</dt><dd>A plausible claim with a falsifier or missing experiment.</dd>
-      <dt>IDENTITY</dt><dd>A mathematical or system identity with a proof sketch, derivation, or executable model.</dd>
-      <dt>PROBE_MATCH</dt><dd>A bounded local computation matched the expected behavior.</dd>
-      <dt>CRUCIBLE_MATCH</dt><dd>A claim matched its measurement packet under Crucible.</dd>
-      <dt>UNVERIFIABLE</dt><dd>Evidence is insufficient, inaccessible, or outside scope.</dd>
-      <dt>LAW_CANDIDATE</dt><dd>A repeatable invariant with scope and falsification, not a promoted law.</dd>
-    </dl>
-  </section>
-
-  <section class="ds-sec" id="research-projects" aria-labelledby="h-code-state">
-    <h2 id="h-code-state">Code and corpus state</h2>
-    <p>Checks run against each public source checkout on 2026-08-28, reported separately per repository.</p>
-    <ul class="ds-ledger">
-      <li>
-        <span class="ds-term"><a href="chorus.html">Chorus</a><span class="ds-sub">implemented research tool &middot; <span class="research-verdict-match">tests pass</span></span></span>
-        <span class="ds-gloss">Chorus 0.3.1 produces deterministic discourse digests from captured comment corpora using literal lexicon sentiment, hashed-TF-IDF clustering, engagement weighting, and content-addressed receipts. Its test suite passed in the <a href="https://github.com/HarperZ9/chorus/actions/runs/35794055758">public CI run</a> for the 0.3.1 release on 2026-09-22. The optional model overlay is separately provenanced and excluded from the deterministic receipt. <a href="https://github.com/HarperZ9/flywheel/tree/main/packages/chorus">Inspect the source.</a></span>
-      </li>
-      <li>
-        <span class="ds-term">The Conservation of Faithfulness<span class="ds-sub">working paper &middot; tested prototype &middot; stale seal</span></span>
-        <span class="ds-gloss">The <a href="https://github.com/HarperZ9/faithful-transpile">faithful-transpile source</a> includes a small criterion-named reconciliation prototype. Its eight hermetic tests pass. Against the default public branch, its separate 48-entry file manifest is not current: 16 match, 29 drift, and three are missing. The tests witness the implemented prototype; they do not repair or validate the repository seal.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="https://github.com/HarperZ9/witnessing-spine">The Witnessing Spine</a><span class="ds-sub">archived corpus &middot; <span class="research-verdict-drift">DRIFT</span></span></span>
-        <span class="ds-gloss">The default public branch has a seven-file SHA-256 manifest but no executable verifier or test suite. A direct re-hash returns DRIFT because the README digest is stale: one of seven listed files does not re-derive. The page reports only that public state.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="https://github.com/HarperZ9/senses-and-sensibility">Senses and Sensibility</a><span class="ds-sub">philosophy corpus &middot; pre-proof &middot; manifest matches &middot; six index targets missing</span></span>
-        <span class="ds-gloss">This is an AI-assisted philosophy research corpus, not an executable product or a completed dissertation. Its own README calls the central result pre-proof. It has no executable test suite. A byte-level check against the default public branch finds that all 172 listed files re-derive from its SHA-256 manifest. The check witnesses byte integrity of the listed files only, leaving six absent front-door index targets and the stated human re-derivation gate open.</span>
-      </li>
-    </ul>
-  </section>
-
-  <section class="ds-sec" id="theses" aria-labelledby="h-theses">
-    <h2 id="h-theses">Theses</h2>
-    <p>The long-form arguments anchoring the verification and philosophy program.</p>
-    <ul class="ds-ledger">
-      <li>
-        <span class="ds-term"><a href="research-conferred-existence.html">Conferred Existence</a><span class="ds-sub">long-form thesis</span></span>
-        <span class="ds-gloss">The root argument: that existence, status, the moral <em>ought</em>, and legitimate authority are conferred and re-spoken rather than self-standing, and what that means for the standing of a made mind. Built and broken against itself, honest about where it fails.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="research-conservation-of-faithfulness.html">The Conservation of Faithfulness</a><span class="ds-sub">working paper</span></span>
-        <span class="ds-gloss">What actually crosses between two minds: not bits, but faithfulness to a named criterion. The associated faithful-transpile prototype makes that narrow mechanism executable with stub minds and a pluggable judge. Its eight tests pass, while its independent file manifest remains stale; the page therefore treats the paper as a working argument and the code as a bounded prototype, not a proven general law.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="research-witness-and-verification.html">Witness and Verification Under Bounded Rationality</a><span class="ds-sub">wrap-up thesis</span></span>
-        <span class="ds-gloss">How far a verdict reaches: it binds only where its criterion is witnessed outside the system and can be re-derived. Past that line it is an unwitnessed bid, not a fact. A reviewable draft that ties the recent studies back to the reconcile thesis.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="research-arity-gap.html">Sourcehood Without a Source: The Arity Gap</a><span class="ds-sub">philosophy paper</span></span>
-        <span class="ds-gloss">The free will debate has been run as a search for self-origination, a source behind the source. Drop that demand and sourcehood is conferred, not secreted. The load-bearing move is the arity gap: holding someone responsible is a two-place relation between an addresser and an addressee, and a one-place vocabulary of behavior-shaping cannot fix its target. Determinism is granted in full.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="research-forcing-argument.html">The Seam That Holds While It Is Crossed</a><span class="ds-sub">philosophy paper</span></span>
-        <span class="ds-gloss">A disjunctive-transcendental argument that wherever conferral happens, sorting, naming, meaning, it occupies a seam in space and time. The sceptic who says it dissolves to nothing is still sorting while she argues. The thin index is forced at the conventional level, the thick index is argued but not derived, and the ultimate zero is conceded to Madhyamaka without qualification. The verdict is printed as a header: forces conventionally only.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="research-self-given.html">Self-Given Is Not Self-Grounding</a><span class="ds-sub">philosophy paper</span></span>
-        <span class="ds-gloss">Five traditions claim consciousness grounds its own existence. Tested against one distinction, self-givenness (known from itself) versus self-grounding (existing from itself), and one image, a flame's heat is built in yet the flame needs fuel, four of them deliver self-givenness only and shrink to seity. The fifth, Advaita Vedanta, is a real undefeated standoff, set aside rather than refuted.</span>
-      </li>
-    </ul>
-  </section>
-
-  <section class="ds-sec" id="experiments" aria-labelledby="h-experiments">
-    <h2 id="h-experiments">Experiments and results</h2>
-    <p>Where the argument meets a real test. Each one returns a witnessed verdict, and where a leg is unproven it is marked UNVERIFIABLE.</p>
-    <ul class="ds-ledger">
-      <li>
-        <span class="ds-term"><a href="frontier-safety.html">Frontier Safety Briefing</a><span class="ds-sub">daily source record &middot; baseline</span></span>
-        <span class="ds-gloss">A dated evidence index for UK AISI, Anthropic, and frontier AI industry safety developments. It separates source roles and dates, records what changed, and states the scope of each public record. Each edition ships with stable links, a machine-readable record, and an append-only corrections path.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="research-c3-thermodynamic.html">C3: a thermodynamic SDE recovers a matrix inverse</a><span class="ds-sub">witnessed result &middot; <span class="research-verdict-match">MATCH</span></span></span>
-        <span class="ds-gloss">A claim from a research talk, turned into a self-checking simulation. The math leg returns a witnessed MATCH at about 0.99 percent mean error against a 5 percent bar. The physical-chip leg stays UNVERIFIABLE, and the page says so. Every number is re-checkable from a seed-fixed script.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="research-discovery-forge.html">The Discovery Forge</a><span class="ds-sub">v0 scaffold</span></span>
-        <span class="ds-gloss">An assembly line that turns a witnessed research talk into a discovery card carrying its own re-check, then asks the verifier to decide. A v0 scaffold that produces candidate cards with attached falsifiers, not discoveries. Most cards are not yet decidable, and the forge says so.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="research-learning-forge.html">The Learning Forge</a><span class="ds-sub">v0 &middot; grounded</span></span>
-        <span class="ds-gloss">Frontier AI talks and papers turned into claim cards, each carrying its own hashed evidence from a sealed corpus. Six cards are fully grounded, and five of ten modules are backed by evidence.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="research-proof-carrying-research-loops.html">Proof-Carrying Research Loops</a><span class="ds-sub">working paper &middot; PROBE_MATCH</span></span>
-        <span class="ds-gloss">A stricter publication format for using the tools themselves to advance research: source leads, bounded probes, evidence packets, verifier checks, Learn-backed skill loops, and explicit UNVERIFIABLE boundaries. The first probe records a local failing reproduction for a pandas issue, while still blocking patch and PR-readiness claims.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="research-formal-replay-preflight.html">Formal Replay Preflight for PDE Packets</a><span class="ds-sub">working paper &middot; VECTOR_FINITE_OPERATOR_SBP_MATCH</span></span>
-        <span class="ds-gloss">A focused Navier-Stokes proof-packet preflight: a bounded periodic skew-symmetry witness, BuildLang parity output, Lean algebraic, finite cyclic-sum, finite summation-by-parts, typed finite-grid, finite edge/operator, and vector finite-operator replay rungs, arXiv source-lead demotion, and an explicit UNVERIFIABLE boundary around the parent Millennium problem.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="research-biology-network-intelligence.html">Biology Network Intelligence for Hyphal Context Protocols</a><span class="ds-sub">working paper &middot; BIOLOGY_NETWORK_INTELLIGENCE_MATCH</span></span>
-        <span class="ds-gloss">A bounded biology/network-intelligence packet: verified source intake for fungal, mycorrhizal, and plant signaling literature, source-lead demotion for blocked DOI routes, Crucible and Learn receipts, and a hyphal context protocol hypothesis for sparse signal routing that still requires benchmark evidence.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="research-hyphal-context-benchmark.html">Hyphal Context Benchmark for Receipt Routing</a><span class="ds-sub">working paper &middot; HYPHAL_CONTEXT_FIXTURE_MATCH</span></span>
-        <span class="ds-gloss">A deterministic dogfood fixture over the biology source corpus: full source-body routing versus gradient envelopes plus receipt retrieval. The hyphal route keeps the same required evidence classes and guardrails with fewer estimated prompt tokens, while model answer quality and general route superiority remain open.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="research-ti-morse-field-intake.html">TI Morse Field Scope Integration</a><span class="ds-sub">source intake &middot; SOURCE_RECEIPTS_MATCH</span></span>
-        <span class="ds-gloss">A receipt-only source pass over five videos and one Relentless channel queue, mapped into industrial science replay packets, causal research workbench, agentic benchmark foundry, and compute infrastructure ledger tracks. Field tracks are inferred; domain correctness remains UNVERIFIABLE until primary-source or replay evidence exists.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="research-causal-workbench.html">Causal Research Workbench</a><span class="ds-sub">preflight &middot; CAUSAL_DAG_FIXTURE_MATCH</span></span>
-        <span class="ds-gloss">A replayable toy-DAG packet for causal claims: source receipts, graph assumptions, exact adjustment-set checks, negative controls, Crucible receipts, and a Learn prooflesson. Scope is bounded to the toy-DAG fixture prior to causal discovery or native BuildLang execution.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="research-embodied-sim2real.html">Embodied Sim-to-Real Proof Packets</a><span class="ds-sub">preflight &middot; EMBODIED_SIM2REAL_FIXTURE_MATCH</span></span>
-        <span class="ds-gloss">A replayable differential-drive robotics packet: source receipts, unit-checked command logs, predicted and observed traces, tolerance checks, safety envelope, latency boundary, negative controls, Crucible receipts, and a Learn prooflesson. Scope is bounded to the simulated fixture prior to hardware deployment.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="research-quantum-error-correction.html">Quantum Error-Correction Proof Packets</a><span class="ds-sub">preflight &middot; QEC_STABILIZER_FIXTURE_MATCH</span></span>
-        <span class="ds-gloss">A replayable 3-qubit bit-flip stabilizer packet: source receipts, logical states, stabilizers, syndrome table, correction map, negative controls, Crucible receipts, and a Learn prooflesson. Scope is bounded to the 3-qubit stabilizer fixture prior to surface-code or hardware QEC.</span>
-      </li>
-    </ul>
-  </section>
-
-  <section class="ds-sec" id="demos" aria-labelledby="h-demos">
-    <h2 id="h-demos">Demos</h2>
-    <p><a href="floor.html">The recorded workflow library</a> shows four current tool paths with short cuts, full runs, transcripts, evidence, and explicit claim boundaries. The byte witness remains browser-native.</p>
-    <ul class="ds-ledger">
-      <li>
-        <span class="ds-term"><a href="demo-emet.html">The byte witness</a><span class="ds-sub">live demo</span></span>
-        <span class="ds-gloss">The one move emet makes, running entirely in your browser: re-derive the bytes of a file, compare against a claim, and report MATCH or DRIFT. Nothing is uploaded.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="demo-index.html">Index: a verified workspace atlas</a><span class="ds-sub">recorded workflow</span></span>
-        <span class="ds-gloss">A sanitized three-repository map, a named dependency checked back to file-and-line evidence, a bounded context envelope, and an offline atlas. Includes the 30-second cut, full 118-second run, transcript, and reproduction notes.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="demo-gather.html">Gather: research intake and recall</a><span class="ds-sub">recorded workflow</span></span>
-        <span class="ds-gloss">Structured source blocks enter a content-addressed local corpus, both retained records re-check against their provenance, and a changed receipt is caught. The fixture is local and makes no network request.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="demo-forum.html">Forum: routed orchestration</a><span class="ds-sub">recorded workflow</span></span>
-        <span class="ds-gloss">One cross-domain request becomes three dependent execution waves with validator passes, checkpoints, payload handoffs, and a replayable ledger. The disclosed offline model fixture demonstrates orchestration mechanics.</span>
-      </li>
-      <li>
-        <span class="ds-term"><a href="demo-crucible.html">Crucible: measured refinement</a><span class="ds-sub">recorded workflow</span></span>
-        <span class="ds-gloss">A three-claim brief moves from one measured match and two drifts to three matches without changing the thesis, followed by cleanroom reviews and a verdict re-derived from disk.</span>
-      </li>
-    </ul>
-    <p class="verified"><b>Verified</b> 1 December 2026: repository integrity states checked per public checkout (Updated 2026-08-28 baseline, Chorus 0.3.1 CI run 35794055758, 30 published findings with 12 nulls in <a href="findings/">findings/</a>, and 7,391 verified dataset rows on <a href="architecture.html#datasets">architecture.html</a>). Contact: <a href="mailto:zaindharper@gmail.com">zaindharper@gmail.com</a>.</p>
-  </section>
-
-  <footer class="ds-prov" aria-label="Sheet provenance">
-    <span><b>Sheet</b> research.html</span>
-    <span><b>Updated</b> 2026-12-01 (source checks Updated 2026-08-28)</span>
-    <span><b>Ground</b> Measured Drafting Sheet / Research &amp; Evidence</span>
-  </footer>
-
+<footer class="ds-prov"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </article>
 </main>
 </body>

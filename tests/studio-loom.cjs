@@ -1,3 +1,8 @@
+const _fs = require("node:fs"), _path = require("node:path");
+if (!_fs.existsSync(_path.join(__dirname, "..", "loom.html"))) {
+  console.log("skip (tests/studio-loom.cjs): loom.html retired in 40-page canonical collapse");
+  process.exit(0);
+}
 // The whole Loom in the Studio (9 October 2026). Before, the Studio's Loom had a seed, an
 // instrument and a structure against loom.html's 43 controls. This checks, at desktop and phone
 // widths: every control of loom.html's panel is in the Studio's Loom source (by id, else label);

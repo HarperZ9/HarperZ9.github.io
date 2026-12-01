@@ -1,311 +1,90 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="stock">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Zain Dana Harper | The Playground (THEPLAYGRND) Unified Creative Stack</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>OmniStudio / Zain Dana Harper</title>
+<meta name="description" content="Unified BuildLang-WASM creative and audio-visual workbench.">
+<link rel="canonical" href="https://harperz9.github.io/playground/omnistudio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zain Dana Harper">
+<meta property="og:title" content="OmniStudio / Zain Dana Harper">
+<meta property="og:description" content="Unified BuildLang-WASM creative and audio-visual workbench.">
+<meta property="og:url" content="https://harperz9.github.io/playground/omnistudio/">
+<meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OmniStudio / Zain Dana Harper">
+<meta name="twitter:description" content="Unified BuildLang-WASM creative and audio-visual workbench.">
+<link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
+<link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
+<link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/field.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
+<style>
+:root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
+html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
+.bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}
+.bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}
+.ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+</style>
+<script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<style>
-  :root {
-    --bg-void: #0D0C0A;
-    --bg-frame: #14120F;
-    --bg-elev: #1A1712;
-    --ink: #E6E1D6;
-    --ink-bright: #F4F0E6;
-    --ink-muted: #A69F92;
-    --ink-dim: #756E62;
-    --rule: rgba(230, 225, 214, 0.14);
-    --rule-strong: rgba(230, 225, 214, 0.28);
-    --amber: #D97736;
-    --brass: #C89B4F;
-    --teal: #2DD4BF;
-    --cobalt: #6A78B8;
-    --oxblood: #B84A52;
-    --measure-prose: 56ch;
-  }
-  body.theme-day {
-    --bg-void: #E6E1D6;
-    --bg-frame: #DDD7C9;
-    --bg-elev: #D2CBB9;
-    --ink: #1A1712;
-    --ink-bright: #0D0C0A;
-    --ink-muted: #4A443B;
-    --ink-dim: #6E665A;
-    --rule: rgba(26, 23, 18, 0.16);
-    --rule-strong: rgba(26, 23, 18, 0.34);
-    --amber: #B35316;
-    --brass: #8A621C;
-    --teal: #0F766E;
-    --cobalt: #2B3B82;
-    --oxblood: #8E242C;
-  }
-  * { box-sizing: border-box; }
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg-void);
-    color: var(--ink);
-    font-family: 'Hanken Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    line-height: 1.52;
-    overflow-x: hidden;
-  }
-  .font-conso {
-    font-family: 'Conso', 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  }
-  .measure-56 {
-    max-width: var(--measure-prose);
-  }
-  .skip-link {
-    position: absolute;
-    left: -9999px;
-    top: 4px;
-    z-index: 100;
-    background: var(--amber);
-    color: #0D0C0A;
-    padding: 0.4rem 0.8rem;
-    font-weight: 700;
-    border-radius: 4px;
-  }
-  .skip-link:focus { left: 8px; }
-
-  /* Canonical harperz9.github.io .frame / .bar / .mid / .seal + Art-Deco stepped frame */
-  .site-frame {
-    position: relative;
-    background: var(--bg-frame);
-    border: 1px solid var(--rule-strong);
-    padding: 0;
-  }
-  body:not(.plain-mode) .site-frame::before,
-  body:not(.plain-mode) .site-frame::after {
-    content: "";
-    position: absolute;
-    width: 14px;
-    height: 14px;
-    border-color: var(--brass);
-    pointer-events: none;
-  }
-  body:not(.plain-mode) .site-frame::before {
-    top: 4px; left: 4px;
-    border-top: 2px solid var(--brass);
-    border-left: 2px solid var(--brass);
-  }
-  body:not(.plain-mode) .site-frame::after {
-    bottom: 4px; right: 4px;
-    border-bottom: 2px solid var(--brass);
-    border-right: 2px solid var(--brass);
-  }
-  .frame-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.55rem 1rem;
-    border-bottom: 1px solid var(--rule);
-    font-size: 0.76rem;
-    letter-spacing: 0.04em;
-    background: var(--bg-elev);
-  }
-  .frame-seal {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.48rem 1rem;
-    border-top: 1px solid var(--rule);
-    font-size: 0.72rem;
-    color: var(--ink-muted);
-    background: var(--bg-elev);
-  }
-  .studio-panel {
-    background: var(--bg-frame);
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-  }
-  .studio-elev {
-    background: var(--bg-elev);
-    border: 1px solid var(--rule);
-    border-radius: 2px;
-  }
-  .studio-btn {
-    background: var(--bg-elev);
-    color: var(--ink);
-    border: 1px solid var(--rule-strong);
-    border-radius: 2px;
-    padding: 0.38rem 0.72rem;
-    font-size: 0.76rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.38rem;
-    transition: border-color 0.14s ease, background 0.14s ease;
-  }
-  .studio-btn:hover {
-    border-color: var(--amber);
-  }
-  .studio-btn-primary {
-    background: var(--ink);
-    color: var(--bg-void);
-    border-color: var(--ink);
-    font-weight: 700;
-  }
-  .studio-btn-amber {
-    background: var(--amber);
-    color: #0D0C0A;
-    border-color: var(--amber);
-    font-weight: 700;
-  }
-  .studio-btn-teal {
-    background: rgba(45, 212, 191, 0.12);
-    border-color: var(--teal);
-    color: var(--teal);
-  }
-  body.theme-day .studio-btn-teal {
-    background: rgba(15, 118, 110, 0.12);
-  }
-  .studio-input, .studio-select {
-    background: var(--bg-void);
-    color: var(--ink);
-    border: 1px solid var(--rule-strong);
-    border-radius: 2px;
-    padding: 0.36rem 0.56rem;
-    font-size: 0.78rem;
-  }
-  input[type="range"] {
-    accent-color: var(--amber);
-    cursor: pointer;
-  }
-  .stage-tab {
-    padding: 0.56rem 0.85rem;
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    border-bottom: 2px solid transparent;
-    color: var(--ink-muted);
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .stage-tab.active {
-    color: var(--ink-bright);
-    border-bottom-color: var(--amber);
-  }
-  .landmark-pill {
-    font-size: 0.7rem;
-    padding: 0.2rem 0.5rem;
-    border: 1px solid var(--rule);
-    color: var(--ink-muted);
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .landmark-pill:hover, .landmark-pill.active {
-    border-color: var(--brass);
-    color: var(--ink-bright);
-  }
-  .step-cell {
-    height: 25px;
-    border: 1px solid var(--rule);
-    background: var(--bg-void);
-    cursor: pointer;
-  }
-  .step-cell.on {
-    background: var(--amber);
-    border-color: var(--amber);
-  }
-  .step-cell.playing-col {
-    outline: 2px solid var(--teal);
-    outline-offset: -1px;
-  }
-  .reverie-hidden { display: none !important; }
-  body.plain-mode .deco-ornament { display: none !important; }
-</style>
 </head>
-<body class="min-h-screen flex flex-col">
-<a class="skip-link" href="#main">Skip to the page</a>
-
-<!-- CANONICAL HARPERZ9.GITHUB.IO LANDMARK & ACCESSIBILITY BAR -->
-<header class="sticky top-0 z-30 border-b" style="background: var(--bg-frame); border-color: var(--rule-strong);">
-  <div class="max-w-[1560px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
-    <!-- AUTHOR + IRIS SHUTTER MARK + SHORT MARK -->
-    <div class="flex items-center gap-2.5 min-w-0">
-      <svg id="irisBrandSvg" width="32" height="32" viewBox="0 0 64 64" class="shrink-0" aria-label="Iris diaphragm shutter mark">
-        <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.55"/>
-        <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 2" opacity="0.45"/>
-        <g id="irisBladesGroup" stroke="currentColor" stroke-width="1.1" fill="none" opacity="0.82"></g>
-        <circle id="irisCoreCircle" cx="32" cy="32" r="8" fill="#D97736"/>
-      </svg>
-      <div class="min-w-0">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="font-bold text-sm tracking-tight" style="color: var(--ink-bright);">Zain Dana Harper</span>
-          <span class="font-conso text-[11px] px-1.5 py-0.5" style="background: var(--bg-elev); border: 1px solid var(--rule); color: var(--brass);">00 THE PLAYGROUND &middot; THEPLAYGRND</span>
-        </div>
-        <div class="font-conso text-[11px] truncate" style="color: var(--ink-muted);">
-          harperz9.github.io/playground/omnistudio/ &middot; Superframe + raw-native + 32 creative projects in one stack
-        </div>
-      </div>
-    </div>
-
-    <!-- CANONICAL SITE SWITCHES: DAY / MOTION / PLAIN / SPEAK / L0-L3 DIAL / REVERIE -->
-    <div class="flex flex-wrap items-center gap-1.5">
-      <button id="btnToggleDay" class="studio-btn text-xs" title="Switch Void (#0D0C0A) and Laid Paper (#E6E1D6)">
-        <span id="lblDay">Day</span>
-      </button>
-      <button id="btnToggleMotion" class="studio-btn text-xs" title="Toggle live motion or calm still frame">
-        <span id="lblMotion">Motion: On</span>
-      </button>
-      <button id="btnTogglePlain" class="studio-btn text-xs" title="First-rank Plain view: strip supergraphics for calm reading">
-        <span id="lblPlain">Plain: Off</span>
-      </button>
-      <button id="btnSpeakStudy" class="studio-btn text-xs" title="Read the current piece's plain-language study aloud">
-        <span id="lblSpeak">Speak</span>
-      </button>
-      <select id="selAgentDial" class="studio-select font-conso text-xs" title="AI-native / deterministic stage dial (L0 Manual to L3 Loop)">
-        <option value="L0">Dial: L0 Manual</option>
-        <option value="L1">Dial: L1 Suggest</option>
-        <option value="L2" selected>Dial: L2 Gate</option>
-        <option value="L3">Dial: L3 Loop</option>
-      </select>
-      <button id="btnReverie" class="studio-btn text-xs" title="DS-08 Reverie mode: hide scalar scores">
-        <span id="lblReverie">Reverie: Off</span>
-      </button>
-      <button id="btnGlobalAudio" class="studio-btn studio-btn-teal text-xs">
-        <span id="lblGlobalPlay">Play Hum v4</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- SIX PLATFORMS LANDMARK STRIP (00..07 FROM HARPERZ9.GITHUB.IO) -->
-  <div class="deco-ornament max-w-[1560px] mx-auto px-3 sm:px-5 py-1.5 border-t flex items-center gap-1.5 overflow-x-auto font-conso" style="border-color: var(--rule);">
-    <button type="button" class="landmark-pill active" data-jump="stage-field">00 The Playground (THEPLAYGRND)</button>
-    <button type="button" class="landmark-pill" data-jump="stage-repo" data-q="buildlang">01 BuildLang (BLDLNG)</button>
-    <button type="button" class="landmark-pill" data-jump="stage-repo" data-q="c2pa">02 Flywheel (THEFLYWHEEL)</button>
-    <button type="button" class="landmark-pill" data-jump="stage-color">03 Distill &amp; CMMNS (THECMMNS)</button>
-    <button type="button" class="landmark-pill" data-jump="stage-print">04 Articulate &amp; Type (ARTIQL8)</button>
-    <button type="button" class="landmark-pill" data-jump="low-water">05 Low Water (Five Eras)</button>
-    <button type="button" class="landmark-pill" data-jump="bukem">06 Sound &amp; Bukem Study</button>
-    <button type="button" class="landmark-pill" data-jump="stage-repo" data-q="ALL">07 Everything (32 Creative Repos)</button>
-  </div>
-
-  <!-- FIVE CONNECTED STUDIO STAGES -->
-  <nav class="max-w-[1560px] mx-auto px-3 sm:px-5 flex items-center gap-1 overflow-x-auto border-t" style="border-color: var(--rule);" aria-label="Playground Rooms">
-    <button class="stage-tab active" data-stage="stage-field">00.1 / The Engine &amp; Editions</button>
-    <button class="stage-tab" data-stage="stage-daw">00.2 / Sound, Hum v4 &amp; IPA</button>
-    <button class="stage-tab" data-stage="stage-print">00.3 / Accession Type, Plotter &amp; Loom</button>
-    <button class="stage-tab" data-stage="stage-color">00.4 / Distill, Swatches &amp; .CUBE LUT</button>
-    <button class="stage-tab" data-stage="stage-repo">00.5 / Consolidated Stack &amp; Site Canon</button>
-  </nav>
+<body class="path world-home" data-hue="theplygrnd" data-compiled-by="buildlang-2.0.0">
+<header class="o-hand o-said" aria-label="Site">
+  <a class="skip" href="#main">Skip to the page</a>
+  <a class="o-home" href="/">Zain Dana Harper</a>
+  <a data-o="band" href="/world/universe/proto/index.html"><span class="o-name">Map</span></a>
+  <button type="button" data-o="fold" aria-controls="o-menu" aria-keyshortcuts="m" aria-expanded="false" hidden><span class="o-name">Places</span><i></i><i></i><i></i></button>
+  <button type="button" data-o="lamp" data-theme-toggle aria-pressed="true"><span class="o-name">Day</span></button>
+  <span class="o-cell"><button type="button" class="o-motion alive-btn" data-alive-toggle aria-pressed="true"><span class="o-name">Motion</span><img src="/world/ui/assets/muybridge-758-720.webp" alt="" width="720" height="540"></button><span class="o-under" aria-hidden="true">Motion</span></span>
+  <span class="o-cell"><button type="button" data-o="peel" data-plain-toggle aria-pressed="false"><span class="o-name">Plain</span></button><span class="o-under" aria-hidden="true">Plain</span></span>
 </header>
-
-<!-- TOAST -->
-<div id="toastBanner" class="fixed bottom-4 right-4 z-50 hidden max-w-md px-3.5 py-2 shadow-xl font-conso text-xs" style="background: var(--bg-elev); color: var(--ink-bright); border: 1px solid var(--amber);"></div>
-
-<main id="main" class="flex-1 max-w-[1560px] w-full mx-auto p-3 sm:p-5 space-y-5">
-
-  <!-- CANONICAL SITE MASTHEAD (.frame / .bar / .mid / .seal + STEPPED ART DECO ACCESSION SVG) -->
+<dialog id="o-menu" data-o="menu" data-material="chladni" aria-label="Places">
+  <nav aria-label="Places">
+    <ul class="o-places">
+      <li><a href="/buildlang.html"><span class="o-word" data-display-on-open="glyphcell">BuildLang</span></a></li>
+      <li><a href="/flywheel.html"><span class="o-word" data-display-on-open="light">Flywheel</span></a><small class="o-sub"><a href="/cmmns.html">CMMNS</a> <a href="/articulate.html">Articulate</a></small></li>
+      <li><a href="/playground/"><span class="o-word" data-display-on-open="nightlights">The Playground</span></a><small class="o-sub"><a href="/superframe.html">Superframe &amp; RAW</a> <a href="/studio.html">Studio</a> <a href="/low-water.html">Low Water</a></small></li>
+      <li><a href="/low-water.html"><span class="o-word" data-display-on-open="chladni">Game</span></a></li>
+      <li><a href="/#site"><span class="o-word" data-display-on-open="swarm">Site</span></a></li>
+      <li><a href="/floor.html"><span class="o-word" data-display-on-open="rope">Everything</span></a></li>
+      <li><a href="/models.html"><span class="o-word" data-display-on-open="rope">Models</span></a></li>
+      <li><a href="/tools.html"><span class="o-word" data-display-on-open="rope">Tools &amp; Repos</span></a></li>
+      <li><a href="/person.html"><span class="o-word" data-display-on-open="rope">About</span></a></li>
+      <li><a href="/architecture.html"><span class="o-word" data-display-on-open="rope">Architecture</span></a></li>
+      <li><a href="/benchmarks.html"><span class="o-word" data-display-on-open="rope">Benchmarks</span></a></li>
+      <li><a href="/publications.html"><span class="o-word" data-display-on-open="swarm">Writing</span></a></li>
+      <li><a href="/explainers.html"><span class="o-word" data-display-on-open="sound">Films</span></a></li>
+      <li><a href="/security.html"><span class="o-word" data-display-on-open="rope">Security</span></a></li>
+      <li><a href="/hire.html"><span class="o-word" data-display-on-open="rope">Work</span></a></li>
+      <li><a href="/cv.html"><span class="o-word" data-display-on-open="rope">CV</span></a></li>
+    </ul>
+  </nav>
+  <p class="o-menu-foot"><a href="/research.html">Research</a> <a href="/findings/">Findings</a> <a href="/papers.html">Papers</a> <a href="/night-school.html">Night School</a> <a href="/studies/">Studies</a> <a href="/portfolio.html">Portfolio</a> <a href="/elements.html">Elements</a> <a href="/site-index.html">40-Page Index</a> <button type="button" class="o-close" data-qj-open onclick="this.closest('dialog').close()">Search<span class="o-key-hint"> (Ctrl+K)</span></button> <button type="button" class="o-close" onclick="this.closest('dialog').close()">Close<span class="o-key-hint"> (Esc)</span></button></p>
+</dialog>
+<div class="gw-backdrop" aria-hidden="true">
+  <picture>
+    <source data-s="night" data-m="" media="(prefers-color-scheme: dark)" type="image/webp" srcset="/media/world/glass-water/field-night-1280.webp 1280w, /media/world/glass-water/field-night-1920.webp 1920w" sizes="100vw">
+    <source data-s="day" data-m="" media="(prefers-color-scheme: light)" type="image/webp" srcset="/media/world/glass-water/field-day-1280.webp 1280w, /media/world/glass-water/field-day-1920.webp 1920w" sizes="100vw">
+    <img src="/media/world/glass-water/field-day-1920.webp" width="1920" height="1080" alt="" decoding="async" fetchpriority="high">
+  </picture>
+  <canvas class="gw-live"></canvas>
+  <i class="gw-dither"></i>
+</div>
+<script>(function(){var r=document.documentElement;function s(){var t=r.dataset.theme;if(!t)return;var d=t==="dark",p=document.querySelector(".gw-backdrop picture");if(!p)return;p.querySelectorAll("source[data-s]").forEach(function(x){var on=x.dataset.s===(d?"night":"day");x.media=on?"all":"not all";});}new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]});s();})();</script>
+<main id="main" tabindex="-1">
+<!-- CANONICAL SITE MASTHEAD (.frame / .bar / .mid / .seal + STEPPED ART DECO ACCESSION SVG) -->
   <div class="site-frame">
     <div class="frame-bar font-conso">
       <span><strong>Zain Dana Harper</strong> &middot; The Playground consolidated creative engine</span>
@@ -922,9 +701,6 @@
       </div>
     </div>
   </section>
-
-</main>
-
 <!-- CANONICAL SITE COLOPHON -->
 <footer class="border-t px-3 sm:px-5 py-3 mt-4 font-conso text-[11px]" style="background: var(--bg-frame); border-color: var(--rule);">
   <div class="max-w-[1560px] mx-auto flex flex-wrap items-center justify-between gap-2" style="color: var(--ink-muted);">
@@ -2940,5 +2716,8 @@
   else boot();
 })();
 </script>
+
+<footer class="ds-prov" style="max-width:72rem;margin:32px auto;padding:16px 24px;"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
+</main>
 </body>
 </html>

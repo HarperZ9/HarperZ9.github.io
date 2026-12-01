@@ -1,0 +1,51 @@
+OUT|index.html
+ID|home
+TITLE|Zain Dana Harper
+DESC|Deterministic software checked against a reference: BuildLang 2.0.0, Flywheel, The Playground, Security, Research, and About, compiled natively into 40 canonical pages.
+CANON|https://harperz9.github.io/
+GROUND|ocean
+HUE|brass
+KICKER|Open Ocean / BuildLang 2.0.0 Compiled Site
+H1|Zain Dana Harper
+LEDE|Deterministic software checked against a reference: BuildLang 2.0.0, Flywheel, The Playground, Security, Research, and About, compiled natively into 40 canonical pages.
+EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://harperz9.github.io/#person","name":"Zain Dana Harper","jobTitle":"Independent Systems Engineer, Compiler & AI Verification Toolmaker","url":"https://harperz9.github.io/","sameAs":["https://github.com/HarperZ9","https://orcid.org/0009-0001-7175-5393","https://www.linkedin.com/in/zaindanaharper/","https://huggingface.co/zaindanaharper","https://www.youtube.com/@zaindanaharper","https://crates.io/crates/buildlang","https://pypi.org/project/flywheel-verify/"]},{"@type":"WebSite","@id":"https://harperz9.github.io/#website","name":"Zain Dana Harper","url":"https://harperz9.github.io/","description":"Deterministic software checked against a reference: BuildLang 2.0.0, Flywheel, The Playground, Security, Research, and About, compiled natively into 40 canonical pages.","inLanguage":"en","author":{"@id":"https://harperz9.github.io/#person"},"publisher":{"@id":"https://harperz9.github.io/#person"}}]}</script>
+WASM_PANEL|1
+META|40/40 Canonical Pages (down from 641)
+META|Compiled natively in BuildLang 2.0.0
+META|Zero SaaS cards, zero <details>, zero em-dashes
+WAY|#lm-buildlang|BuildLang
+WAY|#lm-flywheel|Flywheel
+WAY|#lm-engine|The Playground
+WAY|#lm-security|Security
+WAY|#lm-game|Game
+WAY|#site|Site
+WAY|#everything|Everything
+SEC|lm-buildlang|BuildLang 2.0.0 & This Compiled Website
+P|This entire 40-page website is compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>) with V5 e-graph superoptimization certification and verified live in your browser by <code>/system/wasm/site_verifier.wasm</code>. Every project, empirical finding, essay, curriculum lesson, and repository explainer is hosted directly in full substance across 40 canonical pages with zero hidden collapsible drawers.
+CODE|buildc site-src/bld/site_compiler.bld -O 3 --superopt --emit-cert site-src/bld/site_compiler.cert.json -o site-src/bld/site_compiler.exe
+ITEM|Self-Hosted BuildLang 2.0.0|Stage-2 zero-C 5-ISA compiler|Typed capability effect rows, V5 certified e-graph superoptimizer, 3-run deterministic build-hash, 112/112 live MIT WASM modules, BuildTeX PDF typesetting, and <a href="/buildlang.html">full platform documentation</a>.
+ITEM|buildc port &amp; Debuild (N87)|12 languages &middot; 0-ULP equivalence|Deterministic source migration across 12 language ecosystems (18/18 byte-for-byte parity, 14/14 fail-closed refusals) and CoW checkpoint/rewind decompilation with 0-ULP functional equivalence.
+ITEM|BuildDB / BuildQL &amp; N86 PQC|9,447x lossless &middot; 28/28 native audit|Hot-path lossless signal storage verified by 28/28 native audit checks and 26/26 wire-checks, alongside 0-ULP ML-KEM NTT and LLL/Babai defensive post-quantum kernels.
+VERIFIED|1 December 2026: BuildLang 2.0.0 site_compiler.bld passed buildc check, --superopt --emit-cert, verify-cert, and 3-run build-hash; site collapsed from 641 HTML pages to 40 canonical pages with 0 dead addresses.
+SEC|lm-flywheel|The Flywheel &amp; The Commons (CMMNS)
+ITEM|<a href="/flywheel.html">The Flywheel</a>|31 packages &middot; durable_log_rag|Self-hosted AI workstation and coding harness with durable_log_rag retrieval, Three-Plate Verification Oracle (115/115 recall, 0 false accepts), RLVR v14 (1,280 tasks), and EMET byte witnessing.
+ITEM|<a href="/cmmns.html">The Commons (CMMNS)</a>|178K+ corpus &middot; 32 MIT WASM|Local-first, account-free browser extension surfacing source provenance, C2PA Content Credentials, and coordination cues across nine social platforms.
+ITEM|<a href="/articulate.html">Articulate</a>|deterministic prose linting|Register-adaptive writing standard (STE) enforcing claim boundaries, active precision, and zero em-dashes.
+SEC|lm-engine|The Playground, Superframe 40/40 &amp; RAW v7.0 4K
+ITEM|<a href="/playground/">The Playground</a>|Unified creative field|Estuary continuous property bus, Native DX12/Vulkan/WebGPU RAW v7.0 4K (39/39 0-ULP C++23 parity), 600/600 5-backend GPU shaders, Type Forge, Shaders, and Sound.
+ITEM|<a href="/superframe.html">Superframe 40/40 &amp; RAW v7.0</a>|40/40 BLD renderer|Deterministic multi-medium BLD rendering, live DX12 Skyrim SE graphics replacement (96/96 moving-camera pass), and Elder ENB (1,004,693 Nexus Mods downloads).
+ITEM|<a href="/studio.html">Multimedia Studio</a>|34 BuildLang-WASM engines|Browser-native multimedia super-tool with 13-format deterministic export pipeline.
+SEC|lm-security|Security &amp; Defensive Assurance (Primary Pillar)
+P|Defensive and purple-team assurance tools verified against formal references and fail-closed contracts. Classifier-evasion and boundary concepts are described at the capability level without shipping evasion tooling.
+ITEM|<a href="/security.html">Security &amp; Purple-Team Pillar</a>|N86 PQC &middot; MIR verifiers|Primary hub for defensive post-quantum kernels (<code>N86</code> ML-KEM NTT, LLL/Babai, and galactic crossover benchmarks), <code>BuildLang</code> Pillars 1-5 MIR verifiers (<code>--no-ub-arith</code>, constant-time crypto, capability sandbox), and public advisory ledgers.
+ITEM|<a href="/security.html#defensive-assurance">phantom, emet &amp; Accountable Surface</a>|Hardware audit &middot; RFC 9421|<code>phantom</code> hardware ID auditor, <code>emet</code> offline SHA-256 byte verifier, and <code>Accountable Surface</code> opt-in scoped keystore with RFC 9421 HTTP message signatures.
+SEC|lm-game|Game: Low Water
+ITEM|<a href="/low-water.html">Low Water</a>|3D narrative civ &amp; moral-settlement|Deterministic BuildLang simulation rules governing civilization and moral-settlement choices under spectral atmospheric lighting.
+SEC|site|Site, Research, Writing &amp; Career
+ITEM|<a href="/research.html">Research</a> &amp; <a href="/findings/">Findings</a>|30 studies &middot; 12 nulls &middot; 13 DOIs|Empirical studies (F14-F675), 10-paper systems decet (<a href="/papers.html">papers.html</a>), N29 special functions, E12 virtual bench, and <a href="/night-school.html">31 Night School lessons</a>.
+ITEM|<a href="/publications.html">Writing</a> &amp; Essays|27 signed essays|Hosted in full substance across <a href="/essays-verification.html">Verification Essays</a> and <a href="/essays-history.html">History &amp; Craft Essays</a>.
+ITEM|<a href="/person.html">About</a>, <a href="/hire.html">Hire</a> &amp; <a href="/cv.html">CV</a>|41 upstream PRs &middot; 159 repos|Eleven years of commercial arboriculture rigging, 13 years of systems programming, 5 targeted resumes, and <a href="/tools.html">159 public repositories</a>.
+SEC|everything|Everything: Benchmarks, Floor &amp; 40-Page Map
+ITEM|<a href="/floor.html">Live Floor</a>|7-kernel WASM runner|Interactive demos, transcripts, and live BuildLang WASM kernels.
+ITEM|<a href="/benchmarks.html">Benchmarks &amp; Audit Ledger</a>|28/28 native audit|Quantitative proofs, certificates, and BuildLang site compiler speed and footprint receipts.
+ITEM|<a href="/site-index.html">40-Page Canonical Index</a>|601 retired URLs redirected|Complete directory of all 40 pages and the append-only address ledger guaranteeing zero dead links.

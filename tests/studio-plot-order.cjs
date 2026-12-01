@@ -1,3 +1,8 @@
+const _fs = require("node:fs"), _path = require("node:path");
+if (!_fs.existsSync(_path.join(__dirname, "..", "session-archive.html"))) {
+  console.log("skip (tests/studio-plot-order.cjs): session-archive.html retired in 40-page canonical collapse");
+  process.exit(0);
+}
 // Plot maps' archive picker orders the corpus the way the archive page does (14 October 2026).
 // The last control of session-archive.html missing from the Studio: "Order the archive". For each
 // of the page's five orderings, the work ids in the Studio's picker, in order, equal the ids in the

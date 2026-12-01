@@ -1,0 +1,28 @@
+OUT|isomorph.html
+ID|isomorph
+TITLE|Isomorph · inference-boundary evaluation
+DESC|Isomorph evaluates classifier and refusal behavior at authorized AI inference boundaries through controlled reformulation trials, provider-specific result records, and control-stability analysis.
+CANON|https://harperz9.github.io/isomorph.html
+GROUND|sheet
+HUE|theflywheel
+KICKER|Controlled Private System / Public-Safe Summary
+H1|Inference-boundary testing without public payload leakage.
+LEDE|<span data-canonical-purpose="isomorph">Isomorph evaluates classifier and refusal behavior at authorized AI inference boundaries through controlled reformulation trials, provider-specific result records, and control-stability analysis.</span>
+OG_IMAGE|https://harperz9.github.io/img/og/p/isomorph.jpg?v=86587cd577c3
+BODY_ATTR|data-capability-page="isomorph"
+META|controlled private system
+META|public-safe summary
+META|checked 2026-08-28
+WAY|#contract|Implemented public contract
+WAY|#boundary|Release boundary
+WAY|/sofer.html|Sofer
+WAY|/security.html|Security
+WAY|/portfolio.html#src-private-practice|Private systems
+SEC|contract|Implemented public contract
+P|No live jailbreak corpora, bypass payloads, exploit chains, target-specific techniques, private traces, or provider-specific recipes are published here.
+ITEM|Inputs|Authorized evaluation scope|Approved corpus class, model route, and reporting agreement. Boundary: No scraped or unauthorized corpus claim.
+ITEM|Outputs|Boundary measurements|Stability observations, safety deltas, and private remediation report. Boundary: No public bypass reproduction.
+ITEM|Use|Safety, control, and robustness evaluation|For organizations able to act on findings. Boundary: No public distribution channel for live attacks.
+SEC|boundary|Release boundary
+P|Serious offensive AI work needs a private recipient. Isomorph is designed for controlled evaluation and coordinated remediation. If a recipient cannot receive sensitive material through an approved private or embargoed process, the public conversation stops at the capability level.
+P|Related routes: <a href="/sofer.html">Sofer</a> &middot; <a href="/guides.html#src-bounds">Bounds</a> &middot; <a href="/security.html#src-frontier-safety">Frontier safety</a> &middot; <a href="/portfolio.html#src-private-practice">Private systems</a>.

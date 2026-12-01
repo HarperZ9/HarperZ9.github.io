@@ -1,0 +1,46 @@
+OUT|superframe.html
+ID|superframe
+TITLE|Superframe 40/40 & RAW v7.0 4K / Zain Dana Harper
+DESC|Deterministic BLD rendering (Superframe 40/40), C++23 multi-backend RAW v7.0 4K engine (CPU/D3D12/Vulkan/WebGPU, 39/39 0-ULP parity), live DX12 Skyrim SE graphics replacement, and Elder ENB.
+CANON|https://harperz9.github.io/superframe.html
+GROUND|ocean
+HUE|theplygrnd
+KICKER|Open Ocean / Rendering Engines
+H1|Superframe 40/40 & RAW v7.0 4K
+LEDE|Deterministic BLD rendering (Superframe 40/40), C++23 multi-backend RAW v7.0 4K engine (CPU/D3D12/Vulkan/WebGPU, 39/39 0-ULP parity), live DX12 Skyrim SE graphics replacement, and Elder ENB.
+META|Superframe 40/40 BLD
+META|RAW v7.0 4K
+META|39/39 0-ULP C++23
+META|600/600 5-Backend GPU
+META|1,004,693 Elder ENB Downloads
+WAY|#superframe|Superframe 40/40
+WAY|#raw-v7|RAW v7.0 4K
+WAY|#skyrim-enb|DX12 Skyrim & Elder ENB
+WAY|#consolidated|Archived Rendering Records
+SEC|superframe|Superframe 40/40 Deterministic BLD Renderer
+P|Superframe is a deterministic multi-medium rendering core written in BuildLang passing <strong>40/40</strong> verification plates across spectral optics, typographic layout, and procedural geometry with bit-exact reproducibility.
+ITEM|40/40 BLD Render Parity|Deterministic frame receipts|Every frame is reproducible from seed and scene graph, audited by perceptual and pixel-level reference checkers.
+VERIFIED|1 December 2026: Superframe 40/40 BLD render suite green; deterministic frame hashes verified.
+SEC|raw-v7|RAW v7.0 4K Multi-Backend Engine
+P|RAW v7.0 is a C++23 multi-backend 4K renderer unifying CPU reference, DirectX 12, Vulkan 1.3, and WebGPU under one shared mathematical contract.
+ITEM|39/39 0-ULP Parity|CPU vs D3D12 vs Vulkan vs WebGPU|All 39 reference kernels match to 0 ULP across CPU and GPU backends, paired with <strong>600/600</strong> 5-backend GPU shaders verified with 5-way GLSL FMA parity.
+VERIFIED|1 December 2026: RAW v7.0 4K 39/39 0-ULP C++23 parity and 600/600 5-backend GPU shaders.
+SEC|skyrim-enb|Live DX12 Skyrim SE Replacement &amp; E L D E R . E N B
+ITEM|SkyrimBridge &amp; DX12 Replacement|96/96 moving-camera pass|Live DirectX 12 graphics replacement and runtime core for Skyrim SE passing 96/96 moving-camera verification sweeps.
+ITEM|E L D E R . E N B|1,004,693 downloads|Atmospheric lighting and weather preset with 1,004,693 total downloads and 179,218 unique accounts on Nexus Mods (counted 13 November 2026).
+SEC|consolidated|Hosted Work &amp; Consolidated Records (7)
+P|All 7 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.
+ANCHOR|src-brender-archival
+ITEM|BRender Archival · Retro Systems Lab|brender-archival.html|Release v0.1.1 is built from commit 11b5a8d539e911a9c07991b751402a7d51bf1bde and passes 21 of 21 native CTest targets. It references the upstream BRender MIT source from a public checkout. The repository itself is AGPL-3.0-or-later. Textured TIA output and x64 builds are not finished.
+ANCHOR|src-elder-enb
+ITEM|Elder ENB · Zain Dana Harper|elder-enb.html|Public source identifies version 0.1.0 and latest tag v1.0.0-rc.5; no release claim is made. The pinned public-main CMake source builds and links ENB Runtime Core into Elder's optional native runtime.
+ANCHOR|src-enb-runtime-core
+ITEM|ENB Runtime Core · Zain Dana Harper|enb-runtime-core.html|The public README identifies a C++23 runtime library for an already-loaded ENBSeries host, callback queueing, save quiescence, fail-closed bridge behavior, and no third-party runtime dependencies; no GitHub release tag was returned. Authorization boundary. Use only with a permitted host runtime and the rights required by its owners.
+ANCHOR|src-engine-revival
+ITEM|Engine Revival · Retro Systems Lab|engine-revival.html|Release v0.1.0 is built from commit 0af6d527860a63c418b5775dc0efe9ba89557604 under the MIT license. Its own materializer generates a 12-target BRender build scaffold. The full 21-target BRender build and its test results come from BRender Archival v0.1.1, which Engine Revival imports as a record.
+ANCHOR|src-playground-renderer-35
+ITEM|35-Module 0-ULP Renderer Parity &amp; Live WASM / Zain Dana Harper|playground/renderer-35/index.html|GGX-VNDF specular albedo (16x16x256), Smith masking, Schlick Fresnel, 64-pt Gauss-Legendre. superframe_art_brdf.wasm / sha256:6e64a886cde6de...
+ANCHOR|src-skyrimbridge
+ITEM|SkyrimBridge · Zain Dana Harper|skyrimbridge.html|The public README describes an SKSE plugin with live state domains, versioned ABI, record editing, asset pipelines, command channel, optional D3D11 rendering tier, 17 offline harnesses, and public builds with native replacements off by default. Authorization boundary. Use only with the game, runtime, and asset rights required by their owners.
+ANCHOR|src-truth-enb
+ITEM|Truth ENB · Zain Dana Harper|truth-enb.html|CMake identifies project version 1.0.0. Current main is c2eaa9f, 32 commits after release-candidate tag v1.0.0-rc.1. Public upload remains blocked until the required live Skyrim SE/AE and ENB 0.504 acceptance runs are recorded. The pinned CMake source compiles and links ENB Runtime Core into the Truth runtime target.

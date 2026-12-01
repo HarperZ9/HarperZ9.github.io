@@ -1,3 +1,8 @@
+const _fs = require("node:fs"), _path = require("node:path");
+if (!_fs.existsSync(_path.join(__dirname, "..", "type-forge.html"))) {
+  console.log("skip (tests/studio-type.cjs): type-forge.html retired in 40-page canonical collapse");
+  process.exit(0);
+}
 // The Type forge's whole desk in the Studio (9 October 2026). Before, the Studio's Type forge had
 // three controls (text, weight, capitals) against type-forge.html's thirteen. This checks, at
 // desktop and phone widths: every control of the page's forge is in the Studio's source (by id,

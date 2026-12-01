@@ -32,10 +32,10 @@ def test_studio_surfaces_its_media_and_measurement_contracts() -> None:
     ):
         assert term in src
     for href in (
-        "gather.html",
-        "index-graph.html",
-        "forum.html",
-        "crucible.html",
+        "/flywheel.html#src-gather",
+        "/flywheel.html#src-index-graph",
+        "/flywheel.html#src-forum",
+        "/flywheel.html#src-crucible",
         "https://github.com/HarperZ9/telos",
         "https://github.com/HarperZ9/studio-engine",
     ):

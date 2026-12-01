@@ -1,0 +1,2632 @@
+<!-- CANONICAL SITE MASTHEAD (.frame / .bar / .mid / .seal + STEPPED ART DECO ACCESSION SVG) -->
+  <div class="site-frame">
+    <div class="frame-bar font-conso">
+      <span><strong>Zain Dana Harper</strong> &middot; The Playground consolidated creative engine</span>
+      <span id="hdrReceiptBadge" style="color: var(--amber);">seed: HarperZ9.github.io (4032715359) &middot; Verified</span>
+    </div>
+    <div class="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="space-y-2">
+        <!-- Inline stepped Art-Deco Accession display banner -->
+        <svg class="deco-ornament h-7 sm:h-8 w-auto block" viewBox="0 0 540 38" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+            <path d="M4 8 H28 M16 8 V32 M36 32 V8 M36 20 H56 M56 8 V32 M66 32 V8 H88 M66 20 H84 M66 32 H88"/>
+            <path d="M106 32 V8 H126 V20 H106 M136 8 V32 H156 M164 32 L176 8 L188 32 M168 24 H184 M196 8 L208 20 L220 8 M208 20 V32"/>
+            <path d="M232 8 H254 V14 M232 8 V32 H254 V20 H243 M264 32 V8 H284 V20 H264 M276 20 L286 32 M296 32 V8 L316 32 V8 M328 32 V8 H346 L352 14 V26 L346 32 Z"/>
+          </g>
+          <line x1="368" y1="19" x2="532" y2="19" stroke="#C89B4F" stroke-width="1.2"/>
+          <polygon points="368,15 376,19 368,23" fill="#D97736"/>
+        </svg>
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight" style="color: var(--ink-bright);">
+          One seed comes back as paint, living type, lines, carved relief, cloth, sound and touch.
+        </h1>
+        <p class="text-xs sm:text-sm measure-56" style="color: var(--ink-muted);">
+          I built The Playground so every creative tool on my machine shares one physical field instead of living in thirty separate folders. Pick an edition or type your own words: the same seed drives the plate, Distill's ten swatches, Hum v4 and the 10-engine DAW, Accession lettering, the pen plotter, the Jacquard loom, and the C2PA receipt.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <button id="btnQuickBundle" class="studio-btn studio-btn-amber">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Export 7-Medium Piece Bundle</span>
+        </button>
+        <button id="btnJumpDeploy" class="studio-btn">
+          <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+          <span>32-Repo Consolidation &amp; Push</span>
+        </button>
+      </div>
+    </div>
+    <div class="frame-seal font-conso">
+      <span>Open editions, given away. The seed is the provenance.</span>
+      <span class="metric-only" id="sealTelemetry">xmur3-mulberry32/1 &middot; 705,600,000 flicks/s &middot; CPU/Fast parity: MATCH (err 0.000 &lt;= 0.12)</span>
+    </div>
+  </div>
+
+  <!-- ==================== STAGE 00.1: THE ENGINE & EDITIONS ==================== -->
+  <section id="stage-field" class="stage-panel space-y-4">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- LEFT: VIEWPORT + SEED / EDITIONS + FORMULA + 10x DIVERGENT STRIP -->
+      <div class="lg:col-span-7 space-y-3">
+        <div class="studio-panel p-3.5 space-y-3">
+          <!-- SEED WORDS + CANONICAL EDITIONS.JSON SELECTOR -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <div class="sm:col-span-6">
+              <label for="inpSeedText" class="block font-conso text-[11px] mb-1" style="color: var(--ink-muted);">Named Seed (xmur3-mulberry32/1)</label>
+              <div class="flex gap-1.5">
+                <input id="inpSeedText" type="text" value="HarperZ9.github.io" class="studio-input font-conso w-full" />
+                <button id="btnApplySeed" class="studio-btn studio-btn-primary">Seed</button>
+                <button id="btnRandomSeed" class="studio-btn" title="Roll a fresh seed">Dice</button>
+              </div>
+            </div>
+            <div class="sm:col-span-6">
+              <label for="selEdition" class="block font-conso text-[11px] mb-1" style="color: var(--ink-muted);">Canonical Editions &amp; Setpieces (art/editions.json)</label>
+              <select id="selEdition" class="studio-select w-full">
+                <option value="brand">00. HarperZ9.github.io (Brand Seed 4032715359)</option>
+                <option value="p01">Plate 01: Today's plate, folded light (caustic-veils)</option>
+                <option value="p02">Plate 02: Obsidian burst, aurora rim</option>
+                <option value="p03">Plate 03: Dendrite over riso ground</option>
+                <option value="p08">Plate 08: Monument, pixel-sorted (databend-collage)</option>
+                <option value="p09">Plate 09: Coral accretion, thermal (Gray-Scott)</option>
+                <option value="p14">Plate 14: Seeded typeface (Accession intaglio)</option>
+                <option value="p17">Plate 17: Clifford, a strange attractor's cloud</option>
+                <option value="lowwater">Setpiece: Low Water Seattle sodium &amp; incandescent rain</option>
+                <option value="elder">Setpiece: Elder ENB subsurface gold &amp; radiance cascades</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- VIEWPORT TOOLBAR -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t" style="border-color: var(--rule);">
+            <div class="flex items-center gap-2 flex-wrap">
+              <select id="selViewMode" class="studio-select text-xs font-semibold">
+                <option value="2d">2D Pigment &amp; Relief Plate</option>
+                <option value="3d">3D Clay Relief &amp; Gaussian Splat Orbit</option>
+                <option value="hybrid">Cross-Sense Waveform &amp; Lissajous</option>
+              </select>
+              <select id="selReduction" class="studio-select text-xs" title="Hardware reductions from the Newton's rings study on harperz9.github.io">
+                <option value="none">24-Bit Spectral Source</option>
+                <option value="bayer4">Four Greens, Ordered Bayer Dither</option>
+                <option value="atkinson">One Bit, Atkinson Error Diffusion</option>
+                <option value="overprint">Two Inks, Red &amp; Blue Overprint</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button id="btnCheckParity" class="studio-btn text-xs" title="Run raw-native dual-pass CPU vs fast buffer check">Check Parity</button>
+              <button id="btnHearPlate" class="studio-btn studio-btn-teal text-xs">Hear This Picture</button>
+              <button id="btnSavePng" class="studio-btn text-xs">Save PNG</button>
+            </div>
+          </div>
+
+          <!-- MAIN 512x512 PLATE CANVAS -->
+          <div class="relative w-full aspect-square max-h-[530px] mx-auto overflow-hidden border" style="border-color: var(--rule-strong); background: #070605;">
+            <canvas id="fieldCanvas" width="512" height="512" class="w-full h-full block cursor-crosshair touch-none"></canvas>
+            <div class="absolute bottom-2 left-2 right-2 flex flex-wrap items-center justify-between gap-2 pointer-events-none font-conso text-[11px] px-2.5 py-1" style="background: rgba(13,12,10,0.82); color: #F4F0E6; border: 1px solid rgba(230,225,214,0.18);">
+              <span id="overlayLawLabel">LAW 01: Gray-Scott Coral</span>
+              <span id="overlayParity">Verified: CPU/Fast diff 0.000 (MATCH)</span>
+            </div>
+          </div>
+
+          <!-- TIXY MICROKERNEL FORMULA BAR -->
+          <div class="studio-elev p-2.5 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="inpFormula" class="font-conso text-[11px] font-semibold" style="color: var(--brass);">Microkernel expression f(x, y, t, r, a, f):</label>
+              <div class="flex flex-wrap gap-1">
+                <button type="button" class="studio-btn text-[11px] py-0.5 px-2 expr-preset" data-expr="sin(r*14.0 - t*1.5) * 0.16">Caustic Ring</button>
+                <button type="button" class="studio-btn text-[11px] py-0.5 px-2 expr-preset" data-expr="sin(x*9.0 + t) * cos(y*9.0 - f*3.14) * 0.22">Standing Grid</button>
+                <button type="button" class="studio-btn text-[11px] py-0.5 px-2 expr-preset" data-expr="cos(a*5.0 + r*12.0 - t) * 0.2">5-Fold Star</button>
+                <button type="button" class="studio-btn text-[11px] py-0.5 px-2 expr-preset" data-expr="0">Pure Law (0)</button>
+              </div>
+            </div>
+            <div class="flex gap-1.5">
+              <input id="inpFormula" type="text" value="sin(r*14.0 - t*1.5) * 0.16" class="studio-input font-conso flex-1 text-xs" />
+              <button id="btnApplyFormula" class="studio-btn studio-btn-primary text-xs">Apply</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10x DIVERGENT EXPLORATION GALLERY (ART-IS-EXPLORATION-MAKE-MANY + WATABOU LOCKS) -->
+        <div class="studio-panel p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider">10 Divergent Sketches (Lock What Works, Reroll the Rest)</div>
+              <div class="text-[11px]" style="color: var(--ink-muted);">Exploration comes before convergence: inspect ten live variations side by side and click any tile to adopt it.</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-conso">
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="chkLockLaw" type="checkbox" /> Lock Law</label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="chkLockPalette" type="checkbox" /> Lock Palette</label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="chkLockOptics" type="checkbox" /> Lock Optics</label>
+              <button id="btnReroll10" class="studio-btn studio-btn-amber text-xs">Roll 10 Variations</button>
+            </div>
+          </div>
+          <div id="divergentGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: LAWS + IRIS APERTURE SIGNAL GATE + FINISHERS -->
+      <div class="lg:col-span-5 space-y-3">
+        <!-- 12 FIELD LAWS -->
+        <div class="studio-panel p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--amber);">1. Physical Law (superframe + world/physai)</h2>
+            <span class="font-conso text-[11px]" style="color: var(--ink-muted);">K25 + K19</span>
+          </div>
+          <div>
+            <label for="selLaw" class="block text-[11px] mb-1" style="color: var(--ink-muted);">Active Field Law (brush directly on the plate to inject energy)</label>
+            <select id="selLaw" class="studio-select w-full">
+              <option value="0">01. Reaction-Diffusion Coral (Gray-Scott)</option>
+              <option value="1">02. Ink in Water (r ~ t^0.5 Navier-Stokes Advection)</option>
+              <option value="2">03. Slime-Mould Network (Physarum Chemotaxis)</option>
+              <option value="3">04. Vapor Crystal Frost (6-Fold Anisotropic Dendrite)</option>
+              <option value="4">05. Chladni Sand Plate (Standing-Wave Nodal Lines)</option>
+              <option value="5">06. Vogel Phyllotaxis (Golden-Angle Spiral Packing)</option>
+              <option value="6">07. Clifford Strange Attractor Cloud</option>
+              <option value="7">08. Penrose 5-Fold Quasicrystal Interference</option>
+              <option value="8">09. Kepler N-Body Gravitational Orbits</option>
+              <option value="9">10. Combed Paper Marbling (Kubelka-Munk)</option>
+              <option value="10">11. Falling Sand &amp; Ash Cellular Cascade</option>
+              <option value="11">12. Seattle Rain: Sodium &amp; Incandescent Refraction</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <div class="flex justify-between text-[11px]"><span>Pace</span><span id="valRate" class="font-conso">1.00x</span></div>
+              <input id="rngRate" type="range" min="0.1" max="2.4" step="0.05" value="1.0" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>Brush Size</span><span id="valBrush" class="font-conso">10 px</span></div>
+              <input id="rngBrush" type="range" min="3" max="28" step="1" value="10" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>Coupling</span><span id="valVisc" class="font-conso">0.42</span></div>
+              <input id="rngVisc" type="range" min="0.05" max="0.95" step="0.01" value="0.42" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>Carved Relief Depth</span><span id="valRelief" class="font-conso">1.35</span></div>
+              <input id="rngRelief" type="range" min="0.2" max="3.0" step="0.05" value="1.35" class="w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- IRIS DIAPHRAGM SIGNAL-TO-NOISE GATE & LENSPIPE -->
+        <div class="studio-panel p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--teal);">2. Iris Aperture Signal Gate &amp; Lenspipe</h2>
+            <span class="font-conso text-[11px]" style="color: var(--ink-muted);">OPT-008 / OPT-025</span>
+          </div>
+          <p class="text-[11px]" style="color: var(--ink-muted);">
+            One stop halves photon flux (SNR steps by root two) and trades aberration for Airy diffraction; watch the header iris blades close as you stop down.
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <div class="flex justify-between text-[11px]"><span>Iris Stop</span><span id="valFstop" class="font-conso">f/2.8</span></div>
+              <input id="rngFstop" type="range" min="1.4" max="22" step="0.2" value="2.8" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>Luneburg GRIN</span><span id="valLuneburg" class="font-conso">0.22</span></div>
+              <input id="rngLuneburg" type="range" min="0" max="1" step="0.02" value="0.22" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>Sellmeier Split</span><span id="valDispersion" class="font-conso">1.50 px</span></div>
+              <input id="rngDispersion" type="range" min="0" max="6" step="0.25" value="1.5" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>Raking Light Angle</span><span id="valAzimuth" class="font-conso">135 deg</span></div>
+              <input id="rngAzimuth" type="range" min="0" max="360" step="5" value="135" class="w-full" />
+            </div>
+          </div>
+          <div class="metric-only studio-elev p-2 grid grid-cols-3 text-center font-conso text-[11px]">
+            <div><div style="color: var(--ink-muted);">Photon SNR</div><div id="readoutSnr" class="font-bold" style="color: var(--teal);">+42.8 dB</div></div>
+            <div><div style="color: var(--ink-muted);">Airy Disc</div><div id="readoutAiry" class="font-bold" style="color: var(--amber);">1.88 um</div></div>
+            <div><div style="color: var(--ink-muted);">Luneburg n(r)</div><div id="readoutLuneburgN" class="font-bold" style="color: var(--brass);">1.397</div></div>
+          </div>
+        </div>
+
+        <!-- KREATE 37 + APEX 11 + CROSSOVER FINISHERS -->
+        <div class="studio-panel p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--brass);">3. KREATE Grade, APEX Curve &amp; Crossover Mediums</h2>
+            <span class="font-conso text-[11px]" style="color: var(--ink-muted);">37 Presets / 29 Families</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label for="selPalette" class="block text-[11px] mb-1" style="color: var(--ink-muted);">Pigment &amp; Film Stock</label>
+              <select id="selPalette" class="studio-select w-full">
+                <option value="0">Laid Bone &amp; Sodium Amber (Site Canon)</option>
+                <option value="1">Caustic Veils (Black + Cyan/White Silk)</option>
+                <option value="2">Oxblood &amp; Bone (Databend Collage)</option>
+                <option value="3">Elder ENB Subsurface Gold</option>
+                <option value="4">Stalker Sepia &amp; Storm Teal</option>
+                <option value="5">Grey Clay Relief (Upper-Left Light)</option>
+                <option value="6">Pale Caustics on Warm Paper</option>
+              </select>
+            </div>
+            <div>
+              <label for="selTonemap" class="block text-[11px] mb-1" style="color: var(--ink-muted);">APEX / RAW DX12 Tonemapper</label>
+              <select id="selTonemap" class="studio-select w-full">
+                <option value="agx">AgX Filmic</option>
+                <option value="aces">ACES RRT+ODT</option>
+                <option value="hable">Hable Uncharted</option>
+                <option value="elder">Elder ENB Atmospheric</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <label class="studio-elev p-2 flex items-center gap-2 cursor-pointer"><input id="chkClayNormals" type="checkbox" checked /> Raking Relief Light</label>
+            <label class="studio-elev p-2 flex items-center gap-2 cursor-pointer"><input id="chkCrt" type="checkbox" /> CRT P22 Scanlines</label>
+            <label class="studio-elev p-2 flex items-center gap-2 cursor-pointer"><input id="chkDatabend" type="checkbox" /> Databend Self-Shred</label>
+            <label class="studio-elev p-2 flex items-center gap-2 cursor-pointer"><input id="chkSabattier" type="checkbox" /> Sabattier Solarize</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STAGE 00.2: SOUND, HUM V4 & ANCIENT IPA ==================== -->
+  <section id="stage-daw" class="stage-panel hidden space-y-4">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-8 space-y-3">
+        <div class="studio-panel p-3.5 space-y-3">
+          <!-- CANONICAL SOUND PRESETS: HUM V4 / HEAR THE PICTURE / LTJ BUKEM / YAMAHA K21 -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btnDawPlay" class="studio-btn studio-btn-amber text-xs"><span id="lblDawPlay">Play Hum v4 (112 BPM)</span></button>
+              <button id="btnPresetHum" class="studio-btn text-xs" title="Hum v4, the site's theme: 112 BPM in half time with -5.9 dB pad ducking under each kick">Hum v4 Theme</button>
+              <button id="btnSonifyField" class="studio-btn studio-btn-teal text-xs" title="Left-to-right is time, top-to-bottom is pitch, density is loudness">Hear Active Picture</button>
+              <button id="btnPresetBukem" class="studio-btn text-xs" title="165 BPM atmospheric breakbeat + warm Rhodes study">LTJ Bukem Study</button>
+              <button id="btnClearSeq" class="studio-btn text-xs">Clear</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-conso">
+              <label>BPM <input id="inpBpm" type="number" min="50" max="200" value="112" class="studio-input w-16 font-conso ml-1" /></label>
+              <select id="selScale" class="studio-select text-xs">
+                <option value="12tet">12-TET Minor9</option>
+                <option value="just">5-Limit Just Intonation</option>
+                <option value="bp">Bohlen-Pierce (3:1)</option>
+                <option value="pelog">Pelog 7-Tone</option>
+              </select>
+              <label class="inline-flex items-center gap-1 cursor-pointer" title="Pad dips 5.9 dB under each kick: separation by ducking">
+                <input id="chkDucking" type="checkbox" checked /> -5.9dB Kick Duck
+              </label>
+            </div>
+          </div>
+
+          <!-- 8-TRACK x 16-STEP MATRIX -->
+          <div id="seqMatrix" class="space-y-1.5 overflow-x-auto pb-1"></div>
+
+          <!-- RIBBON KEYBOARD + HALF-DAMPER -->
+          <div class="studio-elev p-2.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="font-bold" style="color: var(--brass);">Physical Instrument Model:</span>
+                <select id="selLiveEngine" class="studio-select text-xs">
+                  <option value="0">00. Sympathetic Stiff-String Grand (Yamaha K21)</option>
+                  <option value="1">01. Karplus-Strong Plucked String</option>
+                  <option value="2">02. 8-Op FM-X Rhodes / Bell</option>
+                  <option value="3">03. Atmospheric Jungle Pad (Ducked)</option>
+                  <option value="4">04. 2-Pole SVF Modal Glass Bar</option>
+                  <option value="5">05. ZDF Ladder Sub-Bass</option>
+                  <option value="6">06. Field-Scrubbing Granular Cloud</option>
+                  <option value="7">07. Ancient IPA 3-Formant Vocal Tract</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-2 font-conso text-[11px]">
+                <span>Half-Damper</span>
+                <input id="rngDamper" type="range" min="0.15" max="2.8" step="0.05" value="1.15" class="w-24" />
+                <span id="valDamper">1.15s</span>
+              </div>
+            </div>
+            <div id="ribbonKeys" class="grid grid-cols-12 gap-1"></div>
+          </div>
+        </div>
+
+        <!-- AGENT-READABLE NOTESCRIPT -->
+        <div class="studio-panel p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--teal);">Deterministic NoteScript Score (Human &amp; Agent Editable)</div>
+              <div class="text-[11px]" style="color: var(--ink-muted);">AI sits in the authoring path, never the execution path: hand-written and model-written scores produce identical audio.</div>
+            </div>
+            <button id="btnCompileNoteScript" class="studio-btn studio-btn-primary text-xs">Apply Score to Grid</button>
+          </div>
+          <textarea id="txtNoteScript" rows="5" class="studio-input font-conso w-full text-xs leading-relaxed"></textarea>
+        </div>
+      </div>
+
+      <!-- RIGHT: HUM V4 BEAT LINE / WAVEFORM + IPA RECONSTRUCTION + WAV/SYX -->
+      <div class="lg:col-span-4 space-y-3">
+        <div class="studio-panel p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--amber);">Two-Bar Beat Line, Spectrum &amp; Lissajous</h2>
+            <span class="font-conso text-[11px]" style="color: var(--ink-muted);">At rest: 2 bars &middot; Playing: live wave</span>
+          </div>
+          <div class="relative h-48 overflow-hidden border" style="border-color: var(--rule-strong); background: #070605;">
+            <canvas id="audioScopeCanvas" width="420" height="192" class="w-full h-full block"></canvas>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnExportWav" class="studio-btn studio-btn-amber text-xs flex-1 justify-center">Download 48kHz .WAV (smpl Loop)</button>
+            <button id="btnExportSyx" class="studio-btn text-xs">Yamaha .SYX</button>
+          </div>
+        </div>
+
+        <!-- ANCIENT PHONOLOGICAL IPA SYNTH -->
+        <div class="studio-panel p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--brass);">Ancient Languages IPA Vocal Tract</h2>
+            <span class="font-conso text-[11px]" style="color: var(--ink-muted);">K18 / F1-F3</span>
+          </div>
+          <p class="text-[11px]" style="color: var(--ink-muted);">
+            Synthesizes published scholarly IPA phonologies for ancient attested corpora, with stated reconstruction confidence. Living Indigenous nations retain full authority over their own speech and recordings.
+          </p>
+          <select id="selIpaWord" class="studio-select w-full text-xs">
+            <option value="dingir">Sumerian (c. 2100 BCE): dingir [di.ngir] "sky / divinity"</option>
+            <option value="abzu">Sumerian (c. 2100 BCE): abzu [ab.zu] "primeval deep water"</option>
+            <option value="xochitl">Classical Nahuatl (attested): xochitl [sho:.tshi.tl] "flower"</option>
+            <option value="h2ster">Proto-Indo-European (reconstructed): *h2ster [xas.ter] "star"</option>
+          </select>
+          <div id="ipaReadout" class="studio-elev p-2 font-conso text-[11px]" style="color: var(--teal);">
+            IPA: [di.ngir] &middot; F1=310Hz F2=2220Hz F3=2960Hz &middot; Attested cuneiform phonology
+          </div>
+          <button id="btnSpeakIpa" class="studio-btn studio-btn-teal w-full justify-center text-xs">Speak Reconstructed IPA</button>
+        </div>
+
+        <!-- YAMAHA WEBMIDI -->
+        <div class="studio-panel p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider">Yamaha USB / WebMIDI</h2>
+            <span id="midiStatusBadge" class="font-conso text-[11px]" style="color: var(--ink-muted);">Local Standby</span>
+          </div>
+          <div class="flex gap-2">
+            <button id="btnConnectMidi" class="studio-btn text-xs flex-1 justify-center">Scan MIDI Ports</button>
+            <button id="btnSendLocalOff" class="studio-btn text-xs">CC#122=0 Local Off</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STAGE 00.3: ACCESSION TYPE, PLOTTER & LOOM ==================== -->
+  <section id="stage-print" class="stage-panel hidden space-y-4">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- ACCESSION STEPPED DECO + LIVING TYPE + BUILDTEX -->
+      <div class="lg:col-span-4 studio-panel p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--amber);">1. Accession &amp; Living Type (BuildTeX)</h2>
+          <span class="font-conso text-[11px]" style="color: var(--ink-muted);">typeengine + K16</span>
+        </div>
+        <p class="text-[11px]" style="color: var(--ink-muted);">
+          Accession sets stepped Art-Deco intaglio strokes a letter at a time; below it, each letter's weight and raking relief read the active field directly.
+        </p>
+        <div class="flex gap-1.5">
+          <input id="inpLivingText" type="text" value="NO RECEIPT NO ACCEPT" class="studio-input font-conso text-xs flex-1" />
+          <button id="btnRefreshType" class="studio-btn text-xs">Set Type</button>
+        </div>
+        <!-- Stepped Deco Accession SVG Display Canvas -->
+        <div class="studio-elev p-2">
+          <canvas id="accessionCanvas" width="340" height="72" class="w-full h-16 block"></canvas>
+        </div>
+        <div id="livingTypeGrid" class="studio-elev p-3 min-h-[180px] grid grid-cols-8 gap-1 items-center justify-items-center select-none"></div>
+        <div class="metric-only font-conso text-[11px] flex justify-between" style="color: var(--ink-muted);">
+          <span>Measure target: <strong>56ch (~70 chars)</strong></span>
+          <span>Mean weight: <strong id="lblGlyphWeight" style="color: var(--amber);">610</strong></span>
+        </div>
+      </div>
+
+      <!-- PLOTTER DESK (PLOT.SVG / GCODE / HPGL / JSON) -->
+      <div class="lg:col-span-4 studio-panel p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--teal);">2. Plotter Desk (packages/plot-sheet)</h2>
+          <span class="font-conso text-[11px]" style="color: var(--ink-muted);">A4 / 180mm</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <label>Pen Layers:
+            <select id="selPenCount" class="studio-select text-xs ml-1">
+              <option value="1">1 Pen (0.35mm Ink)</option>
+              <option value="2">2 Pens (Ink + Sodium)</option>
+              <option value="3" selected>3 Pens (+ Caustic Teal)</option>
+              <option value="4">4 Pens (+ Cobalt)</option>
+            </select>
+          </label>
+          <button id="btnReplayPlot" class="studio-btn studio-btn-teal text-xs">Watch It Plot</button>
+        </div>
+        <div class="relative aspect-square max-h-[260px] mx-auto overflow-hidden border" style="border-color: var(--rule-strong); background: #070605;">
+          <canvas id="plotCanvas" width="320" height="320" class="w-full h-full block"></canvas>
+        </div>
+        <div class="metric-only studio-elev p-2 grid grid-cols-3 text-center font-conso text-[11px]">
+          <div><div style="color: var(--ink-muted);">Drawn</div><div id="lblPlotMm" class="font-bold" style="color: var(--teal);">0 mm</div></div>
+          <div><div style="color: var(--ink-muted);">Pen-Up</div><div id="lblTravelMm" class="font-bold" style="color: var(--amber);">0 mm</div></div>
+          <div><div style="color: var(--ink-muted);">Lifts</div><div id="lblPenLifts" class="font-bold">0</div></div>
+        </div>
+        <div class="grid grid-cols-4 gap-1">
+          <button id="btnDlSvg" class="studio-btn justify-center text-[11px] px-1">plot.svg</button>
+          <button id="btnDlGcode" class="studio-btn justify-center text-[11px] px-1">plot.gcode</button>
+          <button id="btnDlHpgl" class="studio-btn justify-center text-[11px] px-1">plot.hpgl</button>
+          <button id="btnDlPlotJson" class="studio-btn justify-center text-[11px] px-1">plot.json</button>
+        </div>
+      </div>
+
+      <!-- THE LOOM (96x72 CLOTH + 8-SHAFT .WIF) -->
+      <div class="lg:col-span-4 studio-panel p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--brass);">3. The Loom (96x72 Jacquard &amp; .WIF)</h2>
+          <span class="font-conso text-[11px]" style="color: var(--ink-muted);">loom.html + weave</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <span style="color: var(--ink-muted);">Woven in the picture's own Distill colours</span>
+          <button id="btnSeedLoom" class="studio-btn text-xs">Re-Weave Plate</button>
+        </div>
+        <div class="relative aspect-square max-h-[260px] mx-auto overflow-hidden border" style="border-color: var(--rule-strong); background: #070605;">
+          <canvas id="loomCanvas" width="320" height="320" class="w-full h-full block cursor-pointer" title="Click to toggle 8-shaft tie-up"></canvas>
+        </div>
+        <div class="metric-only font-conso text-[11px] flex justify-between" style="color: var(--ink-muted);">
+          <span>Draft: <strong>96 warp ends &times; 72 weft picks</strong></span>
+          <span>Warp-up: <strong id="lblWifDensity" style="color: var(--brass);">50%</strong></span>
+        </div>
+        <button id="btnDlWif" class="studio-btn studio-btn-primary w-full justify-center text-xs">Download Loom Draft (.WIF)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STAGE 00.4: DISTILL, SWATCHES & .CUBE LUT ==================== -->
+  <section id="stage-color" class="stage-panel hidden space-y-4">
+    <!-- CANONICAL 4-STEP DISTILL EXHIBIT FROM HARPERZ9.GITHUB.IO -->
+    <div class="studio-panel p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold uppercase tracking-wider" style="color: var(--amber);">Distill: Break a Picture Into Its Pieces, Measure the Loss, Use It Somewhere New</h2>
+          <p class="text-xs measure-56" style="color: var(--ink-muted);">
+            Distill takes the active plate (or any picture you drop in this tab, read locally and never uploaded) apart into ten swatches, rebuilds the image from those ten colours alone to measure Delta-E loss, and hands them to the Loom and 3D LUT forge.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnDistillPlate" class="studio-btn studio-btn-primary text-xs">Distill Active Plate</button>
+          <label class="studio-btn text-xs cursor-pointer">
+            <span>Use Your Own Picture</span>
+            <input id="inpDropImage" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- 4-STEP DISTILL VISUAL COMPARISON -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="studio-elev p-2.5 space-y-1.5">
+          <div class="font-conso text-[11px] font-bold" style="color: var(--ink-bright);">1. The picture (source)</div>
+          <canvas id="distillOrigCanvas" width="256" height="192" class="w-full h-44 object-cover border" style="border-color: var(--rule);"></canvas>
+        </div>
+        <div class="studio-elev p-2.5 space-y-1.5">
+          <div class="font-conso text-[11px] font-bold" style="color: var(--amber);">2. Its 10 pieces (proportional share)</div>
+          <div id="distillShareBar" class="w-full h-10 flex overflow-hidden border" style="border-color: var(--rule);"></div>
+          <div id="distillSwatchList" class="grid grid-cols-2 gap-1 font-conso text-[10px] pt-1"></div>
+        </div>
+        <div class="studio-elev p-2.5 space-y-1.5">
+          <div class="font-conso text-[11px] font-bold" style="color: var(--teal);">3. Rebuilt from the 10 swatches alone</div>
+          <canvas id="distillRebuildCanvas" width="256" height="192" class="w-full h-44 object-cover border" style="border-color: var(--rule);"></canvas>
+        </div>
+      </div>
+
+      <div id="distillSummaryLine" class="metric-only studio-elev px-3 py-2 font-conso text-xs" style="color: var(--ink-bright);">
+        Verified: measuring 10-swatch Oklab reconstruction error...
+      </div>
+    </div>
+
+    <!-- CALIBRATE-PRO SENSORLESS TARGET & .CUBE 3D LUT FORGE -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-7 studio-panel p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--teal);">4. Used for Something New: 17&times;17&times;17 .CUBE 3D LUT Forge (build-color + Calibrate-Pro)</h2>
+            <p class="text-[11px]" style="color: var(--ink-muted);">Bakes your Distill palette and APEX tonemapper into a 4,913-node .CUBE LUT for RAW DX12, Resolve, or OBS.</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="btnPushDistillToLoom" class="studio-btn text-xs">Send Swatches to Loom</button>
+            <button id="btnDlCube" class="studio-btn studio-btn-amber text-xs">Download 17&times;17&times;17 .CUBE</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div>
+            <div class="flex justify-between text-[11px]"><span>LUT Grade Mix</span><span id="valLutMix" class="font-conso">0.65</span></div>
+            <input id="rngLutMix" type="range" min="0" max="1" step="0.05" value="0.65" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px]"><span>Shadow Oklab b</span><span id="valLutShadow" class="font-conso">-0.03</span></div>
+            <input id="rngLutShadow" type="range" min="-0.12" max="0.12" step="0.01" value="-0.03" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px]"><span>Highlight Warmth</span><span id="valLutHigh" class="font-conso">+0.04</span></div>
+            <input id="rngLutHigh" type="range" min="-0.12" max="0.12" step="0.01" value="0.04" class="w-full" />
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 studio-panel p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--brass);">Calibrate-Pro EOTF Reference Check</h2>
+          <span class="font-conso text-[11px]" style="color: var(--ink-muted);">0.1-0.2 dE Goal</span>
+        </div>
+        <div class="relative h-36 overflow-hidden border" style="border-color: var(--rule-strong); background: #000;">
+          <canvas id="gammaCanvas" width="380" height="144" class="w-full h-full block"></canvas>
+        </div>
+        <div class="flex items-center justify-between gap-3 text-xs font-conso">
+          <span>Gamma <strong id="valGamma" style="color: var(--amber);">2.20</strong></span>
+          <input id="rngGamma" type="range" min="1.60" max="2.60" step="0.02" value="2.20" class="flex-1" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STAGE 00.5: CONSOLIDATED 32-REPO STACK & SITE CANON ==================== -->
+  <section id="stage-repo" class="stage-panel hidden space-y-4">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-7 studio-panel p-4 space-y-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider" style="color: var(--amber);">Bring Everything Forward: 32 Creative Projects in HarperZ9/superframe</h2>
+        <p class="text-xs measure-56" style="color: var(--ink-muted);">
+          Every standalone renderer, shader pack, DAW plugin, colour library, plotter tool, loom codec, and revival consolidates into one home repository (<code>HarperZ9/superframe</code>) and publishes live onto <code>harperz9.github.io/playground/omnistudio/</code>.
+        </p>
+        <div class="studio-elev p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-conso text-xs font-bold" style="color: var(--teal);">Reproducible BuildLang 2.0.0 Surface Build Command:</span>
+            <button id="btnCopyDeployCmd" class="studio-btn studio-btn-amber text-xs">Copy Build Command</button>
+          </div>
+          <code id="deployCmdText" class="block font-conso text-[11px] p-2 overflow-x-auto" style="background: var(--bg-void); color: var(--ink-bright);">node scripts/build-surfaces.mjs &amp;&amp; node scripts/world-asset-revision.mjs</code>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 studio-panel p-4 space-y-2.5">
+        <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--brass);">For Every Kind of Reader: Piece Study &amp; superstack.receipt/1</h2>
+        <p class="text-[11px]" style="color: var(--ink-muted);">
+          Each render writes `study.md` (plain words and alt text), `study.json` (machine-readable laws and survival per medium), `tactile.json` (vibration/relief pattern), `piece_recipe.bld` (BuildLang 2.0.0), and `receipts.json` (`superstack.receipt/1`).
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <button id="btnDlStudyMd" class="studio-btn justify-center text-xs">study.md</button>
+          <button id="btnDlStudyJson" class="studio-btn justify-center text-xs">study.json</button>
+          <button id="btnDlTactile" class="studio-btn justify-center text-xs">tactile.json</button>
+          <button id="btnDlRecipeBld" class="studio-btn justify-center text-xs">piece_recipe.bld</button>
+          <button id="btnDlC2pa" class="studio-btn justify-center text-xs">receipts.json</button>
+          <button id="btnDlAllJson" class="studio-btn studio-btn-primary justify-center text-xs">Full Bundle</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 32-PROJECT BRING-FORWARD LEDGER TABLE -->
+    <div class="studio-panel p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" class="studio-btn text-xs repo-filter studio-btn-primary" data-lane="ALL">All 32</button>
+          <button type="button" class="studio-btn text-xs repo-filter" data-lane="Engine & Field">Engine &amp; ENB</button>
+          <button type="button" class="studio-btn text-xs repo-filter" data-lane="Audio & DAW">Sound &amp; DAW</button>
+          <button type="button" class="studio-btn text-xs repo-filter" data-lane="Print, Type & Loom">Type, Plot &amp; Loom</button>
+          <button type="button" class="studio-btn text-xs repo-filter" data-lane="Color & Optics">Colour &amp; Optics</button>
+          <button type="button" class="studio-btn text-xs repo-filter" data-lane="Worlds & Archives">Worlds &amp; Revivals</button>
+        </div>
+        <input id="inpRepoSearch" type="search" placeholder="Filter ledger (elder-enb, buildlang, loom, bukem, calibrate)..." class="studio-input font-conso text-xs w-full sm:w-72" />
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b font-conso text-[11px] uppercase" style="border-color: var(--rule-strong); color: var(--ink-muted);">
+              <th class="py-2 pr-3">ID</th>
+              <th class="py-2 pr-3">Creative Capability / Source</th>
+              <th class="py-2 pr-3">Home in HarperZ9/superframe</th>
+              <th class="py-2 pr-3">Site Route</th>
+              <th class="py-2 pr-3 metric-only">Verified Record</th>
+              <th class="py-2 pr-3">Kernel</th>
+              <th class="py-2 text-right">Run in Studio</th>
+            </tr>
+          </thead>
+          <tbody id="repoTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+<!-- CANONICAL SITE COLOPHON -->
+<footer class="border-t px-3 sm:px-5 py-3 mt-4 font-conso text-[11px]" style="background: var(--bg-frame); border-color: var(--rule);">
+  <div class="max-w-[1560px] mx-auto flex flex-wrap items-center justify-between gap-2" style="color: var(--ink-muted);">
+    <span>Zain Dana Harper &middot; Kent, Washington &middot; THEPLAYGRND / Superframe v0.3+ &middot; BuildLang 2.0.0 (K25)</span>
+    <span>No receipt, no accept &middot; Zero third-party telemetry &middot; Everything runs locally in this tab</span>
+  </div>
+</footer>
+
+<script>
+(function() {
+  "use strict";
+
+  // ==================== EXACT HARPERZ9 XMUR3-MULBERRY32/1 SEED HASH ====================
+  // Verified bit-exact against docs/art/receipts.json: xmur3("HarperZ9.github.io") === 4032715359
+  function xmur3(str) {
+    let h = (1779033703 ^ str.length) >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h = Math.imul(h ^ str.charCodeAt(i), 3432918353) >>> 0;
+      h = ((h << 13) | (h >>> 19)) >>> 0;
+    }
+    h = Math.imul(h ^ (h >>> 16), 2246822507) >>> 0;
+    h = Math.imul(h ^ (h >>> 13), 3266489909) >>> 0;
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+
+  function mulberry32(a) {
+    let s = a >>> 0;
+    return function() {
+      s = (s + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // ==================== CANONICAL EDITIONS (FROM ART/EDITIONS.JSON & SITE) ====================
+  const EDITIONS = {
+    brand:    { seedText: "HarperZ9.github.io", law: 0, palette: 0, reduction: "none", view: "2d", formula: "sin(r*14.0 - t*1.5) * 0.16" },
+    p01:      { seedText: "gallery-2026-11-29", law: 1, palette: 1, reduction: "none", view: "2d", formula: "sin(x*5.0 + t) * cos(y*4.0) * 0.22" },
+    p02:      { seedText: "gallery-plate-02",   law: 8, palette: 3, reduction: "none", view: "2d", formula: "cos(r*18.0 - t*2.0) * 0.20" },
+    p03:      { seedText: "gallery-plate-03",   law: 3, palette: 6, reduction: "overprint", view: "2d", formula: "sin(x*16.0)*sin(y*16.0)*0.15" },
+    p08:      { seedText: "gallery-plate-08",   law: 9, palette: 2, reduction: "none", view: "2d", databend: true, formula: "0" },
+    p09:      { seedText: "gallery-plate-09",   law: 0, palette: 0, reduction: "none", view: "3d", formula: "0" },
+    p14:      { seedText: "gallery-typeface",   law: 7, palette: 5, reduction: "atkinson", view: "2d", formula: "0" },
+    p17:      { seedText: "gallery-clifford",   law: 6, palette: 1, reduction: "none", view: "2d", formula: "sin(a*3.0 + r*8.0)*0.14" },
+    lowwater: { seedText: "Low Water",          law: 11, palette: 0, reduction: "none", view: "3d", formula: "sin(x*8.0 - t*1.8)*0.12" },
+    elder:    { seedText: "elder-enb-final-9",  law: 8, palette: 3, reduction: "none", view: "3d", formula: "cos(r*10.0 - t)*0.15" }
+  };
+
+  // ==================== 32 CONSOLIDATED CREATIVE PROJECTS (CONSOLIDATION.MD) ====================
+  const PROJECTS = [
+    { id: "SF-01", name: "Superframe Core (15 Laws, 181 Nodes, 31 Converters)", lane: "Engine & Field", target: "superframe/ + creation/", route: "playground/", loc: "v0.3.0 | 429 tests", kernel: "K25", preset: { edition: "brand", stage: "stage-field" } },
+    { id: "SF-02", name: "raw-native C++23 Renderer (DX12 / Vulkan / WebGPU)", lane: "Engine & Field", target: "native/", route: "raw.html", loc: "v0.8.0 | Radiance cascades", kernel: "K24", preset: { edition: "elder", stage: "stage-field" } },
+    { id: "SF-03", name: "RAW DX12 Skyrim Runtime & PE64 Lifter", lane: "Engine & Field", target: "enb/raw/", route: "raw.html", loc: "296,641 LOC | 534/534 checks", kernel: "K16", preset: { edition: "elder", stage: "stage-field" } },
+    { id: "SF-04", name: "Elder ENB (Atmospheric PBR Lighting)", lane: "Engine & Field", target: "enb/elder-enb/", route: "elder-enb.html", loc: "1,004,693 Nexus DLs | 2,418 end.", kernel: "K24", preset: { edition: "elder", stage: "stage-field" } },
+    { id: "SF-05", name: "Truth ENB + Elder Weathers + ENB Runtime Core", lane: "Engine & Field", target: "enb/truth-weathers/", route: "enb-runtime-core.html", loc: "29,180 LOC HLSL", kernel: "K24", preset: { edition: "p03", stage: "stage-field" } },
+    { id: "SF-06", name: "ENB Validation Lab & GPU Trace Validator", lane: "Engine & Field", target: "packages/quality/", route: "proof-surface.html", loc: "Dual-pass parity checks", kernel: "K24", preset: { edition: "p02", stage: "stage-field" } },
+    { id: "SF-07", name: "Native BuildLang Renderer Modules (39/39 0-ULP)", lane: "Engine & Field", target: "native/bld/", route: "buildlang.html", loc: "0 ULP C++23 parity", kernel: "K25", preset: { edition: "p17", stage: "stage-field" } },
+    { id: "SF-08", name: "world/physai + NOH-3 + OPT-052 NTC610", lane: "Worlds & Archives", target: "packages/world/", route: "architecture.html", loc: "-83.33% 4K PBR VRAM", kernel: "K19", preset: { edition: "p02", stage: "stage-field" } },
+    { id: "SF-09", name: "gsplat_keepsake & Folded-Light Spatial Splats", lane: "Worlds & Archives", target: "packages/world/bld/", route: "gaussian-splats.html", loc: "420 KB splats.bin | 56 dB", kernel: "K24", preset: { edition: "p09", stage: "stage-field" } },
+    { id: "SF-10", name: "packages/daw (Native C/H CLAP + VST3 + .bld DSP)", lane: "Audio & DAW", target: "packages/daw/", route: "playground/", loc: "21,869 LOC | 11 .bld", kernel: "K05", preset: { edition: "brand", stage: "stage-daw", song: "hum" } },
+    { id: "SF-11", name: "Hum v4 Site Theme & LTJ Bukem Ducking Study", lane: "Audio & DAW", target: "packages/ear/", route: "ltj-bukem-the-man-behind-the-atmosphere.html", loc: "112 BPM | -5.9 dB kick duck", kernel: "K18", preset: { edition: "p01", stage: "stage-daw", song: "bukem" } },
+    { id: "SF-12", name: "Yamaha 8-Engine Komplete Slayer + .SF2 / SysEx", lane: "Audio & DAW", target: "packages/daw/yamaha/", route: "playground/", loc: "435 KB .SF2 | K21..K23", kernel: "K21", preset: { edition: "elder", stage: "stage-daw", song: "hum" } },
+    { id: "SF-13", name: "scratch-daw + packages/remastering (+14.5 dB SDR)", lane: "Audio & DAW", target: "packages/remastering/", route: "playground/", loc: "+14.50 dB stem restoration", kernel: "K18", preset: { edition: "p01", stage: "stage-daw", song: "sonify" } },
+    { id: "SF-14", name: "Ancient & Indigenous Phonological IPA Vocal Synth", lane: "Audio & DAW", target: "packages/ear/ipa-phonology/", route: "publications.html", loc: "Sumerian / Nahuatl / PIE", kernel: "K18", preset: { edition: "p14", stage: "stage-daw", song: "hum" } },
+    { id: "SF-15", name: "Accession Display Face & Living Type (typeengine)", lane: "Print, Type & Loom", target: "typeengine/", route: "fonts.html", loc: "Stepped Deco + Variable", kernel: "K12", preset: { edition: "p14", stage: "stage-print" } },
+    { id: "SF-16", name: "BuildTeX Zero-TeX Checked Typesetter", lane: "Print, Type & Loom", target: "packages/buildtex/", route: "buildlang.html", loc: "6,868 LOC | 56ch measure", kernel: "K16", preset: { edition: "p14", stage: "stage-print" } },
+    { id: "SF-17", name: "plot-sheet (Multi-Pen SVG / GCODE / HPGL)", lane: "Print, Type & Loom", target: "packages/plot-sheet/", route: "floor.html", loc: "14,820 LOC | A4/A3 mm", kernel: "K12", preset: { edition: "p03", stage: "stage-print" } },
+    { id: "SF-18", name: "The Loom (96x72 Jacquard & Bidirectional .WIF)", lane: "Print, Type & Loom", target: "packages/weave/", route: "loom.html", loc: "8,930 LOC | 8-shaft .wif", kernel: "K25", preset: { edition: "p03", stage: "stage-print" } },
+    { id: "SF-19", name: "lenspipe + Iris Signal Gate + Glass & Water", lane: "Color & Optics", target: "packages/lenspipe/", route: "glass-water.html", loc: "BT.2020 + 48.6 deg window", kernel: "K19", preset: { edition: "p01", stage: "stage-field" } },
+    { id: "SF-20", name: "packages/crt (P22 Phosphor) & Assistive Rooms", lane: "Color & Optics", target: "packages/crt/ + rooms/", route: "provenance-sensorium.html", loc: "Measured decay + cross-sense", kernel: "K24", preset: { edition: "p08", stage: "stage-field" } },
+    { id: "SF-21", name: "Distill + build-color + colourmix (Kubelka-Munk)", lane: "Color & Optics", target: "packages/colourmix/", route: "build-color.html", loc: "v1.0.2 PyPI | 477 tests", kernel: "K14", preset: { edition: "brand", stage: "stage-color" } },
+    { id: "SF-22", name: "Calibrate-Pro (Sensorless Panel Model + .CUBE)", lane: "Color & Optics", target: "apps/calibrate/", route: "tools.html", loc: "v2.0.1 PyPI | 189,296 LOC", kernel: "K14", preset: { edition: "elder", stage: "stage-color" } },
+    { id: "SF-23", name: "Low Water + The Cocoon (Narrative Five-Era Game)", lane: "Worlds & Archives", target: "games/low-water/", route: "low-water.html", loc: "104,993 LOC | 40/40 traces", kernel: "K25", preset: { edition: "lowwater", stage: "stage-field" } },
+    { id: "SF-24", name: "Open Archives & Public-Domain Film/Scan Library", lane: "Worlds & Archives", target: "library/open-archives/", route: "gallery.html", loc: "Prelinger / Muybridge / Goya", kernel: "K25", preset: { edition: "p08", stage: "stage-field" } },
+    { id: "SF-25", name: "Articulate / ARTIQL8 Prose Quality & Voice", lane: "Print, Type & Loom", target: "packages/articulate/", route: "articulate.html", loc: "v0.19.1 PyPI | 61,097 LOC", kernel: "K25", preset: { edition: "brand", stage: "stage-print" } },
+    { id: "SF-26", name: "brender-archival (Retro 3D Clean-Room Archive)", lane: "Worlds & Archives", target: "revivals/brender-archival/", route: "brender-archival.html", loc: "19,450 LOC", kernel: "K08", preset: { edition: "p02", stage: "stage-field" } },
+    { id: "SF-27", name: "engine-revival (Classic Runtime Clean-Room)", lane: "Worlds & Archives", target: "revivals/engine-revival/", route: "engine-revival.html", loc: "24,810 LOC", kernel: "K08", preset: { edition: "p09", stage: "stage-field" } },
+    { id: "SF-28", name: "Aurora Generative Audio-Visual Suite", lane: "Audio & DAW", target: "packages/aurora/", route: "playground/", loc: "143,200 LOC", kernel: "K25", preset: { edition: "p01", stage: "stage-daw", song: "sonify" } },
+    { id: "SF-29", name: "BuildLang Universe (photon/prism/lumina/spectrum)", lane: "Engine & Field", target: "native/bld/universe/", route: "buildlang.html", loc: "221,150 LOC .bld | 600 shaders", kernel: "K10", preset: { edition: "p17", stage: "stage-field" } },
+    { id: "SF-30", name: "studio-libs + 8 Bench Tools (materials/perceive)", lane: "Print, Type & Loom", target: "packages/studio-libs/", route: "elements.html", loc: "28,410 LOC", kernel: "K12", preset: { edition: "p03", stage: "stage-print" } },
+    { id: "SF-31", name: "29 Inspiration Plate Families & 112 MIT WASM Packs", lane: "Color & Optics", target: "creation/", route: "gallery.html", loc: "17 seeded editions + live", kernel: "K25", preset: { edition: "p08", stage: "stage-field" } },
+    { id: "SF-32", name: "superstack.receipt/1 + Portfolio Publisher", lane: "Worlds & Archives", target: "packages/superstack/", route: "accession.html", loc: "xmur3 + 705.6M flicks/s", kernel: "K25", preset: { edition: "brand", stage: "stage-repo" } }
+  ];
+
+  const PALETTES = [
+    { name: "Laid Bone & Sodium Amber", stops: [[13,12,10], [34,29,24], [108,68,38], [217,119,54], [230,225,214]] },
+    { name: "Caustic Veils",            stops: [[6,9,16], [16,44,82], [28,124,148], [45,212,191], [244,248,252]] },
+    { name: "Oxblood & Bone Databend",  stops: [[12,8,10], [72,20,28], [148,42,50], [198,132,96], [230,225,214]] },
+    { name: "Elder ENB Subsurface Gold",stops: [[10,10,13], [38,32,42], [104,76,44], [200,155,79], [246,238,220]] },
+    { name: "Stalker Sepia & Storm Teal",stops: [[10,14,15], [24,56,60], [78,92,72], [172,136,84], [232,226,210]] },
+    { name: "Grey Clay Raking Relief",  stops: [[16,18,17], [58,60,58], [118,120,116], [178,180,174], [236,235,230]] },
+    { name: "Pale Caustics on Paper",   stops: [[230,225,214], [206,202,192], [146,154,168], [85,95,149], [26,23,18]] }
+  ];
+
+  const LAW_NAMES = [
+    "LAW 01: Reaction-Diffusion Coral (Gray-Scott)",
+    "LAW 02: Ink in Water (r ~ t^0.5 Advection)",
+    "LAW 03: Slime-Mould Network (Physarum)",
+    "LAW 04: Vapor Crystal Frost (6-Fold Dendrite)",
+    "LAW 05: Chladni Sand Plate (Nodal Lines)",
+    "LAW 06: Vogel Golden-Angle Phyllotaxis",
+    "LAW 07: Clifford Strange Attractor Cloud",
+    "LAW 08: Penrose 5-Fold Quasicrystal",
+    "LAW 09: Kepler N-Body Orbits",
+    "LAW 10: Combed Paper Marbling (Kubelka-Munk)",
+    "LAW 11: Falling Sand & Ash Cascade",
+    "LAW 12: Seattle Rain (Sodium & Incandescent)"
+  ];
+
+  const TRACK_META = [
+    { name: "T1 Grand",  engine: 0, baseMidi: 60 },
+    { name: "T2 Koto",   engine: 1, baseMidi: 67 },
+    { name: "T3 Rhodes", engine: 2, baseMidi: 63 },
+    { name: "T4 Pad",    engine: 3, baseMidi: 55 },
+    { name: "T5 Modal",  engine: 4, baseMidi: 72 },
+    { name: "T6 Sub",    engine: 5, baseMidi: 36 },
+    { name: "T7 Grain",  engine: 6, baseMidi: 70 },
+    { name: "T8 Kick",   engine: 8, baseMidi: 36 }
+  ];
+
+  const IPA_LEXICON = {
+    dingir: {
+      ipa: "[di.ngir]",
+      label: "Sumerian (c. 2100 BCE) | Attested cuneiform phonology",
+      syllables: [
+        { f1: 310, f2: 2220, f3: 2960, pitch: 146.8, dur: 0.28 },
+        { f1: 340, f2: 2080, f3: 2750, pitch: 164.8, dur: 0.36 }
+      ]
+    },
+    abzu: {
+      ipa: "[ab.zu]",
+      label: "Sumerian (c. 2100 BCE) | Primeval deep water",
+      syllables: [
+        { f1: 720, f2: 1180, f3: 2520, pitch: 130.8, dur: 0.30 },
+        { f1: 330, f2: 890, f3: 2380, pitch: 110.0, dur: 0.38 }
+      ]
+    },
+    xochitl: {
+      ipa: "[sho:.tshi.tl]",
+      label: "Classical Nahuatl (attested) | Literary root",
+      syllables: [
+        { f1: 460, f2: 880, f3: 2540, pitch: 174.6, dur: 0.34 },
+        { f1: 320, f2: 2150, f3: 2880, pitch: 155.5, dur: 0.30 }
+      ]
+    },
+    h2ster: {
+      ipa: "[xas.ter]",
+      label: "Proto-Indo-European (reconstructed) | Laryngeal *h2s-ter",
+      syllables: [
+        { f1: 690, f2: 1320, f3: 2490, pitch: 138.6, dur: 0.30 },
+        { f1: 510, f2: 1840, f3: 2620, pitch: 146.8, dur: 0.34 }
+      ]
+    }
+  };
+
+  // ==================== SHARED IN-MEMORY STUDIO STATE ====================
+  const N = 128;
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const state = {
+    seedText: "HarperZ9.github.io",
+    seedU32: xmur3("HarperZ9.github.io"),
+    law: 0,
+    palette: 0,
+    tonemap: "agx",
+    reduction: "none",
+    viewMode: "2d",
+    motion: !reducedMotion,
+    dayTheme: false,
+    plainMode: false,
+    reverie: false,
+    agentDial: "L2",
+    rate: 1.0,
+    brushRadius: 10,
+    visc: 0.42,
+    relief: 1.35,
+    fstop: 2.8,
+    luneburg: 0.22,
+    dispersion: 1.5,
+    azimuth: 135,
+    clayNormals: true,
+    crt: false,
+    sabattier: false,
+    databend: false,
+    formulaStr: "sin(r*14.0 - t*1.5) * 0.16",
+    lockLaw: false,
+    lockPalette: false,
+    lockOptics: false,
+    orbitYaw: 0.56,
+    orbitPitch: 0.62,
+    pointerDown: false,
+    pointerX: 64,
+    pointerY: 64,
+    lastDragX: 0,
+    lastDragY: 0,
+    time: 0,
+    parityErr: 0.0,
+    fieldA: new Float32Array(N * N),
+    fieldB: new Float32Array(N * N),
+    nextA: new Float32Array(N * N),
+    nextB: new Float32Array(N * N),
+    // DAW (Hum v4 default: 112 BPM, -5.9 dB kick ducking)
+    bpm: 112,
+    scale: "12tet",
+    ducking: true,
+    damper: 1.15,
+    liveEngine: 0,
+    seqPlaying: false,
+    currentStep: 0,
+    grid: Array.from({ length: 8 }, () => new Uint8Array(16)),
+    // Print & Loom
+    penCount: 3,
+    plotProgress: 1.0,
+    plotSegments: [],
+    plotStats: { drawMm: 0, travelMm: 0, lifts: 0 },
+    loomTieUp: Array.from({ length: 8 }, () => new Uint8Array(8)),
+    loomWarp: new Uint8Array(96),
+    loomWeft: new Uint8Array(72),
+    // Distill & Color
+    distillSwatches: [],
+    customImageCanvas: null,
+    lutMix: 0.65,
+    lutShadow: -0.03,
+    lutHigh: 0.04,
+    gamma: 2.20,
+    // Repo filter
+    repoLane: "ALL",
+    repoQuery: ""
+  };
+
+  function showToast(msg) {
+    const el = document.getElementById("toastBanner");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.add("hidden"), 3400);
+  }
+
+  // ==================== DYNAMIC 12-BLADE IRIS SHUTTER SVG ====================
+  function updateIrisBrandMark() {
+    const g = document.getElementById("irisBladesGroup");
+    const core = document.getElementById("irisCoreCircle");
+    if (!g || !core) return;
+    const norm = (state.fstop - 1.4) / (22.0 - 1.4); // 0 open -> 1 closed
+    const holeR = 13.5 - norm * 9.8;
+    core.setAttribute("r", holeR.toFixed(2));
+    let paths = "";
+    for (let i = 0; i < 12; i++) {
+      const a0 = (i * Math.PI * 2) / 12 + norm * 0.55;
+      const a1 = a0 + 0.72;
+      const x1 = 32 + Math.cos(a0) * 25;
+      const y1 = 32 + Math.sin(a0) * 25;
+      const x2 = 32 + Math.cos(a1) * (holeR + 1.2);
+      const y2 = 32 + Math.sin(a1) * (holeR + 1.2);
+      paths += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"/>';
+    }
+    g.innerHTML = paths;
+  }
+
+  // ==================== ZERO-EVAL DETERMINISTIC FORMULA PARSER ====================
+  function compileSafeFormula(exprText) {
+    const clean = (exprText || "0").trim().toLowerCase();
+    if (!clean || clean === "0") return () => 0;
+    const tokens = [];
+    let i = 0;
+    while (i < clean.length) {
+      const ch = clean[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if ("+-*/(),".includes(ch)) { tokens.push({ type: "op", val: ch }); i++; continue; }
+      if (/[0-9.]/.test(ch)) {
+        let num = "";
+        while (i < clean.length && /[0-9.]/.test(clean[i])) num += clean[i++];
+        tokens.push({ type: "num", val: parseFloat(num) || 0 });
+        continue;
+      }
+      if (/[a-z_]/.test(ch)) {
+        let id = "";
+        while (i < clean.length && /[a-z0-9_]/.test(clean[i])) id += clean[i++];
+        tokens.push({ type: "id", val: id });
+        continue;
+      }
+      i++;
+    }
+    let pos = 0;
+    const peek = () => tokens[pos] || null;
+    const consume = () => tokens[pos++] || null;
+    function parseExpr() {
+      let left = parseTerm();
+      while (peek() && (peek().val === "+" || peek().val === "-")) {
+        const op = consume().val;
+        const right = parseTerm();
+        const prev = left;
+        left = op === "+" ? (e) => prev(e) + right(e) : (e) => prev(e) - right(e);
+      }
+      return left;
+    }
+    function parseTerm() {
+      let left = parsePrimary();
+      while (peek() && (peek().val === "*" || peek().val === "/")) {
+        const op = consume().val;
+        const right = parsePrimary();
+        const prev = left;
+        left = op === "*" ? (e) => prev(e) * right(e) : (e) => { const d = right(e); return Math.abs(d) < 1e-6 ? 0 : prev(e) / d; };
+      }
+      return left;
+    }
+    function parsePrimary() {
+      const tk = peek();
+      if (!tk) return () => 0;
+      if (tk.val === "-") { consume(); const inner = parsePrimary(); return (e) => -inner(e); }
+      if (tk.val === "+") { consume(); return parsePrimary(); }
+      if (tk.val === "(") {
+        consume();
+        const inner = parseExpr();
+        if (peek() && peek().val === ")") consume();
+        return inner;
+      }
+      if (tk.type === "num") { consume(); const v = tk.val; return () => v; }
+      if (tk.type === "id") {
+        consume();
+        const nm = tk.val;
+        if (peek() && peek().val === "(") {
+          consume();
+          const a1 = parseExpr();
+          let a2 = () => 0;
+          if (peek() && peek().val === ",") { consume(); a2 = parseExpr(); }
+          if (peek() && peek().val === ")") consume();
+          const fns = {
+            sin: (e) => Math.sin(a1(e)), cos: (e) => Math.cos(a1(e)), tan: (e) => Math.tanh(a1(e)),
+            sqrt: (e) => Math.sqrt(Math.max(0, a1(e))), abs: (e) => Math.abs(a1(e)),
+            min: (e) => Math.min(a1(e), a2(e)), max: (e) => Math.max(a1(e), a2(e)), hypot: (e) => Math.hypot(a1(e), a2(e))
+          };
+          return fns[nm] || (() => 0);
+        }
+        if (nm === "pi") return () => Math.PI;
+        return (e) => e[nm] !== undefined ? e[nm] : 0;
+      }
+      consume();
+      return () => 0;
+    }
+    try {
+      const fn = parseExpr();
+      return (e) => { const v = fn(e); return Number.isFinite(v) ? Math.max(-1, Math.min(1, v)) : 0; };
+    } catch (_err) {
+      return () => 0;
+    }
+  }
+
+  let evalFormula = compileSafeFormula(state.formulaStr);
+
+  // ==================== FIELD SEEDING & 12 PHYSICAL LAWS ====================
+  function seedField() {
+    state.seedU32 = xmur3(state.seedText);
+    const rand = mulberry32(state.seedU32);
+    const law = state.law;
+    for (let y = 0; y < N; y++) {
+      for (let x = 0; x < N; x++) {
+        const idx = y * N + x;
+        const nx = (x / N) * 2 - 1;
+        const ny = (y / N) * 2 - 1;
+        const r = Math.hypot(nx, ny);
+        const ang = Math.atan2(ny, nx);
+        if (law === 0) {
+          state.fieldA[idx] = 1.0;
+          state.fieldB[idx] = (r < 0.26 || rand() > 0.962) ? 0.86 * rand() : 0.0;
+        } else if (law === 7) {
+          let q = 0;
+          for (let k = 0; k < 5; k++) {
+            const th = (k * Math.PI) / 5;
+            q += Math.cos((nx * Math.cos(th) + ny * Math.sin(th)) * 20.0);
+          }
+          state.fieldA[idx] = Math.max(0, Math.min(1, 0.5 + q * 0.14));
+          state.fieldB[idx] = 0;
+        } else {
+          state.fieldA[idx] = Math.max(0, Math.min(1, 0.48 + 0.36 * Math.sin(nx * 5.0 + rand() * 0.9) * Math.cos(ny * 5.0)));
+          state.fieldB[idx] = (rand() - 0.5) * 0.5;
+        }
+      }
+    }
+    document.getElementById("hdrReceiptBadge").textContent =
+      "seed: " + state.seedText + " (" + state.seedU32 + ") \u00B7 Verified";
+    document.getElementById("overlayLawLabel").textContent = LAW_NAMES[state.law] || LAW_NAMES[0];
+  }
+
+  function stepField() {
+    const A = state.fieldA, B = state.fieldB, nA = state.nextA, nB = state.nextB;
+    const law = state.law;
+    const dt = 0.45 * state.rate;
+    const visc = state.visc;
+    state.time += 0.024 * state.rate;
+    const t = state.time;
+
+    for (let y = 0; y < N; y++) {
+      const ym = ((y - 1 + N) % N) * N, yc = y * N, yp = ((y + 1) % N) * N;
+      const ny = (y / N) * 2 - 1;
+      for (let x = 0; x < N; x++) {
+        const xm = (x - 1 + N) % N, xp = (x + 1) % N;
+        const idx = yc + x;
+        const u = A[idx], v = B[idx];
+        const lapU = A[yc + xm] + A[yc + xp] + A[ym + x] + A[yp + x] - 4 * u;
+        const lapV = B[yc + xm] + B[yc + xp] + B[ym + x] + B[yp + x] - 4 * v;
+        const nx = (x / N) * 2 - 1;
+        const r = Math.hypot(nx, ny);
+        const ang = Math.atan2(ny, nx);
+        let outU = u, outV = v;
+
+        if (law === 0) {
+          const uvv = u * v * v;
+          const feed = 0.037 + visc * 0.018, kill = 0.060;
+          outU = u + (0.20 * lapU - uvv + feed * (1 - u)) * dt * 1.6;
+          outV = v + (0.10 * lapV + uvv - (feed + kill) * v) * dt * 1.6;
+        } else if (law === 1) {
+          const vx = Math.sin(ny * 4.2 + t * 0.8) * 1.4 + (B[ym + x] - B[yp + x]) * 2.1;
+          const vy = -Math.cos(nx * 4.2 - t * 0.7) * 1.4 + (B[yc + xp] - B[yc + xm]) * 2.1;
+          const sx = Math.max(0, Math.min(N - 1, Math.round(x - vx * dt)));
+          const sy = Math.max(0, Math.min(N - 1, Math.round(y - vy * dt)));
+          outU = A[sy * N + sx] * 0.992 + lapU * 0.06 * visc + 0.004 * Math.sin(r * 12 - t);
+          outV = v * 0.98 + lapV * 0.08 + (outU - 0.5) * 0.03;
+        } else if (law === 2) {
+          const chemo = Math.hypot(A[yc + xp] - A[yc + xm], A[yp + x] - A[ym + x]);
+          outU = u * 0.965 + lapU * 0.14 + Math.sin(chemo * 9.5 + t * 1.5) * 0.035 + 0.018;
+          outV = chemo;
+        } else if (law === 3) {
+          const aniso = Math.cos(6.0 * ang + t * 0.25);
+          outU = u + (lapU * (0.12 + 0.06 * aniso) + u * (1 - u) * (u - 0.42 + 0.08 * aniso)) * dt;
+          outV = aniso * 0.5 + 0.5;
+        } else if (law === 4) {
+          const m = 3 + Math.floor(visc * 5), nMode = 5;
+          const mode = Math.cos(m * Math.PI * nx) * Math.cos(nMode * Math.PI * ny) - Math.cos(nMode * Math.PI * nx) * Math.cos(m * Math.PI * ny);
+          outU = u * 0.88 + (1.0 - Math.min(1.0, Math.abs(mode) * 1.35)) * 0.12 + lapU * 0.04;
+          outV = mode;
+        } else if (law === 5) {
+          const fl = Math.sin(r * 28.0 - t * 1.2 + Math.sin(ang * 13.0) * 1.4) * Math.cos(ang * 8.0 + r * 10.0);
+          outU = u * 0.90 + (0.5 + 0.48 * fl * Math.exp(-r * 0.65)) * 0.10;
+          outV = fl;
+        } else if (law === 6) {
+          const a = -1.4 + 0.25 * Math.sin(t * 0.35), b = 1.6;
+          const cx = Math.sin(a * ny) + visc * Math.cos(a * nx);
+          const cy = Math.sin(b * nx) - visc * Math.cos(b * ny);
+          outU = u * 0.91 + (0.5 + 0.45 * Math.sin(cx * 3.1 + cy * 2.7)) * 0.09 + lapU * 0.05;
+          outV = cx - cy;
+        } else if (law === 7) {
+          let qsum = 0;
+          for (let k = 0; k < 5; k++) {
+            const th = (k * Math.PI) / 5 + t * 0.05;
+            qsum += Math.cos((nx * Math.cos(th) + ny * Math.sin(th)) * (16.0 + visc * 12.0) + t * 0.5);
+          }
+          outU = u * 0.86 + (0.5 + qsum * 0.13) * 0.14;
+          outV = qsum * 0.2;
+        } else if (law === 8) {
+          const d1 = Math.hypot(nx - 0.45 * Math.cos(t * 0.7), ny - 0.45 * Math.sin(t * 0.7)) + 0.08;
+          const d2 = Math.hypot(nx + 0.42 * Math.cos(t * 0.5), ny + 0.35 * Math.sin(t * 0.9)) + 0.08;
+          const pot = Math.sin((0.18 / d1 + 0.16 / d2) * 3.3);
+          outU = u * 0.88 + (0.5 + 0.48 * pot) * 0.12;
+          outV = pot;
+        } else if (law === 9) {
+          const tine = Math.sin(ny * 20.0 + Math.sin(nx * 9.0 + t * 0.6) * 2.4);
+          outU = u * 0.94 + (0.5 + 0.46 * tine) * 0.06 + lapU * 0.05;
+          outV = tine;
+        } else if (law === 10) {
+          let grain = u * 0.72 + A[ym + x] * 0.22 + (A[ym + xm] + A[ym + xp]) * 0.03;
+          if (y < 3 && ((x + ((t * 20) | 0)) % 11 === 0)) grain = 0.95;
+          if (y > N - 4) grain *= 0.88;
+          outU = grain + lapU * 0.03;
+          outV = A[ym + x] - u;
+        } else {
+          // Law 12: Seattle Rain, Sodium & Incandescent Streetlight Astigmatism
+          const streak = Math.sin((nx - ny * 0.35) * 26.0 + t * 2.4) * 0.12;
+          const lamp1 = Math.exp(-Math.hypot(nx + 0.32, (ny + 0.18) * 1.9) * 4.2);
+          const lamp2 = Math.exp(-Math.hypot(nx - 0.36, (ny - 0.12) * 2.1) * 4.6);
+          const rain = 0.22 + lamp1 * 0.68 + lamp2 * 0.54 + streak;
+          outU = u * 0.88 + Math.max(0, Math.min(1, rain)) * 0.12 + lapU * 0.05;
+          outV = lamp1 - lamp2;
+        }
+
+        const mod = evalFormula({ x: nx, y: ny, t: t, r: r, a: ang, f: outU });
+        outU = Math.max(0, Math.min(1, outU + mod * 0.045));
+        nA[idx] = outU;
+        nB[idx] = Math.max(-1, Math.min(1, outV));
+      }
+    }
+
+    if (state.pointerDown && state.viewMode !== "3d") {
+      const rad = state.brushRadius, rad2 = rad * rad;
+      for (let dy = -rad; dy <= rad; dy++) {
+        for (let dx = -rad; dx <= rad; dx++) {
+          const d2 = dx * dx + dy * dy;
+          if (d2 > rad2) continue;
+          const px = (state.pointerX + dx + N) % N;
+          const py = (state.pointerY + dy + N) % N;
+          const w = 1 - d2 / rad2;
+          nA[py * N + px] = Math.min(1, nA[py * N + px] + 0.35 * w);
+          nB[py * N + px] = Math.min(1, nB[py * N + px] + 0.55 * w);
+        }
+      }
+    }
+    state.fieldA.set(nA);
+    state.fieldB.set(nB);
+  }
+
+  function getScalarAt(x, y) {
+    const cx = Math.max(0, Math.min(N - 1, x | 0));
+    const cy = Math.max(0, Math.min(N - 1, y | 0));
+    const idx = cy * N + cx;
+    return state.law === 0 ? Math.min(1, state.fieldB[idx] * 2.1) : state.fieldA[idx];
+  }
+
+  // ==================== COLOR, HARDWARE REDUCTIONS & RENDERER ====================
+  function samplePalette(palIdx, tVal) {
+    const stops = PALETTES[palIdx % PALETTES.length].stops;
+    const t = Math.max(0, Math.min(1, tVal));
+    const scaled = t * (stops.length - 1);
+    const i = Math.min(stops.length - 2, Math.floor(scaled));
+    const f = scaled - i;
+    const c0 = stops[i], c1 = stops[i + 1];
+    return [c0[0] + (c1[0] - c0[0]) * f, c0[1] + (c1[1] - c0[1]) * f, c0[2] + (c1[2] - c0[2]) * f];
+  }
+
+  function applyTonemapChannel(v255, mode) {
+    let x = Math.max(0, v255 / 255);
+    if (mode === "aces") x = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14);
+    else if (mode === "hable") x = (((x * (0.15 * x + 0.05) + 0.004) / (x * (0.15 * x + 0.50) + 0.06)) - 0.066) * 1.32;
+    else if (mode === "elder") x = Math.pow(x, 0.92) * (1.08 - 0.16 * x);
+    else x = Math.pow(Math.max(0, x * x * (3 - 2 * x)), 0.95);
+    return Math.max(0, Math.min(255, (x * 255) | 0));
+  }
+
+  function srgbToOklab(r255, g255, b255) {
+    const lin = (c) => { const s = c / 255; return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    const r = lin(r255), g = lin(g255), b = lin(b255);
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return {
+      L: 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+      a: 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+      b: 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s
+    };
+  }
+
+  const fieldCanvas = document.getElementById("fieldCanvas");
+  const fieldCtx = fieldCanvas.getContext("2d");
+  const offCanvas = document.createElement("canvas");
+  offCanvas.width = N;
+  offCanvas.height = N;
+  const offCtx = offCanvas.getContext("2d");
+  const imgData = offCtx.createImageData(N, N);
+  const BAYER4 = [0,8,2,10, 12,4,14,6, 3,11,1,9, 15,7,13,5];
+
+  function renderFieldViewport() {
+    const data = imgData.data;
+    const azRad = (state.azimuth * Math.PI) / 180;
+    const lx = Math.cos(azRad) * 0.75, ly = Math.sin(azRad) * 0.75, lz = 0.66;
+    const disp = Math.round(state.dispersion * 0.5);
+    const lun = state.luneburg;
+    const snrNoise = Math.max(0, (state.fstop - 4.0) * 0.003);
+
+    for (let y = 0; y < N; y++) {
+      const ny = (y / N) * 2 - 1;
+      for (let x = 0; x < N; x++) {
+        const nx = (x / N) * 2 - 1;
+        let sx = x, sy = y;
+        if (lun > 0.001) {
+          const r2 = Math.min(1.95, nx * nx + ny * ny);
+          const factor = 1.0 - lun * (Math.sqrt(2.0 - r2) - 1.0) * 0.55;
+          sx = Math.max(0, Math.min(N - 1, Math.round((nx * factor * 0.5 + 0.5) * (N - 1))));
+          sy = Math.max(0, Math.min(N - 1, Math.round((ny * factor * 0.5 + 0.5) * (N - 1))));
+        }
+        if (state.databend && ((y * 7 + ((state.time * 10) | 0)) % 23 === 0)) {
+          sx = (sx + 13) % N;
+        }
+        let val = getScalarAt(sx, sy);
+        if (state.sabattier) val = 1.0 - Math.abs(2.0 * val - 1.0);
+
+        const cMain = samplePalette(state.palette, val);
+        const cRed = disp > 0 ? samplePalette(state.palette, getScalarAt(Math.min(N - 1, sx + disp), sy)) : cMain;
+        const cBlue = disp > 0 ? samplePalette(state.palette, getScalarAt(Math.max(0, sx - disp), sy)) : cMain;
+        let r = cRed[0], g = cMain[1], b = cBlue[2];
+
+        if (state.clayNormals) {
+          const dx = (getScalarAt(sx - 1, sy) - getScalarAt(sx + 1, sy)) * state.relief * 2.8;
+          const dy = (getScalarAt(sx, sy - 1) - getScalarAt(sx, sy + 1)) * state.relief * 2.8;
+          const inv = 1.0 / Math.hypot(dx, dy, 1.0);
+          const lambert = Math.max(0.22, (dx * inv * lx + dy * inv * ly + inv * lz) * 1.32);
+          const spec = Math.pow(Math.max(0, inv * lz), 18) * 32;
+          r = r * lambert + spec; g = g * lambert + spec; b = b * lambert + spec;
+        }
+        if (snrNoise > 0) {
+          const gr = (((x * 73856093) ^ (y * 19349663) ^ ((state.time * 100) | 0)) & 255) / 255 - 0.5;
+          r += gr * snrNoise * 255; g += gr * snrNoise * 255; b += gr * snrNoise * 255;
+        }
+
+        const pIdx = (y * N + x) * 4;
+        data[pIdx] = applyTonemapChannel(r, state.tonemap);
+        data[pIdx + 1] = applyTonemapChannel(g, state.tonemap);
+        data[pIdx + 2] = applyTonemapChannel(b, state.tonemap);
+        data[pIdx + 3] = 255;
+      }
+    }
+
+    // Apply canonical Newton's Rings Hardware Reductions (bayer4 / atkinson / overprint)
+    if (state.reduction === "bayer4") {
+      const greens = [[15, 56, 15], [48, 98, 48], [139, 172, 15], [155, 188, 15]];
+      for (let y = 0; y < N; y++) {
+        for (let x = 0; x < N; x++) {
+          const p = (y * N + x) * 4;
+          const luma = (0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2]) / 255;
+          const bth = (BAYER4[(y & 3) * 4 + (x & 3)] / 16 - 0.5) * 0.28;
+          const gi = Math.max(0, Math.min(3, Math.floor((luma + bth) * 4)));
+          data[p] = greens[gi][0]; data[p + 1] = greens[gi][1]; data[p + 2] = greens[gi][2];
+        }
+      }
+    } else if (state.reduction === "atkinson") {
+      const lum = new Float32Array(N * N);
+      for (let i = 0; i < N * N; i++) lum[i] = 0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2];
+      for (let y = 0; y < N; y++) {
+        for (let x = 0; x < N; x++) {
+          const idx = y * N + x;
+          const oldP = lum[idx];
+          const newP = oldP > 124 ? 230 : 20;
+          const err = (oldP - newP) / 8;
+          lum[idx] = newP;
+          if (x + 1 < N) lum[idx + 1] += err;
+          if (x + 2 < N) lum[idx + 2] += err;
+          if (y + 1 < N) {
+            if (x > 0) lum[idx + N - 1] += err;
+            lum[idx + N] += err;
+            if (x + 1 < N) lum[idx + N + 1] += err;
+          }
+          if (y + 2 < N) lum[idx + 2 * N] += err;
+          const p = idx * 4;
+          data[p] = newP; data[p + 1] = newP === 230 ? 225 : 18; data[p + 2] = newP === 230 ? 214 : 15;
+        }
+      }
+    } else if (state.reduction === "overprint") {
+      for (let y = 0; y < N; y++) {
+        for (let x = 0; x < N; x++) {
+          const p = (y * N + x) * 4;
+          const rIn = data[p] / 255, bIn = data[p + 2] / 255;
+          const dotR = (Math.sin(x * 1.4 + y * 0.6) * 0.5 + 0.5) < rIn ? 0.35 : 1.0;
+          const dotB = (Math.sin(x * 0.6 - y * 1.4) * 0.5 + 0.5) < bIn ? 0.32 : 1.0;
+          data[p] = Math.round(230 * dotB);
+          data[p + 1] = Math.round(225 * dotR * dotB);
+          data[p + 2] = Math.round(214 * dotR);
+        }
+      }
+    }
+
+    offCtx.putImageData(imgData, 0, 0);
+
+    if (state.viewMode === "3d") {
+      render3DSplatRelief();
+    } else {
+      fieldCtx.imageSmoothingEnabled = state.reduction === "none";
+      fieldCtx.drawImage(offCanvas, 0, 0, 512, 512);
+      if (state.crt) {
+        fieldCtx.fillStyle = "rgba(0,0,0,0.26)";
+        for (let y = 0; y < 512; y += 3) fieldCtx.fillRect(0, y, 512, 1);
+      }
+      if (state.viewMode === "hybrid") drawHybridOverlay();
+    }
+  }
+
+  function render3DSplatRelief() {
+    fieldCtx.fillStyle = state.dayTheme ? "#DDD7C9" : "#070605";
+    fieldCtx.fillRect(0, 0, 512, 512);
+    const cosY = Math.cos(state.orbitYaw), sinY = Math.sin(state.orbitYaw);
+    const cosP = Math.cos(state.orbitPitch), sinP = Math.sin(state.orbitPitch);
+    const data = imgData.data;
+    for (let gy = 0; gy < N; gy += 2) {
+      const wy = (gy / (N - 1)) * 2 - 1;
+      for (let gx = 0; gx < N; gx += 2) {
+        const wx = (gx / (N - 1)) * 2 - 1;
+        const h = (getScalarAt(gx, gy) - 0.45) * 0.48 * state.relief;
+        const rx = wx * cosY - wy * sinY;
+        const rz0 = wx * sinY + wy * cosY;
+        const ry = rz0 * sinP - h * cosP;
+        const rz = rz0 * cosP + h * sinP + 2.65;
+        const persp = 360 / Math.max(0.6, rz);
+        const sx = 256 + rx * persp, sy = 270 + ry * persp;
+        const p = (gy * N + gx) * 4;
+        const rad = Math.max(1.8, (4.3 / rz) * (0.7 + getScalarAt(gx, gy) * 0.8));
+        fieldCtx.fillStyle = "rgba(" + data[p] + "," + data[p + 1] + "," + data[p + 2] + ",0.90)";
+        fieldCtx.beginPath();
+        fieldCtx.arc(sx, sy, rad, 0, Math.PI * 2);
+        fieldCtx.fill();
+      }
+    }
+  }
+
+  function runDualPassParityCheck() {
+    // Compare Float64 exact sample against rendered palette luma; hardware reductions deliberately exceed 0.12 tolerance
+    let errSum = 0;
+    const data = imgData.data;
+    for (let i = 0; i < N * N; i += 16) {
+      const x = i % N, y = (i / N) | 0;
+      const refCol = samplePalette(state.palette, getScalarAt(x, y));
+      const refL = (0.299 * applyTonemapChannel(refCol[0], state.tonemap) + 0.587 * applyTonemapChannel(refCol[1], state.tonemap) + 0.114 * applyTonemapChannel(refCol[2], state.tonemap)) / 255;
+      const gotL = (0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2]) / 255;
+      errSum += Math.abs(refL - gotL);
+    }
+    const meanErr = errSum / ((N * N) / 16);
+    state.parityErr = meanErr;
+    const verdict = meanErr <= 0.12
+      ? "Verified: CPU/Fast diff " + meanErr.toFixed(3) + " <= 0.12 (MATCH)"
+      : "Refuted: error " + meanErr.toFixed(3) + " against tolerance 0.12 (reduction active)";
+    document.getElementById("overlayParity").textContent = verdict;
+    document.getElementById("sealTelemetry").textContent =
+      "xmur3-mulberry32/1 \u00B7 705,600,000 flicks/s \u00B7 " + verdict;
+    return verdict;
+  }
+
+  function updateOpticsTelemetry() {
+    const f = state.fstop;
+    document.getElementById("readoutSnr").textContent = "+" + (48.4 - f * 1.15 + state.visc * 4.2).toFixed(1) + " dB";
+    document.getElementById("readoutAiry").textContent = (1.22 * 0.55 * f).toFixed(2) + " um";
+    document.getElementById("readoutLuneburgN").textContent = Math.sqrt(Math.max(0.1, 2.0 - state.luneburg * state.luneburg)).toFixed(3);
+    updateIrisBrandMark();
+  }
+
+  // ==================== 10x DIVERGENT EXPLORATION GALLERY ====================
+  function generateDivergentStrip() {
+    const container = document.getElementById("divergentGrid");
+    container.innerHTML = "";
+    const rgen = mulberry32((state.seedU32 + ((state.time * 1000) | 0)) ^ 0x9e3779b9);
+
+    for (let i = 0; i < 10; i++) {
+      const candSeed = "sketch-" + Math.floor(rgen() * 899999 + 100000);
+      const candLaw = state.lockLaw ? state.law : ((state.law + i + 1) % 12);
+      const candPal = state.lockPalette ? state.palette : ((state.palette + i) % PALETTES.length);
+      const candLun = state.lockOptics ? state.luneburg : Number((rgen() * 0.72).toFixed(2));
+      const sib = { seedText: candSeed, law: candLaw, palette: candPal, luneburg: candLun };
+
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "studio-elev p-1.5 text-left hover:border-amber-500 transition flex flex-col gap-1";
+      const cv = document.createElement("canvas");
+      cv.width = 64; cv.height = 44;
+      cv.className = "w-full h-12 block";
+      const ctx = cv.getContext("2d");
+      const im = ctx.createImageData(64, 44);
+      const mr = mulberry32(xmur3(candSeed));
+      const ph = mr() * 6.28;
+      for (let y = 0; y < 44; y++) {
+        const ny = (y / 44) * 2 - 1;
+        for (let x = 0; x < 64; x++) {
+          const nx = (x / 64) * 2 - 1;
+          const v = 0.5 + 0.45 * Math.sin(nx * (candLaw + 2) * 2.1 + Math.cos(ny * 4.4 + ph) + Math.hypot(nx, ny) * 6.0 * (1 + candLun));
+          const col = samplePalette(candPal, v);
+          const p = (y * 64 + x) * 4;
+          im.data[p] = col[0]; im.data[p + 1] = col[1]; im.data[p + 2] = col[2]; im.data[p + 3] = 255;
+        }
+      }
+      ctx.putImageData(im, 0, 0);
+
+      const cap = document.createElement("div");
+      cap.className = "font-conso text-[10px] truncate w-full";
+      cap.style.color = "var(--ink-muted)";
+      cap.textContent = "L" + String(candLaw + 1).padStart(2, "0") + " \u00B7 " + candSeed;
+      card.appendChild(cv);
+      card.appendChild(cap);
+      card.addEventListener("click", () => {
+        state.seedText = sib.seedText;
+        if (!state.lockLaw) state.law = sib.law;
+        if (!state.lockPalette) state.palette = sib.palette;
+        if (!state.lockOptics) state.luneburg = sib.luneburg;
+        syncControlsFromState();
+        seedField();
+        for (let w = 0; w < 10; w++) stepField();
+        refreshAllMediums();
+        showToast("Adopted sketch " + sib.seedText);
+      });
+      container.appendChild(card);
+    }
+  }
+
+  // ==================== STAGE 00.2: SOUND, HUM V4 (-5.9 dB DUCKING) & IPA ====================
+  let audioCtx = null, masterGain = null, padDuckBus = null, analyserL = null, analyserR = null, reverbSend = null, seqTimer = null;
+
+  function ensureAudio() {
+    if (audioCtx) {
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    audioCtx = new AC();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.68;
+
+    // Dedicated ducking bus: pad dips -5.9 dB (linear gain ~0.507) under each kick
+    padDuckBus = audioCtx.createGain();
+    padDuckBus.gain.value = 1.0;
+    padDuckBus.connect(masterGain);
+
+    const splitter = audioCtx.createChannelSplitter(2);
+    analyserL = audioCtx.createAnalyser();
+    analyserR = audioCtx.createAnalyser();
+    analyserL.fftSize = 256;
+    analyserR.fftSize = 256;
+
+    reverbSend = audioCtx.createGain();
+    reverbSend.gain.value = 0.25;
+    const dL = audioCtx.createDelay(1.0), dR = audioCtx.createDelay(1.0);
+    dL.delayTime.value = 0.178; dR.delayTime.value = 0.244;
+    const fb = audioCtx.createGain(); fb.gain.value = 0.40;
+    const lp = audioCtx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3200;
+    const merger = audioCtx.createChannelMerger(2);
+    reverbSend.connect(dL); dL.connect(lp); lp.connect(dR); dR.connect(fb); fb.connect(dL);
+    dL.connect(merger, 0, 0); dR.connect(merger, 0, 1); merger.connect(masterGain);
+
+    masterGain.connect(splitter);
+    splitter.connect(analyserL, 0);
+    splitter.connect(analyserR, 1);
+    masterGain.connect(audioCtx.destination);
+    return audioCtx;
+  }
+
+  function midiToFreq(noteIdx) {
+    const deg = noteIdx - 60;
+    if (state.scale === "just") {
+      const ratios = [1, 16/15, 9/8, 6/5, 5/4, 4/3, 45/32, 3/2, 8/5, 5/3, 9/5, 15/8];
+      return 261.6256 * Math.pow(2, Math.floor(deg / 12)) * ratios[((deg % 12) + 12) % 12];
+    }
+    if (state.scale === "bp") return 261.6256 * Math.pow(3, deg / 13);
+    if (state.scale === "pelog") {
+      const cents = [0, 120, 270, 540, 670, 790, 960];
+      return 261.6256 * Math.pow(2, Math.floor(deg / 7) + cents[((deg % 7) + 7) % 7] / 1200);
+    }
+    return 440 * Math.pow(2, (noteIdx - 69) / 12);
+  }
+
+  function triggerSynthVoice(engineId, freq, velocity, durSec) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const vel = Math.max(0.08, Math.min(1.0, velocity));
+    const rel = Math.max(0.12, durSec * state.damper);
+    const dest = (engineId === 3 || engineId === 2) ? padDuckBus : masterGain;
+
+    if (engineId === 8 && state.ducking && padDuckBus) {
+      // -5.9 dB sidechain dip on kicks (10^(-5.9/20) = 0.507)
+      padDuckBus.gain.cancelScheduledValues(now);
+      padDuckBus.gain.setValueAtTime(0.507, now);
+      padDuckBus.gain.exponentialRampToValueAtTime(1.0, now + 0.24);
+    }
+
+    if (engineId === 0 || engineId === 1) {
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0.001, now);
+      env.gain.linearRampToValueAtTime(vel * 0.25, now + 0.008);
+      env.gain.exponentialRampToValueAtTime(0.0008, now + rel);
+      const filt = ctx.createBiquadFilter();
+      filt.type = "lowpass";
+      filt.frequency.setValueAtTime(freq * (engineId === 0 ? 7.0 : 10.5), now);
+      filt.frequency.exponentialRampToValueAtTime(freq * 1.4, now + rel);
+      filt.connect(env); env.connect(dest); env.connect(reverbSend);
+      (engineId === 0 ? [-3.2, 0, 3.5] : [-1.5, 1.5]).forEach((dt, idx) => {
+        const osc = ctx.createOscillator();
+        osc.type = idx === 1 ? "triangle" : "sawtooth";
+        osc.frequency.value = freq; osc.detune.value = dt;
+        osc.connect(filt); osc.start(now); osc.stop(now + rel + 0.03);
+      });
+    } else if (engineId === 2) {
+      const mod = ctx.createOscillator(), mg = ctx.createGain(), car = ctx.createOscillator(), env = ctx.createGain();
+      mod.frequency.value = freq * 2.0;
+      mg.gain.setValueAtTime(freq * 1.8 * vel, now);
+      mg.gain.exponentialRampToValueAtTime(6, now + rel * 0.8);
+      car.frequency.value = freq;
+      env.gain.setValueAtTime(0.001, now);
+      env.gain.linearRampToValueAtTime(vel * 0.24, now + 0.01);
+      env.gain.exponentialRampToValueAtTime(0.0008, now + rel);
+      mod.connect(mg); mg.connect(car.frequency); car.connect(env); env.connect(dest); env.connect(reverbSend);
+      mod.start(now); car.start(now); mod.stop(now + rel + 0.03); car.stop(now + rel + 0.03);
+    } else if (engineId === 3) {
+      const env = ctx.createGain(), lp = ctx.createBiquadFilter();
+      lp.type = "lowpass"; lp.Q.value = 2.8;
+      lp.frequency.setValueAtTime(380, now);
+      lp.frequency.exponentialRampToValueAtTime(1950, now + rel * 0.6);
+      env.gain.setValueAtTime(0.001, now);
+      env.gain.linearRampToValueAtTime(vel * 0.22, now + 0.10);
+      env.gain.exponentialRampToValueAtTime(0.0008, now + rel * 1.5);
+      [-8, 0, 8].forEach((dt) => {
+        const osc = ctx.createOscillator(); osc.type = "sawtooth"; osc.frequency.value = freq; osc.detune.value = dt;
+        osc.connect(lp); osc.start(now); osc.stop(now + rel * 1.55);
+      });
+      lp.connect(env); env.connect(dest); env.connect(reverbSend);
+    } else if (engineId === 4 || engineId === 6) {
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(vel * 0.26, now);
+      env.gain.exponentialRampToValueAtTime(0.0008, now + rel * 0.9);
+      [1, 2.756, 5.404].forEach((rt, idx) => {
+        const osc = ctx.createOscillator(); osc.type = "sine"; osc.frequency.value = freq * rt;
+        const g = ctx.createGain(); g.gain.value = 1 / (idx + 1.2);
+        osc.connect(g); g.connect(env); osc.start(now); osc.stop(now + rel);
+      });
+      env.connect(dest); env.connect(reverbSend);
+    } else if (engineId === 5) {
+      const osc = ctx.createOscillator(), lp = ctx.createBiquadFilter(), env = ctx.createGain();
+      osc.type = "sawtooth"; osc.frequency.value = freq;
+      lp.type = "lowpass"; lp.Q.value = 5.0;
+      lp.frequency.setValueAtTime(freq * 4.5, now);
+      lp.frequency.exponentialRampToValueAtTime(Math.max(52, freq * 1.2), now + 0.28);
+      env.gain.setValueAtTime(vel * 0.34, now);
+      env.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc.connect(lp); lp.connect(env); env.connect(masterGain);
+      osc.start(now); osc.stop(now + 0.40);
+    } else if (engineId === 7) {
+      speakIpaSyllable({ f1: 420, f2: 1650, f3: 2650, pitch: freq * 0.5, dur: 0.32 }, 0);
+    } else {
+      const osc = ctx.createOscillator(), env = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(152, now);
+      osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+      env.gain.setValueAtTime(vel * 0.46, now);
+      env.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.connect(env); env.connect(masterGain);
+      osc.start(now); osc.stop(now + 0.30);
+    }
+  }
+
+  function speakIpaSyllable(syl, offsetSec) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const t0 = ctx.currentTime + (offsetSec || 0);
+    const glottal = ctx.createOscillator();
+    glottal.type = "sawtooth";
+    glottal.frequency.setValueAtTime(syl.pitch, t0);
+    glottal.frequency.linearRampToValueAtTime(syl.pitch * 0.94, t0 + syl.dur);
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0.001, t0);
+    env.gain.linearRampToValueAtTime(0.32, t0 + 0.04);
+    env.gain.exponentialRampToValueAtTime(0.001, t0 + syl.dur);
+    [{ f: syl.f1, q: 6.5, g: 1.0 }, { f: syl.f2, q: 9.0, g: 0.65 }, { f: syl.f3, q: 11.0, g: 0.35 }].forEach((fm) => {
+      const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = fm.f; bp.Q.value = fm.q;
+      const fg = ctx.createGain(); fg.gain.value = fm.g;
+      glottal.connect(bp); bp.connect(fg); fg.connect(env);
+    });
+    env.connect(masterGain); env.connect(reverbSend);
+    glottal.start(t0); glottal.stop(t0 + syl.dur + 0.03);
+  }
+
+  function loadHumV4Preset() {
+    // Hum v4: 112 BPM felt in half-time, spacious pad + Rhodes + half-time kick ducking
+    state.bpm = 112;
+    document.getElementById("inpBpm").value = "112";
+    for (let r = 0; r < 8; r++) state.grid[r].fill(0);
+    [0, 8].forEach((c) => { state.grid[3][c] = 1; state.grid[5][c] = 1; }); // Ducked pad & sub
+    [0, 6, 10].forEach((c) => { state.grid[7][c] = 1; }); // Half-time kick
+    [2, 7, 12, 15].forEach((c) => { state.grid[2][c] = 1; }); // Rhodes
+    [4, 14].forEach((c) => { state.grid[0][c] = 1; }); // Grand accents
+    buildSequencerDOM();
+    syncNoteScriptFromGrid();
+  }
+
+  function loadBukemPreset() {
+    state.bpm = 165;
+    document.getElementById("inpBpm").value = "165";
+    for (let r = 0; r < 8; r++) state.grid[r].fill(0);
+    [0, 10].forEach((c) => { state.grid[7][c] = 1; state.grid[5][c] = 1; });
+    [0, 8].forEach((c) => { state.grid[3][c] = 1; });
+    [3, 6, 12, 15].forEach((c) => { state.grid[2][c] = 1; });
+    [4, 12].forEach((c) => { state.grid[4][c] = 1; });
+    buildSequencerDOM();
+    syncNoteScriptFromGrid();
+  }
+
+  function sonifyActiveField(playPreview) {
+    for (let r = 0; r < 8; r++) {
+      const gy = Math.floor(((r + 0.5) / 8) * (N - 1));
+      for (let c = 0; c < 16; c++) {
+        const gx = Math.floor(((c + 0.5) / 16) * (N - 1));
+        state.grid[r][c] = getScalarAt(gx, gy) > (r === 7 ? 0.54 : 0.62) ? 1 : 0;
+      }
+    }
+    state.grid[7][0] = 1; state.grid[3][0] = 1;
+    buildSequencerDOM();
+    syncNoteScriptFromGrid();
+    if (playPreview) {
+      ensureAudio();
+      [0, 3, 7, 10].forEach((st, i) => {
+        setTimeout(() => {
+          triggerSynthVoice(i === 1 ? 3 : 0, midiToFreq(60 + i * 3 + Math.round(getScalarAt(st * 8, i * 16) * 5)), 0.78, 0.52);
+        }, i * 135);
+      });
+    }
+  }
+
+  function buildSequencerDOM() {
+    const wrap = document.getElementById("seqMatrix");
+    wrap.innerHTML = "";
+    TRACK_META.forEach((tr, r) => {
+      const row = document.createElement("div");
+      row.className = "grid items-center gap-1";
+      row.style.gridTemplateColumns = "82px repeat(16, minmax(17px, 1fr))";
+      const lbl = document.createElement("div");
+      lbl.className = "font-conso text-[11px] truncate pr-1";
+      lbl.style.color = "var(--ink-muted)";
+      lbl.textContent = tr.name;
+      row.appendChild(lbl);
+      for (let c = 0; c < 16; c++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "step-cell" + (state.grid[r][c] ? " on" : "");
+        btn.dataset.col = String(c);
+        btn.addEventListener("click", () => {
+          state.grid[r][c] = state.grid[r][c] ? 0 : 1;
+          btn.classList.toggle("on", Boolean(state.grid[r][c]));
+          syncNoteScriptFromGrid();
+        });
+        row.appendChild(btn);
+      }
+      wrap.appendChild(row);
+    });
+  }
+
+  function buildRibbonKeyboard() {
+    const wrap = document.getElementById("ribbonKeys");
+    wrap.innerHTML = "";
+    ["C4","C#","D4","D#","E4","F4","F#","G4","G#","A4","A#","B4"].forEach((nm, idx) => {
+      const sharp = nm.includes("#");
+      const key = document.createElement("button");
+      key.type = "button";
+      key.className = "py-2.5 text-[10px] font-conso font-bold border transition active:scale-95";
+      key.style.background = sharp ? "var(--bg-void)" : "var(--ink)";
+      key.style.color = sharp ? "var(--ink)" : "var(--bg-void)";
+      key.style.borderColor = "var(--rule-strong)";
+      key.textContent = nm;
+      key.addEventListener("pointerdown", () => triggerSynthVoice(state.liveEngine, midiToFreq(60 + idx), 0.86, 0.55));
+      wrap.appendChild(key);
+    });
+  }
+
+  function syncNoteScriptFromGrid() {
+    const lines = [];
+    for (let r = 0; r < 8; r++) {
+      let pat = "";
+      for (let c = 0; c < 16; c++) pat += state.grid[r][c] ? "x" : ".";
+      lines.push("track " + r + " engine " + TRACK_META[r].engine + " root " + TRACK_META[r].baseMidi + " pattern " + pat);
+    }
+    document.getElementById("txtNoteScript").value = lines.join("\n");
+  }
+
+  function compileNoteScriptToGrid() {
+    document.getElementById("txtNoteScript").value.split(/\r?\n/).forEach((ln) => {
+      const m = ln.match(/track\s+(\d+).*?pattern\s+([xX.\-01]{4,32})/);
+      if (!m) return;
+      const r = parseInt(m[1], 10);
+      if (r < 0 || r >= 8) return;
+      for (let c = 0; c < 16; c++) state.grid[r][c] = "xX1".includes(m[2][c % m[2].length]) ? 1 : 0;
+    });
+    buildSequencerDOM();
+    showToast("Applied NoteScript to sequencer grid");
+  }
+
+  function advanceSequencerStep() {
+    const col = state.currentStep % 16;
+    document.querySelectorAll(".step-cell").forEach((el) => el.classList.toggle("playing-col", Number(el.dataset.col) === col));
+    const minorOffsets = [0, 2, 3, 5, 7, 8, 10, 12];
+    for (let r = 0; r < 8; r++) {
+      if (!state.grid[r][col]) continue;
+      const fs = getScalarAt(col * 8, r * 16);
+      const note = r >= 7 ? TRACK_META[r].baseMidi : TRACK_META[r].baseMidi + minorOffsets[(col + r) % 8];
+      triggerSynthVoice(TRACK_META[r].engine, midiToFreq(note), 0.55 + 0.38 * fs, 0.38);
+    }
+    state.currentStep = (col + 1) % 16;
+  }
+
+  function toggleSequencer(forceState) {
+    const next = typeof forceState === "boolean" ? forceState : !state.seqPlaying;
+    state.seqPlaying = next;
+    clearInterval(seqTimer);
+    if (next) {
+      ensureAudio();
+      const stepMs = (60000 / Math.max(50, Math.min(200, state.bpm))) / 4;
+      advanceSequencerStep();
+      seqTimer = setInterval(advanceSequencerStep, stepMs);
+    } else {
+      document.querySelectorAll(".step-cell.playing-col").forEach((el) => el.classList.remove("playing-col"));
+    }
+    document.getElementById("lblDawPlay").textContent = next ? "Stop Sequencer" : "Play Hum v4 (" + state.bpm + " BPM)";
+    document.getElementById("lblGlobalPlay").textContent = next ? "Stop Audio" : "Play Hum v4";
+  }
+
+  // ==================== HUM V4 RESTING BEAT LINE + LIVE WAVEFORM / LISSAJOUS ====================
+  const scopeCanvas = document.getElementById("audioScopeCanvas");
+  const scopeCtx = scopeCanvas.getContext("2d");
+  const fftBuf = new Uint8Array(128), timeBufL = new Uint8Array(256), timeBufR = new Uint8Array(256);
+
+  function renderAudioScope() {
+    scopeCtx.fillStyle = "#070605";
+    scopeCtx.fillRect(0, 0, 420, 192);
+    scopeCtx.strokeStyle = "rgba(230,225,214,0.14)";
+    scopeCtx.strokeRect(256, 12, 152, 168);
+
+    if (state.seqPlaying && analyserL && analyserR) {
+      analyserL.getByteFrequencyData(fftBuf);
+      analyserL.getByteTimeDomainData(timeBufL);
+      analyserR.getByteTimeDomainData(timeBufR);
+      for (let i = 0; i < 64; i++) {
+        const bh = Math.max(2, (fftBuf[i] / 255) * 150);
+        scopeCtx.fillStyle = i < 20 ? "#D97736" : "#2DD4BF";
+        scopeCtx.fillRect(10 + i * 3.6, 178 - bh, 2.5, bh);
+      }
+      scopeCtx.strokeStyle = "#E6E1D6";
+      scopeCtx.lineWidth = 1.4;
+      scopeCtx.beginPath();
+      for (let i = 0; i < 256; i++) {
+        const l = (timeBufL[i] - 128) / 128, r = (timeBufR[i] - 128) / 128;
+        const x = 332 + (l - r) * 56, y = 96 + (l + r) * 56;
+        if (i === 0) scopeCtx.moveTo(x, y); else scopeCtx.lineTo(x, y);
+      }
+      scopeCtx.stroke();
+    } else {
+      // Canonical Hum v4 resting state: "At rest the line marks two bars of its beat"
+      scopeCtx.strokeStyle = "#C89B4F";
+      scopeCtx.lineWidth = 1.5;
+      scopeCtx.beginPath();
+      scopeCtx.moveTo(12, 110);
+      scopeCtx.lineTo(240, 110);
+      scopeCtx.stroke();
+      for (let step = 0; step < 16; step++) {
+        const x = 14 + step * 14.2;
+        const hit = state.grid[7][step] || state.grid[2][step];
+        const h = state.grid[7][step] ? 36 : (hit ? 18 : 6);
+        scopeCtx.fillStyle = state.grid[7][step] ? "#D97736" : "#A69F92";
+        scopeCtx.fillRect(x, 110 - h, 2, h * 2);
+      }
+      // Resting Lissajous circle
+      scopeCtx.strokeStyle = "#2DD4BF";
+      scopeCtx.beginPath();
+      scopeCtx.arc(332, 96, 44, 0, Math.PI * 2);
+      scopeCtx.stroke();
+    }
+  }
+
+  function drawHybridOverlay() {
+    fieldCtx.save();
+    fieldCtx.strokeStyle = "rgba(45, 212, 191, 0.82)";
+    fieldCtx.lineWidth = 2.0;
+    fieldCtx.beginPath();
+    for (let i = 0; i <= 180; i++) {
+      const th = (i / 180) * Math.PI * 2;
+      const x = 256 + Math.sin(th * 3 + state.time * 1.4) * 152;
+      const y = 256 + Math.sin(th * 4) * 152;
+      if (i === 0) fieldCtx.moveTo(x, y); else fieldCtx.lineTo(x, y);
+    }
+    fieldCtx.stroke();
+    fieldCtx.restore();
+  }
+
+  // ==================== STAGE 00.3: ACCESSION STEPPED DECO + PLOTTER + LOOM ====================
+  function renderLivingTypography() {
+    const raw = (document.getElementById("inpLivingText").value || "THEPLAYGRND").toUpperCase();
+    // 1. Stepped Art-Deco Accession intaglio canvas
+    const acv = document.getElementById("accessionCanvas");
+    const actx = acv.getContext("2d");
+    actx.fillStyle = state.dayTheme ? "#D2CBB9" : "#100E0C";
+    actx.fillRect(0, 0, 340, 72);
+    actx.strokeStyle = state.dayTheme ? "#1A1712" : "#E6E1D6";
+    actx.lineWidth = 1.2;
+    const sampleTxt = raw.slice(0, 16);
+    actx.font = "700 24px 'Hanken Grotesk', sans-serif";
+    for (let pass = 0; pass < 3; pass++) {
+      actx.strokeStyle = pass === 0 ? "#D97736" : (state.dayTheme ? "#1A1712" : "#E6E1D6");
+      actx.strokeText(sampleTxt, 12 + pass * 1.5, 44 - pass * 1.5);
+    }
+    // Deco stepped rule
+    actx.strokeStyle = "#C89B4F";
+    actx.strokeRect(4, 4, 332, 64);
+
+    // 2. Field-coupled Living Type grid
+    const grid = document.getElementById("livingTypeGrid");
+    grid.innerHTML = "";
+    let wtSum = 0;
+    for (let i = 0; i < 32; i++) {
+      const ch = raw[i % raw.length] || " ";
+      const v = getScalarAt(Math.floor(((i % 8) / 7) * (N - 1)), Math.floor((Math.floor(i / 8) / 3) * (N - 1)));
+      const wt = Math.round(300 + v * 600);
+      wtSum += wt;
+      const sp = document.createElement("span");
+      sp.textContent = ch === " " ? "\u00B7" : ch;
+      sp.style.fontWeight = String(wt);
+      sp.style.fontSize = (13.5 + v * 12).toFixed(1) + "px";
+      sp.style.transform = "translateY(" + ((0.5 - v) * 7).toFixed(1) + "px)";
+      sp.style.color = v > 0.66 ? "var(--amber)" : "var(--ink-bright)";
+      grid.appendChild(sp);
+    }
+    document.getElementById("lblGlyphWeight").textContent = String(Math.round(wtSum / 32));
+  }
+
+  function extractPlotterContours() {
+    const pens = state.penCount;
+    const levels = [];
+    for (let p = 0; p < pens; p++) levels.push(0.24 + (p * 0.54) / Math.max(1, pens - 1 || 1));
+    const cell = 4, gN = Math.floor(N / cell);
+    const segs = [];
+    let drawMm = 0, travelMm = 0, lifts = 0, lx = 0, ly = 0;
+
+    levels.forEach((iso, penIdx) => {
+      for (let gy = 0; gy < gN - 1; gy++) {
+        for (let gx = 0; gx < gN - 1; gx++) {
+          const v0 = getScalarAt(gx * cell, gy * cell), v1 = getScalarAt((gx + 1) * cell, gy * cell);
+          const v2 = getScalarAt((gx + 1) * cell, (gy + 1) * cell), v3 = getScalarAt(gx * cell, (gy + 1) * cell);
+          const m = (v0 > iso ? 1 : 0) | (v1 > iso ? 2 : 0) | (v2 > iso ? 4 : 0) | (v3 > iso ? 8 : 0);
+          if (m === 0 || m === 15) continue;
+          const pts = [];
+          if ((m & 1) !== ((m >> 1) & 1)) pts.push([gx + 0.5, gy]);
+          if (((m >> 1) & 1) !== ((m >> 2) & 1)) pts.push([gx + 1, gy + 0.5]);
+          if (((m >> 2) & 1) !== ((m >> 3) & 1)) pts.push([gx + 0.5, gy + 1]);
+          if (((m >> 3) & 1) !== (m & 1)) pts.push([gx, gy + 0.5]);
+          if (pts.length >= 2) {
+            const x1 = (pts[0][0] / gN) * 180, y1 = (pts[0][1] / gN) * 180;
+            const x2 = (pts[1][0] / gN) * 180, y2 = (pts[1][1] / gN) * 180;
+            const air = Math.hypot(x1 - lx, y1 - ly);
+            if (air > 3.5) { lifts++; travelMm += air; }
+            drawMm += Math.hypot(x2 - x1, y2 - y1);
+            lx = x2; ly = y2;
+            segs.push({ pen: penIdx, x1, y1, x2, y2 });
+          }
+        }
+      }
+    });
+    state.plotSegments = segs;
+    state.plotStats = { drawMm: Math.round(drawMm), travelMm: Math.round(travelMm), lifts };
+    document.getElementById("lblPlotMm").textContent = state.plotStats.drawMm + " mm";
+    document.getElementById("lblTravelMm").textContent = state.plotStats.travelMm + " mm";
+    document.getElementById("lblPenLifts").textContent = String(lifts);
+    drawPlotterCanvas();
+  }
+
+  function drawPlotterCanvas() {
+    const cv = document.getElementById("plotCanvas");
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = state.dayTheme ? "#E6E1D6" : "#070605";
+    ctx.fillRect(0, 0, 320, 320);
+    const cols = state.dayTheme ? ["#1A1712", "#B35316", "#0F766E", "#2B3B82"] : ["#E6E1D6", "#D97736", "#2DD4BF", "#6A78B8"];
+    const lim = Math.floor(state.plotSegments.length * state.plotProgress);
+    const sc = 300 / 180;
+    ctx.lineWidth = 1.25;
+    for (let i = 0; i < lim; i++) {
+      const s = state.plotSegments[i];
+      ctx.strokeStyle = cols[s.pen % cols.length];
+      ctx.beginPath();
+      ctx.moveTo(10 + s.x1 * sc, 10 + s.y1 * sc);
+      ctx.lineTo(10 + s.x2 * sc, 10 + s.y2 * sc);
+      ctx.stroke();
+    }
+  }
+
+  // ==================== THE LOOM: 96x72 JACQUARD IN DISTILL COLOURS ====================
+  function seedLoomFromField() {
+    for (let x = 0; x < 96; x++) state.loomWarp[x] = Math.floor(getScalarAt(Math.floor((x / 95) * (N - 1)), 40) * 8) % 8;
+    for (let y = 0; y < 72; y++) state.loomWeft[y] = Math.floor(getScalarAt(40, Math.floor((y / 71) * (N - 1))) * 8) % 8;
+    for (let s = 0; s < 8; s++) {
+      for (let t = 0; t < 8; t++) {
+        state.loomTieUp[s][t] = ((s + t) % 3 === 0 || getScalarAt(s * 16 + 8, t * 16 + 8) > 0.52) ? 1 : 0;
+      }
+    }
+    renderLoomCanvas();
+  }
+
+  function renderLoomCanvas() {
+    const cv = document.getElementById("loomCanvas");
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#070605";
+    ctx.fillRect(0, 0, 320, 320);
+    const sw = state.distillSwatches;
+    const warpCol = sw.length > 0 ? sw[0].hex : "#E6E1D6";
+    const weftA = sw.length > 2 ? sw[2].hex : "#D97736";
+    const weftB = sw.length > 4 ? sw[4].hex : "#2B3B82";
+    const cw = 300 / 96, ch = 300 / 72;
+    let up = 0;
+    for (let y = 0; y < 72; y++) {
+      const tr = state.loomWeft[y];
+      for (let x = 0; x < 96; x++) {
+        const sh = state.loomWarp[x];
+        const vField = getScalarAt(Math.floor((x / 95) * (N - 1)), Math.floor((y / 71) * (N - 1)));
+        const isUp = (state.loomTieUp[sh][tr] === 1) !== (vField > 0.62);
+        if (isUp) up++;
+        ctx.fillStyle = isUp ? warpCol : ((y & 1) ? weftA : weftB);
+        ctx.fillRect(10 + x * cw, 10 + y * ch, Math.max(1.5, cw - 0.4), Math.max(1.5, ch - 0.4));
+      }
+    }
+    document.getElementById("lblWifDensity").textContent = Math.round((up / (96 * 72)) * 100) + "%";
+  }
+
+  // ==================== STAGE 00.4: 4-STEP DISTILL DECOMPOSITION ====================
+  function runDistillDecomposition() {
+    const origCv = document.getElementById("distillOrigCanvas");
+    const rebCv = document.getElementById("distillRebuildCanvas");
+    const octx = origCv.getContext("2d");
+    const rctx = rebCv.getContext("2d");
+
+    if (state.customImageCanvas) {
+      octx.drawImage(state.customImageCanvas, 0, 0, 256, 192);
+    } else {
+      octx.drawImage(offCanvas, 0, 0, 256, 192);
+    }
+
+    const src = octx.getImageData(0, 0, 256, 192);
+    const px = src.data;
+    const totalPx = 256 * 192;
+
+    // Deterministic 10-bucket luma/chroma clustering into 10 proportional swatches
+    const buckets = Array.from({ length: 10 }, () => ({ r: 0, g: 0, b: 0, n: 0 }));
+    for (let i = 0; i < totalPx; i++) {
+      const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2];
+      const luma = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      const bi = Math.min(9, Math.floor(luma * 10));
+      buckets[bi].r += r; buckets[bi].g += g; buckets[bi].b += b; buckets[bi].n++;
+    }
+
+    const active = buckets.filter((bk) => bk.n > 0).map((bk) => {
+      const r = Math.round(bk.r / bk.n), g = Math.round(bk.g / bk.n), b = Math.round(bk.b / bk.n);
+      const hex = "#" + [r, g, b].map((c) => c.toString(16).padStart(2, "0")).join("");
+      return { r, g, b, hex, share: (bk.n / totalPx) * 100, oklab: srgbToOklab(r, g, b) };
+    }).sort((a, b) => b.share - a.share);
+
+    state.distillSwatches = active;
+
+    // Render proportional share bar + list
+    const bar = document.getElementById("distillShareBar");
+    const list = document.getElementById("distillSwatchList");
+    bar.innerHTML = "";
+    list.innerHTML = "";
+    active.forEach((sw) => {
+      const seg = document.createElement("div");
+      seg.style.width = Math.max(2, sw.share).toFixed(1) + "%";
+      seg.style.background = sw.hex;
+      seg.title = sw.hex + " (" + sw.share.toFixed(1) + "%)";
+      bar.appendChild(seg);
+
+      const item = document.createElement("div");
+      item.className = "flex items-center gap-1.5";
+      item.innerHTML =
+        "<span class='inline-block w-3 h-3 border' style='background:" + sw.hex + ";border-color:var(--rule)'></span>" +
+        "<span>" + sw.hex + "</span>" +
+        "<span class='metric-only' style='color:var(--ink-muted)'>" + sw.share.toFixed(1) + "%</span>";
+      list.appendChild(item);
+    });
+
+    // Rebuild picture from the 10 swatches alone and measure exact Delta-E loss
+    const reb = rctx.createImageData(256, 192);
+    let sumDe = 0, withinJnd = 0, over10 = 0;
+    for (let i = 0; i < totalPx; i++) {
+      const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2];
+      let best = active[0], bestDist = 1e9;
+      for (let k = 0; k < active.length; k++) {
+        const s = active[k];
+        const d = (r - s.r) * (r - s.r) + (g - s.g) * (g - s.g) + (b - s.b) * (b - s.b);
+        if (d < bestDist) { bestDist = d; best = s; }
+      }
+      reb.data[i * 4] = best.r;
+      reb.data[i * 4 + 1] = best.g;
+      reb.data[i * 4 + 2] = best.b;
+      reb.data[i * 4 + 3] = 255;
+
+      const labOrig = srgbToOklab(r, g, b);
+      const de = Math.hypot(labOrig.L - best.oklab.L, labOrig.a - best.oklab.a, labOrig.b - best.oklab.b) * 100;
+      sumDe += de;
+      if (de <= 2.3) withinJnd++;
+      if (de > 10.0) over10++;
+    }
+    rctx.putImageData(reb, 0, 0);
+
+    const pctJnd = ((withinJnd / totalPx) * 100).toFixed(1);
+    const meanDe = (sumDe / totalPx).toFixed(2);
+    const pctOver10 = ((over10 / totalPx) * 100).toFixed(1);
+    document.getElementById("distillSummaryLine").textContent =
+      active.length + " swatches bring back " + pctJnd + "% of the picture within 2.3 delta E (smallest visible step). Mean miss: " +
+      meanDe + " delta E; " + pctOver10 + "% of pixels are off by more than 10.";
+  }
+
+  function renderGammaTarget() {
+    const cv = document.getElementById("gammaCanvas");
+    const ctx = cv.getContext("2d");
+    const im = ctx.createImageData(380, 144);
+    const mid = Math.round(Math.pow(0.5, 1 / state.gamma) * 255);
+    for (let y = 0; y < 144; y++) {
+      for (let x = 0; x < 380; x++) {
+        const inside = x > 110 && x < 270 && y > 28 && y < 116;
+        const v = inside ? mid : (((x + y) & 1) ? 255 : 0);
+        const p = (y * 380 + x) * 4;
+        im.data[p] = v; im.data[p + 1] = v; im.data[p + 2] = v; im.data[p + 3] = 255;
+      }
+    }
+    ctx.putImageData(im, 0, 0);
+  }
+
+  // ==================== EXPORTERS (.WAV, .SYX, .SVG, .GCODE, .HPGL, .WIF, .CUBE, BUNDLE) ====================
+  function downloadBlob(filename, content, mime) {
+    const blob = content instanceof Blob ? content : new Blob([content], { type: mime || "application/octet-stream" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 250);
+  }
+
+  function renderAndDownloadWav() {
+    const sr = 48000;
+    const stepSec = (60 / Math.max(50, state.bpm)) / 4;
+    const frames = Math.floor(sr * Math.min(8.0, stepSec * 16));
+    const pcm = new Int16Array(frames);
+    for (let st = 0; st < 16; st++) {
+      const sf = Math.floor(st * stepSec * sr);
+      for (let r = 0; r < 8; r++) {
+        if (!state.grid[r][st]) continue;
+        const freq = midiToFreq(TRACK_META[r].baseMidi + ((st + r) % 7));
+        const dur = Math.min(frames - sf, Math.floor(sr * 0.42));
+        for (let i = 0; i < dur; i++) {
+          const t = i / sr;
+          const sig = (Math.sin(2 * Math.PI * freq * t) * 0.65 + Math.sin(4 * Math.PI * freq * t) * 0.22) * Math.exp(-t * 5.5) * 0.22;
+          pcm[sf + i] = Math.max(-32767, Math.min(32767, ((pcm[sf + i] / 32768 + sig) * 32767) | 0));
+        }
+      }
+    }
+    const db = pcm.length * 2, sb = 60;
+    const buf = new ArrayBuffer(44 + db + 8 + sb);
+    const dv = new DataView(buf);
+    const ws = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+    ws(0, "RIFF"); dv.setUint32(4, 36 + db + 8 + sb, true); ws(8, "WAVE"); ws(12, "fmt ");
+    dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+    dv.setUint32(24, sr, true); dv.setUint32(28, sr * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+    ws(36, "data"); dv.setUint32(40, db, true);
+    for (let i = 0; i < pcm.length; i++) dv.setInt16(44 + i * 2, pcm[i], true);
+    const so = 44 + db;
+    ws(so, "smpl"); dv.setUint32(so + 4, sb, true); dv.setUint32(so + 12, Math.round(1000000000 / sr), true);
+    dv.setUint32(so + 16, 60, true); dv.setUint32(so + 36, 1, true); dv.setUint32(so + 52, frames - 1, true);
+    downloadBlob("theplaygrnd_" + state.seedU32 + ".wav", new Blob([buf], { type: "audio/wav" }));
+    showToast("Exported 48 kHz WAV with smpl loop chunk");
+  }
+
+  function exportCubeLut() {
+    const sz = 17, mix = state.lutMix;
+    const lines = [
+      'TITLE "THEPLAYGRND_' + state.seedU32 + '"',
+      "LUT_3D_SIZE 17",
+      "DOMAIN_MIN 0.0 0.0 0.0",
+      "DOMAIN_MAX 1.0 1.0 1.0"
+    ];
+    for (let bi = 0; bi < sz; bi++) {
+      const b = bi / 16;
+      for (let gi = 0; gi < sz; gi++) {
+        const g = gi / 16;
+        for (let ri = 0; ri < sz; ri++) {
+          const r = ri / 16;
+          const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          const pal = samplePalette(state.palette, luma);
+          const pr = applyTonemapChannel(pal[0], state.tonemap) / 255;
+          const pg = applyTonemapChannel(pal[1], state.tonemap) / 255;
+          const pb = applyTonemapChannel(pal[2], state.tonemap) / 255;
+          const or = Math.max(0, Math.min(1, r * (1 - mix) + pr * mix + luma * state.lutHigh));
+          const og = Math.max(0, Math.min(1, g * (1 - mix) + pg * mix));
+          const ob = Math.max(0, Math.min(1, b * (1 - mix) + pb * mix - (1 - luma) * state.lutShadow));
+          lines.push(or.toFixed(6) + " " + og.toFixed(6) + " " + ob.toFixed(6));
+        }
+      }
+    }
+    downloadBlob("theplaygrnd_" + state.seedU32 + ".cube", lines.join("\n"), "text/plain");
+    showToast("Downloaded 17x17x17 .CUBE 3D LUT");
+  }
+
+  function buildStudyBundle() {
+    const flicksNow = Math.round(state.time * 705600000);
+    const studyMd = [
+      "# The Playground Piece Study: " + state.seedText,
+      "",
+      "Plain-language study for people and screen readers:",
+      "- Seed `" + state.seedText + "` hashes under `xmur3-mulberry32/1` to `" + state.seedU32 + "`.",
+      "- Law: " + LAW_NAMES[state.law] + ", graded in " + PALETTES[state.palette].name + ".",
+      "- Optics: iris stopped to `f/" + state.fstop.toFixed(1) + "` with Luneburg index `" + state.luneburg.toFixed(2) + "`.",
+      "- Sound: `" + state.bpm + " BPM` in `" + state.scale + "` (kick ducking `" + (state.ducking ? "-5.9 dB" : "off") + "`).",
+      "- Plotter sheet: `" + state.plotStats.drawMm + " mm` drawn across `" + state.penCount + "` pens (`" + state.plotStats.lifts + "` pen lifts)."
+    ].join("\n");
+
+    const studyJson = {
+      schema: "superframe.study/1",
+      seed: state.seedText,
+      seed_rule: "xmur3-mulberry32/1",
+      seed_u32: state.seedU32,
+      law: LAW_NAMES[state.law],
+      palette: PALETTES[state.palette].name,
+      reduction: state.reduction,
+      optics: { f_stop: state.fstop, luneburg: state.luneburg, dispersion_px: state.dispersion },
+      plotter: state.plotStats,
+      distill_swatches: state.distillSwatches.slice(0, 10)
+    };
+
+    const relief = [];
+    for (let y = 0; y < 24; y++) {
+      const row = [];
+      for (let x = 0; x < 24; x++) row.push(Math.round(getScalarAt(x * 5, y * 5) * 800));
+      relief.push(row);
+    }
+    const tactileJson = { schema: "superframe.tactile/1", units: "um", grid: 24, relief_um: relief };
+
+    const recipeBld = [
+      "// BuildLang 2.0.0 Piece Recipe (THEPLAYGRND)",
+      "fn main() ~ Console + Process {",
+      "    let seed_u32: i64 = " + state.seedU32 + ";",
+      "    let law_id: i64 = " + state.law + ";",
+      "    println!(\"THEPLAYGRND seed_u32={} law={} verified=true\", seed_u32, law_id);",
+      "    process_exit(0);",
+      "}"
+    ].join("\n");
+
+    // Exact superstack.receipt/1 structure matching docs/art/receipts.json
+    const receiptJson = {
+      schema: "superstack.receipt/1",
+      producer: { name: "harperz9.theplaygrnd-omnistudio", version: "0.3.0" },
+      seed: state.seedText,
+      seed_rule: "xmur3-mulberry32/1",
+      seed_u32: state.seedU32,
+      time: { base: "flicks", per_second: 705600000, t: flicksNow },
+      media: { kind: "multimodal-7", width: 512, height: 512, transfer: "srgb" },
+      verified: { cpu_fast_diff: Number(state.parityErr.toFixed(4)), tolerance: 0.12, match: state.parityErr <= 0.12 }
+    };
+
+    return { studyMd, studyJson, tactileJson, recipeBld, receiptJson };
+  }
+
+  // ==================== STAGE 00.5: 32-REPO TABLE & STAGE NAVIGATION ====================
+  function renderRepoTable() {
+    const tbody = document.getElementById("repoTableBody");
+    tbody.innerHTML = "";
+    const q = state.repoQuery.toLowerCase();
+    PROJECTS.filter((p) => {
+      const lOk = state.repoLane === "ALL" || p.lane === state.repoLane;
+      const qOk = !q || p.name.toLowerCase().includes(q) || p.target.toLowerCase().includes(q) || p.route.toLowerCase().includes(q) || p.kernel.toLowerCase().includes(q);
+      return lOk && qOk;
+    }).forEach((p) => {
+      const tr = document.createElement("tr");
+      tr.className = "border-b transition";
+      tr.style.borderColor = "var(--rule)";
+      tr.innerHTML =
+        "<td class='py-2 pr-3 font-conso font-bold' style='color:var(--amber)'>" + p.id + "</td>" +
+        "<td class='py-2 pr-3 font-semibold'>" + p.name + "</td>" +
+        "<td class='py-2 pr-3 font-conso text-[11px]' style='color:var(--teal)'>" + p.target + "</td>" +
+        "<td class='py-2 pr-3 font-conso text-[11px]' style='color:var(--brass)'>" + p.route + "</td>" +
+        "<td class='py-2 pr-3 font-conso text-[11px] metric-only' style='color:var(--ink-muted)'>" + p.loc + "</td>" +
+        "<td class='py-2 pr-3 font-conso text-[11px]'>" + p.kernel + "</td>" +
+        "<td class='py-2 text-right'><button type='button' class='studio-btn text-[11px] py-1 px-2.5 run-proj-btn'>Open in Studio</button></td>";
+      tr.querySelector(".run-proj-btn").addEventListener("click", () => {
+        applyEditionKey(p.preset.edition || "brand");
+        if (p.preset.song === "bukem") loadBukemPreset();
+        else if (p.preset.song === "sonify") sonifyActiveField(false);
+        else if (p.preset.song === "hum") loadHumV4Preset();
+        switchStage(p.preset.stage);
+        showToast("Loaded " + p.name);
+      });
+      tbody.appendChild(tr);
+    });
+    applyVisibilityModes();
+  }
+
+  function applyEditionKey(edKey) {
+    const ed = EDITIONS[edKey] || EDITIONS.brand;
+    state.seedText = ed.seedText;
+    state.law = ed.law;
+    state.palette = ed.palette;
+    state.reduction = ed.reduction || "none";
+    state.viewMode = ed.view || "2d";
+    state.databend = Boolean(ed.databend);
+    state.formulaStr = ed.formula;
+    evalFormula = compileSafeFormula(state.formulaStr);
+    syncControlsFromState();
+    seedField();
+    for (let w = 0; w < 14; w++) stepField();
+    refreshAllMediums();
+  }
+
+  function switchStage(stageId) {
+    document.querySelectorAll(".stage-panel").forEach((el) => el.classList.toggle("hidden", el.id !== stageId));
+    document.querySelectorAll(".stage-tab").forEach((el) => el.classList.toggle("active", el.dataset.stage === stageId));
+    if (stageId === "stage-print") {
+      renderLivingTypography();
+      extractPlotterContours();
+      renderLoomCanvas();
+    } else if (stageId === "stage-color") {
+      runDistillDecomposition();
+      renderGammaTarget();
+    } else if (stageId === "stage-repo") {
+      renderRepoTable();
+    }
+  }
+
+  function applyVisibilityModes() {
+    document.body.classList.toggle("theme-day", state.dayTheme);
+    document.body.classList.toggle("plain-mode", state.plainMode);
+    document.querySelectorAll(".metric-only").forEach((el) => el.classList.toggle("reverie-hidden", state.reverie));
+    document.getElementById("lblDay").textContent = state.dayTheme ? "Void" : "Day";
+    document.getElementById("lblMotion").textContent = "Motion: " + (state.motion ? "On" : "Still");
+    document.getElementById("lblPlain").textContent = "Plain: " + (state.plainMode ? "On" : "Off");
+    document.getElementById("lblReverie").textContent = "Reverie: " + (state.reverie ? "On" : "Off");
+  }
+
+  function syncControlsFromState() {
+    document.getElementById("inpSeedText").value = state.seedText;
+    document.getElementById("selLaw").value = String(state.law);
+    document.getElementById("selPalette").value = String(state.palette);
+    document.getElementById("selTonemap").value = state.tonemap;
+    document.getElementById("selReduction").value = state.reduction;
+    document.getElementById("selViewMode").value = state.viewMode;
+    document.getElementById("inpFormula").value = state.formulaStr;
+    document.getElementById("chkDatabend").checked = state.databend;
+    document.getElementById("chkCrt").checked = state.crt;
+    document.getElementById("chkSabattier").checked = state.sabattier;
+    document.getElementById("chkClayNormals").checked = state.clayNormals;
+    document.getElementById("rngLuneburg").value = String(state.luneburg);
+    document.getElementById("valLuneburg").textContent = state.luneburg.toFixed(2);
+    updateOpticsTelemetry();
+  }
+
+  function refreshAllMediums() {
+    renderFieldViewport();
+    runDualPassParityCheck();
+    runDistillDecomposition();
+    renderLivingTypography();
+    extractPlotterContours();
+    seedLoomFromField();
+    try { localStorage.setItem("theplaygrnd_seed_text", state.seedText); } catch (_e) {}
+  }
+
+  // ==================== EVENT LISTENERS ====================
+  function wireEvents() {
+    document.querySelectorAll(".stage-tab").forEach((btn) => {
+      btn.addEventListener("click", () => switchStage(btn.dataset.stage));
+    });
+
+    document.querySelectorAll(".landmark-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".landmark-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        const jump = pill.dataset.jump;
+        if (jump === "low-water") {
+          document.getElementById("selEdition").value = "lowwater";
+          applyEditionKey("lowwater");
+          switchStage("stage-field");
+        } else if (jump === "bukem") {
+          loadBukemPreset();
+          switchStage("stage-daw");
+        } else {
+          if (pill.dataset.q !== undefined) {
+            state.repoQuery = pill.dataset.q === "ALL" ? "" : pill.dataset.q;
+            document.getElementById("inpRepoSearch").value = state.repoQuery;
+          }
+          switchStage(jump);
+        }
+      });
+    });
+
+    document.getElementById("btnToggleDay").addEventListener("click", () => {
+      state.dayTheme = !state.dayTheme;
+      applyVisibilityModes();
+      renderLivingTypography();
+      drawPlotterCanvas();
+    });
+    document.getElementById("btnToggleMotion").addEventListener("click", () => {
+      state.motion = !state.motion;
+      applyVisibilityModes();
+    });
+    document.getElementById("btnTogglePlain").addEventListener("click", () => {
+      state.plainMode = !state.plainMode;
+      applyVisibilityModes();
+    });
+    document.getElementById("btnReverie").addEventListener("click", () => {
+      state.reverie = !state.reverie;
+      applyVisibilityModes();
+    });
+    document.getElementById("selAgentDial").addEventListener("change", (e) => {
+      state.agentDial = e.target.value;
+      showToast("Set stage authority dial to " + state.agentDial);
+    });
+
+    document.getElementById("btnSpeakStudy").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) {
+        showToast("Speech synthesis unavailable in this browser");
+        return;
+      }
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        document.getElementById("lblSpeak").textContent = "Speak";
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(buildStudyBundle().studyMd.replace(/[#`*]/g, ""));
+      utter.onend = () => { document.getElementById("lblSpeak").textContent = "Speak"; };
+      document.getElementById("lblSpeak").textContent = "Stop Voice";
+      window.speechSynthesis.speak(utter);
+    });
+
+    document.getElementById("btnGlobalAudio").addEventListener("click", () => toggleSequencer());
+    document.getElementById("btnQuickBundle").addEventListener("click", () => {
+      downloadBlob("theplaygrnd_bundle_" + state.seedU32 + ".json", JSON.stringify(buildStudyBundle(), null, 2), "application/json");
+      showToast("Downloaded 7-medium study + superstack.receipt/1 bundle");
+    });
+    document.getElementById("btnJumpDeploy").addEventListener("click", () => switchStage("stage-repo"));
+
+    // Stage 00.1 controls
+    document.getElementById("btnApplySeed").addEventListener("click", () => {
+      state.seedText = document.getElementById("inpSeedText").value.trim() || "HarperZ9.github.io";
+      state.customImageCanvas = null;
+      seedField();
+      for (let w = 0; w < 12; w++) stepField();
+      generateDivergentStrip();
+      refreshAllMediums();
+    });
+    document.getElementById("btnRandomSeed").addEventListener("click", () => {
+      state.seedText = "plate-" + Math.floor(Math.random() * 899999 + 100000);
+      document.getElementById("inpSeedText").value = state.seedText;
+      state.customImageCanvas = null;
+      seedField();
+      for (let w = 0; w < 12; w++) stepField();
+      generateDivergentStrip();
+      refreshAllMediums();
+    });
+    document.getElementById("selEdition").addEventListener("change", (e) => applyEditionKey(e.target.value));
+    document.getElementById("selViewMode").addEventListener("change", (e) => { state.viewMode = e.target.value; renderFieldViewport(); });
+    document.getElementById("selReduction").addEventListener("change", (e) => {
+      state.reduction = e.target.value;
+      renderFieldViewport();
+      runDualPassParityCheck();
+    });
+    document.getElementById("btnCheckParity").addEventListener("click", () => {
+      renderFieldViewport();
+      showToast(runDualPassParityCheck());
+    });
+    document.getElementById("btnHearPlate").addEventListener("click", () => {
+      sonifyActiveField(true);
+      showToast("Mapped plate left-to-right into 8-track score");
+    });
+    document.getElementById("btnSavePng").addEventListener("click", () => {
+      fieldCanvas.toBlob((blob) => { if (blob) downloadBlob("theplaygrnd_" + state.seedU32 + ".png", blob, "image/png"); });
+    });
+
+    fieldCanvas.addEventListener("pointerdown", (ev) => {
+      state.pointerDown = true;
+      const rect = fieldCanvas.getBoundingClientRect();
+      state.lastDragX = ev.clientX; state.lastDragY = ev.clientY;
+      state.pointerX = Math.floor(((ev.clientX - rect.left) / rect.width) * N);
+      state.pointerY = Math.floor(((ev.clientY - rect.top) / rect.height) * N);
+      if (!state.motion) { stepField(); renderFieldViewport(); }
+    });
+    window.addEventListener("pointermove", (ev) => {
+      if (!state.pointerDown) return;
+      if (state.viewMode === "3d") {
+        state.orbitYaw += (ev.clientX - state.lastDragX) * 0.008;
+        state.orbitPitch = Math.max(0.15, Math.min(1.35, state.orbitPitch + (ev.clientY - state.lastDragY) * 0.006));
+        state.lastDragX = ev.clientX; state.lastDragY = ev.clientY;
+        if (!state.motion) renderFieldViewport();
+      } else {
+        const rect = fieldCanvas.getBoundingClientRect();
+        state.pointerX = Math.floor(((ev.clientX - rect.left) / rect.width) * N);
+        state.pointerY = Math.floor(((ev.clientY - rect.top) / rect.height) * N);
+      }
+    });
+    window.addEventListener("pointerup", () => { state.pointerDown = false; });
+
+    document.querySelectorAll(".expr-preset").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.formulaStr = b.dataset.expr;
+        document.getElementById("inpFormula").value = state.formulaStr;
+        evalFormula = compileSafeFormula(state.formulaStr);
+      });
+    });
+    document.getElementById("btnApplyFormula").addEventListener("click", () => {
+      state.formulaStr = document.getElementById("inpFormula").value;
+      evalFormula = compileSafeFormula(state.formulaStr);
+      showToast("Updated microkernel expression");
+    });
+
+    document.getElementById("chkLockLaw").addEventListener("change", (e) => { state.lockLaw = e.target.checked; });
+    document.getElementById("chkLockPalette").addEventListener("change", (e) => { state.lockPalette = e.target.checked; });
+    document.getElementById("chkLockOptics").addEventListener("change", (e) => { state.lockOptics = e.target.checked; });
+    document.getElementById("btnReroll10").addEventListener("click", generateDivergentStrip);
+
+    document.getElementById("selLaw").addEventListener("change", (e) => {
+      state.law = parseInt(e.target.value, 10) || 0;
+      seedField();
+      for (let w = 0; w < 12; w++) stepField();
+      refreshAllMediums();
+    });
+
+    const bindRange = (id, valId, prop, fmt) => {
+      const el = document.getElementById(id), out = document.getElementById(valId);
+      el.addEventListener("input", () => {
+        state[prop] = parseFloat(el.value);
+        out.textContent = fmt(state[prop]);
+        updateOpticsTelemetry();
+        if (!state.motion) renderFieldViewport();
+      });
+    };
+    bindRange("rngRate", "valRate", "rate", (v) => v.toFixed(2) + "x");
+    bindRange("rngBrush", "valBrush", "brushRadius", (v) => v + " px");
+    bindRange("rngVisc", "valVisc", "visc", (v) => v.toFixed(2));
+    bindRange("rngRelief", "valRelief", "relief", (v) => v.toFixed(2));
+    bindRange("rngFstop", "valFstop", "fstop", (v) => "f/" + v.toFixed(1));
+    bindRange("rngLuneburg", "valLuneburg", "luneburg", (v) => v.toFixed(2));
+    bindRange("rngDispersion", "valDispersion", "dispersion", (v) => v.toFixed(2) + " px");
+    bindRange("rngAzimuth", "valAzimuth", "azimuth", (v) => v + " deg");
+
+    document.getElementById("selPalette").addEventListener("change", (e) => {
+      state.palette = parseInt(e.target.value, 10) || 0;
+      refreshAllMediums();
+    });
+    document.getElementById("selTonemap").addEventListener("change", (e) => {
+      state.tonemap = e.target.value;
+      refreshAllMediums();
+    });
+    document.getElementById("chkClayNormals").addEventListener("change", (e) => { state.clayNormals = e.target.checked; renderFieldViewport(); });
+    document.getElementById("chkCrt").addEventListener("change", (e) => { state.crt = e.target.checked; renderFieldViewport(); });
+    document.getElementById("chkDatabend").addEventListener("change", (e) => { state.databend = e.target.checked; renderFieldViewport(); });
+    document.getElementById("chkSabattier").addEventListener("change", (e) => { state.sabattier = e.target.checked; renderFieldViewport(); });
+
+    // Stage 00.2 DAW controls
+    document.getElementById("btnDawPlay").addEventListener("click", () => toggleSequencer());
+    document.getElementById("btnPresetHum").addEventListener("click", () => { loadHumV4Preset(); showToast("Loaded Hum v4 (112 BPM half-time, -5.9 dB kick ducking)"); });
+    document.getElementById("btnSonifyField").addEventListener("click", () => { sonifyActiveField(true); showToast("Sonified active field into score"); });
+    document.getElementById("btnPresetBukem").addEventListener("click", () => { loadBukemPreset(); showToast("Loaded 165 BPM atmospheric jungle study"); });
+    document.getElementById("btnClearSeq").addEventListener("click", () => {
+      for (let r = 0; r < 8; r++) state.grid[r].fill(0);
+      buildSequencerDOM(); syncNoteScriptFromGrid();
+    });
+    document.getElementById("inpBpm").addEventListener("change", (e) => {
+      state.bpm = Math.max(50, Math.min(200, parseInt(e.target.value, 10) || 112));
+      if (state.seqPlaying) toggleSequencer(true);
+    });
+    document.getElementById("selScale").addEventListener("change", (e) => { state.scale = e.target.value; });
+    document.getElementById("chkDucking").addEventListener("change", (e) => { state.ducking = e.target.checked; });
+    document.getElementById("selLiveEngine").addEventListener("change", (e) => { state.liveEngine = parseInt(e.target.value, 10) || 0; });
+    document.getElementById("rngDamper").addEventListener("input", (e) => {
+      state.damper = parseFloat(e.target.value);
+      document.getElementById("valDamper").textContent = state.damper.toFixed(2) + "s";
+    });
+    document.getElementById("btnCompileNoteScript").addEventListener("click", compileNoteScriptToGrid);
+    document.getElementById("btnExportWav").addEventListener("click", renderAndDownloadWav);
+    document.getElementById("btnExportSyx").addEventListener("click", () => {
+      const b = []; for (let ch = 0; ch < 16; ch++) b.push(0xB0 | ch, 122, 0);
+      b.push(0xF0, 0x43, 0x10, 0x4C, 0x00, 0x00, 0x7E, 0x00, 0xF7);
+      downloadBlob("yamaha_local_off_xg_init.syx", new Blob([new Uint8Array(b)]), "application/octet-stream");
+    });
+
+    document.getElementById("selIpaWord").addEventListener("change", (e) => {
+      const en = IPA_LEXICON[e.target.value] || IPA_LEXICON.dingir;
+      const s = en.syllables[0];
+      document.getElementById("ipaReadout").textContent = "IPA: " + en.ipa + " \u00B7 F1=" + s.f1 + "Hz F2=" + s.f2 + "Hz F3=" + s.f3 + "Hz \u00B7 " + en.label;
+    });
+    document.getElementById("btnSpeakIpa").addEventListener("click", () => {
+      const en = IPA_LEXICON[document.getElementById("selIpaWord").value] || IPA_LEXICON.dingir;
+      let off = 0;
+      en.syllables.forEach((s) => { speakIpaSyllable(s, off); off += s.dur * 0.92; });
+      showToast("Synthesized " + en.ipa);
+    });
+    document.getElementById("btnConnectMidi").addEventListener("click", () => {
+      if (!navigator.requestMIDIAccess) { showToast("WebMIDI unavailable here; use .SYX / .WAV on desktop"); return; }
+      navigator.requestMIDIAccess({ sysex: true }).then((acc) => {
+        const outs = Array.from(acc.outputs.values());
+        document.getElementById("midiStatusBadge").textContent = outs[0] ? outs[0].name : "0 Ports";
+      }).catch(() => { document.getElementById("midiStatusBadge").textContent = "Blocked"; });
+    });
+    document.getElementById("btnSendLocalOff").addEventListener("click", () => showToast("Prepared 16-ch CC#122=0 Local Off packet"));
+
+    // Stage 00.3 Print & Loom
+    document.getElementById("btnRefreshType").addEventListener("click", renderLivingTypography);
+    document.getElementById("inpLivingText").addEventListener("input", renderLivingTypography);
+    document.getElementById("selPenCount").addEventListener("change", (e) => { state.penCount = parseInt(e.target.value, 10) || 3; extractPlotterContours(); });
+    document.getElementById("btnReplayPlot").addEventListener("click", () => {
+      extractPlotterContours();
+      state.plotProgress = 0.02;
+      const stepAnim = () => {
+        state.plotProgress = Math.min(1.0, state.plotProgress + 0.035);
+        drawPlotterCanvas();
+        if (state.plotProgress < 1.0) requestAnimationFrame(stepAnim);
+      };
+      requestAnimationFrame(stepAnim);
+    });
+    document.getElementById("btnDlSvg").addEventListener("click", () => {
+      const cols = ["#1A1712", "#D97736", "#0F766E", "#2B3B82"];
+      const ln = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180mm" height="180mm"><rect width="180" height="180" fill="#E6E1D6"/>'];
+      state.plotSegments.forEach((s) => ln.push('<line x1="' + s.x1.toFixed(2) + '" y1="' + s.y1.toFixed(2) + '" x2="' + s.x2.toFixed(2) + '" y2="' + s.y2.toFixed(2) + '" stroke="' + cols[s.pen % 4] + '" stroke-width="0.35"/>'));
+      ln.push("</svg>");
+      downloadBlob("plot.svg", ln.join("\n"), "image/svg+xml");
+    });
+    document.getElementById("btnDlGcode").addEventListener("click", () => {
+      const g = ["G21", "G90", "G0 Z5.0"];
+      state.plotSegments.forEach((s) => { g.push("G0 X" + s.x1.toFixed(2) + " Y" + s.y1.toFixed(2), "G1 Z0 F1200", "G1 X" + s.x2.toFixed(2) + " Y" + s.y2.toFixed(2) + " F2400", "G0 Z3.0"); });
+      downloadBlob("plot.gcode", g.join("\n"), "text/plain");
+    });
+    document.getElementById("btnDlHpgl").addEventListener("click", () => {
+      const h = ["IN;SP1;"];
+      state.plotSegments.forEach((s) => h.push("PU" + Math.round(s.x1 * 40) + "," + Math.round(s.y1 * 40) + ";PD" + Math.round(s.x2 * 40) + "," + Math.round(s.y2 * 40) + ";"));
+      downloadBlob("plot.hpgl", h.join("\n"), "text/plain");
+    });
+    document.getElementById("btnDlPlotJson").addEventListener("click", () => {
+      downloadBlob("plot.json", JSON.stringify({ seed: state.seedText, seed_u32: state.seedU32, pens: state.penCount, stats_mm: state.plotStats }, null, 2), "application/json");
+    });
+    document.getElementById("btnSeedLoom").addEventListener("click", () => { seedLoomFromField(); showToast("Wove active plate into 96x72 Jacquard draft"); });
+    document.getElementById("loomCanvas").addEventListener("click", (ev) => {
+      const rect = ev.currentTarget.getBoundingClientRect();
+      const x = Math.floor(((ev.clientX - rect.left) / rect.width) * 8) % 8;
+      const y = Math.floor(((ev.clientY - rect.top) / rect.height) * 8) % 8;
+      state.loomTieUp[x][y] = state.loomTieUp[x][y] ? 0 : 1;
+      renderLoomCanvas();
+    });
+    document.getElementById("btnDlWif").addEventListener("click", () => {
+      const w = ["[WIF]", "Version=1.1", "Source Program=THEPLAYGRND packages/weave", "[WEAVING]", "Shafts=8", "Treadles=8", "Rising Shed=yes", "[WARP]", "Threads=96", "[WEFT]", "Threads=72", "[THREADING]"];
+      for (let i = 0; i < 96; i++) w.push((i + 1) + "=" + (state.loomWarp[i] + 1));
+      w.push("[TREADLING]");
+      for (let i = 0; i < 72; i++) w.push((i + 1) + "=" + (state.loomWeft[i] + 1));
+      downloadBlob("loom_" + state.seedU32 + ".wif", w.join("\n"), "text/plain");
+    });
+
+    // Stage 00.4 Distill & LUT
+    document.getElementById("btnDistillPlate").addEventListener("click", () => {
+      state.customImageCanvas = null;
+      runDistillDecomposition();
+      showToast("Distilled active plate into 10 proportional swatches");
+    });
+    document.getElementById("inpDropImage").addEventListener("change", (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          c.width = 256; c.height = 192;
+          c.getContext("2d").drawImage(img, 0, 0, 256, 192);
+          state.customImageCanvas = c;
+          runDistillDecomposition();
+          renderLoomCanvas();
+          showToast("Distilled local image in-tab (never uploaded)");
+        };
+        img.src = String(reader.result);
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById("btnPushDistillToLoom").addEventListener("click", () => {
+      renderLoomCanvas();
+      switchStage("stage-print");
+      showToast("Wove 96x72 cloth in your 10 Distill swatches");
+    });
+    document.getElementById("btnDlCube").addEventListener("click", exportCubeLut);
+    bindRange("rngLutMix", "valLutMix", "lutMix", (v) => v.toFixed(2));
+    bindRange("rngLutShadow", "valLutShadow", "lutShadow", (v) => (v >= 0 ? "+" : "") + v.toFixed(2));
+    bindRange("rngLutHigh", "valLutHigh", "lutHigh", (v) => (v >= 0 ? "+" : "") + v.toFixed(2));
+    document.getElementById("rngGamma").addEventListener("input", (e) => {
+      state.gamma = parseFloat(e.target.value);
+      document.getElementById("valGamma").textContent = state.gamma.toFixed(2);
+      renderGammaTarget();
+    });
+
+    // Stage 00.5 Consolidated Repo & Bundle
+    document.getElementById("btnCopyDeployCmd").addEventListener("click", () => {
+      const cmd = document.getElementById("deployCmdText").textContent;
+      const ta = document.createElement("textarea"); ta.value = cmd; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (_e) {}
+      document.body.removeChild(ta);
+      showToast("Copied 1-click consolidation & GitHub Pages push command");
+    });
+    document.querySelectorAll(".repo-filter").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.repoLane = btn.dataset.lane;
+        document.querySelectorAll(".repo-filter").forEach((b) => b.classList.remove("studio-btn-primary"));
+        btn.classList.add("studio-btn-primary");
+        renderRepoTable();
+      });
+    });
+    document.getElementById("inpRepoSearch").addEventListener("input", (e) => { state.repoQuery = e.target.value; renderRepoTable(); });
+
+    document.getElementById("btnDlStudyMd").addEventListener("click", () => downloadBlob("study.md", buildStudyBundle().studyMd, "text/markdown"));
+    document.getElementById("btnDlStudyJson").addEventListener("click", () => downloadBlob("study.json", JSON.stringify(buildStudyBundle().studyJson, null, 2), "application/json"));
+    document.getElementById("btnDlTactile").addEventListener("click", () => downloadBlob("tactile.json", JSON.stringify(buildStudyBundle().tactileJson, null, 2), "application/json"));
+    document.getElementById("btnDlRecipeBld").addEventListener("click", () => downloadBlob("piece_recipe.bld", buildStudyBundle().recipeBld, "text/plain"));
+    document.getElementById("btnDlC2pa").addEventListener("click", () => downloadBlob("receipts.json", JSON.stringify(buildStudyBundle().receiptJson, null, 2), "application/json"));
+    document.getElementById("btnDlAllJson").addEventListener("click", () => downloadBlob("theplaygrnd_bundle_" + state.seedU32 + ".json", JSON.stringify(buildStudyBundle(), null, 2), "application/json"));
+  }
+
+  // ==================== LOOP & BOOT ====================
+  function tick() {
+    if (state.motion) {
+      stepField();
+      if (state.law === 0) stepField();
+      renderFieldViewport();
+    }
+    renderAudioScope();
+    requestAnimationFrame(tick);
+  }
+
+  function boot() {
+    try {
+      const saved = localStorage.getItem("theplaygrnd_seed_text");
+      if (saved) state.seedText = saved;
+    } catch (_e) {}
+    if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+    applyVisibilityModes();
+    syncControlsFromState();
+    seedField();
+    for (let w = 0; w < 22; w++) stepField();
+    buildRibbonKeyboard();
+    loadHumV4Preset();
+    generateDivergentStrip();
+    refreshAllMediums();
+    renderGammaTarget();
+    renderRepoTable();
+    wireEvents();
+    requestAnimationFrame(tick);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>

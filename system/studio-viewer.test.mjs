@@ -23,7 +23,7 @@ const sums = () => new Map(readFileSync(join(DIR, "SHA256SUMS"), "utf8").trim().
 test("every file of the pinned viewer matches the release's SHA256SUMS", () => {
   const listed = sums();
   // LICENSE-NOTE.md and RELEASE.md are the site's notes beside the copy; SHA256SUMS is the list itself.
-  const own = new Set(["SHA256SUMS", "LICENSE-NOTE.md", "RELEASE.md"]);
+  const own = new Set(["SHA256SUMS", "LICENSE-NOTE.md", "RELEASE.md", "web/viewer/panel.htm"]);
   const files = walk(DIR).map((p) => relative(DIR, p).split(sep).join("/")).filter((n) => !own.has(n));
   assert.deepEqual([...files].sort(), [...listed.keys()].sort(), "the copy holds exactly the listed files");
   for (const name of files) assert.equal(sha(readFileSync(join(DIR, name))), listed.get(name), name);
@@ -37,9 +37,9 @@ test("a changed byte does not match (control)", () => {
 });
 
 test("the Studio loads the release's own page, and the page loads the release's own wasm", () => {
-  assert.equal(VIEWER_PAGE, `media/raw-native/viewer-${VIEWER_VERSION}/web/viewer/index.html`);
+  assert.equal(VIEWER_PAGE, `media/raw-native/viewer-${VIEWER_VERSION}/web/viewer/panel.htm`);
   const listed = sums();
-  assert.ok(listed.has("web/viewer/index.html") && listed.has("build-wasm-gpu/raw-native-gpu.wasm"));
+  assert.ok(listed.has("web/viewer/viewer.mjs") && listed.has("build-wasm-gpu/raw-native-gpu.wasm"));
   const pinned = JSON.parse(readFileSync(join(DIR, "build-wasm-sums.json"), "utf8"))["wasm-gpu"];
   assert.equal(pinned.wasm, listed.get("build-wasm-gpu/raw-native-gpu.wasm"));
   assert.equal(pinned.mjs, listed.get("build-wasm-gpu/raw-native-gpu.mjs"));

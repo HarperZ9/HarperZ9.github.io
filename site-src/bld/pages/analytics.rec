@@ -1,0 +1,29 @@
+OUT|analytics.html
+ID|analytics
+TITLE|Site Analytics & Build Provenance / Zain Dana Harper
+DESC|Zero-tracker static telemetry, byte budgets, and before/after BuildLang 2.0.0 compilation metrics (641 pages to 40 pages).
+CANON|https://harperz9.github.io/analytics.html
+GROUND|sheet
+HUE|brass
+KICKER|Measured Drafting Sheet / Telemetry & Byte Budgets
+H1|Site Analytics & Build Provenance
+LEDE|Zero-tracker static telemetry, byte budgets, and before/after BuildLang 2.0.0 compilation metrics (641 pages to 40 pages).
+META|Canonical Page|Compiled by BuildLang 2.0.0
+WAY|#overview|Overview
+WAY|#consolidated|Hosted Work (6 records)
+SEC|overview|Site Analytics &amp; Build Provenance
+P|Zero-tracker static telemetry, byte budgets, and before/after BuildLang 2.0.0 compilation metrics (641 pages to 40 pages).
+SEC|consolidated|Hosted Work &amp; Consolidated Records (6)
+P|All 6 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.
+ANCHOR|src-analytics-benchmark-evidence-status
+ITEM|Benchmark evidence status|analytics/benchmark-evidence-status.html|same-task comparison groups passed the scorecard gate measured comparisons published on their own page
+ANCHOR|src-analytics-current-cross-harness-pilot
+ITEM|Cross-harness run across 5 harness roles|analytics/current-cross-harness-pilot.html|Not graded: 3 refused at the envelope; 1 over the time budget; 1 the provider's own stream was unreadable. Not graded: 1 artifact inside the envelope was invalid; 1 refused at the envelope; 1 the provider's own stream was unreadable.
+ANCHOR|src-analytics-exploratory-stack-comparison
+ITEM|Seven-case exploratory stack matrix|analytics/exploratory-stack-comparison.html|Share of the 7 cases passed. The scale starts at zero. Flywheel 14B adapter, 4 of 7 cases passed
+ANCHOR|src-analytics-flywheel-benchmark-record
+ITEM|Flywheel offline benchmark record|analytics/flywheel-benchmark-record.html|We ran no other coding harness for this record, so this page ranks no one. The full record below lists what the public documentation of Codex, Cursor and Claude Code declares, as read on 3 September 2026. Does an unaccountable system get a low score here? 8 dimensions, mean score
+ANCHOR|src-analytics-model-pass-at-1-comparison
+ITEM|164-task model pass@1 comparison|analytics/model-pass-at-1-comparison.html|Share of tasks passed on the first try. The scale starts at zero. Each square is one task. Its left half is filled when Base Qwen 14B passed it, its right half when Flywheel 14B passed it.
+ANCHOR|src-analytics-portfolio-source-inventory
+ITEM|Portfolio source inventory|analytics/portfolio-source-inventory.html|Physical lines, log scale: each step is ten times the last Unknown: no local checkout was found at capture time

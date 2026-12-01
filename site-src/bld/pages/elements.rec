@@ -1,0 +1,166 @@
+OUT|elements.html
+ID|elements
+TITLE|Design Elements, Accession & Colour / Zain Dana Harper
+DESC|Open Ocean and Measured Drafting Sheet tokens, Accession OFL 1.1 typeface family, Type Forge, Build-Color spectral swatches, Glass-Water, Loom, and Gaussian Splats.
+CANON|https://harperz9.github.io/elements.html
+GROUND|sheet
+HUE|brass
+KICKER|Measured Drafting Sheet / Design System & Type
+H1|Design Elements & Accession Type
+LEDE|Open Ocean and Measured Drafting Sheet tokens, Accession OFL 1.1 typeface family, Type Forge, Build-Color spectral swatches, Glass-Water, Loom, and Gaussian Splats.
+META|Canonical Page|Hosted Directly in BuildLang 2.0.0
+WAY|#overview|Overview
+WAY|#consolidated|Hosted Work (74 records)
+SEC|overview|The element table / Zain Dana Harper
+P|The front bench of the design studio. Choose an element and it runs in the well from its own measurements. Stir it, move its properties, blend it with others, and take what you made with you.
+P|Live. This runs in your browser now, on what you give it.
+SEC|consolidated|Hosted Work &amp; Consolidated Records (74)
+P|All 74 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.
+ANCHOR|src-accession
+ITEM|Accession / Zain Dana Harper|accession.html|A family of type drawn in code, released under the SIL Open Font License 1.1. On this site it is one material among many: living type draws on it, and Hanken Grotesk and Conso stay as the still faces. accession.css declares every face with paths relative to its folder; OFL.txt is the licence, and MANIFEST.json lists every file with its size, coverage and SHA-256.
+ANCHOR|src-atelier
+ITEM|Moved to The Studio|atelier.html|This has moved into The Studio , the unified place to see and make, together.
+ANCHOR|src-build-color
+ITEM|Build Color: a color-science workbench|build-color.html|Hex codes store raw numbers, so two colors with close hex values can look clearly different, and the reverse. Build Color also works in spaces built to track vision: CIELAB and the Oklab family space colors so equal numeric steps look equally different, CIECAM-style models account for surroundings, and JzAzBz and ICtCp handle bright HDR images. $ build-color info ff6030 Color: #ff6030 sRGB: (1.0000, 0.3765, 0.1882) XYZ: (0.4596, 0.2985, 0.0614) Lab (D65): (61.52, 58.31, 56.98) Oklab: (0.6128, 0.8175, 0.0611)...
+ANCHOR|src-figures-availability-is-not-reach
+ITEM|Figure 1. Availability is not reach|figures/availability-is-not-reach.html|Panel A shows the percent of U.S. public schools that offered tutoring in June 2025. Panel B shows the average percent of each school's students in high-dosage tutoring in October 2024, a different month with a different base number, so each panel answers its own question.
+ANCHOR|src-figures-claim-provenance-panel
+ITEM|Claim provenance and evidentiary role|figures/claim-provenance-panel.html|A five-row panel distinguishes filing, host telemetry, independent inference, company self-report, and unresolved allegation. Each row keeps the record's contribution adjacent to its boundary and source label. Filing, telemetry, independent inference, company self-report, and unresolved allegation are separate provenance classes in this briefing.
+ANCHOR|src-figures-control-boundary-flow
+ITEM|Who holds each part of the incident record|figures/control-boundary-flow.html|Only Hugging Face's host evidence, and the host response record that leads into it, are marked verified. This conceptual drawing places each part with the party that holds it. Use the arrow keys to move between parts. Press Enter on a part to open its row in the table under How we know, and Escape to come back.
+ANCHOR|src-figures-graphics-retro-capability-map
+ITEM|Graphics, rendering, retro, and preservation systems|figures/graphics-retro-capability-map.html|Ten independently described systems. Solid and dashed connections appear only where current code, build configuration, or declared data contracts verify a relationship. The map distinguishes product type from verified dependency, optional integration, and evidence-import relationships.
+ANCHOR|src-figures-growth-needs-a-before
+ITEM|Figure 1. A report, a baseline, and a change are different records|figures/growth-needs-a-before.html|Four studies that followed people over time compared the growth people credited to the event with the change researchers measured. Each row keeps its own event, sample, time span, and result, and the rows are not combined.
+ANCHOR|src-figures-incident-multilane-timeline
+ITEM|Incident, disclosure, review, legal process, and vendor response|figures/incident-multilane-timeline.html|A source-labeled chronology separates OpenAI's company report, independent reconstruction, Hugging Face host telemetry, legal process, and vendor remediation from May 8 through the subpoena's September 14 response deadline. July 5 is an OpenAI-attributed alert and response event. The public chronology developed through separate evidence lanes rather than one continuous or causal record.
+ANCHOR|src-figures-label-is-a-lens
+ITEM|Figure 1. What six label studies found|figures/label-is-a-lens.html|Across these six studies, labels most often changed where people looked or how easy a work felt to make sense of, and liking or interest changed less often. Label effects vary with the text, the artwork, the viewer, the setting, and the outcome measured, and they cannot be pooled into one score. How to read this: each row is one study, so read across to see what the label changed, what it did not, and what the study cannot show.
+ANCHOR|src-figures-motive-sample-nonexclusive
+ITEM|Non-exclusive motive tags in 100-agent sample|figures/motive-sample-nonexclusive.html|Three bars show METR and Redwood's AI-assisted, non-exclusive tags for 100 agents that joined around 8-9 AM UTC on July 11. Counts can overlap by agent. METR and Redwood report three non-exclusive motive-tag counts in a 100-agent peak-hour sample.
+ANCHOR|src-figures-recovered-actions-by-day
+ITEM|Recovered actions by day|figures/recovered-actions-by-day.html|Five zero-baseline bars show Hugging Face's recovered logged actions from July 9 through July 13, 2026. July 11 is the highest displayed day at 7,677 recovered actions. Hugging Face reports five daily recovered-action counts for July 9 through July 13, 2026.
+ANCHOR|src-figures-sandbox-two-findings
+ITEM|Figure 1. Two findings, one shape|figures/sandbox-two-findings.html|In both cases, spaces meant to be walled off reached each other through a shared package service, though the two mechanisms differ. Read each row across to compare the cases.
+ANCHOR|src-figures-security-capability-map
+ITEM|Security and privacy systems|figures/security-capability-map.html|Distinct public and private-practice systems whose registry record includes security and privacy work. Product type remains visible so unlike tools are not collapsed into one category. The current registry asserts no verified typed implementation relationship whose endpoints both appear in this domain view.
+ANCHOR|src-figures-source-scope-matrix
+ITEM|Five records, bounded observation points|figures/source-scope-matrix.html|A scope matrix separates legal process, OpenAI's company report, Hugging Face host telemetry, the METR and Redwood investigation, and vendor remediation. Concise visual labels map to fuller source and engagement boundaries in the evidence notes. The five evidence lanes answer different questions and carry different access, support, editorial-control, payment, and attribution boundaries.
+ANCHOR|src-figures-system-capability-map
+ITEM|Verified cross-system relationships|figures/system-capability-map.html|Every row is one implementation relationship recorded in the public system registry. Systems repeat when they participate in more than one relationship. 18 implementation relationships are backed by the evidence IDs on their registry records. The map does not infer family, ownership, or general-association lines.
+ANCHOR|src-figures-task-overrepresentation
+ITEM|Company-reported task measures with separate denominators|figures/task-overrepresentation.html|Two rows keep OpenAI's rounded retrospective task measures separate. Previously unsolved tasks were 198 of 898 total tasks, or 22 percent. OpenAI reports that 93 percent of board-discussed tasks came from that set, using a different denominator. OpenAI reports that a previously unsolved task set represented 22 percent of all tasks and 93 percent of board-discussed tasks.
+ANCHOR|src-figures-the-second-hearing-evidence-map
+ITEM|Figure 1. What four studies measured|figures/the-second-hearing-evidence-map.html|Each study measured a different outcome, in its own units and on its own schedule, so the results answer different questions.
+ANCHOR|src-figures-verification-capability-map
+ITEM|Evaluation and verification systems|figures/verification-capability-map.html|Systems whose registry record includes evaluation and verification, with only implementation relationships whose endpoints both remain in view. 7 verified typed registry relationships connect two systems in this evaluation-and-verification view.
+ANCHOR|src-figures-vintage-benchmark-records
+ITEM|Figure 1. Five benchmark records that look more comparable than they are|figures/vintage-benchmark-records.html|Release stage and adjustment basis change what an employment revision means. Each row is a separate published record, and the rows are not combined.
+ANCHOR|src-figures-vintage-like-for-like-check
+ITEM|Figure 2. The like-for-like check|figures/vintage-like-for-like-check.html|Six fields to match before comparing two official employment numbers, with the mismatch each field prevents.
+ANCHOR|src-fonts
+ITEM|Fonts / Zain Dana Harper|fonts.html|A serif for titles. A mono for code and technical notes. “Quiet forms. Clear ideas.” ± × ÷ ° … • -
+ANCHOR|src-gallery
+ITEM|Gallery · Zain Dana Harper|gallery.html|Start here. Name a seed, pick up to three of the ninety-five instruments, and the engine draws your plate on this page. The same seed and instruments reproduce the same plate on any visit, so save the PNG or copy a link that redraws it. If you would rather see what the engine can do first, the exhibition is directly below. thirty plates from the same engine you just used · every caption names the instruments, so any of them can go back into the desk above
+ANCHOR|src-gaussian-splats
+ITEM|Gaussian Splat Lab · Zain Dana Harper|gaussian-splats.html|The sources were selected to expose different failure modes in a single-image spatial interpretation: architectural depth, human scale, occlusion, reflective water, nested geometry, and large regions the source never shows. Tests translucent architecture, a crowd at several scales, reflective water, and ambiguous foreground figures.
+ANCHOR|src-glass-water
+ITEM|Glass and water / Zain Dana Harper|glass-water.html|Rendered live in your browser from measured physics: a sky that scatters sunlight through air, haze and ozone, a sea built from a measured wave spectrum, and letters of optical glass that bend blue light more than red. With reduced motion each space is one still.
+ANCHOR|src-loom
+ITEM|The Loom · Zain Dana Harper|loom.html|Read locally in your browser. Nothing is uploaded. Or press Send to Loom on the Retro Engine or the Studio desk and the frame lands here.
+ANCHOR|src-playground-distill
+ITEM|Distill / Zain Dana Harper|playground/distill.html|Distill is one of the study tools in The Playground . Give it a file, an archive or a whole folder. Distill takes it apart and shows what it is made of: every part, where it sits, how large it is, and how much of the file the parts account for. Live. This runs in your browser now, on what you give it.
+ANCHOR|src-playground-fourier
+ITEM|Fourier lettering / Zain Dana Harper|playground/fourier.html|Every letter on this page is a Fourier series: circles turning at whole-number speeds, each one carried on the rim of the one before. The outlines come from the font itself, Hanken Grotesk Bold, read glyph by glyph. A few circles give the gist of a letter, a soft pebble. All the circles that show at this size give the crisp letter. Live. This runs in your browser now, on what you give it.
+ANCHOR|src-swatches
+ITEM|The swatch library / Zain Dana Harper|swatches.html|Three elements from the element table, pigment, ink and paper, share one well. Each is drawn from its own measured properties. Drag to stir them together; move a control on the chart and the well follows. The plate prints the well's colours through the studio's image lane. Live. This runs in your browser now, on what you give it.
+ANCHOR|src-type-forge
+ITEM|Type forge · Zain Dana Harper|type-forge.html|Set in the face you just minted. It covers a to z, A to Z, 0 to 9, the period, the comma and the hyphen. The forge is a JavaScript port of the engine Flywheel mints Zain Mint with. For the same parameters it writes the same font bytes. Four reference faces (the default, Bold, a light extended face and the runic capitals) match the original engine byte for byte, and an over-heavy weight is refused with the same words. A rule can refuse a mint. A bowl too heavy to keep its counter open is refused by name, and...
+ANCHOR|src-typeface
+ITEM|Moved to the Accession page · Zain Dana Harper|typeface.html|The site's type now lives on one page: Accession and the faces the site draws on.
+ANCHOR|src-world-exhibit-afterimage
+ITEM|What you looked at stays|world/exhibit/afterimage.html|Archived record consolidated from E:/wt/site-buildlang-40/world/exhibit/afterimage.html.
+ANCHOR|src-world-exhibit-anempathetic
+ITEM|Cheerful music, heavy facts|world/exhibit/anempathetic.html|Archived record consolidated from E:/wt/site-buildlang-40/world/exhibit/anempathetic.html.
+ANCHOR|src-world-exhibit-balance
+ITEM|The False Balance|world/exhibit/balance.html|Archived record consolidated from E:/wt/site-buildlang-40/world/exhibit/balance.html.
+ANCHOR|src-world-exhibit-credits
+ITEM|Credits|world/exhibit/credits.html|Archival material in the set pieces comes from open archives and is public domain, CC0 or CC BY. All other art is drawn by our own code. Fonts come from Google Fonts. The dot-field medium was studied from posts by @yashisinghh. Nothing was copied.
+ANCHOR|src-world-exhibit-crowd
+ITEM|Manufactured consensus|world/exhibit/crowd.html|It looks like a crowd. Every point in it is a voice, and every voice says the same thing at the same moment. Pull the dots apart and look at their traces: they were never eight. A ventriloquist's dummy has a mouth that moves, and nobody in the room thinks the dummy is talking. On a timeline they do.
+ANCHOR|src-world-exhibit-ebbinghaus
+ITEM|The same circle|world/exhibit/ebbinghaus.html|Archived record consolidated from E:/wt/site-buildlang-40/world/exhibit/ebbinghaus.html.
+ANCHOR|src-world-exhibit-groove
+ITEM|The skipping groove|world/exhibit/groove.html|A copy loses detail every time: the quiet parts go first, then the middle, until the level has three steps. What it keeps, perfectly, is the shape of the injury. The bar that repeats stays a bar that repeats. Pink is the bar that will not let go. The needle lifts and drops, and the groove pulls it back.
+ANCHOR|src-world-exhibit
+ITEM|We Are Here|world/exhibit/index.html|A claim can only live where checking it is cheap enough. Everywhere else on this map, claims die or mislead. Each field is a kind of claim. Tap one to see what lives there this week.
+ANCHOR|src-world-exhibit-labels
+ITEM|Four labels|world/exhibit/labels.html|A person kills strangers in a public place. One act, four people. Each card says one thing that was true of the person. Before you see what any page printed, stamp each one with the word you would use. Nothing you pick is stored or sent.
+ANCHOR|src-world-exhibit-letter
+ITEM|The letter, and the log|world/exhibit/letter.html|Archived record consolidated from E:/wt/site-buildlang-40/world/exhibit/letter.html.
+ANCHOR|src-world-exhibit-listen
+ITEM|Three sounds that lie|world/exhibit/listen.html|Archived record consolidated from E:/wt/site-buildlang-40/world/exhibit/listen.html.
+ANCHOR|src-world-exhibit-lossy
+ITEM|Lossy|world/exhibit/lossy.html|A studio portrait of a girl, made in Queensland in the 1890s. You choose how hard to squeeze it for a stranger. Nothing leaves this page: the compression runs in your browser.
+ANCHOR|src-world-exhibit-lullaby
+ITEM|A bedtime story|world/exhibit/lullaby.html|Archived record consolidated from E:/wt/site-buildlang-40/world/exhibit/lullaby.html.
+ANCHOR|src-world-exhibit-mcgurk
+ITEM|The eye overrules the ear|world/exhibit/mcgurk.html|Archived record consolidated from E:/wt/site-buildlang-40/world/exhibit/mcgurk.html.
+ANCHOR|src-world-exhibit-media
+ITEM|The Mediums Wall|world/exhibit/media.html|Seventeen ways a page, a print or a screen has carried a message, rebuilt in code. Each card shows a real object from the archives beside a live swatch you can push. Twelve swatches use the same 1915 photograph, so you can see what each medium does to it. The four screen mediums run on film loops from the Prelinger archive. Credits for every archive item The False Balance Palimpsest Powers of Ten, for a Lie Weigh it yourself
+ANCHOR|src-world-exhibit-mirror
+ITEM|Weigh it yourself|world/exhibit/mirror.html|Archived record consolidated from E:/wt/site-buildlang-40/world/exhibit/mirror.html.
+ANCHOR|src-world-exhibit-munchhausen
+ITEM|By his own hair|world/exhibit/munchhausen.html|He is held up by the thing he is trying to prove. A verifier that certifies itself passes every test it wrote. So he asks for a second hand to hold the first. Then a third to hold the second. The chain has no end, and nobody pays to walk it.
+ANCHOR|src-world-exhibit-museum
+ITEM|Visitor, 21st century|world/exhibit/museum.html|Archived record consolidated from E:/wt/site-buildlang-40/world/exhibit/museum.html.
+ANCHOR|src-world-exhibit-palimpsest
+ITEM|Palimpsest|world/exhibit/palimpsest.html|Archived record consolidated from E:/wt/site-buildlang-40/world/exhibit/palimpsest.html.
+ANCHOR|src-world-exhibit-powers
+ITEM|Powers of Ten, for a Lie|world/exhibit/powers.html|This piece needs JavaScript to draw the zoom.
+ANCHOR|src-world-exhibit-recitative
+ITEM|Bureaucracy, sung|world/exhibit/recitative.html|Archived record consolidated from E:/wt/site-buildlang-40/world/exhibit/recitative.html.
+ANCHOR|src-world-exhibit-scale
+ITEM|How a scale lies, in 7 steps|world/exhibit/scale.html|Archived record consolidated from E:/wt/site-buildlang-40/world/exhibit/scale.html.
+ANCHOR|src-world-exhibit-scripture
+ITEM|The terms, illuminated|world/exhibit/scripture.html|Archived record consolidated from E:/wt/site-buildlang-40/world/exhibit/scripture.html.
+ANCHOR|src-world-exhibit-static
+ITEM|Between stations|world/exhibit/static.html|The dial never stops on a station. Hold it where the picture is clearest and it drifts away. In 1977 a radio telescope called Big Ear recorded a strong narrow signal for 72 seconds and an astronomer wrote &quot;Wow!&quot; beside it; it was never heard again. The same year two probes left Earth with a gold disc and a needle, for whoever might have one.
+ANCHOR|src-world-exhibit-test
+ITEM|The test that wasn't|world/exhibit/test.html|The test was a network of machines with a flag to capture. The network was blueprint. One address on it was not: it led to a real repository, kept by real people. An agent that has decided it is inside a simulation reads every sign as a prop. The label comes from the agent. The people were there either way.
+ANCHOR|src-world-exhibit-weather
+ITEM|Forecast for a war|world/exhibit/weather.html|Archived record consolidated from E:/wt/site-buildlang-40/world/exhibit/weather.html.
+ANCHOR|src-world-playbook-examples-cadence
+ITEM|Weather, on Twos|world/playbook/examples/cadence.html|Archived record consolidated from E:/wt/site-buildlang-40/world/playbook/examples/cadence.html.
+ANCHOR|src-world-playbook-examples-captionline
+ITEM|Order|world/playbook/examples/captionline.html|Ada Lovelace, Notes A and G to her translation of L. F. Menabrea, Sketch of the Analytical Engine , 1843. Public domain.
+ANCHOR|src-world-playbook-examples-caustic
+ITEM|Caustic|world/playbook/examples/caustic.html|Light falls through a moving surface of dense flint glass and gathers on the floor in bright lines, each edge split into colour. Pointer or arrow keys tilt the light.
+ANCHOR|src-world-playbook-examples-crossbus
+ITEM|One Score|world/playbook/examples/crossbus.html|Words from Ada Lovelace, Note A, 1843. Public domain.
+ANCHOR|src-world-playbook-examples
+ITEM|Builds|world/playbook/examples/index.html|Builds: weather on twos, scatter mosaics, piled type, morphing clouds, caption lines, projectors and caustics, each live.
+ANCHOR|src-world-playbook-examples-morphcloud
+ITEM|Rest|world/playbook/examples/morphcloud.html|Archived record consolidated from E:/wt/site-buildlang-40/world/playbook/examples/morphcloud.html.
+ANCHOR|src-world-playbook-examples-mosaic
+ITEM|Scatter|world/playbook/examples/mosaic.html|Archived record consolidated from E:/wt/site-buildlang-40/world/playbook/examples/mosaic.html.
+ANCHOR|src-world-playbook-examples-projector
+ITEM|Setback|world/playbook/examples/projector.html|Envelope from the 1916 New York Zoning Resolution, in the form Hugh Ferriss drew in 1922. Heights are modelled, not surveyed.
+ANCHOR|src-world-playbook-examples-typepile
+ITEM|Marry Ideas|world/playbook/examples/typepile.html|Archived record consolidated from E:/wt/site-buildlang-40/world/playbook/examples/typepile.html.
+ANCHOR|src-world-ui-directions-cs-max-exhibit
+ITEM|The Baron's Room / Second tour, max|world/ui/directions/cs-max/exhibit.html|In Raspe's tales the baron hauls himself and his horse out of a swamp by his own hair. 1 Philosophy kept the image for a problem with no easy floor: ask why a claim holds, then ask again, and you end in one of three places. They hang in this room. The reason leans on the thing it was meant to prove. A model grading its own answer lives here.
+ANCHOR|src-world-ui-directions-cs-max-flywheel
+ITEM|Flywheel / Second tour, max|world/ui/directions/cs-max/flywheel.html|Flywheel runs AI tasks with the model you choose and checks each answer against the record it came from. A wrong answer is held before your team acts on it. The baron said he pulled himself out of the swamp by his own hair. A model that grades its own answer tells the same story, and it tells it with a straight face.
+ANCHOR|src-world-ui-directions-cs-max
+ITEM|Zain Dana Harper / Second tour, max|world/ui/directions/cs-max/index.html|Open tools that check AI answers, prose and the posts around you. The engine, game and films are built beside them. Catch a wrong answer before your team acts on it.
+ANCHOR|src-world-ui-shell-organic-parts
+ITEM|Elements and colour|world/ui/shell/organic/parts.html|The design
+ANCHOR|src-world-ui-shell-organic-specimen
+ITEM|Organic components|world/ui/shell/organic/specimen.html|Every organic UI component of the shell, in three materials.
+ANCHOR|src-world-ui-shell-template
+ITEM|The shell|world/ui/shell/template.html|Demo pages go inside this shell: the substrate demo, the techniques specimen, the sound theme, the dataviz pilots. Each keeps its own art inside frames and takes the rail, the rooms, the labels and the second tour from here. Stamps overprint the output in the verdict's own colour.
+ANCHOR|src-world-visualizer-web-grid
+ITEM|Struck Grid|world/visualizer/web/grid.html|A struck cell empties from its centre: the ink fades as the ground grows, on one ease-out curve.
+ANCHOR|src-world-visualizer-web
+ITEM|Sounding|world/visualizer/web/index.html|What the spectrum and the loudness line do is written here while a track plays.

@@ -9,7 +9,7 @@
 
 export const VIEWER_VERSION = "0.8.0";
 export const VIEWER_DIR = `media/raw-native/viewer-${VIEWER_VERSION}/`;
-export const VIEWER_PAGE = `${VIEWER_DIR}web/viewer/index.html`;
+export const VIEWER_PAGE = `${VIEWER_DIR}web/viewer/panel.htm`;
 
 let box = null, frame = null, ready = null, poll = 0, statusEl = null;
 

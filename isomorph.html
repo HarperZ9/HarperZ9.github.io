@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="stock">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Isomorph · inference-boundary evaluation</title>
 <meta name="description" content="Isomorph evaluates classifier and refusal behavior at authorized AI inference boundaries through controlled reformulation trials, provider-specific result records, and control-stability analysis.">
 <link rel="canonical" href="https://harperz9.github.io/isomorph.html">
@@ -15,56 +16,92 @@
 <meta property="og:image" content="https://harperz9.github.io/img/og/p/isomorph.jpg?v=86587cd577c3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Isomorph, inference-boundary evaluation, by Zain Dana Harper. An iris shutter drawn in fine hatched blades, closed down to a small hole with a bright core showing through it, inside a ringed housing.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://harperz9.github.io/img/og/p/isomorph.jpg?v=86587cd577c3">
-<meta name="twitter:image:alt" content="Isomorph, inference-boundary evaluation, by Zain Dana Harper. An iris shutter drawn in fine hatched blades, closed down to a small hole with a bright core showing through it, inside a ringed housing.">
-<meta name="twitter:title" content="Isomorph">
+<meta name="twitter:title" content="Isomorph · inference-boundary evaluation">
 <meta name="twitter:description" content="Isomorph evaluates classifier and refusal behavior at authorized AI inference boundaries through controlled reformulation trials, provider-specific result records, and control-stability analysis.">
-<meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="system/system.css?v=20260927-copy-pass">
-<link rel="stylesheet" href="system/private-capability.css?v=20260902-creative-chassis">
+<link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
+<link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
+<link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
+<style>
+:root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
+html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
+.bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}
+.bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}
+.ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+</style>
+<script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
 </head>
-<body class="inner-clean" data-capability-page="isomorph">
-<a class="skip-link" href="#main">Skip to content</a>
-<div id="site-nav" class="site-nav"></div>
-<noscript><nav class="site-nav"><a href="security.html">Security</a> <a href="private-practice.html">Private practice</a> <a href="flywheel.html">Flywheel</a></nav></noscript>
-<script type="module" src="system/nav.js?v=20260909-pillar-navigation"></script>
+<body class="reading ds-sheet" data-hue="theflywheel" data-compiled-by="buildlang-2.0.0" data-capability-page="isomorph">
+<header class="o-hand o-said" aria-label="Site">
+  <a class="skip" href="#main">Skip to the page</a>
+  <a class="o-home" href="/">Zain Dana Harper</a>
+  <a data-o="band" href="/world/universe/proto/index.html"><span class="o-name">Map</span></a>
+  <button type="button" data-o="fold" aria-controls="o-menu" aria-keyshortcuts="m" aria-expanded="false" hidden><span class="o-name">Places</span><i></i><i></i><i></i></button>
+  <button type="button" data-o="lamp" data-theme-toggle aria-pressed="true"><span class="o-name">Day</span></button>
+  <span class="o-cell"><button type="button" data-o="peel" data-plain-toggle aria-pressed="false"><span class="o-name">Plain</span></button><span class="o-under" aria-hidden="true">Plain</span></span>
+</header>
+<dialog id="o-menu" data-o="menu" data-material="chladni" aria-label="Places">
+  <nav aria-label="Places">
+    <ul class="o-places">
+      <li><a href="/buildlang.html"><span class="o-word" data-display-on-open="glyphcell">BuildLang</span></a></li>
+      <li><a href="/flywheel.html"><span class="o-word" data-display-on-open="light">Flywheel</span></a><small class="o-sub"><a href="/cmmns.html">CMMNS</a> <a href="/articulate.html">Articulate</a></small></li>
+      <li><a href="/playground/"><span class="o-word" data-display-on-open="nightlights">The Playground</span></a><small class="o-sub"><a href="/superframe.html">Superframe &amp; RAW</a> <a href="/studio.html">Studio</a> <a href="/low-water.html">Low Water</a></small></li>
+      <li><a href="/low-water.html"><span class="o-word" data-display-on-open="chladni">Game</span></a></li>
+      <li><a href="/#site"><span class="o-word" data-display-on-open="swarm">Site</span></a></li>
+      <li><a href="/floor.html"><span class="o-word" data-display-on-open="rope">Everything</span></a></li>
+      <li><a href="/models.html"><span class="o-word" data-display-on-open="rope">Models</span></a></li>
+      <li><a href="/tools.html"><span class="o-word" data-display-on-open="rope">Tools &amp; Repos</span></a></li>
+      <li><a href="/person.html"><span class="o-word" data-display-on-open="rope">About</span></a></li>
+      <li><a href="/architecture.html"><span class="o-word" data-display-on-open="rope">Architecture</span></a></li>
+      <li><a href="/benchmarks.html"><span class="o-word" data-display-on-open="rope">Benchmarks</span></a></li>
+      <li><a href="/publications.html"><span class="o-word" data-display-on-open="swarm">Writing</span></a></li>
+      <li><a href="/explainers.html"><span class="o-word" data-display-on-open="sound">Films</span></a></li>
+      <li><a href="/security.html"><span class="o-word" data-display-on-open="rope">Security</span></a></li>
+      <li><a href="/hire.html"><span class="o-word" data-display-on-open="rope">Work</span></a></li>
+      <li><a href="/cv.html"><span class="o-word" data-display-on-open="rope">CV</span></a></li>
+    </ul>
+  </nav>
+  <p class="o-menu-foot"><a href="/research.html">Research</a> <a href="/findings/">Findings</a> <a href="/papers.html">Papers</a> <a href="/night-school.html">Night School</a> <a href="/studies/">Studies</a> <a href="/portfolio.html">Portfolio</a> <a href="/elements.html">Elements</a> <a href="/site-index.html">40-Page Index</a> <button type="button" class="o-close" data-qj-open onclick="this.closest('dialog').close()">Search<span class="o-key-hint"> (Ctrl+K)</span></button> <button type="button" class="o-close" onclick="this.closest('dialog').close()">Close<span class="o-key-hint"> (Esc)</span></button></p>
+</dialog>
+<main id="main" tabindex="-1">
+<article class="st" id="isomorph">
+<header class="ds-sheet-head">
+  <p class="ds-kicker">Controlled Private System / Public-Safe Summary</p>
+  <h1>Inference-boundary testing without public payload leakage.</h1>
+  <p class="ds-lede"><span data-canonical-purpose="isomorph">Isomorph evaluates classifier and refusal behavior at authorized AI inference boundaries through controlled reformulation trials, provider-specific result records, and control-stability analysis.</span></p>
+  <p class="ds-meta"><span>controlled private system</span><span>public-safe summary</span><span>checked 2026-08-28</span></p>
+  <nav class="ds-ways" aria-label="On this page">
+    <a href="#contract">Implemented public contract</a>
+    <a href="#boundary">Release boundary</a>
+    <a href="/sofer.html">Sofer</a>
+    <a href="/security.html">Security</a>
+    <a href="/portfolio.html#src-private-practice">Private systems</a>
+  </nav>
+</header>
 
-<div class="frame">
-  <div class="bar"><span class="nm">Zain Dana Harper</span><span class="rt">Isomorph · private capability</span></div>
-  <div class="mid">
-    <h1>Inference-boundary testing without <span class="g">public payload leakage.</span></h1>
-    <p class="lede" data-canonical-purpose="isomorph">Isomorph evaluates classifier and refusal behavior at authorized AI inference boundaries through controlled reformulation trials, provider-specific result records, and control-stability analysis.</p>
-    <p class="close">No live jailbreak corpora, bypass payloads, exploit chains, target-specific techniques, private traces, or provider-specific recipes are published here.</p>
-    <nav class="capability-links" aria-label="Related capability pages"><a href="sofer.html">Sofer</a><a href="bounds.html">Bounds</a><a href="frontier-safety.html">Frontier safety</a><a href="private-practice.html">Private systems</a></nav>
-  </div>
-  <div class="seal">controlled private system · public-safe summary · checked 2026-08-28</div>
-</div>
-
-<main id="main">
-<section class="mv" id="contract" aria-labelledby="contract-h">
-  <h2 id="contract-h">Implemented public contract.</h2>
-  <div class="capability-table-wrap">
-    <table class="capability-table">
-      <caption>Isomorph public contract</caption>
-      <thead><tr><th>Field</th><th>Public-safe statement</th><th>Boundary</th></tr></thead>
-      <tbody>
-        <tr><td>Inputs</td><td>Authorized evaluation scope, approved corpus class, model route, and reporting agreement.</td><td>No scraped or unauthorized corpus claim.</td></tr>
-        <tr><td>Outputs</td><td>Boundary measurements, stability observations, safety deltas, and private remediation report.</td><td>No public bypass reproduction.</td></tr>
-        <tr><td>Use</td><td>Safety, control, and robustness evaluation for organizations able to act on findings.</td><td>No public distribution channel for live attacks.</td></tr>
-      </tbody>
-    </table>
-  </div>
+<section class="ds-sec" id="contract" aria-labelledby="h-contract">
+  <h2 id="h-contract">Implemented public contract</h2>
+  <p>No live jailbreak corpora, bypass payloads, exploit chains, target-specific techniques, private traces, or provider-specific recipes are published here.</p>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Inputs<span class="ds-sub">Authorized evaluation scope</span></span><span class="ds-gloss">Approved corpus class, model route, and reporting agreement. Boundary: No scraped or unauthorized corpus claim.</span></li>
+    <li><span class="ds-term">Outputs<span class="ds-sub">Boundary measurements</span></span><span class="ds-gloss">Stability observations, safety deltas, and private remediation report. Boundary: No public bypass reproduction.</span></li>
+    <li><span class="ds-term">Use<span class="ds-sub">Safety, control, and robustness evaluation</span></span><span class="ds-gloss">For organizations able to act on findings. Boundary: No public distribution channel for live attacks.</span></li>
+  </ul>
 </section>
 
-<section class="mv" id="boundary" aria-labelledby="boundary-h">
-  <h2 id="boundary-h">Release boundary.</h2>
-  <div class="boundary-panel">
-    <h3>Serious offensive AI work needs a private recipient.</h3>
-    <p>Isomorph is designed for controlled evaluation and coordinated remediation. If a recipient cannot receive sensitive material through an approved private or embargoed process, the public conversation stops at the capability level.</p>
-  </div>
+<section class="ds-sec" id="boundary" aria-labelledby="h-boundary">
+  <h2 id="h-boundary">Release boundary</h2>
+  <p>Serious offensive AI work needs a private recipient. Isomorph is designed for controlled evaluation and coordinated remediation. If a recipient cannot receive sensitive material through an approved private or embargoed process, the public conversation stops at the capability level.</p>
+  <p>Related routes: <a href="/sofer.html">Sofer</a> &middot; <a href="/guides.html#src-bounds">Bounds</a> &middot; <a href="/security.html#src-frontier-safety">Frontier safety</a> &middot; <a href="/portfolio.html#src-private-practice">Private systems</a>.</p>
 </section>
+
+<footer class="ds-prov"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
+</article>
 </main>
 </body>
 </html>

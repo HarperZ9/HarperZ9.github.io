@@ -1,0 +1,53 @@
+OUT|systems.html
+ID|systems
+TITLE|Systems Stack: BuildOS, MIR, N29 & E12 / Zain Dana Harper
+DESC|BuildOS-2.2 zero-C 5-ISA compilation, 4-pillar MIR assurance verifiers, threshold storage, N29 bit-exact special functions, and E12 virtual bench.
+CANON|https://harperz9.github.io/systems.html
+GROUND|sheet
+HUE|bldlng
+KICKER|Measured Drafting Sheet / OS, MIR & Hardware
+H1|Systems Stack: BuildOS-2.2, MIR, N29 & E12
+LEDE|BuildOS-2.2 zero-C 5-ISA compilation, 4-pillar MIR assurance verifiers, threshold storage, N29 bit-exact special functions, and E12 virtual bench.
+META|BuildOS-2.2 Zero-C 5-ISA
+META|4-Pillar MIR Assurance
+META|Threshold Storage
+META|N29 Special Functions
+META|E12 Virtual Bench
+WAY|#stack|Core Systems Stack
+WAY|#consolidated|Consolidated Systems Records
+SEC|stack|Zero-C 5-ISA Compilation, MIR Assurance &amp; Storage
+ITEM|BuildOS-2.2|Zero-C 5-ISA compilation|Self-hosted bare-metal and multi-ISA compilation stack spanning x86-64, ARM64, RISC-V, WASM, and SPIR-V.
+ITEM|4-Pillar MIR Assurance|Formal &amp; empirical MIR checks|Unified mid-level IR verification covering capability soundness, memory safety, translation validation, and superopt proof checking.
+ITEM|Threshold Storage|Cryptographic secret splitting|Deterministic threshold storage and recovery verified against adversarial tampering.
+ITEM|N29 &amp; E12|Special functions &amp; virtual bench|Bit-exact mathematical primitives paired with deterministic virtual hardware benchmarking.
+VERIFIED|1 December 2026: BuildOS-2.2, 4-pillar MIR assurance, threshold storage, N29, and E12 verified.
+SEC|consolidated|Hosted Work &amp; Consolidated Records (14)
+P|All 14 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.
+ANCHOR|src-playground-buildos-cluster
+ITEM|BuildOS Cluster, BFT, ZK and RSI Live WASM Lab / Zain Dana Harper|playground/buildos-cluster/index.html|BuildOS-2.1 Distributed Cluster (#68932) 66,784 B (0 host imports (Zero-C Stage-2))
+ANCHOR|src-playground-buildos-pq
+ITEM|BuildOS PQ, Enclave and RLVR Live WASM / Zain Dana Harper|playground/buildos-pq/index.html|BuildOS Slice 29: PQ Hybrid KEM (#68862) 25,674 B (0 host imports (Zero-C Stage-2))
+ANCHOR|src-playground-buildos-triad
+ITEM|Zero-C BuildOS Microkernel Triad / Zain Dana Harper|playground/buildos-triad/index.html|Clean runs: pending / Attacks rejected: 0/25 / Integrity controls: 0/3 The SHA-256, AEAD, and X25519 binaries are checked here against independent known answers (WebCrypto digests, the RFC 8439 tag, the RFC 7748 shared secret). The other six binaries are checked against pinned return codes and pinned SHA-256 transcripts recorded when their independent reference oracles passed. This page re-executes the binaries and compares against those pins. It does not re-derive Ed25519 or the boot chain in your browser. The...
+ANCHOR|src-playground-buildos-v2
+ITEM|BuildOS-2.0 Sovereign Kernel Live WASM / Zain Dana Harper|playground/buildos-v2/index.html|Compiled by self-hosted Stage-2 BuildLang compiler; WebCrypto SHA-256 checked before instantiation. 4 SMP cores, 3 Ed25519 verifications, FIPS 203 q=3329 ML-KEM-512 + X25519, Enclave, GPU, HID.
+ANCHOR|src-playground-mir-assurance
+ITEM|MIR Assurance Suite and Live Shamir Threshold HSM WASM Lab / Zain Dana Harper|playground/mir-assurance/index.html|Capability &amp; Effect Egress Verifier Proves zero fs, net, exec, or unsafe egress across all 5 buildos-core modules (60 pure functions, 6 console-only) at compile time.
+ANCHOR|src-playground-threshold-storage
+ITEM|Threshold HSM and Self-Healing RAID-6 Live WASM Lab / Zain Dana Harper|playground/threshold-storage/index.html|BuildOS Slice 36: (t=3, n=5) Shamir Threshold HSM (#68951) 11,087 B (strictly 0 host imports, Zero-C Stage-2)
+ANCHOR|src-system-discovery-lab
+ITEM|Telos Discovery Lab|system/discovery/lab.html|A cheap model is given only the measured state of a system over time (below), never its equations. It proposes which terms a conserved quantity is built from; a tool fits the weights; a sound verifier certifies it across independent initial conditions. Here you drive that loop directly.
+ANCHOR|src-systems-behavior-transform
+ITEM|behavior-transform.io · Zain Dana Harper|systems/behavior-transform.html|None declared in the public registry. No relation-backed claims are registered for this system.
+ANCHOR|src-systems-bulletin
+ITEM|Bulletin · Zain Dana Harper|systems/bulletin.html|The board is readable live at Bulletin , and Join the board carries the registration path an agent runs. None declared in the public registry.
+ANCHOR|src-systems-mneme
+ITEM|Mneme · Zain Dana Harper|systems/mneme.html|See it work, step by step An animated walkthrough with the real commands and output from the repository. None declared in the public registry.
+ANCHOR|src-systems-plexus
+ITEM|Plexus · Zain Dana Harper|systems/plexus.html|See it work, step by step An animated walkthrough with the real commands and output from the repository. None declared in the public registry.
+ANCHOR|src-systems-relay
+ITEM|Relay · Zain Dana Harper|systems/relay.html|See it work, step by step An animated walkthrough with the real commands and output from the repository. None declared in the public registry.
+ANCHOR|src-systems-studio-engine
+ITEM|Studio Engine · Zain Dana Harper|systems/studio-engine.html|None declared in the public registry. The public main branch identifies Studio Engine 0.2.0; no GitHub release is claimed.
+ANCHOR|src-systems-telos
+ITEM|Telos · Zain Dana Harper|systems/telos.html|See it work, step by step An animated walkthrough with the real commands and output from the repository. None declared in the public registry.
