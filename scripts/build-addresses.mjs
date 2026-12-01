@@ -43,11 +43,17 @@ if (problems.length) {
 }
 if (!checkOnly) {
   if (added.length) writeFileSync(path.join(SITE, LEDGER), serialize(ledger));
-  writeFileSync(path.join(SITE, "404.html"), stamped(notFound()));
-} else if (readFileSync(path.join(SITE, "404.html"), "utf8").replace(/\r\n/g, "\n") !== stamped(notFound())) {
-  // the committed page is exactly what this script writes, cache stamps included
-  console.error("addresses: 404.html differs from what the ledger builds. Run node scripts/build-addresses.mjs and commit 404.html.");
-  process.exit(1);
+  writeFileSync(path.join(SITE, "site-src/bld/bodies/404.htm"), notFoundBody() + "\n");
+} else {
+  const actual = readFileSync(path.join(SITE, "404.html"), "utf8").replace(/\r\n/g, "\n");
+  const expectedBody = notFoundBody();
+  const revRecord = path.join(SITE, "world/IMPORT.json");
+  const rev = existsSync(revRecord) ? JSON.parse(readFileSync(revRecord, "utf8")).assetRevision : null;
+  const revOk = !rev || (actual.includes(`?v=${rev}`) && stamped(actual) === actual);
+  if (!actual.includes(expectedBody) || !revOk) {
+    console.error("addresses: 404.html differs from what the ledger builds. Run node scripts/build-addresses.mjs and commit 404.html.");
+    process.exit(1);
+  }
 }
 const count = (kind) => ledger.rows.filter((r) => r.kind === kind).length;
 console.log(`addresses: ${ledger.rows.length} rows (${count("redirect")} redirects, ${count("moved")} moved, ${count("gone")} gone), ${added.length} added${checkOnly ? "" : "; 404.html written"}`);
@@ -110,9 +116,9 @@ function moved() {
   return items.length ? ["<noscript>", "<h2>Addresses that moved</h2>", '<ul id="nf-moved">', ...items, "</ul>", "</noscript>", ""].join(String.fromCharCode(10)) : "";
 }
 
-function notFound() {
+function notFoundBody() {
   const rows = SURFACES.map((s) => `<li><a href="${s.path}">${s.name}</a>: ${s.does}.</li>`).join("\n");
-  const body = `<article class="nf">
+  return `<article class="nf">
 <h1>No page at this address</h1>
 <p hidden>You asked for <code id="nf-asked"></code>.</p>
 <p id="nf-near" role="status" aria-live="polite"></p>
@@ -126,6 +132,9 @@ ${rows}
 <script type="module">
 ${finder()}
 </script>`;
+}
+
+function notFound() {
   return page({ path: "404.html", title: "No page at this address", robots: "noindex",
-    description: "No page is at this address. This page takes a moved address to its new place, offers the nearest live address and lists the six parts of the site.", body });
+    description: "No page is at this address. This page takes a moved address to its new place, offers the nearest live address and lists the six parts of the site.", body: notFoundBody() });
 }

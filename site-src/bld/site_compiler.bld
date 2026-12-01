@@ -129,6 +129,12 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
     let mut ways_html: str = "";
     let mut extra_head: str = "";
     let mut raw_body_file: str = "";
+    let mut raw_foot_file: str = "";
+    let mut body_class_override: str = "";
+    let mut body_attr: str = "";
+    let mut main_class: str = "";
+    let mut og_image: str = "https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393";
+    let mut no_shell_nav: bool = false;
     let mut wasm_panel: bool = false;
     let mut sections_html: str = "";
     let mut in_section: bool = false;
@@ -178,6 +184,20 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
             extra_head = extra_head + rest + "\n";
         } else if tag == "RAW_BODY_FILE" {
             raw_body_file = rest;
+        } else if tag == "RAW_FOOT_FILE" {
+            raw_foot_file = rest;
+        } else if tag == "BODY_CLASS" {
+            body_class_override = rest;
+        } else if tag == "BODY_ATTR" {
+            body_attr = body_attr + " " + rest;
+        } else if tag == "MAIN_CLASS" {
+            main_class = rest;
+        } else if tag == "OG_IMAGE" {
+            og_image = rest;
+        } else if tag == "NO_SHELL_NAV" {
+            if rest == "1" {
+                no_shell_nav = true;
+            }
         } else if tag == "WASM_PANEL" {
             if rest == "1" {
                 wasm_panel = true;
@@ -257,13 +277,32 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
     }
 
     let is_ocean: bool = ground == "ocean";
-    let body_class: str = if is_ocean { "path world-home" } else { "reading ds-sheet" };
-    let ground_css: str = if is_ocean {
+    let body_class: str = if body_class_override.len() > 0 {
+        body_class_override
+    } else if is_ocean {
+        "path world-home"
+    } else {
+        "reading ds-sheet"
+    };
+    let ground_css: str = if no_shell_nav {
+        ""
+    } else if is_ocean {
         "<link rel=\"stylesheet\" href=\"/world/site/landmark.css?v=" + rev + "\">\n"
             + "<link rel=\"stylesheet\" href=\"/studies/studies.css?v=" + rev + "\">\n"
             + "<link rel=\"stylesheet\" href=\"/world/site/field.css?v=" + rev + "\">\n"
     } else {
         "<link rel=\"stylesheet\" href=\"/studies/studies.css?v=" + rev + "\">\n"
+    };
+    let shell_assets: str = if no_shell_nav {
+        ""
+    } else {
+        "<link rel=\"preload\" href=\"/world/ui/shell/fonts/hanken-grotesk.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n"
+            + "<link rel=\"stylesheet\" href=\"/world/ui/shell/shell.css?v=" + rev + "\">\n"
+            + ground_css
+            + "<link rel=\"stylesheet\" href=\"/world/site/depth.css?v=" + rev + "\">\n"
+            + render_inline_css()
+            + "<script type=\"module\" src=\"/world/ui/shell/shell.js?v=" + rev + "\"></script>\n"
+            + "<script type=\"module\" src=\"/world/site/hand-scroll.js?v=" + rev + "\"></script>\n"
     };
 
     let wasm_script: str = if wasm_panel {
@@ -287,7 +326,7 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
         + "<meta property=\"og:title\" content=\"" + title + "\">\n"
         + "<meta property=\"og:description\" content=\"" + desc + "\">\n"
         + "<meta property=\"og:url\" content=\"" + canon + "\">\n"
-        + "<meta property=\"og:image\" content=\"https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393\">\n"
+        + "<meta property=\"og:image\" content=\"" + og_image + "\">\n"
         + "<meta property=\"og:image:width\" content=\"1200\">\n"
         + "<meta property=\"og:image:height\" content=\"630\">\n"
         + "<meta name=\"twitter:card\" content=\"summary_large_image\">\n"
@@ -295,21 +334,15 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
         + "<meta name=\"twitter:description\" content=\"" + desc + "\">\n"
         + "<link rel=\"alternate\" type=\"application/feed+json\" href=\"https://harperz9.github.io/feed.json\">\n"
         + "<link rel=\"alternate\" type=\"application/rss+xml\" href=\"https://harperz9.github.io/feed.xml\">\n"
-        + "<link rel=\"preload\" href=\"/world/ui/shell/fonts/hanken-grotesk.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n"
-        + "<link rel=\"stylesheet\" href=\"/world/ui/shell/shell.css?v=" + rev + "\">\n"
-        + ground_css
-        + "<link rel=\"stylesheet\" href=\"/world/site/depth.css?v=" + rev + "\">\n"
-        + render_inline_css()
-        + "<script type=\"module\" src=\"/world/ui/shell/shell.js?v=" + rev + "\"></script>\n"
-        + "<script type=\"module\" src=\"/world/site/hand-scroll.js?v=" + rev + "\"></script>\n"
+        + shell_assets
         + wasm_script
         + extra_head
         + "</head>\n"
-        + "<body class=\"" + body_class + "\" data-hue=\"" + hue + "\" data-compiled-by=\"buildlang-2.0.0\">\n";
+        + "<body class=\"" + body_class + "\" data-hue=\"" + hue + "\" data-compiled-by=\"buildlang-2.0.0\"" + body_attr + ">\n";
 
     let cur_url: str = if out_path == "index.html" { "/" } else { "/" + out_path };
-    let nav: str = render_header_nav(cur_url, is_ocean);
-    let backdrop: str = if is_ocean { render_ocean_backdrop() } else { "" };
+    let nav: str = if no_shell_nav { "" } else { render_header_nav(cur_url, is_ocean) };
+    let backdrop: str = if is_ocean && !no_shell_nav { render_ocean_backdrop() } else { "" };
 
     let wasm_box: str = if wasm_panel {
         "  <p class=\"bld-wasm-strip\" role=\"status\" aria-live=\"polite\"><strong>BuildLang WASM</strong><span data-bld-wasm-verifier=\"1\">Loading /system/wasm/site_verifier.wasm...</span></p>\n"
@@ -317,13 +350,21 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
         ""
     };
 
+    let main_cls_attr: str = if main_class.len() > 0 { " class=\"" + main_class + "\"" } else { "" };
+    let foot_raw: str = if raw_foot_file.len() > 0 { read_file(raw_foot_file) + "\n" } else { "" };
+
     let main_inner: str = if raw_body_file.len() > 0 {
         let raw_body: str = read_file(raw_body_file);
-        "<main id=\"main\" tabindex=\"-1\">\n"
-            + raw_body + "\n"
-            + sections_html
-            + "<footer class=\"ds-prov\" style=\"max-width:72rem;margin:32px auto;padding:16px 24px;\"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href=\"/site-index.html\">All 40 pages</a> &middot; <a href=\"/credits.html\">Credits &amp; Licenses</a></span></footer>\n"
-            + "</main>\n"
+        if no_shell_nav {
+            raw_body + "\n" + foot_raw
+        } else {
+            "<main id=\"main\"" + main_cls_attr + " tabindex=\"-1\">\n"
+                + raw_body + "\n"
+                + sections_html
+                + "<footer class=\"ds-prov\" style=\"max-width:72rem;margin:32px auto;padding:16px 24px;\"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href=\"/site-index.html\">All 40 pages</a> &middot; <a href=\"/credits.html\">Credits &amp; Licenses</a></span></footer>\n"
+                + "</main>\n"
+                + foot_raw
+        }
     } else {
         let h1_tag: str = if is_ocean {
             "  <h1 class=\"d-3d\" data-hue=\"" + hue + "\">" + h1 + "</h1>\n"

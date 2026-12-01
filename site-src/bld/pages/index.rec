@@ -1,20 +1,22 @@
 OUT|index.html
 ID|home
 TITLE|Zain Dana Harper
-DESC|Deterministic software checked against a reference: BuildLang 2.0.0, Flywheel, The Playground, The Commons, and Research, compiled natively into 40 canonical pages.
+DESC|Deterministic software checked against a reference: BuildLang 2.0.0, Flywheel, The Playground, Security, Research, and About, compiled natively into 40 canonical pages.
 CANON|https://harperz9.github.io/
 GROUND|ocean
 HUE|brass
 KICKER|Open Ocean / BuildLang 2.0.0 Compiled Site
 H1|Zain Dana Harper
-LEDE|Deterministic software checked against a reference: BuildLang 2.0.0, Flywheel, The Playground, The Commons, and Research, compiled natively into 40 canonical pages.
+LEDE|Deterministic software checked against a reference: BuildLang 2.0.0, Flywheel, The Playground, Security, Research, and About, compiled natively into 40 canonical pages.
+EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://harperz9.github.io/#person","name":"Zain Dana Harper","jobTitle":"Independent Systems Engineer, Compiler & AI Verification Toolmaker","url":"https://harperz9.github.io/","sameAs":["https://github.com/HarperZ9","https://orcid.org/0009-0001-7175-5393","https://www.linkedin.com/in/zaindanaharper/","https://huggingface.co/zaindanaharper","https://www.youtube.com/@zaindanaharper","https://crates.io/crates/buildlang","https://pypi.org/project/flywheel-verify/"]},{"@type":"WebSite","@id":"https://harperz9.github.io/#website","name":"Zain Dana Harper","url":"https://harperz9.github.io/","description":"Deterministic software checked against a reference: BuildLang 2.0.0, Flywheel, The Playground, Security, Research, and About, compiled natively into 40 canonical pages.","inLanguage":"en","author":{"@id":"https://harperz9.github.io/#person"},"publisher":{"@id":"https://harperz9.github.io/#person"}}]}</script>
 WASM_PANEL|1
-META|40 Canonical Pages (down from 641)
+META|40/40 Canonical Pages (down from 641)
 META|Compiled natively in BuildLang 2.0.0
 META|Zero SaaS cards, zero <details>, zero em-dashes
 WAY|#lm-buildlang|BuildLang
 WAY|#lm-flywheel|Flywheel
 WAY|#lm-engine|The Playground
+WAY|#lm-security|Security
 WAY|#lm-game|Game
 WAY|#site|Site
 WAY|#everything|Everything
@@ -33,6 +35,10 @@ SEC|lm-engine|The Playground, Superframe 40/40 &amp; RAW v7.0 4K
 ITEM|<a href="/playground/">The Playground</a>|Unified creative field|Estuary continuous property bus, Native DX12/Vulkan/WebGPU RAW v7.0 4K (39/39 0-ULP C++23 parity), 600/600 5-backend GPU shaders, Type Forge, Shaders, and Sound.
 ITEM|<a href="/superframe.html">Superframe 40/40 &amp; RAW v7.0</a>|40/40 BLD renderer|Deterministic multi-medium BLD rendering, live DX12 Skyrim SE graphics replacement (96/96 moving-camera pass), and Elder ENB (1,004,693 Nexus Mods downloads).
 ITEM|<a href="/studio.html">Multimedia Studio</a>|34 BuildLang-WASM engines|Browser-native multimedia super-tool with 13-format deterministic export pipeline.
+SEC|lm-security|Security &amp; Defensive Assurance (Primary Pillar)
+P|Defensive and purple-team assurance tools verified against formal references and fail-closed contracts. Classifier-evasion and boundary concepts are described at the capability level without shipping evasion tooling.
+ITEM|<a href="/security.html">Security &amp; Purple-Team Pillar</a>|N86 PQC &middot; MIR verifiers|Primary hub for defensive post-quantum kernels (<code>N86</code> ML-KEM NTT, LLL/Babai, and galactic crossover benchmarks), <code>BuildLang</code> Pillars 1-5 MIR verifiers (<code>--no-ub-arith</code>, constant-time crypto, capability sandbox), and public advisory ledgers.
+ITEM|<a href="/security.html#defensive-assurance">phantom, emet &amp; Accountable Surface</a>|Hardware audit &middot; RFC 9421|<code>phantom</code> hardware ID auditor, <code>emet</code> offline SHA-256 byte verifier, and <code>Accountable Surface</code> opt-in scoped keystore with RFC 9421 HTTP message signatures.
 SEC|lm-game|Game: Low Water
 ITEM|<a href="/low-water.html">Low Water</a>|3D narrative civ &amp; moral-settlement|Deterministic BuildLang simulation rules governing civilization and moral-settlement choices under spectral atmospheric lighting.
 SEC|site|Site, Research, Writing &amp; Career

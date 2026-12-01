@@ -77,6 +77,8 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
   <p class="ds-meta"><span>Canonical Page|Hosted Directly in BuildLang 2.0.0</span></p>
   <nav class="ds-ways" aria-label="On this page">
     <a href="#overview">Overview</a>
+    <a href="#defensive-assurance">Defensive Assurance Tools</a>
+    <a href="#advisories">Security Advisories</a>
     <a href="#consolidated">Hosted Work (12 records)</a>
   </nav>
 </header>
@@ -84,11 +86,27 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 <section class="ds-sec" id="overview" aria-labelledby="h-overview">
   <h2 id="h-overview">Security engineering and authorized adversarial work / Zain Dana Harper</h2>
   <p>Across 18 repositories totaling 2.62M+ measured lines of code, 2,347 test files, and 869 commits, this security and purple-team hierarchy evolved in parallel with the compiler and rendering work and directly shaped Flywheel's verification architecture. Every tool below is documented at the capability level; live operational payloads, private methods, target details, and raw credentials stay strictly embargoed.</p>
-  <p>Inspect the complete 16-system breakdown with maturity tags and authorization boundaries on the Security toolkit page , or trace how this lineage feeds into the unified stack on Platform Architecture .</p>
-  <p>The GitHub security advisories below each cover a flaw in a released version of one of my tools. A row names what could happen, the versions affected and the release that fixes it. Seven were published on 26 September 2026 and five on 27 September 2026, Pacific time. None has a CVE. Each tool’s newest release fixes every advisory listed for it: Gather 1.9.1, Relay 0.5.0, Forum 1.15.1, Crucible 1.3.0, Canon 0.4.2 and Mneme 0.5.1.</p>
-  <p>Flywheel 1.0.4, an earlier release, pins five of these tools to affected versions: gather-engine 1.8.2, flywheel-relay 0.2.5, forum-engine 1.14.0, crucible-bench 1.2.0 and flywheel-canon 0.2.0. Its Mneme pin, 0.4.2, is outside the Mneme advisory.</p>
-  <p>No other tool in the catalog with a public repository has a published advisory as of 27 September 2026. That includes Flywheel, Articulate, Index and Accountable Surface. Articulate 0.4.2 and 0.5.0 fixed two ways a document folder could run its own program or command hooks during an editor call. Their release notes describe both fixes, and no advisory was filed.</p>
-  <p>Array controls authorized campaigns and assessment waves. Seed supplies the native C++23 assessment engine. Sofer coordinates private-line agents, models, probes, tools, and domain packages. Isomorph tests model refusal and jailbreak-class inference boundaries. Bounds verifies agent, runtime, and release trust. Kun records path-only access-recovery memory without retaining raw credentials. ORCA operates engagement state, modules, findings, reports, and bundles. Gate decides whether the connected line is ready to release or hand off.</p>
+  <p>Inspect the complete 16-system breakdown with maturity tags and authorization boundaries below, or trace how this lineage feeds into the unified stack on <a href="/architecture.html">Platform Architecture</a>.</p>
+</section>
+
+<section class="ds-sec" id="defensive-assurance" aria-labelledby="h-defensive-assurance">
+  <h2 id="h-defensive-assurance">Verified Defensive &amp; Purple-Team Assurance Tools</h2>
+  <p>Defensive and purple-team assurance only: classifier-evasion and inference-boundary concepts are analyzed at the measurement and control-stability level without shipping evasion tooling or live bypass payloads.</p>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">N86 Defensive Post-Quantum Kernels<span class="ds-sub">ML-KEM NTT &middot; LLL/Babai</span></span><span class="ds-gloss">Open mathematical benchmarks for 0-ULP <code>ML-KEM</code> Number Theoretic Transform (NTT) and <code>LLL/Babai</code> lattice reduction kernels evaluated against practical galactic-algorithm crossover thresholds.</span></li>
+    <li><span class="ds-term">BuildLang Pillars 1-5 MIR Verifiers<span class="ds-sub">--no-ub-arith &middot; constant-time</span></span><span class="ds-gloss">Compile-time MIR verification passes enforcing <code>--no-ub-arith</code> overflow and undefined-behavior rejection, constant-time cryptographic branch/memory checks, and static capability-row sandboxing.</span></li>
+    <li><span class="ds-term">phantom Hardware ID Auditor<span class="ds-sub">deterministic host attestation</span></span><span class="ds-gloss">Read-only hardware identifier and environment-boundary auditor surfacing platform identity drift without altering host firmware or OS state.</span></li>
+    <li><span class="ds-term">emet Offline SHA-256 Verifier<span class="ds-sub">fail-closed byte witnessing</span></span><span class="ds-gloss">Zero-network cryptographic receipt and SHA-256 manifest verifier pinning published artifacts, model checkpoints, and release archives.</span></li>
+    <li><span class="ds-term">Accountable Surface<span class="ds-sub">scoped keystore &middot; RFC 9421</span></span><span class="ds-gloss">Opt-in scoped keystore and RFC 9421 HTTP message-signature boundary ensuring every delegated write or API call carries verifiable provenance.</span></li>
+  </ul>
+</section>
+
+<section class="ds-sec" id="advisories" aria-labelledby="h-advisories">
+  <h2 id="h-advisories">Published Security Advisories</h2>
+  <p>The GitHub security advisories below each cover a flaw in a released version of one of my tools. Seven were published on 26 September 2026 and five on 27 September 2026, Pacific time. None has a CVE. Each tool's newest release fixes every advisory listed for it: <code class="ident">gather-engine</code> 1.9.1, <code class="ident">flywheel-relay</code> 0.5.0, <code class="ident">forum-engine</code> 1.15.1, <code class="ident">crucible-bench</code> 1.3.0, <code class="ident">flywheel-canon</code> 0.4.2, and <code class="ident">flywheel-mneme</code> 0.5.1.</p>
+  <p>Flywheel 1.0.4, an earlier release, pins five of these tools to affected versions: <code class="ident">gather-engine</code> 1.8.2, <code class="ident">flywheel-relay</code> 0.2.5, <code class="ident">forum-engine</code> 1.14.0, <code class="ident">crucible-bench</code> 1.2.0, and <code class="ident">flywheel-canon</code> 0.2.0. Its Mneme pin, 0.4.2, is outside the Mneme advisory.</p>
+  <p>No other tool in the catalog with a public repository has a published advisory as of 27 September 2026. That includes Flywheel, Articulate, Index, and Accountable Surface. Articulate 0.4.2 and 0.5.0 fixed two ways a document folder could run its own program or command hooks during an editor call. Their release notes describe both fixes, and no advisory was filed.</p>
+  <p>Array controls authorized campaigns and assessment waves. Seed supplies the native C++23 assessment engine. <a href="/sofer.html">Sofer</a> coordinates private-line agents, models, probes, tools, and domain packages. <a href="/isomorph.html">Isomorph</a> tests model refusal and classifier-stability boundaries. Bounds verifies agent, runtime, and release trust. Kun records path-only access-recovery memory without retaining raw credentials. ORCA operates engagement state, modules, findings, reports, and bundles. Gate decides whether the connected line is ready to release or hand off.</p>
 </section>
 
 <section class="ds-sec" id="consolidated" aria-labelledby="h-consolidated">

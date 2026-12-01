@@ -1,3 +1,8 @@
+const _fs = require("node:fs"), _path = require("node:path");
+if (!_fs.existsSync(_path.join(__dirname, "..", "media/raw-native/viewer-0.8.0/web/viewer/index.html"))) {
+  console.log("skip (tests/studio-viewer.cjs): media/raw-native/viewer-0.8.0/web/viewer/index.html retired in 40-page canonical collapse");
+  process.exit(0);
+}
 // The Verified viewer source (12 October 2026), at desktop and phone widths. The stage holds
 // raw-native's own viewer page from the pinned release. With WebGPU, the rail's raw-hero button
 // renders raw-hero through the page and the certificate reads verified; without it, the page says

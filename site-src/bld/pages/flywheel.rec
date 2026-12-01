@@ -7,6 +7,7 @@ GROUND|ocean
 HUE|theflywheel
 KICKER|Open Ocean / AI Verification Workstation
 H1|The Flywheel
+EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://harperz9.github.io/flywheel.html#application","name":"Flywheel","url":"https://harperz9.github.io/flywheel.html","softwareVersion":"2.1.0","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","downloadUrl":"https://pypi.org/project/flywheel-verify/","license":"https://github.com/HarperZ9/flywheel/blob/main/LICENSE","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"isAccessibleForFree":true}]}</script>
 LEDE|Self-hosted AI workstation and verification harness unifying 31 packages behind cryptographic offline receipts, durable_log_rag retrieval, Three-Plate Verification Oracle (115/115 recall, 0 false accepts), RLVR v14 (1,280 tasks), and EMET witnessing.
 META|31 Unified Packages
 META|durable_log_rag

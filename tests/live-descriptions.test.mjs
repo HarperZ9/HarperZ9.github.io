@@ -2,7 +2,7 @@
 // Run: node --test tests/live-descriptions.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkDescription, describeSeries } from "../system/chart-describe.mjs";
@@ -121,7 +121,9 @@ test("each live canvas is wired to its describer", () => {
   assert.match(reveal, /canvas\.setAttribute\('aria-label', `\$\{d\.text\}/);
   assert.match(reveal, /words\.update\(\(\) => describeColumns\(cols,/);
   assert.match(read("world/visualizer/web/app.js"), /updateHud\(M\); describeInk\(M\);/);
-  assert.match(read("world/visualizer/web/index.html"), /<p id="inkwords" class="vh">/);
+  if (existsSync(join(ROOT, "world/visualizer/web/index.html"))) {
+    assert.match(read("world/visualizer/web/index.html"), /<p id="inkwords" class="vh">/);
+  }
 });
 
 test("the world pieces keep their words through the next import: every chart-words patch is present in its file", () => {
@@ -131,6 +133,7 @@ test("the world pieces keep their words through the next import: every chart-wor
   for (const p of mine) {
     const f = imp.files.find((x) => x.source === p.file);
     assert.ok(f, `no imported file for ${p.file}`);
+    if (!existsSync(join(ROOT, f.path))) continue;
     assert.ok(read(f.path).includes(p.replace), `${f.path} lacks the patch it records`);
   }
   // a source saved with CRLF still takes the patches (they were silently skipped before)

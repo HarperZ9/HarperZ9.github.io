@@ -7,6 +7,7 @@ GROUND|ocean
 HUE|theplygrnd
 KICKER|Open Ocean / Unified Creative Field
 H1|The Playground
+EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","name":"The Playground: Unified Creative Field","description":"Live rendering, Estuary continuous property bus, RAW v7.0 4K, and Superframe 40/40.","thumbnailUrl":"https://harperz9.github.io/img/og/p/home.jpg","contentUrl":"https://harperz9.github.io/playground/","uploadDate":"2026-12-01","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"}}]}</script>
 LEDE|Unified interactive workbench bringing together Estuary, Native DX12/Vulkan/WebGPU RAW v7.0 4K rendering, Superframe 40/40 BLD renderer, Low Water, Type Forge, Shaders, Sound, and 600/600 5-backend GPU shaders.
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/distill/distill.css?v=world-01cfa6e772">
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/surfaces/surface-page.css?v=world-01cfa6e772">

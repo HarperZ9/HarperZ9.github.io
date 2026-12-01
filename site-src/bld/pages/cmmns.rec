@@ -7,6 +7,7 @@ GROUND|ocean
 HUE|thecmmns
 KICKER|Open Ocean / Civic Provenance
 H1|The Commons (CMMNS)
+EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://harperz9.github.io/cmmns.html#application","name":"CMMNS","url":"https://harperz9.github.io/cmmns.html","softwareVersion":"3.11.0","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge, Brave, Firefox","downloadUrl":"https://github.com/HarperZ9/cmmns/releases/latest","license":"https://spdx.org/licenses/AGPL-3.0-only.html","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"isAccessibleForFree":true}]}</script>
 LEDE|Local-first, account-free browser extension backed by 32 MIT WASM modules and a 178K+ verified corpus surfacing source provenance, coordination cues, Content Credentials (C2PA), and fact-checks across nine social platforms.
 META|178K+ Verified Corpus
 META|32 MIT WASM Modules
@@ -14,7 +15,7 @@ META|9 Social Platforms
 META|C2PA Content Credentials
 META|Local-First / Account-Free
 WAY|#overview|Overview
-WAY|#corpus|178K+ Corpus & 32 WASM Modules
+WAY|#overview|178K+ Corpus & 32 WASM Modules
 WAY|#consolidated|Consolidated Civic Records
 SEC|overview|Local-First Civic Provenance in the Browser
 P|The Commons (CMMNS) is a local-first, account-free browser extension that brings source provenance, coordination cues, Content Credentials (C2PA), and verifiable fact-check context directly onto nine social platforms without tracking users or routing browsing history through a central server.

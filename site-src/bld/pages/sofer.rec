@@ -1,0 +1,26 @@
+OUT|sofer.html
+ID|sofer
+TITLE|Sofer · private-line orchestration
+DESC|Sofer is a private Python orchestration runtime and operational security suite for authorized engagements. It manages campaign state, correlation, reconnaissance, reporting, disclosure staging, and evidence while its WARDEN CLI routes model and tool work through a bounded agent loop.
+CANON|https://harperz9.github.io/sofer.html
+GROUND|sheet
+HUE|theflywheel
+KICKER|Controlled Private System / Public-Safe Summary
+H1|Private-line orchestration for high-consequence work.
+LEDE|<span data-canonical-purpose="sofer">Sofer is a private Python orchestration runtime and operational security suite for authorized engagements. It manages campaign state, correlation, reconnaissance, reporting, disclosure staging, and evidence while its WARDEN CLI routes model and tool work through a bounded agent loop.</span>
+OG_IMAGE|https://harperz9.github.io/img/og/p/sofer.jpg?v=dd710abcc817
+BODY_ATTR|data-capability-page="sofer"
+META|controlled private system
+META|public-safe summary
+META|checked 2026-08-28
+WAY|#contract|What it takes and returns
+WAY|#boundary|Release boundary
+WAY|/hire.html|Discuss authorized work
+WAY|/security.html|Security work
+WAY|/portfolio.html#src-private-practice|Private systems
+SEC|contract|What it takes and returns
+ITEM|Inputs|Authorized workflow objective|Admitted specialist agents and model backends; approved probes, intelligence, and scheduling inputs. Boundary: No hidden authorization assumptions.
+ITEM|Outputs|Multi-stage workflow decisions|Tool-execution and admission records; receipt-backed specialist handoffs. Boundary: No public operational transcript.
+SEC|boundary|Release boundary
+P|Coordination does not broaden authority. Sofer can route work only inside an approved scope. Public copy excludes private counterparty data, environment facts, controlled corpora, and target-specific techniques.
+P|Primary routes: <a href="/hire.html">Discuss authorized work</a> &middot; <a href="/security.html">Security work</a> &middot; <a href="/portfolio.html#src-private-practice">Private systems</a> &middot; <a href="/isomorph.html">Isomorph</a>.

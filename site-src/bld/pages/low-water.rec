@@ -17,6 +17,8 @@ WAY|#mechanics|Civ & Moral-Settlement Simulation
 WAY|#tech|BuildLang & Rendering Stack
 SEC|world|Low Water: 3D Narrative Civilization &amp; Moral-Settlement
 P|Low Water is a 3D narrative game and moral-settlement simulation set along a receding tidal basin. Every settlement decision alters physical infrastructure, ecological scarcity, and civic trust under deterministic simulation rules.
+SEC|mechanics|Civ &amp; Moral-Settlement Simulation
 ITEM|Moral-Settlement State Machine|Deterministic BuildLang rules|Settlement compacts, resource rationing, and civic accountability rules are authored in BuildLang so every playthrough state is replayable and inspectable.
+SEC|tech|BuildLang &amp; Rendering Stack
 ITEM|Atmospheric &amp; Audio Pipeline|Spectral water &amp; field sound|Built on the shared Playground/Superframe optics and offline-verified procedural sound layer.
 VERIFIED|1 December 2026: Low Water ruleset and world walk assets verified under SHA256SUMS.

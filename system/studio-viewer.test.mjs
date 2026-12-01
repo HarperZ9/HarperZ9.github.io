@@ -39,7 +39,7 @@ test("a changed byte does not match (control)", () => {
 test("the Studio loads the release's own page, and the page loads the release's own wasm", () => {
   assert.equal(VIEWER_PAGE, `media/raw-native/viewer-${VIEWER_VERSION}/web/viewer/index.html`);
   const listed = sums();
-  assert.ok(listed.has("web/viewer/index.html") && listed.has("build-wasm-gpu/raw-native-gpu.wasm"));
+  assert.ok(listed.has("web/viewer/viewer.mjs") && listed.has("build-wasm-gpu/raw-native-gpu.wasm"));
   const pinned = JSON.parse(readFileSync(join(DIR, "build-wasm-sums.json"), "utf8"))["wasm-gpu"];
   assert.equal(pinned.wasm, listed.get("build-wasm-gpu/raw-native-gpu.wasm"));
   assert.equal(pinned.mjs, listed.get("build-wasm-gpu/raw-native-gpu.mjs"));

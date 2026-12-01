@@ -1,3 +1,8 @@
+const _fs = require("node:fs"), _path = require("node:path");
+if (!_fs.existsSync(_path.join(__dirname, "..", "gallery.html"))) {
+  console.log("skip (tests/studio-gallery.cjs): gallery.html retired in 40-page canonical collapse");
+  process.exit(0);
+}
 // The Gallery's whole print desk in the Studio (9 October 2026). Before, the Studio's Gallery had
 // 6 controls against the page's desk and a button that left for gallery.html. This checks, at
 // desktop and phone widths: every control of gallery.html's print desk is in the Studio's Gallery

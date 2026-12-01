@@ -1,11 +1,18 @@
+<a class="skip-link" href="#studio-viewport">Skip to the canvas</a>
+<div id="site-nav" class="site-nav"></div>
+<noscript><nav class="site-nav"><a href="/portfolio.html">Catalog</a> <a href="/studio.html">The Studio</a> <a href="/portfolio.html">Flagships</a> <a href="/research.html">Research</a> <a href="/explainers.html">Explainers</a> <a href="/tools.html">Repository explainers</a> <a href="/cv.html">About</a></nav></noscript>
 
+<!-- The Studio app shell: one viewport, menu-driven. On desktop (≥900px) this is a fixed-height
+     CSS grid (rail · canvas · panel) and the PAGE never scrolls; each region scrolls inside itself.
+     Below 900px it collapses to a single column and normal page scroll returns. -->
+<main class="studio-app studio-media-first" aria-label="The Studio">
 
   <!-- ── LEFT RAIL: source menu + the active source's controls ───────────────────────── -->
   <aside class="studio-rail" id="studio-rail" aria-label="Media sources and controls" data-sources="closed">
     <div class="rail-head">
       <h1 translate="no">The Studio</h1>
       <p class="rail-lede">A live media instrument for rendering, measuring, transforming, and reading the frame.</p>
-      <p class="rail-lede"><a href="elements.html">The element bench</a> is the studio's front room: pigments, grounds and brushes from the element table, with this page's plot and relief writers.</p>
+      <p class="rail-lede"><a href="/elements.html">The element bench</a> is the studio's front room: pigments, grounds and brushes from the element table, with this page's plot and relief writers.</p>
     </div>
 
     <!-- The source switch (studio-shell.js): names the source on stage and folds the 24-source menu
@@ -1343,7 +1350,7 @@
           <button class="btn" id="viewer-hall" type="button" title="Render raw-hall, the owned hall scene">raw-hall</button>
         </div>
         <div id="viewer-status" class="studio-readout" aria-live="polite">not started</div>
-        <p class="src-hint">Everything else is on the stage: open your own glTF or GLB file, choose the size, add the ray-traced AO reference and set the error scale there. raw-hall takes longer, since the CPU reference draws every column. <a href="media/raw-native/viewer-0.8.0/web/viewer/index.html">Open the viewer on its own page</a>.</p>
+        <p class="src-hint">Everything else is on the stage: open your own glTF or GLB file, choose the size, add the ray-traced AO reference and set the error scale there. raw-hall takes longer, since the CPU reference draws every column. <a href="/superframe.html">Open the viewer on its own page</a>.</p>
       </section>
       <section class="src-block" id="src-showcase" role="tabpanel" aria-label="Engine showcase controls" hidden>
         <div class="fractal-source" id="showcase-source">
@@ -1650,7 +1657,7 @@
          (system/studio-films.js); nothing loads until play, and nothing plays on its own. -->
     <details class="engine-status studio-films" id="studio-films">
       <summary>Films</summary>
-      <p class="studio-films-more">Longer films with sources and recall questions are on <a href="explainers.html">Explainers</a>. Their hosts, Tallow, Pylon and Rerun, introduce themselves on <a href="guides.html">The guides</a>. Each tool, step by step with real commands: <a href="repo-explainers.html">Repository explainers and walkthroughs</a>.</p>
+      <p class="studio-films-more">Longer films with sources and recall questions are on <a href="/explainers.html">Explainers</a>. Their hosts, Tallow, Pylon and Rerun, introduce themselves on <a href="/guides.html">The guides</a>. Each tool, step by step with real commands: <a href="/tools.html">Repository explainers and walkthroughs</a>.</p>
     </details>
     <details class="engine-status">
       <summary>Engine status</summary>
@@ -1778,13 +1785,13 @@
           </article>
         </div>
         <div class="feature-links" aria-label="Flagship links">
-          <a href="overview.html">Flagships</a>
-          <a href="gather.html">Gather</a>
-          <a href="index-graph.html">Index</a>
-          <a href="forum.html">Forum</a>
-          <a href="crucible.html">Crucible</a>
-          <a href="explainers.html">Explainer films</a>
-          <a href="repo-explainers.html">Repository explainers</a>
+          <a href="/portfolio.html">Flagships</a>
+          <a href="/flywheel.html#src-gather">Gather</a>
+          <a href="/flywheel.html#src-index-graph">Index</a>
+          <a href="/flywheel.html#src-forum">Forum</a>
+          <a href="/flywheel.html#src-crucible">Crucible</a>
+          <a href="/explainers.html">Explainer films</a>
+          <a href="/tools.html">Repository explainers</a>
           <a href="https://github.com/HarperZ9/telos">Telos repo</a>
           <a href="https://github.com/HarperZ9/studio-engine">Studio Engine repo</a>
         </div>
@@ -1837,3 +1844,28 @@
     </section>
   </aside>
 
+</main>
+
+<script type="module" src="system/nav.js?v=20260909-pillar-navigation"></script>
+<!-- Atelier engine (Task 7): a module that self-boots on DOM ready, binds the controls above and
+     draws into #studio-canvas. A module runs in document order with the deferred scripts, so it
+     still runs before the Studio module and window.Atelier + the shared spine/reconcile readouts
+     are present. -->
+<!-- Firefox puts back the values of form fields after a reload. The Studio keeps its own work
+     (studio-store.js) and reads its first settings from the markup, so a field Firefox refilled
+     made Start fresh return the refilled value instead of the source's first one (found by the
+     Firefox run, 10 October 2026). Every field in the rail goes back to its markup value before
+     any source reads it; the work this browser kept is then put back by the shell. -->
+<script>(function(){var r=document.getElementById("studio-rail");if(!r)return;r.querySelectorAll("input,select,textarea").forEach(function(e){if(e.type==="file"||e.type==="hidden")return;if(e.tagName==="SELECT"){for(var i=0;i<e.options.length;i++)e.options[i].selected=e.options[i].defaultSelected;return;}if(e.type==="checkbox"||e.type==="radio"){e.checked=e.defaultChecked;return;}e.value=e.defaultValue;});})();</script>
+<script src="system/spine.js?v=20260902-creative-chassis" defer></script>
+<script src="system/reconcile.js?v=20260902-creative-chassis" defer></script>
+<script type="module" src="system/atelier.js?v=20261004-studio-entry"></script>
+<!-- Vendored interactive libraries (P1). Single prebuilt files, no runtime CDN fetch.
+     panzoom (anvaka) v9.4.3: UMD, sets window.createPanzoom; needed at boot (the default
+     Atelier source attaches the CSS pan/zoom layer), so it stays a static tag.
+     Tweakpane v4.0.5: ESM named exports, lazy-imported by studio-surface.js. -->
+<script src="system/lib/vendor/panzoom-anvaka-9.4.3.min.js?v=20260902-creative-chassis"></script>
+<script type="module" src="system/studio.js?v=20261116-studio-reach"></script>
+<script type="module" src="system/studio-supertool-bridge.js?v=20260902-creative-chassis"></script>
+<!-- Music reactive engine (reactive.js + reactive-music-ui.js): lazy-loaded by studio.js on the
+     first entry into the Music source, so it is no longer a static tag here. -->

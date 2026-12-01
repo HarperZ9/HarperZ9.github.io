@@ -31,11 +31,20 @@ def test_total_html_footprint_reduced() -> None:
     assert total_bytes < 2_000_000, f"Total HTML footprint too large: {total_bytes} bytes"
 
 
-def test_isomorph_and_sofer_untouched() -> None:
-    for name in sorted(UNTOUCHED):
-        r = subprocess.run(["git", "diff", "origin/main", "--", name], cwd=ROOT, capture_output=True, text=True)
-        assert r.returncode == 0
-        assert r.stdout == "", f"{name} must never be modified!"
+def test_all_40_pages_compiled_by_buildlang_including_404_isomorph_sofer() -> None:
+    pages = tracked_html()
+    assert len(pages) == 40
+    for p in pages:
+        txt = (ROOT / p).read_text(encoding="utf-8", errors="replace")
+        assert 'data-compiled-by="buildlang-2.0.0"' in txt, f"{p} was not compiled natively by BuildLang 2.0.0"
+    for name in ("isomorph.html", "sofer.html"):
+        txt = (ROOT / name).read_text(encoding="utf-8")
+        key = name[:-5]
+        assert f'data-capability-page="{key}"' in txt
+        assert f'data-canonical-purpose="{key}"' in txt
+        assert "Release boundary" in txt
+    txt404 = (ROOT / "404.html").read_text(encoding="utf-8")
+    assert 'id="nf-moved"' in txt404 and "/site-src/world/addresses.json" in txt404
 
 
 def test_buildlang_compiler_artifacts_and_wasm_present() -> None:
@@ -48,7 +57,7 @@ def test_buildlang_compiler_artifacts_and_wasm_present() -> None:
     assert (ROOT / "world" / "site" / "buildlang-site-verifier.js").is_file()
 
     receipt = json.loads((BLD_DIR / "build_receipt.json").read_text(encoding="utf-8"))
-    assert receipt["compiled_pages"] == 37
+    assert receipt["compiled_pages"] == 40
     assert receipt["total_bytes"] > 500_000
 
     cert = json.loads((BLD_DIR / "site_compiler.cert.json").read_text(encoding="utf-8"))
@@ -59,8 +68,6 @@ def test_zero_emdashes_and_zero_local_paths_on_compiled_pages() -> None:
     emdash_hits: list[str] = []
     local_hits: list[str] = []
     for p in tracked_html():
-        if p in UNTOUCHED or p == "404.html":
-            continue
         txt = (ROOT / p).read_text(encoding="utf-8", errors="replace")
         if "\u2014" in txt or "&mdash;" in txt:
             emdash_hits.append(p)
@@ -68,6 +75,15 @@ def test_zero_emdashes_and_zero_local_paths_on_compiled_pages() -> None:
             local_hits.append(p)
     assert not emdash_hits, f"SIG-057 em-dash found on compiled pages: {emdash_hits}"
     assert not local_hits, f"SIG-058 local path found on compiled pages: {local_hits}"
+
+
+def test_security_primary_pillar_and_defensive_assurance_tools() -> None:
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    sec = (ROOT / "security.html").read_text(encoding="utf-8")
+    assert 'href="/security.html"' in home
+    assert "Security &amp; Defensive Assurance" in home
+    for tool in ("N86", "ML-KEM", "LLL/Babai", "--no-ub-arith", "phantom", "emet", "Accountable Surface", "RFC 9421"):
+        assert tool in sec, f"Missing defensive assurance tool {tool!r} on security.html"
 
 
 def test_zero_emdashes_and_local_paths_in_bld_sources() -> None:

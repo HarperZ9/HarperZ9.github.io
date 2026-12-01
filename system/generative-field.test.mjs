@@ -6,7 +6,7 @@
 // mounting, graceful handling of bad inputs.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { renderSpecimen, mountSpecimens, specimenLayerNames, specimenLayerBlurbs } from "./generative-field.js";
 
 function round(value) {
@@ -162,8 +162,13 @@ test("each fixture layer output changes with the seed", () => {
   }
 });
 
-test("gallery.html requests at least 10 tiles and only registered layer names", () => {
-  const html = readFileSync(new URL("../gallery.html", import.meta.url), "utf8");
+test("gallery.html requests at least 10 tiles and only registered layer names", (t) => {
+  const galleryUrl = new URL("../gallery.html", import.meta.url);
+  if (!existsSync(galleryUrl)) {
+    t.skip("gallery.html retired into elements.html#src-gallery in 40-page canonical collapse");
+    return;
+  }
+  const html = readFileSync(galleryUrl, "utf8");
   const registered = new Set(specimenLayerNames());
   const tiles = [...html.matchAll(/data-specimen-layers="([^"]+)"/g)];
   assert.ok(tiles.length >= 10, `expected at least 10 fixture tiles, found ${tiles.length}`);

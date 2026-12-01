@@ -7,7 +7,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -78,10 +78,14 @@ test("the page states the press and loads none of the walk before it", async () 
   assert.ok(!island.includes("\u2014"), "no em dash");
 });
 
-test("the frame page maps the walk's outside import to the pinned host", () => {
+test("the frame page maps the walk's outside import to the pinned host", (t) => {
+  assert.match(read("media/low-water/world-cac3416/walk/walk.mjs"), /import \{ createHost \} from "\/rn\/web\/raw-gpu\.mjs";/);
+  if (!existsSync(join(ROOT, "media/low-water/walk.html"))) {
+    t.skip("Standalone media/low-water/walk.html retired in 40-page canonical collapse");
+    return;
+  }
   const frame = read("media/low-water/walk.html"), map = JSON.parse(/<script type="importmap">(.*?)<\/script>/s.exec(frame)[1]);
   assert.equal(map.imports["/rn/web/raw-gpu.mjs"], "/media/raw-native/web-sf-cac3416/raw-gpu.mjs");
-  assert.match(read("media/low-water/world-cac3416/walk/walk.mjs"), /import \{ createHost \} from "\/rn\/web\/raw-gpu\.mjs";/);
   assert.match(frame, /src="\/media\/low-water\/world-cac3416\/walk\/walk\.mjs"/);
   for (const id of ["view", "hud", "note"]) assert.match(frame, new RegExp(`id="${id}"`), `the walk finds #${id}`);
 });
