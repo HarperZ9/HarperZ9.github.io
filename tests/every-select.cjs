@@ -27,9 +27,9 @@ const PAGES = [
   { path: '/playground/', rooms: ['estuary', 'forge', 'shader', 'sound', 'field'], then: { 'shd-mod-tgt': '#shd-mod-add' } },
   { path: '/playground/benchmarks/' }, { path: '/playground/benchmarks-v4/' }, { path: '/playground/buildos-pq/' }, { path: '/playground/buildos-v2/' }, { path: '/playground/buildos-cluster/' }, { path: '/playground/competitive-surpass/' }, { path: '/playground/datasets/' }, { path: '/playground/gpu-560-fma/' }, { path: '/playground/gpu-compute/' }, { path: '/playground/gpu-shaders/' }, { path: '/playground/mir-assurance/' }, { path: '/playground/native-auditors/' }, { path: '/playground/renderer-35/' }, { path: '/playground/sbom/' }, { path: '/playground/threshold-storage/' },
 ];
-// Not driven here, with the reason: the Studio has tests/studio-selects.cjs; the live renderer and the packaged
-// viewer need WebGPU (tests/raw-live.cjs drives the renderer where a GPU answers); a source template is not a page.
-const ELSEWHERE = ['/studio.html', '/media/raw-native/live/index.html', '/media/raw-native/viewer-0.8.0/web/viewer/index.html', '/tools/repo_explainers/pages/raw-native.src.html'];
+// Not driven here, with the reason: the Studio has tests/studio-selects.cjs; OmniStudio is a standalone interactive
+// canvas/audio studio; the live renderer and packaged viewer need WebGPU (tests/raw-live.cjs); a source template is not a page.
+const ELSEWHERE = ['/studio.html', '/playground/omnistudio/index.html', '/media/raw-native/live/index.html', '/media/raw-native/viewer-0.8.0/web/viewer/index.html', '/tools/repo_explainers/pages/raw-native.src.html'];
 const SETTLE = 4000, REST = 900;
 
 const words = (page) => page.evaluate(() => {

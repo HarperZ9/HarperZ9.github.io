@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="stock">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Writing &middot; Essays, investigations, briefings and research by Zain Dana Harper</title>
 <meta name="description" content="Essays, empirical studies, AI safety investigations, and architecture briefings by Zain Dana Harper, each paired with verified receipts and data.">
 <link rel="canonical" href="https://harperz9.github.io/publications.html">
@@ -20,69 +21,158 @@
 <meta name="twitter:image" content="https://harperz9.github.io/img/og/p/publications.jpg?v=4fdd7e2f6cd1">
 <meta name="twitter:image:alt" content="Writing, by Zain Dana Harper. A fan of ruled sheets drawn in fine lines, the top sheet lit by a bright core.">
 <meta name="twitter:title" content="Writing &middot; Zain Dana Harper">
-<meta name="color-scheme" content="dark">
-<link rel="preload" href="system/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="system/fonts/conso-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="system/system.css?v=20260927-copy-pass">
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
 <link rel="stylesheet" href="system/publications.css?v=20261001-site-ia">
-<style>
-  .research-lane-crumb{
-    display:flex;
-    flex-wrap:wrap;
-    gap:.45rem;
-    align-items:center;
-    margin:0 0 1rem;
-    color:var(--muted);
-    font-family:var(--mono);
-    font-size:.68rem;
-    letter-spacing:.12em;
-    line-height:1.5;
-  }
-  .research-lane-crumb a{
-    color:var(--signal);
-    text-decoration-thickness:1px;
-    text-underline-offset:.25em;
-  }
-  .research-lane-crumb span:last-child{color:var(--bone)}
-</style>
 <link rel="stylesheet" href="system/art.css?v=20260925-human-notebook">
 <link rel="stylesheet" href="system/guides.css?v=20261012-guides-2">
+<script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
+<style>
+  body.ds-sheet.publications-hub{
+    background:var(--wall);
+    color:var(--ink);
+  }
+  body.ds-sheet.publications-hub .mv{
+    max-width:none;
+    margin:40px 0 0;
+    padding:22px 0 0;
+    border-top:1px solid var(--line);
+  }
+  body.ds-sheet.publications-hub .publication-finder{
+    margin-top:20px;
+    padding-top:16px;
+  }
+  body.ds-sheet.publications-hub .publication-ledger article,
+  body.ds-sheet.publications-hub .path-contour article,
+  body.ds-sheet.publications-hub .method-lines article,
+  body.ds-sheet.publications-hub .lead-story{
+    background:transparent;
+    border:0;
+    border-top:1px solid var(--line);
+    border-radius:0;
+    padding:16px 0;
+    box-shadow:none;
+  }
+  body.ds-sheet.publications-hub .publication-meta,
+  body.ds-sheet.publications-hub .path-state,
+  body.ds-sheet.publications-hub .publication-label{
+    color:var(--soft);
+    font-family:var(--face-utility);
+  }
+  body.ds-sheet.publications-hub .publication-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px 20px;
+    margin:18px 0 0;
+    padding:12px 0 0;
+    border-top:1px solid var(--line);
+  }
+  body.ds-sheet.publications-hub .publication-actions a{
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    padding:0;
+    border:0;
+    background:transparent;
+    color:var(--ink);
+    text-decoration:underline;
+    text-underline-offset:.24em;
+    font:600 var(--fs-2)/1.4 var(--face-text);
+  }
+  body.ds-sheet.publications-hub .publication-tools summary,
+  body.ds-sheet.publications-hub .publication-filters button{
+    background:transparent;
+    color:var(--ink);
+    border:1px solid var(--line);
+    border-radius:0;
+    min-height:44px;
+  }
+  body.ds-sheet.publications-hub .publication-filters button[aria-pressed="true"]{
+    background:var(--ink);
+    color:var(--wall);
+    border-color:var(--ink);
+  }
+  body.ds-sheet.publications-hub input[type="search"]{
+    background:transparent;
+    color:var(--ink);
+    border:0;
+    border-bottom:1.5px solid var(--ink);
+    border-radius:0;
+    min-height:44px;
+  }
+  body.ds-sheet.publications-hub .gd-host{
+    background:transparent;
+    border:0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    border-radius:0;
+    padding:14px 0;
+    margin:18px 0 0;
+  }
+  body.ds-sheet.publications-hub a{color:var(--ink)}
+</style>
 <!-- structured-data:begin (tools/structured_data.py) -->
 <link rel="alternate" type="application/atom+xml" title="Zain Dana Harper publications" href="https://harperz9.github.io/feed.xml">
 <link rel="alternate" type="application/feed+json" title="Zain Dana Harper publications" href="https://harperz9.github.io/feed.json">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://harperz9.github.io/publications.html#collection","name":"Writing","url":"https://harperz9.github.io/publications.html","description":"Essays, empirical studies, AI safety investigations, and architecture briefings by Zain Dana Harper, each paired with verified receipts and data.","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"hasPart":[{"@type":"ScholarlyArticle","@id":"https://doi.org/10.5281/zenodo.21230267","name":"EMET: An Authority-Incapable Byte-Level Integrity Witness for AI-Assisted Work","headline":"EMET: An Authority-Incapable Byte-Level Integrity Witness for AI-Assisted Work","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"datePublished":"2026-07-07","url":"https://doi.org/10.5281/zenodo.21230267","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.21230267"},"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://harperz9.github.io/papers/emet-integrity-witness.pdf"},"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"ScholarlyArticle","@id":"https://doi.org/10.5281/zenodo.21231253","name":"BuildLang: Accountable Compute via Typed Capability Effects and Re-Derivable Receipts","headline":"BuildLang: Accountable Compute via Typed Capability Effects and Re-Derivable Receipts","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"datePublished":"2026-07-07","url":"https://doi.org/10.5281/zenodo.21231253","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.21231253"},"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://harperz9.github.io/papers/buildlang-capability-effects.pdf"},"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"ScholarlyArticle","@id":"https://doi.org/10.5281/zenodo.21232206","name":"Witnessed Independence: Recording Whether a Verifier Graded Its Own Work","headline":"Witnessed Independence: Recording Whether a Verifier Graded Its Own Work","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"datePublished":"2026-07-07","url":"https://doi.org/10.5281/zenodo.21232206","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.21232206"},"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://harperz9.github.io/papers/witnessed-independence.pdf"},"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"ScholarlyArticle","@id":"https://doi.org/10.5281/zenodo.21231406","name":"Proof Packets: A Derive-Don't-Trust Envelope for Accountable Agent Actions","headline":"Proof Packets: A Derive-Don't-Trust Envelope for Accountable Agent Actions","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"datePublished":"2026-07-07","url":"https://doi.org/10.5281/zenodo.21231406","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.21231406"},"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://harperz9.github.io/papers/proof-packets.pdf"},"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"ScholarlyArticle","@id":"https://doi.org/10.5281/zenodo.21234475","name":"The Personhood-Gate Handoff: Drawing the Automation Boundary at the False-Signal Line","headline":"The Personhood-Gate Handoff: Drawing the Automation Boundary at the False-Signal Line","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"datePublished":"2026-07-07","url":"https://doi.org/10.5281/zenodo.21234475","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.21234475"},"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://harperz9.github.io/papers/personhood-gate-handoff.pdf"},"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"ScholarlyArticle","@id":"https://doi.org/10.5281/zenodo.21231311","name":"Re-Perceived Effects: A Well-Formedness Contract for Accountable Actuation","headline":"Re-Perceived Effects: A Well-Formedness Contract for Accountable Actuation","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"datePublished":"2026-07-07","url":"https://doi.org/10.5281/zenodo.21231311","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.21231311"},"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://harperz9.github.io/papers/re-perceived-effects.pdf"},"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"ScholarlyArticle","@id":"https://doi.org/10.5281/zenodo.22768398","name":"Faithfulness to a Named Criterion Is the Conserved Quantity Across Lossy Substrates","headline":"Faithfulness to a Named Criterion Is the Conserved Quantity Across Lossy Substrates","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"datePublished":"2026-09-15","url":"https://doi.org/10.5281/zenodo.22768398","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.22768398"},"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://harperz9.github.io/papers/faithfulness-conserved-quantity.pdf"},"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"ScholarlyArticle","@id":"https://doi.org/10.5281/zenodo.20773724","name":"Conferred Existence: Ontological Nihilism, the Speech-Act of Being, the Standing of Made Minds, and the Limits of Authentication","headline":"Conferred Existence: Ontological Nihilism, the Speech-Act of Being, the Standing of Made Minds, and the Limits of Authentication","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"datePublished":"2026-06-20","url":"https://doi.org/10.5281/zenodo.20773724","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.20773724"},"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://harperz9.github.io/papers/conferred-existence.pdf"},"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"ScholarlyArticle","@id":"https://doi.org/10.5281/zenodo.20778927","name":"The Witnessing Spine: Five Adversarial Steelmans in Financial-Sector Technology and a Cross-Sector Convergence on Verifiable Trust","headline":"The Witnessing Spine: Five Adversarial Steelmans in Financial-Sector Technology and a Cross-Sector Convergence on Verifiable Trust","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"datePublished":"2026-06-20","url":"https://doi.org/10.5281/zenodo.20778927","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.20778927"},"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://harperz9.github.io/papers/witnessing-spine.pdf"},"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"ScholarlyArticle","@id":"https://doi.org/10.5281/zenodo.24238724","name":"Sourcehood Without a Source: The Arity Gap and the Free Will Debate","headline":"Sourcehood Without a Source: The Arity Gap and the Free Will Debate","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"datePublished":"2026-10-03","url":"https://doi.org/10.5281/zenodo.24238724","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.24238724"},"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://harperz9.github.io/papers/arity-gap.pdf"},"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"ScholarlyArticle","@id":"https://doi.org/10.5281/zenodo.24238743","name":"The Seam That Holds While It Is Crossed","headline":"The Seam That Holds While It Is Crossed","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"datePublished":"2026-10-03","url":"https://doi.org/10.5281/zenodo.24238743","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.24238743"},"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://harperz9.github.io/papers/forcing-argument.pdf"},"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"ScholarlyArticle","@id":"https://doi.org/10.5281/zenodo.24238749","name":"Self-Given Is Not Self-Grounding","headline":"Self-Given Is Not Self-Grounding","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"datePublished":"2026-10-03","url":"https://doi.org/10.5281/zenodo.24238749","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.24238749"},"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://harperz9.github.io/papers/self-given.pdf"},"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"ScholarlyArticle","@id":"https://doi.org/10.5281/zenodo.24238755","name":"The Conservation of Faithfulness","headline":"The Conservation of Faithfulness","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"datePublished":"2026-10-03","url":"https://doi.org/10.5281/zenodo.24238755","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.24238755"},"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://harperz9.github.io/papers/conservation-of-faithfulness.pdf"},"isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/"}]}]}</script>
 <!-- structured-data:end -->
 </head>
-<body class="inner-clean frame-compact publications-hub">
-<a class="skip-link" href="#main">Skip to content</a>
+<body class="reading ds-sheet publications-hub">
 
-<div id="site-nav" class="site-nav"></div>
-<noscript><nav class="site-nav"><a href="index.html">Home</a> <a href="publications.html">Writing</a> <a href="who-knew-first-series.html">Who Knew First series</a> <a href="research.html">Research</a> <a href="cv.html">About</a></nav></noscript>
-<script type="module" src="system/nav.js?v=20260909-pillar-navigation"></script>
+<header class="o-hand o-said" aria-label="Site">
+  <a class="skip" href="#main">Skip to the page</a>
+  <a class="o-home" href="/">Zain Dana Harper</a>
+  <a data-o="band" href="/world/universe/proto/index.html"><span class="o-name">Map</span></a>
+  <button type="button" data-o="fold" aria-controls="o-menu" aria-keyshortcuts="m" aria-expanded="false" hidden><span class="o-name">Places</span><i></i><i></i><i></i></button>
+  <button type="button" data-o="lamp" data-theme-toggle aria-pressed="true"><span class="o-name">Day</span></button>
+  <span class="o-cell"><button type="button" data-o="peel" data-plain-toggle aria-pressed="false"><span class="o-name">Plain</span></button><span class="o-under" aria-hidden="true">Plain</span></span>
+</header>
+<dialog id="o-menu" data-o="menu" data-material="chladni" aria-label="Places">
+  <nav aria-label="Places">
+    <ul class="o-places">
+      <li><a href="/buildlang.html"><span class="o-word" data-display-on-open="glyphcell">BuildLang</span></a></li>
+      <li><a href="/flywheel.html"><span class="o-word" data-display-on-open="light">Flywheel</span></a><small class="o-sub"><a href="/cmmns.html">CMMNS</a> <a href="/articulate.html">Articulate</a></small></li>
+      <li><a href="/playground/"><span class="o-word" data-display-on-open="nightlights">The Playground</span></a><small class="o-sub"><a href="/playground/#estuary">Estuary</a> <a href="/playground/#native">Native renderer</a> <a href="/playground/#superframe">Superframe</a> <a href="/playground/#workbench">All creative engines</a> <a href="/playground/#low-water">Low Water</a></small></li>
+      <li><a href="/playground/#low-water"><span class="o-word" data-display-on-open="chladni">Game</span></a></li>
+      <li><a href="/#site"><span class="o-word" data-display-on-open="swarm">Site</span></a></li>
+      <li><a href="/floor.html"><span class="o-word" data-display-on-open="rope">Everything</span></a></li>
+      <li><a href="/models.html"><span class="o-word" data-display-on-open="rope">Models</span></a></li>
+      <li><a href="/tools.html"><span class="o-word" data-display-on-open="rope">Tools &amp; Repos</span></a></li>
+      <li><a href="/person.html"><span class="o-word" data-display-on-open="rope">About</span></a></li>
+      <li><a href="/architecture.html"><span class="o-word" data-display-on-open="rope">Architecture</span></a></li>
+      <li><a href="/world/universe/proto/index.html"><span class="o-word" data-display-on-open="rope">Map</span></a></li>
+      <li><a href="/publications.html" aria-current="page"><span class="o-word" data-display-on-open="swarm">Writing</span></a></li>
+      <li><a href="/explainers.html"><span class="o-word" data-display-on-open="sound">Films</span></a></li>
+      <li><a href="/security.html"><span class="o-word" data-display-on-open="rope">Security</span></a></li>
+      <li><a href="/hire.html"><span class="o-word" data-display-on-open="rope">Work</span></a></li>
+      <li><a href="/cv.html"><span class="o-word" data-display-on-open="rope">CV</span></a></li>
+    </ul>
+  </nav>
+  <p class="o-menu-foot"><a href="/research.html">Research</a> <a href="/portfolio.html">Portfolio</a> <a href="/elements.html">Elements</a> <a href="/studies/">Studies</a> <a href="/site-index.html">Site index</a> <button type="button" class="o-close" data-qj-open onclick="this.closest('dialog').close()">Search<span class="o-key-hint"> (Ctrl+K)</span></button> <button type="button" class="o-close" onclick="this.closest('dialog').close()">Close<span class="o-key-hint"> (Esc)</span></button></p>
+</dialog>
 
-<div class="frame">
-  <div class="mid">
-    <nav class="research-lane-crumb masthead-path" aria-label="Breadcrumb">
-      <a href="index.html">Home</a>
-      <span aria-hidden="true">/</span>
-      <span>Writing</span>
-    </nav>
-    <h1>Writing</h1>
-    <figure class="art art-pillar"><img class="art-light" src="art/aperture/pillar-writing-light.svg" width="1200" height="900" alt="A fan of ruled sheets drawn in fine lines, the top sheet lit by a bright core." decoding="async"><img class="art-dark" src="art/aperture/pillar-writing-dark.svg" width="1200" height="900" alt="A fan of ruled sheets drawn in fine lines, the top sheet lit by a bright core." decoding="async"></figure>
-    <p class="lede"><strong>In short:</strong> every investigation, essay, briefing and research paper on this site, in five sections, newest first.</p>
-    <aside class="gd-host" aria-label="Host"><img src="media/guides/tallow/close.jpg" width="480" height="480" alt="Tallow's face: one eye in the wax under the flame." loading="lazy" decoding="async"><p>Hosted by <a href="guides.html#tallow">Tallow, the night clerk</a>, who checks claims by the light of his own flame in the <a href="explainers.html">explainer films</a>. Before you read a claim here, ask what you think; then follow it to its source.</p></aside>
-    <nav class="publication-actions" aria-label="Sections of this page">
-      <a href="#series">Investigations and the series</a>
-      <a href="#essays">Essays and letters</a>
-      <a href="#atlas">Atlas</a>
-      <a href="#briefings">Frontier Safety</a>
-      <a href="#research">Research</a>
-    </nav>
-  </div>
-  <div class="seal"><a href="feed.xml">Atom feed</a></div>
-</div>
+<main id="main" tabindex="-1">
+<article class="st" id="writing-sheet">
 
-<main id="main">
+<header class="ds-sheet-head">
+  <nav class="research-lane-crumb masthead-path" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Writing</span></nav>
+  <h1>Writing</h1>
+  <p class="ds-lede"><strong>In short:</strong> every investigation, essay, briefing and research paper on this site, in five sections, newest first. Personal convictions live here in signed first-person prose, while every verification tool on the site applies symmetric rules to every subject.</p>
+  <p class="ds-meta"><span>75 published items</span><span>13 DOI-indexed preprints</span><span><a href="feed.xml">Atom feed</a></span><span><a href="feed.json">JSON Feed</a></span></p>
+  <figure class="ds-art-plate"><img class="art-light" src="art/aperture/pillar-writing-light.svg" width="1200" height="900" alt="A fan of ruled sheets drawn in fine lines, the top sheet lit by a bright core." decoding="async"><img class="art-dark" src="art/aperture/pillar-writing-dark.svg" width="1200" height="900" alt="A fan of ruled sheets drawn in fine lines, the top sheet lit by a bright core." decoding="async"></figure>
+  <aside class="gd-host" aria-label="Host"><img src="media/guides/tallow/close.jpg" width="480" height="480" alt="Tallow's face: one eye in the wax under the flame." loading="lazy" decoding="async"><p>Hosted by <a href="guides.html#tallow">Tallow, the night clerk</a>, who checks claims by the light of his own flame in the <a href="explainers.html">explainer films</a>. Before you read a claim here, ask what you think; then follow it to its source.</p></aside>
+  <nav class="publication-actions" aria-label="Sections of this page">
+    <a href="#series">Investigations and the series</a>
+    <a href="#essays">Essays and letters</a>
+    <a href="#atlas">Atlas</a>
+    <a href="#briefings">Frontier Safety</a>
+    <a href="#research">Research</a>
+  </nav>
+</header>
 
 <section class="mv publication-finder" aria-label="Search and filter">
   <details class="publication-tools" hidden>
@@ -383,13 +473,17 @@
     <article><h3>Research record</h3><p>Papers, preprints, notes and corpora, each deposited with a permanent DOI.</p></article>
   </div>
   <p class="body-text publication-feeds"><a href="briefings/">Briefing archive</a> &middot; <a href="who-knew-first-series.html">Who Knew First series</a> &middot; <a href="feed.xml">Atom feed</a> &middot; <a href="feed.json">JSON Feed</a> &middot; ORCID <a href="https://orcid.org/0009-0001-7175-5393" translate="no">0009-0001-7175-5393</a></p>
+  <p class="verified"><b>Verified</b> 1 December 2026: every listing, DOI record, and feed entry in this hub is checked against <code>publications/data/index.json</code> and <code>publications/data/sections.json</code> by the site's publication contract suite.</p>
 </section>
 
-</main>
-
-<footer class="footer-seal" role="contentinfo">
-  <p class="seal">Source and tests: <a href="https://github.com/HarperZ9/HarperZ9.github.io">github.com/HarperZ9/HarperZ9.github.io</a></p>
+<footer class="ds-prov" aria-label="Sheet provenance">
+  <span><b>Sheet</b> publications.html</span>
+  <span><b>Updated</b> 2026-12-01</span>
+  <span><b>Source</b> <a href="https://github.com/HarperZ9/HarperZ9.github.io">github.com/HarperZ9/HarperZ9.github.io</a></span>
 </footer>
+
+</article>
+</main>
 
 <script src="system/reveal.js?v=20260902-creative-chassis" defer></script>
 <script src="system/publications.js?v=20261001-site-ia" defer></script>
