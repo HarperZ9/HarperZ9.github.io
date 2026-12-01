@@ -6,7 +6,7 @@
     "role": "owner",
     "name": "Zain Dana Harper",
     "email": "17142659+HarperZ9@users.noreply.github.com",
-    "description": "Independent researcher and toolmaker operating as a sole proprietor in Kent, Washington. Builds verifiable local-first compilers, AI evaluation harnesses, rendering engines, and open archival tools, publishing methods, data, and null results openly.",
+    "description": "Independent researcher and toolmaker operating as a sole proprietor in Kent, Washington. Builds verifiable local-first compilers, AI evaluation harnesses, deterministic rendering engines, and open archival tools, publishing methods, code, and null results openly.",
     "webpageUrl": {
       "url": "https://harperz9.github.io/",
       "wellKnown": "https://harperz9.github.io/.well-known/funding-manifest-urls"
@@ -16,7 +16,7 @@
     {
       "guid": "buildlang",
       "name": "BuildLang",
-      "description": "Deterministic systems and GPU programming language (buildc 1.15.0, AGPL-3.0-only core; universe/ and suite/ OSI MIT via #350) with algebraic effect types, 12 CPU and GPU backends, certified e-graph superoptimizer, 8 verified 2026 SOTA native .bld kernels, CHECK-FAILS burned down to 150 (126/276 via #349), BuildDB/BuildQL (qdb), and BuildTeX checked PDF typesetting.",
+      "description": "Deterministic systems, DSP, and GPU programming language (buildc 2.0.0, AGPL-3.0-only core; universe/ and suite/ OSI MIT via #350) with algebraic effect types, 12 CPU and GPU backends, certified e-graph superoptimizer (--superopt --emit-cert), 28 verified standalone workstation .bld kernels (K01-K28) plus 32 RAW DX12 engine kernels, BuildDB/BuildQL (qdb) Merkle-chained query receipts, and BuildTeX zero-TeX Knuth-Plass checked PDF typesetting.",
       "webpageUrl": {
         "url": "https://harperz9.github.io/buildlang.html",
         "wellKnown": "https://harperz9.github.io/.well-known/funding-manifest-urls"
@@ -26,7 +26,8 @@
         "wellKnown": "https://raw.githubusercontent.com/HarperZ9/buildlang/main/.well-known/funding-manifest-urls"
       },
       "licenses": [
-        "spdx:AGPL-3.0-only"
+        "spdx:AGPL-3.0-only",
+        "spdx:MIT"
       ],
       "tags": [
         "programming",
@@ -43,7 +44,7 @@
     {
       "guid": "cmmns",
       "name": "CMMNS",
-      "description": "Site-agnostic browser extension and archival CLI capturing any webpage (cmmns.page/1, Schema.org, RSS/Atom, JSON data islands) and social threads into daylight.sidecar/1 and manifest JSONL records with SHA-256 provenance verification.",
+      "description": "Site-agnostic browser extension and archival CLI (v3.10.0) capturing any webpage (cmmns.page/1, Schema.org, RSS/Atom, JSON data islands) and social threads into daylight.sidecar/1 and manifest JSONL records with offline SHA-256 provenance verification.",
       "webpageUrl": {
         "url": "https://harperz9.github.io/cmmns/install.html",
         "wellKnown": "https://harperz9.github.io/.well-known/funding-manifest-urls"
@@ -70,7 +71,7 @@
     {
       "guid": "flywheel",
       "name": "Flywheel",
-      "description": "Local-first accountable AI evaluation and verification workbench with model-neutral gateway, Rowan router, Three-Plate verification oracle, Data Forge proof-carrying distillation (1,792.8 rows/s, RFC 6962 Merkle Dataset Cards), engine-receipt/1 trails, default-deny agent grants, and local RTX 4090 model forge (JFC3P-14B-Oracle v5 66/84 Arm C = 78.57%, JFC3P-Titan-1M v2). Open-source under the OSI-approved MIT License (relicensed from FSL-1.1-MIT via flywheel #574).",
+      "description": "Local-first accountable AI evaluation and verification workbench (v2.0.0) with model-neutral gateway, Rowan router, Three-Plate verification oracle, Data Forge proof-carrying distillation (1,792.8 rows/s, RFC 6962 Merkle Dataset Cards), RewardSpy RLVR anti-reward-hacking gate (K15), Telos N50 deterministic VLM layout/WCAG verifier (K21), and Accountable Surface 0.3.1 default-deny authority gates. Open-source under the OSI-approved MIT License (relicensed via flywheel #574).",
       "webpageUrl": {
         "url": "https://harperz9.github.io/flywheel.html",
         "wellKnown": "https://harperz9.github.io/.well-known/funding-manifest-urls"
@@ -96,7 +97,7 @@
     {
       "guid": "superframe",
       "name": "The Playground (Superframe)",
-      "description": "Deterministic rendering, simulation, and multi-medium creative engine (DX12, Vulkan, WebGPU, C++23 native core with 9 of 9 bit-exact C++ to BuildLang renderer parity via #161) with spectral optics, biomechanical tree dynamics, and 6-DOF physical-AI simulation. Open-source under the OSI-approved MIT License (relicensed from FSL-1.1-MIT via superframe #162).",
+      "description": "Deterministic rendering, 8-engine physical/spectral audio synthesis, Jacquard WIF loom, pen-plotter, and multi-medium creative engine (v0.3.0, DX12/Vulkan/WebGPU/C++23 native core with 9 of 9 bit-exact C++ to BuildLang renderer parity via #161, plus consolidated 32-project OmniStudio creative stack K20, K23-K27). Open-source under the OSI-approved MIT License (relicensed via superframe #162).",
       "webpageUrl": {
         "url": "https://harperz9.github.io/playground/",
         "wellKnown": "https://harperz9.github.io/.well-known/funding-manifest-urls"
@@ -133,7 +134,7 @@
         "guid": "direct-grant",
         "type": "bank",
         "address": "US wire or ACH grant transfer (sole proprietor, Kent, WA; contact via https://harperz9.github.io/hire.html)",
-        "description": "Direct bank transfer for institutional grants, fellowships, and infrastructure funding. Account details provided directly on award."
+        "description": "Direct bank transfer for institutional grants, fellowships, and open-source infrastructure funding. Account details provided directly on award."
       }
     ],
     "plans": [
@@ -162,16 +163,39 @@
         ]
       },
       {
-        "guid": "infra-grant-ecosystem",
+        "guid": "nlnet-ngi0-commons-50k",
         "status": "active",
-        "name": "Open infrastructure and verification grant",
-        "description": "Scoped milestone grant funding compiler verification (BuildLang, AGPL-3.0), web archival provenance (CMMNS, AGPL-3.0), and reproducible evaluation infrastructure.",
-        "amount": 25000,
+        "name": "NLnet NGI0 Commons & Core Milestone Grant",
+        "description": "7-milestone free/libre infrastructure scope covering BuildLang 2.0 certified e-graph compilation, BuildDB RFC 6962 receipts, BuildTeX WCAG AAA PDF typesetting, and CMMNS provenance archival (AGPL-3.0-only / MIT).",
+        "amount": 50000,
+        "currency": "EUR",
+        "frequency": "one-time",
+        "channels": [
+          "direct-grant"
+        ]
+      },
+      {
+        "guid": "sovereign-tech-fund-75k",
+        "status": "active",
+        "name": "Sovereign Tech Agency Base-Infrastructure Hardening",
+        "description": "5-milestone open base-technology hardening scope (submitted ref yXepdbeq) covering Flywheel MIT verification primitives, FIPS 203 ML-KEM post-quantum checks, and Accountable Surface default-deny authority gates.",
+        "amount": 75000,
+        "currency": "EUR",
+        "frequency": "one-time",
+        "channels": [
+          "direct-grant"
+        ]
+      },
+      {
+        "guid": "4culture-art-projects-15k",
+        "status": "active",
+        "name": "4Culture King County Art Projects Grant",
+        "description": "South King County public tactile printmaking, 8-shaft Jacquard WIF loom drafts, ancient phonology synthesis, and neurodivergent-accessible OmniStudio exhibition.",
+        "amount": 15000,
         "currency": "USD",
         "frequency": "one-time",
         "channels": [
-          "direct-grant",
-          "github-sponsors"
+          "direct-grant"
         ]
       }
     ],
@@ -180,7 +204,7 @@
         "year": 2026,
         "income": 0,
         "currency": "USD",
-        "description": "Self-funded sole proprietorship with zero external grants, sponsors, or paid clients to date. Full public disclosure at https://harperz9.github.io/income-ledger.html."
+        "description": "Self-funded sole proprietorship with zero external grants, sponsors, or paid clients received to date. Full public disclosure within 7 days of receipt at https://harperz9.github.io/income-ledger.html."
       }
     ]
   }
