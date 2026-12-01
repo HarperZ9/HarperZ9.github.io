@@ -15,7 +15,7 @@ let hooks = {};   // { setSource, onBuilt }
 
 const hub = createHub({
   id: "loom",
-  page: "loom.html?v=20261009-loom-hub",
+  page: "system/loom-panel.htm?v=20261201-panel",
   panel: ".re-panel",
   preview: ".re-preview",
   extras: ["#wv-flow"],
