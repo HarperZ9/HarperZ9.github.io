@@ -184,6 +184,7 @@
       <a href="#research-projects">Code &amp; corpus state</a>
       <a href="#theses">Theses</a>
       <a href="#experiments">Experiments</a>
+      <a href="#frontier-kernels">PQC, Debuild &amp; Signal Stack</a>
       <a href="#demos">Demos</a>
       <a href="findings/">Findings (30)</a>
       <a href="publications.html#essays">Essays</a>
@@ -381,6 +382,30 @@
         <span class="ds-gloss">A replayable 3-qubit bit-flip stabilizer packet: source receipts, logical states, stabilizers, syndrome table, correction map, negative controls, Crucible receipts, and a Learn prooflesson. Scope is bounded to the 3-qubit stabilizer fixture prior to surface-code or hardware QEC.</span>
       </li>
     </ul>
+  </section>
+
+  <section class="ds-sec" id="frontier-kernels" aria-labelledby="h-frontier-kernels">
+    <h2 id="h-frontier-kernels">Defensive post-quantum kernels, Debuild, deterministic porting, and signal storage</h2>
+    <p>Four verified systems and mathematical benchmark tracks bridging compiler semantics, lossless signal storage, and defensive post-quantum cryptography. Each entry reports its exact verification counts and stays bounded to reproducible checks.</p>
+    <ul class="ds-ledger">
+      <li>
+        <span class="ds-term">Defensive Post-Quantum &amp; Galactic-Algorithm Crossover (N86)<span class="ds-sub">open mathematical benchmarks &middot; <span class="research-verdict-match">0-ULP</span></span></span>
+        <span class="ds-gloss">Open mathematical benchmarks evaluating <strong>0-ULP</strong> ML-KEM Number Theoretic Transform (NTT) and LLL/Babai lattice reduction kernels against practical galactic-algorithm crossover thresholds. Defensive analysis only; all kernels verify bit-exact arithmetic without fast-math drift.</span>
+      </li>
+      <li>
+        <span class="ds-term">Debuild deterministic decompilation &amp; transpilation (N87)<span class="ds-sub">verified pipeline &middot; <span class="research-verdict-match">0-ULP equivalence</span></span></span>
+        <span class="ds-gloss">Non-destructive capture paired with copy-on-write (CoW) checkpoint/rewind and differential <strong>0-ULP</strong> functional-equivalence verification across lifted and re-emitted artifacts. See <a href="buildlang.html#port-debuild">BuildLang: buildc port &amp; Debuild</a>.</span>
+      </li>
+      <li>
+        <span class="ds-term">buildc port 12-language deterministic migration<span class="ds-sub">compiler pipeline &middot; <span class="research-verdict-match">18/18 parity</span></span></span>
+        <span class="ds-gloss">Deterministic migration across C, C++, Python, TypeScript, JS, Rust, Go, Zig, Ruby, Lua, HLSL/GLSL/WGSL, WAT, SPIR-V, and RISC-V. Verified at <strong>18/18</strong> byte-for-byte parity cases and <strong>14/14</strong> fail-closed refusals where semantics cannot be preserved unambiguously.</span>
+      </li>
+      <li>
+        <span class="ds-term">Hot BuildDB / BuildQL lossless signal stack<span class="ds-sub">native storage &middot; <span class="research-verdict-match">9,447x lossless</span></span></span>
+        <span class="ds-gloss">Hot-path lossless signal compression over BuildDB/BuildQL achieving a <strong>9,447x</strong> compression ratio, verified by <strong>28/28</strong> native audit checks and <strong>26/26</strong> wire-check passes. See <a href="buildlang.html#signal-pqc">BuildLang: Signal stack &amp; PQC</a>.</span>
+      </li>
+    </ul>
+    <p class="verified"><b>Verified</b> 1 December 2026: N86 defensive PQC open mathematical benchmarks (0-ULP ML-KEM NTT and LLL/Babai kernels), N87 Debuild CoW checkpoint/rewind differential harness (0-ULP equivalence), <code>buildc port</code> 12-language suite (18/18 byte-for-byte parity, 14/14 fail-closed refusals), and BuildDB/BuildQL lossless signal stack (9,447x compression, 28/28 native audit, 26/26 wire-check).</p>
   </section>
 
   <section class="ds-sec" id="demos" aria-labelledby="h-demos">

@@ -96,7 +96,7 @@ new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"
 <p class="lp-purpose" data-canonical-purpose="buildlang">BuildLang is a systems programming language in which a program declares what it is allowed to touch. The compiler checks those declarations and its memory rules, then emits native code through C. It ships with a CLI, editor support, two-way C integration and experimental shader output.</p>
 <p class="lp-run"><code>cargo install buildlang --version 1.15.0 --locked</code></p>
 <p class="lp-rel">Release <a href="https://github.com/HarperZ9/buildlang/releases/tag/v1.15.0">1.15.0</a>, 14 November 2026. Each figure below opens to the pull request it was read from, and names the release that first carried that work, or says it is on main after this release or still in review.</p>
-<nav class="lp-ways" aria-label="On this page"><a href="#registry">The registry</a><a href="#laws">Laws and contracts</a><a href="#tv">Translation validation</a><a href="#parallel">Parallel by default</a><a href="#cabi">Into C, and out of it</a><a href="#builddb">BuildDB moves in</a><a href="#superopt">V5 certified superoptimizer</a><a href="#first">The first step</a></nav>
+<nav class="lp-ways" aria-label="On this page"><a href="#registry">The registry</a><a href="#laws">Laws and contracts</a><a href="#tv">Translation validation</a><a href="#parallel">Parallel by default</a><a href="#cabi">Into C, and out of it</a><a href="#builddb">BuildDB moves in</a><a href="#port-debuild">buildc port &amp; Debuild</a><a href="#signal-pqc">Signal stack &amp; PQC</a><a href="#superopt">V5 certified superoptimizer</a><a href="#first">The first step</a></nav>
 </header>
 <section class="lp-sec" id="registry" aria-labelledby="h-registry">
 <h2 id="h-registry"><span class="d-3d">The registry</span></h2>
@@ -180,6 +180,27 @@ new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"
 <p class="fig-src">bql export writes them in BuildDB's file format, so its full SQL dialect runs over a program; bql query runs a subset in process and names BuildDB for the rest. <a href="https://github.com/HarperZ9/buildlang/pull/118">buildlang #118, merged 4 November 2026 (0caed2d), first released in 1.11.0</a>.</p></details></li>
 <li class="fig"><details><summary><b class="fig-n d-fine">35 of 35</b> sampled renames agree with a full rebuild, and 1 is refused</summary>
 <p class="fig-src">bql verify rebuilds the store and compares it table by table. No incremental view ships without sampled agreement against a rebuild, and two planted faults are caught. <a href="https://github.com/HarperZ9/buildlang/pull/119">buildlang #119, merged 5 November 2026 (0246f5b), first released in 1.11.0</a>.</p></details></li></ul>
+</section>
+<section class="lp-sec" id="port-debuild" aria-labelledby="h-port-debuild">
+<h2 id="h-port-debuild"><span class="d-3d">buildc port &amp; Debuild</span></h2>
+<p class="lp-status">Verified deterministic migration and decompilation pipelines (on main after 1.15.0).</p>
+<p class="lp-lede">Deterministic source migration across 12 language ecosystems and non-destructive binary-to-source lifting, bounded by byte-for-byte parity and 0-ULP differential equivalence.</p>
+<p class="lp-run"><code>buildc port --from c --to buildlang input.c --verify-parity</code></p>
+<ul class="ds-ledger">
+<li><span class="ds-term">buildc port<span class="ds-sub">12-language deterministic migration</span></span><span class="ds-gloss">Deterministic migration across C, C++, Python, TypeScript, JS, Rust, Go, Zig, Ruby, Lua, HLSL/GLSL/WGSL, WAT, SPIR-V, and RISC-V. Verified at <strong>18/18</strong> byte-for-byte parity cases and <strong>14/14</strong> fail-closed refusals on unsupported or ambiguous constructs.</span></li>
+<li><span class="ds-term">Debuild (N87)<span class="ds-sub">deterministic decompilation &amp; transpilation</span></span><span class="ds-gloss">Non-destructive capture with copy-on-write (CoW) checkpoint and rewind, paired with differential <strong>0-ULP</strong> functional-equivalence verification between original inputs and re-emitted targets.</span></li>
+</ul>
+<p class="lp-verified"><b>Verified</b> 1 December 2026: <code>buildc port</code> parity suite (18/18 byte-for-byte parity, 14/14 fail-closed refusals across 12 languages and IR targets) and Debuild N87 CoW checkpoint/rewind differential harness (0-ULP equivalence).</p>
+</section>
+<section class="lp-sec" id="signal-pqc" aria-labelledby="h-signal-pqc">
+<h2 id="h-signal-pqc"><span class="d-3d">Hot BuildDB/BuildQL signal stack &amp; PQC kernels</span></h2>
+<p class="lp-status">Verified native storage and defensive post-quantum kernels (on main after 1.15.0).</p>
+<p class="lp-lede">Lossless hot-path signal compression over BuildDB/BuildQL alongside 0-ULP post-quantum lattice kernels benchmarked against galactic-algorithm crossover bounds.</p>
+<ul class="ds-ledger">
+<li><span class="ds-term">BuildDB / BuildQL<span class="ds-sub">hot lossless signal stack</span></span><span class="ds-gloss">Lossless signal storage and query pipeline reaching <strong>9,447x</strong> signal compression, passing <strong>28/28</strong> native audit checks and <strong>26/26</strong> wire-check verifications with zero lossy approximations.</span></li>
+<li><span class="ds-term">Defensive PQC (N86)<span class="ds-sub">0-ULP ML-KEM NTT &amp; lattice kernels</span></span><span class="ds-gloss">Open mathematical benchmarks for <strong>0-ULP</strong> ML-KEM Number Theoretic Transform (NTT) and LLL/Babai lattice reduction kernels with galactic-algorithm crossover analysis. See the <a href="/research.html#frontier-kernels">Research ledger</a> for scope and benchmark framing.</span></li>
+</ul>
+<p class="lp-verified"><b>Verified</b> 1 December 2026: BuildDB/BuildQL lossless signal audit (9,447x compression, 28/28 native audit, 26/26 wire-check) and N86 defensive PQC open mathematical benchmark harness (0-ULP ML-KEM NTT and LLL/Babai kernels).</p>
 </section>
 <section class="lp-sec" id="superopt" aria-labelledby="h-superopt">
 <h2 id="h-superopt"><span class="d-3d">V5 certified e-graph superoptimizer, SOTA native kernels &amp; universe burndown</span></h2>

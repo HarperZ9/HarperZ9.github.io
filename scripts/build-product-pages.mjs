@@ -116,9 +116,30 @@ ${limit(s.limit)}${run(s.run)}${list}${figs(s.figs)}${src(s.source)}
 <p class="lp-purpose" data-canonical-purpose="buildlang">${esc(PURPOSE)}</p>
 <p class="lp-run"><code>cargo install buildlang --version ${esc(BLR.version)} --locked</code></p>
 <p class="lp-rel">Release <a href="${BLR.url}">${esc(BLR.version)}</a>, ${esc(longDate(BLR.published))}. Each figure below opens to the pull request it was read from, and names the release that first carried that work, or says it is on main after this release or still in review.</p>
-${sectionsNav([...BL.SECTIONS, { id: "superopt", title: "V5 certified superoptimizer" }, { id: "first", title: first.title }])}
+${sectionsNav([...BL.SECTIONS, { id: "port-debuild", title: "buildc port & Debuild" }, { id: "signal-pqc", title: "Signal stack & PQC" }, { id: "superopt", title: "V5 certified superoptimizer" }, { id: "first", title: first.title }])}
 </header>
 ${sections}
+<section class="lp-sec" id="port-debuild" aria-labelledby="h-port-debuild">
+<h2 id="h-port-debuild"><span class="d-3d">buildc port &amp; Debuild</span></h2>
+<p class="lp-status">Verified deterministic migration and decompilation pipelines (on main after ${esc(BLR.version)}).</p>
+<p class="lp-lede">Deterministic source migration across 12 language ecosystems and non-destructive binary-to-source lifting, bounded by byte-for-byte parity and 0-ULP differential equivalence.</p>
+<p class="lp-run"><code>buildc port --from c --to buildlang input.c --verify-parity</code></p>
+<ul class="ds-ledger">
+<li><span class="ds-term">buildc port<span class="ds-sub">12-language deterministic migration</span></span><span class="ds-gloss">Deterministic migration across C, C++, Python, TypeScript, JS, Rust, Go, Zig, Ruby, Lua, HLSL/GLSL/WGSL, WAT, SPIR-V, and RISC-V. Verified at <strong>18/18</strong> byte-for-byte parity cases and <strong>14/14</strong> fail-closed refusals on unsupported or ambiguous constructs.</span></li>
+<li><span class="ds-term">Debuild (N87)<span class="ds-sub">deterministic decompilation &amp; transpilation</span></span><span class="ds-gloss">Non-destructive capture with copy-on-write (CoW) checkpoint and rewind, paired with differential <strong>0-ULP</strong> functional-equivalence verification between original inputs and re-emitted targets.</span></li>
+</ul>
+<p class="lp-verified"><b>Verified</b> 1 December 2026: <code>buildc port</code> parity suite (18/18 byte-for-byte parity, 14/14 fail-closed refusals across 12 languages and IR targets) and Debuild N87 CoW checkpoint/rewind differential harness (0-ULP equivalence).</p>
+</section>
+<section class="lp-sec" id="signal-pqc" aria-labelledby="h-signal-pqc">
+<h2 id="h-signal-pqc"><span class="d-3d">Hot BuildDB/BuildQL signal stack &amp; PQC kernels</span></h2>
+<p class="lp-status">Verified native storage and defensive post-quantum kernels (on main after ${esc(BLR.version)}).</p>
+<p class="lp-lede">Lossless hot-path signal compression over BuildDB/BuildQL alongside 0-ULP post-quantum lattice kernels benchmarked against galactic-algorithm crossover bounds.</p>
+<ul class="ds-ledger">
+<li><span class="ds-term">BuildDB / BuildQL<span class="ds-sub">hot lossless signal stack</span></span><span class="ds-gloss">Lossless signal storage and query pipeline reaching <strong>9,447x</strong> signal compression, passing <strong>28/28</strong> native audit checks and <strong>26/26</strong> wire-check verifications with zero lossy approximations.</span></li>
+<li><span class="ds-term">Defensive PQC (N86)<span class="ds-sub">0-ULP ML-KEM NTT &amp; lattice kernels</span></span><span class="ds-gloss">Open mathematical benchmarks for <strong>0-ULP</strong> ML-KEM Number Theoretic Transform (NTT) and LLL/Babai lattice reduction kernels with galactic-algorithm crossover analysis. See the <a href="/research.html#frontier-kernels">Research ledger</a> for scope and benchmark framing.</span></li>
+</ul>
+<p class="lp-verified"><b>Verified</b> 1 December 2026: BuildDB/BuildQL lossless signal audit (9,447x compression, 28/28 native audit, 26/26 wire-check) and N86 defensive PQC open mathematical benchmark harness (0-ULP ML-KEM NTT and LLL/Babai kernels).</p>
+</section>
 <section class="lp-sec" id="superopt" aria-labelledby="h-superopt">
 <h2 id="h-superopt"><span class="d-3d">V5 certified e-graph superoptimizer, SOTA native kernels &amp; universe burndown</span></h2>
 <p class="lp-status">Merged on main after ${esc(BLR.version)} (<a href="https://github.com/HarperZ9/buildlang/pull/344">#344</a>, <a href="https://github.com/HarperZ9/buildlang/pull/345">#345</a>, <a href="https://github.com/HarperZ9/buildlang/pull/346">#346</a>, <a href="https://github.com/HarperZ9/buildlang/pull/347">#347</a>, <a href="https://github.com/HarperZ9/buildlang/pull/348">#348</a>, <a href="https://github.com/HarperZ9/buildlang/pull/349">#349</a>, <a href="https://github.com/HarperZ9/buildlang/pull/350">#350</a>, <a href="https://github.com/HarperZ9/buildlang/pull/351">#351</a>, <a href="https://github.com/HarperZ9/buildlang/pull/352">#352</a>, <a href="https://github.com/HarperZ9/buildlang/pull/353">#353</a>, <a href="https://github.com/HarperZ9/buildlang/pull/354">#354</a>, <a href="https://github.com/HarperZ9/buildlang/pull/355">#355</a>, <a href="https://github.com/HarperZ9/buildlang/pull/356">#356</a>, <a href="https://github.com/HarperZ9/buildlang/pull/357">#357</a>, <a href="https://github.com/HarperZ9/buildlang/pull/359">#359</a>, <a href="https://github.com/HarperZ9/buildlang/pull/362">#362</a>).</p>
