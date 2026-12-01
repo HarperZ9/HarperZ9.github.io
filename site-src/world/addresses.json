@@ -689,6 +689,8 @@
   {"path":"/playground/buildos-cluster/","kind":"leaf","surface":"playground","since":"2026-11-27"},
   {"path":"/playground/mir-assurance/","kind":"leaf","surface":"playground","since":"2026-11-27"},
   {"path":"/playground/gpu-560-fma/","kind":"leaf","surface":"playground","since":"2026-11-27"},
-  {"path":"/playground/threshold-storage/","kind":"leaf","surface":"playground","since":"2026-11-27"}
+  {"path":"/playground/threshold-storage/","kind":"leaf","surface":"playground","since":"2026-11-27"},
+  {"path":"/omniverse/","kind":"leaf","surface":"unassigned","since":"2026-12-01"},
+  {"path":"/playground/omnistudio/","kind":"leaf","surface":"playground","since":"2026-12-01"}
  ]
 }
