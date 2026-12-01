@@ -1,0 +1,73 @@
+OUT|flywheel.html
+ID|flywheel
+TITLE|The Flywheel / Zain Dana Harper
+DESC|Self-hosted AI workstation and verification harness unifying 31 packages behind cryptographic offline receipts, durable_log_rag retrieval, Three-Plate Verification Oracle (115/115 recall, 0 false accepts), RLVR v14 (1,280 tasks), and EMET witnessing.
+CANON|https://harperz9.github.io/flywheel.html
+GROUND|ocean
+HUE|theflywheel
+KICKER|Open Ocean / AI Verification Workstation
+H1|The Flywheel
+LEDE|Self-hosted AI workstation and verification harness unifying 31 packages behind cryptographic offline receipts, durable_log_rag retrieval, Three-Plate Verification Oracle (115/115 recall, 0 false accepts), RLVR v14 (1,280 tasks), and EMET witnessing.
+META|31 Unified Packages
+META|durable_log_rag
+META|Three-Plate Oracle 115/115
+META|RLVR v14 (1,280 tasks)
+META|EMET Witnessing
+WAY|#core|Core Stack
+WAY|#oracle|Three-Plate Oracle & durable_log_rag
+WAY|#consolidated|Consolidated Modules & Demos
+SEC|core|Self-Hosted AI Workstation & Verification Harness
+P|The Flywheel unifies 31 open-source packages behind cryptographic offline receipts so models propose and independent reference oracles dispose. Nothing self-warrants.
+ITEM|durable_log_rag|Deterministic append-only RAG|Durable write-ahead log retrieval index with verifiable provenance, replayable queries, and zero silent index drift.
+ITEM|Three-Plate Verification Oracle|115/115 recall &middot; 0 false accepts|Separates proposer, planted-fault detector, and independent adjudicator; verified against 115 planted failures with zero false accepts.
+ITEM|RLVR v14|1,280 verified tasks|Local GPU reinforcement learning from verifiable rewards across compiler, proof, and tool-use benchmarks.
+ITEM|EMET &amp; Coherence Membrane|Cross-language byte witnessing|Cryptographic byte-integrity witnessing, proof surfaces, and fail-closed coherence checks across repository boundaries.
+VERIFIED|1 December 2026: Three-Plate Oracle 115/115 recall (0 false accepts), RLVR v14 1,280 tasks, 31 unified packages, durable_log_rag receipt pipeline.
+SEC|oracle|Accountable Engine, Crucible, Forum, Gather &amp; Index Graph
+P|All former standalone Flywheel sub-pages (Accountable Engine, Accountable Machines, Proof Surface, Provenance Sensorium, Crucible, Forum, Gather, Index Graph, Canon, and all six demo pages) are hosted directly below.
+SEC|consolidated|Hosted Work &amp; Consolidated Records (22)
+P|All 22 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.
+ANCHOR|src-accountable-engine
+ITEM|Accountable Engine, the standard, turned on the human too|accountable-engine.html|I built all of this because I couldn’t trust a machine’s word that it got something right. But the honest version of that distrust includes me. I am a moving idea and a brainstormer; left alone, I fragment, I call things done on a feeling, I drift past the edges I set. So the same discipline I asked of the tools, I have to ask of myself. Otherwise I’ve just built a system that’s accountable in one direction and trusts its maintainer without ever checking, which is the exact failure I started from. The frame is...
+ANCHOR|src-accountable-machines
+ITEM|Accountable Machines, senses and sensibility|accountable-machines.html|Guardrails added at the end catch a bad move, sometimes. But they never make the system actually answer for what it saw, what it chose, and what it did. When the check lives outside the system, that’s just supervision, and a watcher can’t keep up forever. And when the rule binds only the machine and lets the person who made it off the hook, that’s not accountability at all. It’s walking away from something you’re responsible for. So here is the claim, stated as plainly as I can: a system is accountable only if...
+ANCHOR|src-accountable-surface
+ITEM|Accountable Surface · Zain Dana Harper|accountable-surface.html|Accountable Machines is the companion theory route, not this product route. PyPI serves accountable-surface 0.3.1, uploaded on 22 September 2026 (Pacific time). A clean virtual environment installed it from PyPI with its dependencies coherence-membrane 0.1.0 and proof-surface 0.1.0, and both packages imported. Tag v0.3.1 exists on GitHub with no GitHub release attached.
+ANCHOR|src-canon
+ITEM|Canon · Zain Dana Harper|canon.html|See it work, step by step An animated walkthrough with the real commands and output from the repository. README example inputs Use the README example beside the first command to create records.jsonl and atoms.jsonl before running preview or export.
+ANCHOR|src-coherence-membrane
+ITEM|Coherence Membrane, the read-check|coherence-membrane.html|The blind spot isn’t a slip-up. An AI with no way to look simply has no line to the real world. It pictures the world in its head instead. This tool doesn’t try to fix that; it gives the AI the missing line. It’s a small kit of readers, each one built for a single kind of thing. A reader opens a file (a PNG image, a screen frame, a JSON document, a WAV sound, a line of captions) and hands back a plain record of what it actually saw. That record holds the file’s exact fingerprint, a few measurements that fit...
+ANCHOR|src-crucible
+ITEM|Crucible · Zain Dana Harper|crucible.html|$ pip install crucible-bench $ crucible run examples/thesis-binary-search.json --measurements examples/measurements-binary-search.json --registry .crucible --bundle reports/binary-search-run MATCH 1 DRIFT 1 UNVERIFIABLE 1 A thesis file lists claims, each with the condition that would make it false. A measurement file gives the observed deviation for each claim. crucible run returns one verdict per claim and writes a report you can hand to a reviewer. Watch the recorded workflow : a three-claim thesis goes from...
+ANCHOR|src-demo-crucible
+ITEM|Crucible demo: measure, refine, re-check|demo-crucible.html|Captured. Recorded on 12 July 2026 and shown as recorded. Nothing on this page runs the tool. The record is transcript.txt , SHA-256 70e41be8880f9dd9 . A draft release brief satisfies one of three measured claims. Crucible records the two concrete drifts, the worker artifact is refined without moving the criterion, and the same thesis reaches three measured matches.
+ANCHOR|src-demo-emet
+ITEM|Demo: the byte witness (emet)|demo-emet.html|emet checks a file by re-deriving its fingerprint and comparing that to a fingerprint it saved earlier. This page does the real version of that move, right here, with no server in the loop. You give it some text or a small file. It computes the actual SHA-256 of those exact bytes using your browser's own cryptography ( window.crypto.subtle.digest ), then compares the result to a stored target. It reports one of three honest answers and nothing else. The fingerprint is a SHA-256 digest: a short code that is...
+ANCHOR|src-demo-flywheel
+ITEM|Flywheel demo: route, receipt, tamper, refusal|demo-flywheel.html|Captured. Shown as recorded. Nothing on this page runs the tool. The full record of the run (date, command, file and hash) is not published with it yet. The gateway serves one page on one local origin. Below, captured 2026-08-04: the endpoint table reads 34 endpoints with 11 usable right now and records credential presence only, never a value. The prompt routes to a local model ( telos-coder-14b through ollama ) and the answer comes back with the sealed receipt's identifier beside it.
+ANCHOR|src-demo-forum
+ITEM|Forum demo: route it, run it, prove it|demo-forum.html|Captured. Recorded on 12 July 2026 and shown as recorded. Nothing on this page runs the tool. The record is transcript.txt , SHA-256 507a167629f1ce7c . Forum routes a backend-and-documentation request, turns it into three dependent waves, validates each result, and leaves behind a content-addressed ledger that can be independently rechecked.
+ANCHOR|src-demo-gather
+ITEM|Gather demo: research intake you can re-check|demo-gather.html|Captured. Recorded on 12 July 2026 and shown as recorded. Nothing on this page runs the tool. The record is transcript.txt , SHA-256 4f5d0f46fd7258ca . Gather converts local source material into addressable, content-hashed blocks, scopes the useful documents into a corpus, and verifies that the stored bodies still match their provenance records.
+ANCHOR|src-demo-index
+ITEM|Index demo: verified workspace atlas|demo-index.html|Captured. Recorded on 12 July 2026 and shown as recorded. Nothing on this page runs the tool. The record is raw-terminal-sanitized.txt , SHA-256 487784968077e8f8 . Index turns an unfamiliar workspace into a dependency graph, checks a named relationship back to file-and-line evidence, fits the relevant system into a bounded context envelope, and renders the result as an offline workbench.
+ANCHOR|src-emet-sample
+ITEM|Sample Proof-Surface Report - EMET|emet-sample.html|Sample report · EMET · witness surface EMET is the witness anchor in the proof-surface stack. It checks whether bytes and presented views still match what they claim to represent, then emits a restrained verdict instead of asking for trust.
+ANCHOR|src-emet
+ITEM|EMET v1.3.0, external witness for AI-assisted work|emet.html|$ python -m pip install emet==1.3.1 $ emet selftest EMET saves a SHA-256 fingerprint of a file, a prompt or a view, then later reads the bytes again and compares. Use it before a model, a reviewer or a pipeline reads content that should not have changed. $ python membrane.py verify demo_sample.txt MATCH demo_sample.txt want=d02206abca2a… got=d02206abca2a… (exit 0) # append one byte to the file, ask the same question $ python membrane.py verify demo_sample.txt DRIFT demo_sample.txt want=d02206abca2a…...
+ANCHOR|src-forum
+ITEM|forum, an accountable orchestrator for AI agents|forum.html|Forum picks a specialist track for the request, turns it into a plan of dependent tasks, runs independent tasks in parallel, checks each result against its instruction, and assembles one answer. Each step goes into a hash-chained ledger, so you can replay the run and see which model produced which result. Executors can drive any command, any OpenAI-compatible server or the Anthropic API. The engine is Python with no third-party runtime dependency and runs on your machine as a CLI or an HTTP and MCP daemon.
+ANCHOR|src-gather
+ITEM|Gather · Zain Dana Harper|gather.html|Each source is an adapter. Every item it returns records the source, the reference, the method used, the time and a SHA-256 of the content, so you can tell a caption transcript from an OCR scan from a direct page read. The browser adapter guards only the first navigation; the page then follows its own redirects and sub-requests. Do not point it at untrusted URLs on a network where internal services are reachable.
+ANCHOR|src-index-graph
+ITEM|index, a map of your whole multi-repo workspace|index-graph.html|Index reads imports, manifests and references, then draws the dependency graph between repositories and between modules. Each edge names the file and line it came from, and each node is labelled root, leaf, hub or bridge from its place in the graph. It makes no model call and no network call. Write your rules in a small .index.toml : which layers may depend on which, edges that must never exist, a ceiling on cycles. index check compares the real graph against them and returns MATCH , DRIFT or UNVERIFIABLE ,...
+ANCHOR|src-proof-index-sample
+ITEM|Sample Proof-Surface Report - repo-proof-index|proof-index-sample.html|Sample report · repo-proof-index · evidence handoff `repo-proof-index` is the handoff point in the proof-surface stack. It turns contracts, receipts, and capability descriptors into a compact table or JSON surface a reviewer can actually inspect.
+ANCHOR|src-proof-surface-sample
+ITEM|Sample Proof-Surface Report - public-surface-sweeper|proof-surface-sample.html|Sample report · release readiness · proof surface This sample report shows the shape of a proof-surface review for public-surface-sweeper : claims, evidence, gaps, and the next changes that would make a public release easier to trust.
+ANCHOR|src-proof-surface
+ITEM|Proof Surface, the accountability contract|proof-surface.html|The source on GitHub is version 0.2.0. Version 0.1.0 is on PyPI as proof-surface. The full test set runs with pytest . You pass Proof Surface a planned action, the permission behind it, a budget and, if you have one, an observation of the current state. It returns allow, deny or needs-human, with the reason for each part. Your program does the enforcing.
+ANCHOR|src-provenance-sensorium
+ITEM|Provenance Sensorium: the evidence receipt before you ship|provenance-sensorium.html|The moment right before you ship is the one most likely to go wrong, and the one you’re most tired for. You meant to grep for a stray key. You meant to re-read the README and make sure every “it does X” is actually true. You meant to check that the thing you’re about to make public is the thing you think it is. I kept meaning to, and kept being the only check, so I built a second one that doesn’t get tired. You point it at a folder; it reads what’s really there and writes down what it saw. What comes back is an...
+ANCHOR|src-public-surface-sweeper-sample
+ITEM|Sample Release Hygiene Report - Public Surface Sweeper|public-surface-sweeper-sample.html|Public Surface Sweeper checks a repository or local portfolio before you publish it: missing public files, unclear README handoff, credential-like strings, release metadata, proof-packet readiness and drift across a workspace. Use it before a public repository asks someone to trust what it says: required files, text shaped like a password or key, proof-packet output, and clear action items.

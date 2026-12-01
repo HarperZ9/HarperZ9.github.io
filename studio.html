@@ -1,28 +1,42 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="stock">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Studio &middot; Live media instrument &middot; Zain Dana Harper</title>
-<meta name="description" content="A live media instrument for rendering, measuring, transforming, and reading the frame, running entirely in your own browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Multimedia Studio / Zain Dana Harper</title>
+<meta name="description" content="34-engine BuildLang-WASM multimedia super-tool and 13-format deterministic export pipeline.">
 <link rel="canonical" href="https://harperz9.github.io/studio.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zain Dana Harper">
-<meta property="og:title" content="The Studio &middot; Live media instrument &middot; Zain Dana Harper">
-<meta property="og:description" content="A live media instrument for rendering, measuring, transforming, and reading the frame, running entirely in your own browser.">
+<meta property="og:title" content="Multimedia Studio / Zain Dana Harper">
+<meta property="og:description" content="34-engine BuildLang-WASM multimedia super-tool and 13-format deterministic export pipeline.">
 <meta property="og:url" content="https://harperz9.github.io/studio.html">
-<meta property="og:image" content="https://harperz9.github.io/img/og/p/studio.jpg?v=51898f4eb49e">
+<meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Studio, Live media instrument, by Zain Dana Harper. A bright core inside a ring that breaks into offset slices, like a glitching signal.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://harperz9.github.io/img/og/p/studio.jpg?v=51898f4eb49e">
-<meta name="twitter:image:alt" content="The Studio, Live media instrument, by Zain Dana Harper. A bright core inside a ring that breaks into offset slices, like a glitching signal.">
-<meta name="twitter:title" content="The Studio &middot; Live media instrument &middot; Zain Dana Harper">
-<meta name="twitter:description" content="A live media instrument for rendering, measuring, transforming, and reading the frame, running entirely in your own browser.">
-<meta name="color-scheme" content="dark light">
-<link rel="preload" href="system/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="twitter:title" content="Multimedia Studio / Zain Dana Harper">
+<meta name="twitter:description" content="34-engine BuildLang-WASM multimedia super-tool and 13-format deterministic export pipeline.">
+<link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
+<link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
+<link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/field.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
+<style>
+:root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
+html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
+.bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}
+.bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}
+.ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+</style>
+<script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
 <link rel="stylesheet" href="system/system.css?v=20260927-copy-pass">
 <link rel="stylesheet" href="system/instrument-forms.css?v=20260925-void-plates">
 <link rel="stylesheet" href="system/instrument-editorial.css?v=20260925-void-plates">
@@ -31,23 +45,52 @@
 <link rel="stylesheet" href="system/studio-sheet.css?v=20260925-studio-plate">
 <link rel="stylesheet" href="system/studio-modes.css?v=20261003-engine">
 <link rel="stylesheet" href="system/media-engine/risk.css?v=20261003-engine">
-<link rel="stylesheet" href="system/studio-shell.css?v=20261116-studio-reach">
-<!-- Snapshot the source and hero query params before any module or deferred script runs. The
-     Atelier engine rewrites location.search to its own state on boot (history.replaceState),
-     which would erase ?source=showcase before studio.js reads it, so the Studio reads these
-     globals, not the live URL. ASCII only. -->
-<script>(function(){var p=new URLSearchParams(location.search);window.__studioBootSearch=location.search||"";window.__studioBootSource=p.get("source")||"";window.__studioBootHero=p.get("hero")==="1";window.__studioBootSeed=p.get("seed")||"";window.__studioBootWorld=p.get("world")||"";window.__studioBootScene=p.get("scene")||"";})();</script>
 </head>
-<body class="studio-page instrument-surface" data-defer-generative-field="true">
+<body class="path world-home" data-hue="theplygrnd" data-compiled-by="buildlang-2.0.0">
+<header class="o-hand o-said" aria-label="Site">
+  <a class="skip" href="#main">Skip to the page</a>
+  <a class="o-home" href="/">Zain Dana Harper</a>
+  <a data-o="band" href="/world/universe/proto/index.html"><span class="o-name">Map</span></a>
+  <button type="button" data-o="fold" aria-controls="o-menu" aria-keyshortcuts="m" aria-expanded="false" hidden><span class="o-name">Places</span><i></i><i></i><i></i></button>
+  <button type="button" data-o="lamp" data-theme-toggle aria-pressed="true"><span class="o-name">Day</span></button>
+  <span class="o-cell"><button type="button" class="o-motion alive-btn" data-alive-toggle aria-pressed="true"><span class="o-name">Motion</span><img src="/world/ui/assets/muybridge-758-720.webp" alt="" width="720" height="540"></button><span class="o-under" aria-hidden="true">Motion</span></span>
+  <span class="o-cell"><button type="button" data-o="peel" data-plain-toggle aria-pressed="false"><span class="o-name">Plain</span></button><span class="o-under" aria-hidden="true">Plain</span></span>
+</header>
+<dialog id="o-menu" data-o="menu" data-material="chladni" aria-label="Places">
+  <nav aria-label="Places">
+    <ul class="o-places">
+      <li><a href="/buildlang.html"><span class="o-word" data-display-on-open="glyphcell">BuildLang</span></a></li>
+      <li><a href="/flywheel.html"><span class="o-word" data-display-on-open="light">Flywheel</span></a><small class="o-sub"><a href="/cmmns.html">CMMNS</a> <a href="/articulate.html">Articulate</a></small></li>
+      <li><a href="/playground/"><span class="o-word" data-display-on-open="nightlights">The Playground</span></a><small class="o-sub"><a href="/superframe.html">Superframe &amp; RAW</a> <a href="/studio.html">Studio</a> <a href="/low-water.html">Low Water</a></small></li>
+      <li><a href="/low-water.html"><span class="o-word" data-display-on-open="chladni">Game</span></a></li>
+      <li><a href="/#site"><span class="o-word" data-display-on-open="swarm">Site</span></a></li>
+      <li><a href="/floor.html"><span class="o-word" data-display-on-open="rope">Everything</span></a></li>
+      <li><a href="/models.html"><span class="o-word" data-display-on-open="rope">Models</span></a></li>
+      <li><a href="/tools.html"><span class="o-word" data-display-on-open="rope">Tools &amp; Repos</span></a></li>
+      <li><a href="/person.html"><span class="o-word" data-display-on-open="rope">About</span></a></li>
+      <li><a href="/architecture.html"><span class="o-word" data-display-on-open="rope">Architecture</span></a></li>
+      <li><a href="/benchmarks.html"><span class="o-word" data-display-on-open="rope">Benchmarks</span></a></li>
+      <li><a href="/publications.html"><span class="o-word" data-display-on-open="swarm">Writing</span></a></li>
+      <li><a href="/explainers.html"><span class="o-word" data-display-on-open="sound">Films</span></a></li>
+      <li><a href="/security.html"><span class="o-word" data-display-on-open="rope">Security</span></a></li>
+      <li><a href="/hire.html"><span class="o-word" data-display-on-open="rope">Work</span></a></li>
+      <li><a href="/cv.html"><span class="o-word" data-display-on-open="rope">CV</span></a></li>
+    </ul>
+  </nav>
+  <p class="o-menu-foot"><a href="/research.html">Research</a> <a href="/findings/">Findings</a> <a href="/papers.html">Papers</a> <a href="/night-school.html">Night School</a> <a href="/studies/">Studies</a> <a href="/portfolio.html">Portfolio</a> <a href="/elements.html">Elements</a> <a href="/site-index.html">40-Page Index</a> <button type="button" class="o-close" data-qj-open onclick="this.closest('dialog').close()">Search<span class="o-key-hint"> (Ctrl+K)</span></button> <button type="button" class="o-close" onclick="this.closest('dialog').close()">Close<span class="o-key-hint"> (Esc)</span></button></p>
+</dialog>
+<div class="gw-backdrop" aria-hidden="true">
+  <picture>
+    <source data-s="night" data-m="" media="(prefers-color-scheme: dark)" type="image/webp" srcset="/media/world/glass-water/field-night-1280.webp 1280w, /media/world/glass-water/field-night-1920.webp 1920w" sizes="100vw">
+    <source data-s="day" data-m="" media="(prefers-color-scheme: light)" type="image/webp" srcset="/media/world/glass-water/field-day-1280.webp 1280w, /media/world/glass-water/field-day-1920.webp 1920w" sizes="100vw">
+    <img src="/media/world/glass-water/field-day-1920.webp" width="1920" height="1080" alt="" decoding="async" fetchpriority="high">
+  </picture>
+  <canvas class="gw-live"></canvas>
+  <i class="gw-dither"></i>
+</div>
+<script>(function(){var r=document.documentElement;function s(){var t=r.dataset.theme;if(!t)return;var d=t==="dark",p=document.querySelector(".gw-backdrop picture");if(!p)return;p.querySelectorAll("source[data-s]").forEach(function(x){var on=x.dataset.s===(d?"night":"day");x.media=on?"all":"not all";});}new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]});s();})();</script>
+<main id="main" tabindex="-1">
 
-<a class="skip-link" href="#studio-viewport">Skip to the canvas</a>
-<div id="site-nav" class="site-nav"></div>
-<noscript><nav class="site-nav"><a href="catalog.html">Catalog</a> <a href="studio.html">The Studio</a> <a href="overview.html">Flagships</a> <a href="research.html">Research</a> <a href="explainers.html">Explainers</a> <a href="repo-explainers.html">Repository explainers</a> <a href="cv.html">About</a></nav></noscript>
-
-<!-- The Studio app shell: one viewport, menu-driven. On desktop (≥900px) this is a fixed-height
-     CSS grid (rail · canvas · panel) and the PAGE never scrolls; each region scrolls inside itself.
-     Below 900px it collapses to a single column and normal page scroll returns. -->
-<main class="studio-app studio-media-first" aria-label="The Studio">
 
   <!-- ── LEFT RAIL: source menu + the active source's controls ───────────────────────── -->
   <aside class="studio-rail" id="studio-rail" aria-label="Media sources and controls" data-sources="closed">
@@ -1886,30 +1929,8 @@
     </section>
   </aside>
 
-</main>
 
-<script type="module" src="system/nav.js?v=20260909-pillar-navigation"></script>
-<!-- Atelier engine (Task 7): a module that self-boots on DOM ready, binds the controls above and
-     draws into #studio-canvas. A module runs in document order with the deferred scripts, so it
-     still runs before the Studio module and window.Atelier + the shared spine/reconcile readouts
-     are present. -->
-<!-- Firefox puts back the values of form fields after a reload. The Studio keeps its own work
-     (studio-store.js) and reads its first settings from the markup, so a field Firefox refilled
-     made Start fresh return the refilled value instead of the source's first one (found by the
-     Firefox run, 10 October 2026). Every field in the rail goes back to its markup value before
-     any source reads it; the work this browser kept is then put back by the shell. -->
-<script>(function(){var r=document.getElementById("studio-rail");if(!r)return;r.querySelectorAll("input,select,textarea").forEach(function(e){if(e.type==="file"||e.type==="hidden")return;if(e.tagName==="SELECT"){for(var i=0;i<e.options.length;i++)e.options[i].selected=e.options[i].defaultSelected;return;}if(e.type==="checkbox"||e.type==="radio"){e.checked=e.defaultChecked;return;}e.value=e.defaultValue;});})();</script>
-<script src="system/spine.js?v=20260902-creative-chassis" defer></script>
-<script src="system/reconcile.js?v=20260902-creative-chassis" defer></script>
-<script type="module" src="system/atelier.js?v=20261004-studio-entry"></script>
-<!-- Vendored interactive libraries (P1). Single prebuilt files, no runtime CDN fetch.
-     panzoom (anvaka) v9.4.3: UMD, sets window.createPanzoom; needed at boot (the default
-     Atelier source attaches the CSS pan/zoom layer), so it stays a static tag.
-     Tweakpane v4.0.5: ESM named exports, lazy-imported by studio-surface.js. -->
-<script src="system/lib/vendor/panzoom-anvaka-9.4.3.min.js?v=20260902-creative-chassis"></script>
-<script type="module" src="system/studio.js?v=20261116-studio-reach"></script>
-<script type="module" src="system/studio-supertool-bridge.js?v=20260902-creative-chassis"></script>
-<!-- Music reactive engine (reactive.js + reactive-music-ui.js): lazy-loaded by studio.js on the
-     first entry into the Music source, so it is no longer a static tag here. -->
+<footer class="ds-prov" style="max-width:72rem;margin:32px auto;padding:16px 24px;"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
+</main>
 </body>
 </html>

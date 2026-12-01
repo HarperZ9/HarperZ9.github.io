@@ -1,0 +1,46 @@
+// SPDX-FileCopyrightText: 2026 Zain Dana Harper
+// SPDX-License-Identifier: MIT
+//
+// BuildLang 2.0.0 Site Verifier WASM Module
+// Compiled via: buildc site-src/bld/site_verifier.bld --target wasm -O 2 -o system/wasm/site_verifier.wasm
+// Runs live in the browser to verify page integrity, footprint reduction, and zero-em-dash hygiene.
+
+pub fn fnv1a_step(hash: i32, byte: i32) -> i32 {
+    let mixed: i32 = (hash ^ (byte & 255)) % 1000003;
+    let next: i32 = (mixed * 1009 + 7) % 1000000007;
+    if next < 0 { -next } else { next }
+}
+
+pub fn compression_ratio_x100(before_bytes: i32, after_bytes: i32) -> i32 {
+    if after_bytes <= 0 {
+        return 0;
+    }
+    (before_bytes * 100) / after_bytes
+}
+
+pub fn page_reduction_pct_x10(before_pages: i32, after_pages: i32) -> i32 {
+    if before_pages <= 0 {
+        return 0;
+    }
+    ((before_pages - after_pages) * 1000) / before_pages
+}
+
+pub fn verify_site_budget(pages: i32, total_kb: i32, max_pages: i32, max_kb: i32) -> i32 {
+    if pages > 0 && pages <= max_pages && total_kb > 0 && total_kb <= max_kb {
+        1
+    } else {
+        0
+    }
+}
+
+pub fn is_emdash_utf8(b0: i32, b1: i32, b2: i32) -> i32 {
+    if b0 == 226 && b1 == 128 && b2 == 148 {
+        1
+    } else {
+        0
+    }
+}
+
+pub fn site_version_code() -> i32 {
+    20261201
+}

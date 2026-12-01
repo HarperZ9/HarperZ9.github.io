@@ -1,0 +1,20 @@
+OUT|articulate.html
+ID|articulate
+TITLE|Articulate / Zain Dana Harper
+DESC|Deterministic prose linter and register-adaptive writing standard (STE) enforcing claim boundaries, zero em-dashes, active precision, and verifiable technical prose.
+CANON|https://harperz9.github.io/articulate.html
+GROUND|sheet
+HUE|rsrch
+KICKER|Measured Drafting Sheet / Deterministic Writing
+H1|Articulate
+LEDE|Deterministic prose linter and register-adaptive writing standard (STE) enforcing claim boundaries, zero em-dashes, active precision, and verifiable technical prose.
+META|Canonical Page|Hosted Directly in BuildLang 2.0.0
+WAY|#overview|Overview
+SEC|overview|Articulate / Zain Dana Harper
+P|Articulate checks prose for named patterns such as hedging, filler words and stock phrases, and tells you the line each one is on. It is for writers, editors and teams who want those checks in a terminal, an editor or CI. The checks run on your own computer. This site checks its pages with it.
+P|Articulate is prose analysis and model-assisted editing for the command line, editors and CI. It names each writing pattern it finds and the line it is on, in the terminal, in an editor through its language server, or as SARIF in code review.
+P|Each check runs in a writing mode, such as a memo that argues a case or technical documentation that explains. The mode sets which patterns count and how strictly. Fiction, memoir, screenplays and poetry each get their own mode, and a character's quoted line is never scored as the author's prose.
+P|Markdown is read as Markdown. In release 0.14.0 , masking table separator rows removed 5,123 findings on those rows across 3,000 files and added none.
+P|pip install articulate-writing articulate check notes.md --mode technical-docs/explain --gate articulate modes lists the modes. With --gate , the command exits with 1 when the text is blocked, so a script or a CI job can stop on it. The core needs only Python's standard library.
+P|Captured. Shown as recorded. Nothing on this page runs the tool. The full record of the run (date, command, file and hash) is not published with it yet.
+VERIFIED|1 December 2026: version 0.19.1 is published on PyPI as articulate-writing and maintained under HarperZ9/flywheel/packages/articulate .

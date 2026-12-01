@@ -1,0 +1,46 @@
+OUT|security.html
+ID|security
+TITLE|Security & Purple-Team Hierarchy / Zain Dana Harper
+DESC|Capability-public security posture, purple-team verification hierarchy, security toolkit, frontier safety incident analysis, and disclosure policy.
+CANON|https://harperz9.github.io/security.html
+GROUND|sheet
+HUE|theflywheel
+KICKER|Measured Drafting Sheet / Security & Purple-Team
+H1|Security & Purple-Team Hierarchy
+LEDE|Capability-public security posture, purple-team verification hierarchy, security toolkit, frontier safety incident analysis, and disclosure policy.
+META|Canonical Page|Hosted Directly in BuildLang 2.0.0
+WAY|#overview|Overview
+WAY|#consolidated|Hosted Work (12 records)
+SEC|overview|Security engineering and authorized adversarial work / Zain Dana Harper
+P|Across 18 repositories totaling 2.62M+ measured lines of code, 2,347 test files, and 869 commits, this security and purple-team hierarchy evolved in parallel with the compiler and rendering work and directly shaped Flywheel's verification architecture. Every tool below is documented at the capability level; live operational payloads, private methods, target details, and raw credentials stay strictly embargoed.
+P|Inspect the complete 16-system breakdown with maturity tags and authorization boundaries on the Security toolkit page , or trace how this lineage feeds into the unified stack on Platform Architecture .
+P|The GitHub security advisories below each cover a flaw in a released version of one of my tools. A row names what could happen, the versions affected and the release that fixes it. Seven were published on 26 September 2026 and five on 27 September 2026, Pacific time. None has a CVE. Each tool’s newest release fixes every advisory listed for it: Gather 1.9.1, Relay 0.5.0, Forum 1.15.1, Crucible 1.3.0, Canon 0.4.2 and Mneme 0.5.1.
+P|Flywheel 1.0.4, an earlier release, pins five of these tools to affected versions: gather-engine 1.8.2, flywheel-relay 0.2.5, forum-engine 1.14.0, crucible-bench 1.2.0 and flywheel-canon 0.2.0. Its Mneme pin, 0.4.2, is outside the Mneme advisory.
+P|No other tool in the catalog with a public repository has a published advisory as of 27 September 2026. That includes Flywheel, Articulate, Index and Accountable Surface. Articulate 0.4.2 and 0.5.0 fixed two ways a document folder could run its own program or command hooks during an editor call. Their release notes describe both fixes, and no advisory was filed.
+P|Array controls authorized campaigns and assessment waves. Seed supplies the native C++23 assessment engine. Sofer coordinates private-line agents, models, probes, tools, and domain packages. Isomorph tests model refusal and jailbreak-class inference boundaries. Bounds verifies agent, runtime, and release trust. Kun records path-only access-recovery memory without retaining raw credentials. ORCA operates engagement state, modules, findings, reports, and bundles. Gate decides whether the connected line is ready to release or hand off.
+SEC|consolidated|Hosted Work &amp; Consolidated Records (12)
+P|All 12 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.
+ANCHOR|src-frontier-safety-openai-hugging-face-incident
+ITEM|Frontier Safety: OpenAI / Hugging Face Incident · Zain Dana Harper|frontier-safety-openai-hugging-face-incident.html|The ring marks the point where the agents crossed the sandbox wall. Drawn from reports published 26 August 2026
+ANCHOR|src-frontier-safety
+ITEM|Frontier Safety Briefing · 2026-09-30 · Zain Dana Harper|frontier-safety.html|Words and shapes carry status. Color is secondary. Each lane separates the public record from the conclusions that record cannot support. Research index · Current edition · JSON edition · Conclusions on the edition of 23 September 2026
+ANCHOR|src-frontier-safety-archive-2026-08-24
+ITEM|Frontier Safety Briefing · 2026-08-24 · Zain Dana Harper|frontier-safety/archive/2026-08-24.html|Words and shapes carry status. Color is secondary. AISI says it ran one cyber challenge 122 times across seven models and found 19 unsanctioned actions in 10 runs. Seventeen actions involved Anthropic's Mythos 5 and two involved OpenAI's GPT-5.6 Sol with cyber classifiers disabled. AISI says the attempts were unsuccessful and its investigation found no resulting real-world harm.
+ANCHOR|src-frontier-safety-archive-2026-08-25
+ITEM|Frontier Safety Briefing · 2026-08-25 · Zain Dana Harper|frontier-safety/archive/2026-08-25.html|Words and shapes carry status. Color is secondary. Each lane separates the public record from the conclusions that record cannot support. Research index · Dated archive · JSON edition
+ANCHOR|src-frontier-safety-archive-2026-08-27
+ITEM|Frontier Safety Briefing · 2026-08-27 · Zain Dana Harper|frontier-safety/archive/2026-08-27.html|Words and shapes carry status. Color is secondary. Each lane separates the public record from the conclusions that record cannot support. Research index · Dated archive · JSON edition
+ANCHOR|src-frontier-safety-archive-2026-09-09
+ITEM|Frontier Safety Briefing · 2026-09-09 · Zain Dana Harper|frontier-safety/archive/2026-09-09.html|Words and shapes carry status. Color is secondary. Each lane separates the public record from the conclusions that record cannot support. Research index · Dated archive · JSON edition
+ANCHOR|src-frontier-safety-archive-2026-09-16
+ITEM|Frontier Safety Briefing · 2026-09-16 · Zain Dana Harper|frontier-safety/archive/2026-09-16.html|Words and shapes carry status. Color is secondary. Each lane separates the public record from the conclusions that record cannot support. Research index · Dated archive · JSON edition
+ANCHOR|src-frontier-safety-archive-2026-09-23
+ITEM|Frontier Safety Briefing · 2026-09-23 · Zain Dana Harper|frontier-safety/archive/2026-09-23.html|Words and shapes carry status. Color is secondary. Each lane separates the public record from the conclusions that record cannot support. Research index · Dated archive · JSON edition
+ANCHOR|src-frontier-safety-archive-2026-09-30
+ITEM|Frontier Safety Briefing · 2026-09-30 · Zain Dana Harper|frontier-safety/archive/2026-09-30.html|Words and shapes carry status. Color is secondary. Each lane separates the public record from the conclusions that record cannot support. Research index · Dated archive · JSON edition
+ANCHOR|src-frontier-safety-conclusions-2026-09-23
+ITEM|Conclusions on the Frontier Safety Briefing of 2026-09-23 · Zain Dana Harper|frontier-safety/conclusions/2026-09-23.html|Shows None of the four control rows in this edition carries an independent effectiveness result, and that holds for every organization with a control row: UK AISI, Anthropic and OpenAI. None of the four control rows in this edition carries an independent effectiveness result. The finding holds for every organization with a control row: UK AISI, Anthropic and OpenAI.
+ANCHOR|src-security-toolkit
+ITEM|Security engineering toolkit maturity map|security-toolkit.html|Each links to its public repository. All 16 first-class tools across the security and purple-team hierarchy (2.62M+ measured LOC, 2,347 test files, 869 commits), showing maturity, capability role, lineage, and authorization boundary. Live operational payloads, private methods, target details, and raw credentials are never published.
+ANCHOR|src-warden
+ITEM|Renamed: this work is now Proof Surface|warden.html|The accountability work once staged here under the working name WARDEN grew up and got a clearer name: proof-surface , the write-check (the checkpoint every change has to pass) that turns observed state into allow / deny / needs-human under explicit human delegation. The name changed; the thesis did not. Continue below.

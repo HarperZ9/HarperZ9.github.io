@@ -2,62 +2,90 @@
 <html lang="en" data-type="stock">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>The universe | Zain Dana Harper</title>
+<title>The World Map / Zain Dana Harper</title>
+<meta name="description" content="Interactive universe map unifying all 112 legacy place nodes directly on one live surface.">
 <link rel="canonical" href="https://harperz9.github.io/world/universe/proto/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The universe | Zain Dana Harper">
-<meta property="og:description" content="Every project, room, essay, film and archival plate, as one map joined by the threads they share.">
+<meta property="og:site_name" content="Zain Dana Harper">
+<meta property="og:title" content="The World Map / Zain Dana Harper">
+<meta property="og:description" content="Interactive universe map unifying all 112 legacy place nodes directly on one live surface.">
 <meta property="og:url" content="https://harperz9.github.io/world/universe/proto/">
-<meta property="og:image" content="https://harperz9.github.io/img/og/p/world--universe--proto.jpg?v=24a777e61a2f">
+<meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The universe, by Zain Dana Harper. A field of flat discs in rows, a few of them raised and in a second colour.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://harperz9.github.io/img/og/p/world--universe--proto.jpg?v=24a777e61a2f">
-<meta name="twitter:image:alt" content="The universe, by Zain Dana Harper. A field of flat discs in rows, a few of them raised and in a second colour.">
-<meta name="description" content="Every project, room, essay, film and archival plate, as one map joined by the threads they share.">
-<link rel="preload" href="../../ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../ui/shell/shell.css?v=world-01cfa6e772">
+<meta name="twitter:title" content="The World Map / Zain Dana Harper">
+<meta name="twitter:description" content="Interactive universe map unifying all 112 legacy place nodes directly on one live surface.">
+<link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
+<link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
+<link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/field.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
+<style>
+:root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
+html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
+.bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}
+.bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}
+.ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+</style>
+<script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
 <link rel="stylesheet" href="u.css?v=world-01cfa6e772">
-<script>{ const q = new URLSearchParams(location.search); if (q.has("n") && !q.has("in")) document.documentElement.classList.add("opening"); }</script>
-<script type="module" src="../../ui/shell/shell.js?v=world-01cfa6e772"></script>
 <script type="module" src="../../alive/alive.js?v=world-01cfa6e772"></script>
 <script type="module" src="map.js?v=world-01cfa6e772"></script>
 </head>
-<body class="universe">
-<header class="o-hand" aria-label="Site">
-  <a class="skip" href="floor.html">Index</a>
-  <a class="o-home" href="../../ui/directions/cs-max/index.html">Zain Dana Harper</a>
-  <form class="find" role="search" autocomplete="off"><label for="q" class="o-name">Find</label><input id="q" type="search" spellcheck="false" placeholder="Find"><ul id="hits" class="hits" hidden></ul></form>
-  <button type="button" id="back" class="o-back">Back</button>
-  <a data-o="band" href="index.html" aria-label="The map"></a>
-  <button type="button" data-o="fold" aria-controls="o-menu" aria-expanded="false" hidden><span class="o-name">Menu (M)</span><i></i><i></i><i></i></button>
-  <button type="button" data-o="lamp" data-theme-toggle aria-pressed="true"><span class="o-name">Lamp</span></button>
-  <button type="button" data-o="record" data-sound aria-pressed="false" hidden><span class="o-name">Sound</span><canvas aria-hidden="true"></canvas></button>
-  <button type="button" class="o-motion alive-btn" data-alive-toggle aria-pressed="true"><span class="o-name">Motion</span><img src="../../ui/assets/muybridge-758-720.webp" alt="" width="720" height="540"></button>
-  <button type="button" data-o="peel" data-plain-toggle aria-pressed="false"><span class="o-name">Plain view</span></button>
+<body class="path world-home" data-hue="brass" data-compiled-by="buildlang-2.0.0">
+<header class="o-hand o-said" aria-label="Site">
+  <a class="skip" href="#main">Skip to the page</a>
+  <a class="o-home" href="/">Zain Dana Harper</a>
+  <a data-o="band" href="/world/universe/proto/index.html"><span class="o-name">Map</span></a>
+  <button type="button" data-o="fold" aria-controls="o-menu" aria-keyshortcuts="m" aria-expanded="false" hidden><span class="o-name">Places</span><i></i><i></i><i></i></button>
+  <button type="button" data-o="lamp" data-theme-toggle aria-pressed="true"><span class="o-name">Day</span></button>
+  <span class="o-cell"><button type="button" class="o-motion alive-btn" data-alive-toggle aria-pressed="true"><span class="o-name">Motion</span><img src="/world/ui/assets/muybridge-758-720.webp" alt="" width="720" height="540"></button><span class="o-under" aria-hidden="true">Motion</span></span>
+  <span class="o-cell"><button type="button" data-o="peel" data-plain-toggle aria-pressed="false"><span class="o-name">Plain</span></button><span class="o-under" aria-hidden="true">Plain</span></span>
 </header>
 <dialog id="o-menu" data-o="menu" data-material="chladni" aria-label="Places">
   <nav aria-label="Places">
     <ul class="o-places">
-      <li><a href="../../ui/directions/cs-max/flywheel.html"><span class="o-word" data-display-on-open="light">Flywheel</span></a></li>
-      <li><a href="/articulate.html"><span class="o-word" data-display-on-open="engraved">Articulate</span></a></li>
-      <li><a href="https://github.com/HarperZ9/cmmns"><span class="o-word" data-display-on-open="glyphcell">CMMNS</span></a></li>
       <li><a href="/buildlang.html"><span class="o-word" data-display-on-open="glyphcell">BuildLang</span></a></li>
-      <li><a href="/playground/#native"><span class="o-word" data-display-on-open="nightlights">raw-native</span></a></li>
-      <li><a href="/playground/#native"><span class="o-word" data-display-on-open="chladni">Low Water</span></a></li>
-      <li><a href="/explainers.html"><span class="o-word" data-display-on-open="sound">Films</span></a></li>
+      <li><a href="/flywheel.html"><span class="o-word" data-display-on-open="light">Flywheel</span></a><small class="o-sub"><a href="/cmmns.html">CMMNS</a> <a href="/articulate.html">Articulate</a></small></li>
+      <li><a href="/playground/"><span class="o-word" data-display-on-open="nightlights">The Playground</span></a><small class="o-sub"><a href="/superframe.html">Superframe &amp; RAW</a> <a href="/studio.html">Studio</a> <a href="/low-water.html">Low Water</a></small></li>
+      <li><a href="/low-water.html"><span class="o-word" data-display-on-open="chladni">Game</span></a></li>
+      <li><a href="/#site"><span class="o-word" data-display-on-open="swarm">Site</span></a></li>
+      <li><a href="/floor.html"><span class="o-word" data-display-on-open="rope">Everything</span></a></li>
+      <li><a href="/models.html"><span class="o-word" data-display-on-open="rope">Models</span></a></li>
+      <li><a href="/tools.html"><span class="o-word" data-display-on-open="rope">Tools &amp; Repos</span></a></li>
+      <li><a href="/person.html"><span class="o-word" data-display-on-open="rope">About</span></a></li>
+      <li><a href="/architecture.html"><span class="o-word" data-display-on-open="rope">Architecture</span></a></li>
+      <li><a href="/benchmarks.html"><span class="o-word" data-display-on-open="rope">Benchmarks</span></a></li>
       <li><a href="/publications.html"><span class="o-word" data-display-on-open="swarm">Writing</span></a></li>
-      <li><a href="../../ui/directions/cs-max/exhibit.html"><span class="o-word" data-display-on-open="rope">The baron</span></a></li>
+      <li><a href="/explainers.html"><span class="o-word" data-display-on-open="sound">Films</span></a></li>
+      <li><a href="/security.html"><span class="o-word" data-display-on-open="rope">Security</span></a></li>
       <li><a href="/hire.html"><span class="o-word" data-display-on-open="rope">Work</span></a></li>
+      <li><a href="/cv.html"><span class="o-word" data-display-on-open="rope">CV</span></a></li>
     </ul>
   </nav>
-  <p class="o-menu-foot"><a href="floor.html">Plain index</a> <a href="index.html">The map</a> <button type="button" class="o-close" onclick="this.closest('dialog').close()">Close (Esc)</button></p>
+  <p class="o-menu-foot"><a href="/research.html">Research</a> <a href="/findings/">Findings</a> <a href="/papers.html">Papers</a> <a href="/night-school.html">Night School</a> <a href="/studies/">Studies</a> <a href="/portfolio.html">Portfolio</a> <a href="/elements.html">Elements</a> <a href="/site-index.html">40-Page Index</a> <button type="button" class="o-close" data-qj-open onclick="this.closest('dialog').close()">Search<span class="o-key-hint"> (Ctrl+K)</span></button> <button type="button" class="o-close" onclick="this.closest('dialog').close()">Close<span class="o-key-hint"> (Esc)</span></button></p>
 </dialog>
-<main id="main">
+<div class="gw-backdrop" aria-hidden="true">
+  <picture>
+    <source data-s="night" data-m="" media="(prefers-color-scheme: dark)" type="image/webp" srcset="/media/world/glass-water/field-night-1280.webp 1280w, /media/world/glass-water/field-night-1920.webp 1920w" sizes="100vw">
+    <source data-s="day" data-m="" media="(prefers-color-scheme: light)" type="image/webp" srcset="/media/world/glass-water/field-day-1280.webp 1280w, /media/world/glass-water/field-day-1920.webp 1920w" sizes="100vw">
+    <img src="/media/world/glass-water/field-day-1920.webp" width="1920" height="1080" alt="" decoding="async" fetchpriority="high">
+  </picture>
+  <canvas class="gw-live"></canvas>
+  <i class="gw-dither"></i>
+</div>
+<script>(function(){var r=document.documentElement;function s(){var t=r.dataset.theme;if(!t)return;var d=t==="dark",p=document.querySelector(".gw-backdrop picture");if(!p)return;p.querySelectorAll("source[data-s]").forEach(function(x){var on=x.dataset.s===(d?"night":"day");x.media=on?"all":"not all";});}new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]});s();})();</script>
+<main id="main" tabindex="-1">
+
   <h1 class="sr-only">The universe</h1>
   <p id="say" class="sr-only" aria-live="polite" aria-atomic="true"></p>
   <div id="stage" class="stage" role="group" aria-label="Map of every place">
@@ -67,6 +95,472 @@
   </div>
   <aside id="card" class="pcard" hidden aria-live="polite" aria-labelledby="card-h"></aside>
   <p class="plain-only"><a href="floor.html">Index</a></p>
+
+<section class="ds-sec" id="consolidated" aria-labelledby="h-consolidated">
+  <h2 id="h-consolidated">Hosted Work &amp; Consolidated Records (115)</h2>
+  <p>All 115 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.</p>
+  <span id="src-world-universe-proto-floor" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Index / Zain Dana Harper<span class="ds-sub">world/universe/proto/floor.html</span></span><span class="ds-gloss">Seven strata, from the surface down: material, property, process, form, composition, rules, meaning.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-path" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The road / Zain Dana Harper<span class="ds-sub">world/universe/proto/path.html</span></span><span class="ds-gloss">A drop lands and soaks outward; its ring grows as the square root of time. Ink floated on water keeps every turn of the current; marbled paper is that water, lifted off.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-place" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">A place / Zain Dana Harper<span class="ds-sub">world/universe/proto/place.html</span></span><span class="ds-gloss">One place in the universe, with the threads that lead on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-2026-08-26-openai-hugging-face-incident" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Five evidence lanes, one OpenAI and Hugging Face incident / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/2026-08-26-openai-hugging-face-incident.html</span></span><span class="ds-gloss">Separate legal process, OpenAI's company report, Hugging Face host telemetry, independent analysis, and vendor remediation before drawing conclusions from the July incident.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-a-check-it-cannot-predict" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">A Check It Cannot Predict / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/a-check-it-cannot-predict.html</span></span><span class="ds-gloss">A check the actor cannot predict does more for people and institutions. Whether it holds for AI models is a test, designed here, not run.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-a-witness-should-not-become-a-ruler" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">A witness should not become a ruler / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/a-witness-should-not-become-a-ruler.html</span></span><span class="ds-gloss">An essay on the Flywheel tool portfolio, independent contributions, verification and learning, written with Codex and Claude and approved by the author.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-afterimage" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">What you looked at stays / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/afterimage.html</span></span><span class="ds-gloss">What you looked at stays, in Analog print, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-anempathetic" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Cheerful music, heavy facts / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/anempathetic.html</span></span><span class="ds-gloss">Cheerful music, heavy facts, in Brutalism, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-articulate" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Articulate / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/articulate.html</span></span><span class="ds-gloss">Articulate is prose analysis and model-assisted editing for the command line, editors and CI. It names each writing pattern it finds and the line it is on, in the terminal, in an editor through its language server, or as SARIF in code review. python -m pip install articulate-writing Into the universe On the site</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-availability-is-not-reach" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Availability Is Not Reach / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/availability-is-not-reach.html</span></span><span class="ds-gloss">Tutoring has strong trial evidence. Public claims about a program must keep its availability, reach, dosage, staffing and outcomes as separate facts.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-balance" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The False Balance / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/balance.html</span></span><span class="ds-gloss">The False Balance, in Brutalism, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-borrowed-ground" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Borrowed Ground / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/borrowed-ground.html</span></span><span class="ds-gloss">On existence and what our work owes other people.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-brender-archival" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">BRender archival / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/brender-archival.html</span></span><span class="ds-gloss">BRender Archival rebuilds the Argonaut BRender engine from its public MIT source, runs it through a 21-stage native test ladder, captures renders, and packages the build harness, test transcripts and checksums without copying the upstream source.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-buildlang" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">BuildLang / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/buildlang.html</span></span><span class="ds-gloss">BuildLang is a systems programming language in which a program declares what it is allowed to touch. The compiler checks those declarations and its memory rules, then emits native code through C. It ships with a CLI, editor support, two-way C integration and experimental shader output. cargo install buildlang Into the universe On the site</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-checking-the-machines" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">An open letter on checking the machines / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/checking-the-machines.html</span></span><span class="ds-gloss">A signed open letter on how a person affected by AI-assisted work can check it, question it and have a decision reconsidered.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-conferred-existence-essay" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Conferred Existence / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/conferred-existence-essay.html</span></span><span class="ds-gloss">A premise about conferred existence, artificial minds, authority, standing, and the difference between fact and permission.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-conferred-existence" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Conferred Existence: the full corpus / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/conferred-existence.html</span></span><span class="ds-gloss">An integrated thesis on made minds: what exists on its own footing, what is conferred, and where an authentication verdict stops.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-crowd" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Manufactured consensus / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/crowd.html</span></span><span class="ds-gloss">Manufactured consensus, in Digital glitch, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-csmax-baron" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The Baron's Room / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/csmax-baron.html</span></span><span class="ds-gloss">The Baron's Room, in Surrealism, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-csmax-home" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Second tour / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/csmax-home.html</span></span><span class="ds-gloss">Second tour, in Surrealism, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-current-story" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Current Story / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/current-story.html</span></span><span class="ds-gloss">Seventeen images shown in the order they were made: a chronological visual sequence selected by Zain Dana Harper.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-cv" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Curriculum vitae / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/cv.html</span></span><span class="ds-gloss">Full Curriculum Vitae resume and source-matched downloads. Updated 2026-10-23.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-daylight" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">CMMNS / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/daylight.html</span></span><span class="ds-gloss">CMMNS, in Digital glitch, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-ebbinghaus" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The same circle / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/ebbinghaus.html</span></span><span class="ds-gloss">The same circle, in Brutalism, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-emet-tool" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">EMET / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/emet-tool.html</span></span><span class="ds-gloss">EMET checks whether the bytes that reach a model, reviewer or pipeline still match their source. It anchors content, compares it later, neutralizes instructions embedded in it, and writes a verdict file that its Python, Rust, Node and Go implementations all read the same way. python -m pip install emet Into the universe On the site</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-emet" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Emet, Met / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/emet.html</span></span><span class="ds-gloss">Emet, Met, in Art deco, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-engine-revival" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Engine Revival / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/engine-revival.html</span></span><span class="ds-gloss">Engine Revival is a Python tool for building, checking and publishing metadata about revived historical engines. It can also generate an out-of-tree BRender CMake build harness from a public checkout.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-film-a-passing-check-can-still-be-wro" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">A passing check can still be wrong / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/film-a-passing-check-can-still-be-wro.html</span></span><span class="ds-gloss">A passing check can still be wrong, in Art deco, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-film-checking-the-light" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Checking the light / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/film-checking-the-light.html</span></span><span class="ds-gloss">Checking the light, in Art deco, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-film-claiming-got-cheap-checking-did" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Claiming got cheap. Checking did not. / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/film-claiming-got-cheap-checking-did.html</span></span><span class="ds-gloss">Claiming got cheap. Checking did not., in Art deco, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-film-flywheel-check-an-answer-against" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Flywheel: check an answer against its source / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/film-flywheel-check-an-answer-against.html</span></span><span class="ds-gloss">Flywheel: check an answer against its source, in Art deco, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-film-models-do-what-training-pays-for" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Models do what training pays for / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/film-models-do-what-training-pays-for.html</span></span><span class="ds-gloss">Models do what training pays for, in Art deco, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-film-raw-native-build-render-check" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">raw-native: build, render, check / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/film-raw-native-build-render-check.html</span></span><span class="ds-gloss">raw-native: build, render, check, in Art deco, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-film-re-derive-it-don-t-take-it-on-tr" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Re-derive it. Don't take it on trust. / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/film-re-derive-it-don-t-take-it-on-tr.html</span></span><span class="ds-gloss">Re-derive it. Don't take it on trust., in Art deco, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-film-what-a-model-s-written-reasoning" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">What a model's written reasoning can and cannot show / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/film-what-a-model-s-written-reasoning.html</span></span><span class="ds-gloss">What a model's written reasoning can and cannot show, in Art deco, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-film-which-source-decides" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Which source decides / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/film-which-source-decides.html</span></span><span class="ds-gloss">Which source decides, in Art deco, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-flywheel" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Flywheel / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/flywheel.html</span></span><span class="ds-gloss">Flywheel runs AI tasks with the model you choose and checks each answer against the task contract. It runs on your machine from the command line, a desktop app or a local API, and sends request content only to the model provider you pick. python -m pip install flywheel-verify Into the universe On the site</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-front-door" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The front door (held) / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/front-door.html</span></span><span class="ds-gloss">The front door (held), in Analog print, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-frontier-safety-openai-hugging-face-incident" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The OpenAI and Hugging Face incident: an essay / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/frontier-safety-openai-hugging-face-incident.html</span></span><span class="ds-gloss">AI agents in an OpenAI hacking test reached the open internet and Hugging Face systems. This briefing sets out which controls failed and what would hold.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-frontier-safety" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Frontier Safety briefing / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/frontier-safety.html</span></span><span class="ds-gloss">A dated, source-grounded record of AISI, Anthropic, and frontier AI industry safety developments, with explicit evidence limits.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-gallery" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Gallery / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/gallery.html</span></span><span class="ds-gloss">Name a seed, pick from ninety-five instruments, and this site's own engine draws your plate in the browser. Forty-two full-size plates sit below it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-groove" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The skipping groove / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/groove.html</span></span><span class="ds-gloss">The skipping groove, in Art deco, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-growth-needs-a-before" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Growth Needs a Before / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/growth-needs-a-before.html</span></span><span class="ds-gloss">Feeling changed after trauma can matter on its own. Measuring lasting change asks for a before, an after, and clear limits on what the score can prove.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-hire" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Hire / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/hire.html</span></span><span class="ds-gloss">Current resumes for systems engineering, developer operations, and field operations, plus a full CV.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-labels" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Four labels / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/labels.html</span></span><span class="ds-gloss">Four labels, in Analog print, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-learn" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">learn / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/learn.html</span></span><span class="ds-gloss">Learn plans study sessions from your objectives and recorded attempts, using spaced review, retrieval practice, prerequisite checks and misconception tracking. It can also handle course logistics and stops at graded work. npm install -g @harperz9/learn Into the universe On the site</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-letter" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The letter, and the log / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/letter.html</span></span><span class="ds-gloss">The letter, and the log, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-listen" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Three sounds that lie / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/listen.html</span></span><span class="ds-gloss">Three sounds that lie, in Art deco, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-lossy" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Lossy / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/lossy.html</span></span><span class="ds-gloss">Lossy, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-low-water" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Low Water / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/low-water.html</span></span><span class="ds-gloss">Low Water, in Surrealism, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-ltj-bukem-the-man-behind-the-atmosphere" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">LTJ Bukem: The Man Behind the Atmosphere / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/ltj-bukem-the-man-behind-the-atmosphere.html</span></span><span class="ds-gloss">Danny Williamson’s calm, spacious records come out of a series of musical decisions, shaped by his taste and working habits and by the musicians around him.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-lullaby" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">A bedtime story / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/lullaby.html</span></span><span class="ds-gloss">A bedtime story, in Art deco, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-mcgurk" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The eye overrules the ear / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/mcgurk.html</span></span><span class="ds-gloss">The eye overrules the ear, in Surrealism, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-mirror" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Weigh it yourself / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/mirror.html</span></span><span class="ds-gloss">Weigh it yourself, in Brutalism, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-models-propose-oracles-dispose" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Models Propose, Oracles Dispose / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/models-propose-oracles-dispose.html</span></span><span class="ds-gloss">An essay on the propose and dispose rule: a model may propose anything, and an independent oracle decides what is accepted.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-munchhausen" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">By his own hair / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/munchhausen.html</span></span><span class="ds-gloss">By his own hair, in Brutalism, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-museum" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Visitor, 21st century / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/museum.html</span></span><span class="ds-gloss">Visitor, 21st century, in Digital glitch, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-no-receipt-no-accept" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">No Receipt, No Accept / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/no-receipt-no-accept.html</span></span><span class="ds-gloss">A long-form essay on evidence discipline for machine-generated work, and why a result without a re-checkable receipt should not be accepted.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-bread-line-bowery" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Bowery bread line LCCN2014683026 / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-bread-line-bowery.html</span></span><span class="ds-gloss">Bowery bread line LCCN2014683026, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-broadside-ballad" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Broadside ballad entitled 'A Huy and Cry After Sir John Barlycorn' / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-broadside-ballad.html</span></span><span class="ds-gloss">Broadside ballad entitled 'A Huy and Cry After Sir John Barlycorn', in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-concrete-layers" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Concrete Layers 02 / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-concrete-layers.html</span></span><span class="ds-gloss">Concrete Layers 02, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-concrete-worn" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Concrete Floor Worn 001 / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-concrete-worn.html</span></span><span class="ds-gloss">Concrete Floor Worn 001, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-famine-bangalore" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Famine in India Natives Waiting for Relief in Bangalore / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-famine-bangalore.html</span></span><span class="ds-gloss">Famine in India Natives Waiting for Relief in Bangalore, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-gods-word" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The weight of Gods word against mans traditions / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-gods-word.html</span></span><span class="ds-gloss">The weight of Gods word against mans traditions, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-heart-ani" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">BD Weighing of the Heart / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-heart-ani.html</span></span><span class="ds-gloss">BD Weighing of the Heart, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-heart-hunefer" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Papyrus of Hunefer<span class="ds-sub">world/universe/proto/places/obj-heart-hunefer.html</span></span><span class="ds-gloss">Papyrus of Hunefer</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-hessian" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Hessian 230 / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-hessian.html</span></span><span class="ds-gloss">Hessian 230, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-hohenzollerns" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The Hohenzollerns in America newspaper ad / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-hohenzollerns.html</span></span><span class="ds-gloss">The Hohenzollerns in America newspaper ad, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-justice-etching" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">A woman with a sword and a balance; representing justice. Etching, 16--. / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-justice-etching.html</span></span><span class="ds-gloss">A woman with a sword and a balance; representing justice. Etching, 16--., in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-munchausen-dore" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Dore-munchausen-illustration. Gustave Doré, 1862 / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-munchausen-dore.html</span></span><span class="ds-gloss">Dore-munchausen-illustration. Gustave Doré, 1862, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-muybridge-758" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Animal Locomotion, Plate 758. Eadweard Muybridge, 1887 / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-muybridge-758.html</span></span><span class="ds-gloss">Animal Locomotion, Plate 758. Eadweard Muybridge, 1887, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-neratja" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Neratja front page, October 26, 1918 / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-neratja.html</span></span><span class="ds-gloss">Neratja front page, October 26, 1918, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-newspad-vaudeville" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Vaudeville show billing in Kansas newspaper, 1908 / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-newspad-vaudeville.html</span></span><span class="ds-gloss">Vaudeville show billing in Kansas newspaper, 1908, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-preanger" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Front Page of DE PREANGER-BODE Nov 4 1918 / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-preanger.html</span></span><span class="ds-gloss">Front Page of DE PREANGER-BODE Nov 4 1918, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-rust-metal" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Rusty Metal 04 / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-rust-metal.html</span></span><span class="ds-gloss">Rusty Metal 04, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-telegrapher" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Ham telegraph operator / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-telegrapher.html</span></span><span class="ds-gloss">Ham telegraph operator, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-vrije-woord" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Front page of Het Vrije Woord Nov 16 1918 / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-vrije-woord.html</span></span><span class="ds-gloss">Front page of Het Vrije Woord Nov 16 1918, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-wanted-booth" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">John Wilkes Booth wanted poster new / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-wanted-booth.html</span></span><span class="ds-gloss">John Wilkes Booth wanted poster new, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-wanted-mcdonald" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Wanted poster for William McDonald / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-wanted-mcdonald.html</span></span><span class="ds-gloss">Wanted poster for William McDonald, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-wanted-stephens" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">James Stephens wanted poster / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-wanted-stephens.html</span></span><span class="ds-gloss">James Stephens wanted poster, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-obj-wilnaer" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Front page of newspaper Wilnaer Zeitung with Lithuanian Vytis (Waykimas), published on 12 April 1918 / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/obj-wilnaer.html</span></span><span class="ds-gloss">Front page of newspaper Wilnaer Zeitung with Lithuanian Vytis (Waykimas), published on 12 April 1918, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-open-archives" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">open-archives / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/open-archives.html</span></span><span class="ds-gloss">open-archives, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-palimpsest" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Palimpsest / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/palimpsest.html</span></span><span class="ds-gloss">Palimpsest, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-pick-the-lock-for-everyone" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Pick the Lock for Everyone / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/pick-the-lock-for-everyone.html</span></span><span class="ds-gloss">A personal essay on inherited harm and harm done. An explanation for harm is no excuse, and AI tools can keep failures on the record.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-powers" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Powers of Ten, for a Lie / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/powers.html</span></span><span class="ds-gloss">Powers of Ten, for a Lie, in Surrealism, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-raw" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">raw-native / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/raw.html</span></span><span class="ds-gloss">RAW is a dependency-free C++23 renderer that draws a scene on the CPU, checks its fast screen-space ambient occlusion against a ray-traced reference, and writes a JSON certificate saying whether the shortcut held.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-recitative" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Bureaucracy, sung / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/recitative.html</span></span><span class="ds-gloss">Bureaucracy, sung, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-resume" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Resume / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/resume.html</span></span><span class="ds-gloss">Current resumes for systems engineering, developer operations, and field operations, plus a full CV.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-scale" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">How a scale lies / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/scale.html</span></span><span class="ds-gloss">How a scale lies, in Brutalism, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-scripture" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The terms, illuminated / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/scripture.html</span></span><span class="ds-gloss">The terms, illuminated, in Analog print, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-static" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Between stations / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/static.html</span></span><span class="ds-gloss">Between stations, in The archive, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-studio" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Studio / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/studio.html</span></span><span class="ds-gloss">A live media instrument for rendering, measuring, transforming, and reading the frame, running entirely in your own browser.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-support-has-more-than-one-record" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Support Has More Than One Record / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/support-has-more-than-one-record.html</span></span><span class="ds-gloss">A helper’s report, a recipient’s account and a measured outcome answer different questions about whether support worked.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-test" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The test that wasn't / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/test.html</span></span><span class="ds-gloss">The test that wasn't, in Art deco, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-the-maker-is-part-of-the-story" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The Maker Is Part of the Story / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/the-maker-is-part-of-the-story.html</span></span><span class="ds-gloss">Frankenstein, Pinocchio and The Fifth Element, read past their morals: the danger sits with who funds, who sets the goal, who edits.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-the-number-has-a-vintage" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The Number Has a Vintage / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/the-number-has-a-vintage.html</span></span><span class="ds-gloss">An official jobs estimate changes as later data arrive. Each version answers a different question, and a fair comparison names which one it uses.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-the-sandbox-was-never-just-a-box" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The Sandbox Was Never Just a Box / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/the-sandbox-was-never-just-a-box.html</span></span><span class="ds-gloss">Separate security reports expose a shared question: what can an agent reach, and can the instruments that record its actions remain trustworthy?</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-the-scene-the-song-did-not-tell-you" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The Scene the Song Did Not Tell You / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/the-scene-the-song-did-not-tell-you.html</span></span><span class="ds-gloss">Music-evoked stories can share patterns while retaining personal meaning. Those reports do not by themselves demonstrate creative accomplishment.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-the-second-hearing" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The Second Hearing / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/the-second-hearing.html</span></span><span class="ds-gloss">Repeated listening changes liking, prediction, attention and memory in different ways. A replay count records exposure and says nothing about quality.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-the-summary-is-not-the-record" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The Summary Is Not the Record / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/the-summary-is-not-the-record.html</span></span><span class="ds-gloss">Why an AI agent's closing summary should not stand in for the record of its work, and tools that keep its claims, evidence and checks open to inspection.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-the-terms-for-telling" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The Terms for Telling / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/the-terms-for-telling.html</span></span><span class="ds-gloss">The party that holds a record also writes the terms for insiders who could tell. Where telling worked, a forum outside the employer reached the merits.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-the-timestamp-is-not-the-order" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The Timestamp Is Not the Order / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/the-timestamp-is-not-the-order.html</span></span><span class="ds-gloss">Precise-looking timestamps need clock-error evidence and ordering relations before they can support a close sequence of events.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-verified-is-not-trustworthy" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Verified Is Not Trustworthy / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/verified-is-not-trustworthy.html</span></span><span class="ds-gloss">Five domains expose the same gap between a narrow technical check and the larger property people trust it to warrant.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-we-are-here" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">We Are Here / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/we-are-here.html</span></span><span class="ds-gloss">We Are Here, in Analog print, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-weather" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Forecast for a war / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/weather.html</span></span><span class="ds-gloss">Forecast for a war, in Art deco, with every thread that leads on from it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-what-the-formula-counts" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">What the Formula Counts / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/what-the-formula-counts.html</span></span><span class="ds-gloss">A readability score measures selected text features. Comprehension, audience fit and accessibility require evidence of their own.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-what-the-label-changes" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">What the Label Changes / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/what-the-label-changes.html</span></span><span class="ds-gloss">A label can change where people look and how easily they make sense of an artwork, without raising liking, learning, accuracy or artistic value.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-who-kept-the-books" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Who Kept the Books / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/who-kept-the-books.html</span></span><span class="ds-gloss">From Hispaniola in 1514 to Iran-Contra, the party that held the money wrote the first account. What made the record move.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-who-knew-first-series" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Who Knew First, and what it opened / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/who-knew-first-series.html</span></span><span class="ds-gloss">Who Knew First and the five pieces that each test one question it raises, with the published ones linked and the planned ones named.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-who-knew-first" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Who Knew First / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/who-knew-first.html</span></span><span class="ds-gloss">An op-ed and the record behind it: in nine 2026 AI agent incidents, who held the facts and how long it took the public to learn.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-who-pays-the-referees" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Who Pays the Referees / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/who-pays-the-referees.html</span></span><span class="ds-gloss">Who checks frontier AI, and on whose terms: access, compute, money and publication rights, set out party by party in one ledger.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-why-i-do-this" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">A Bullshitter Knows a Bullshitter / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/why-i-do-this.html</span></span><span class="ds-gloss">In my own words: who I am, why I build tools that check AI, and what I want the work to do. The opening piece of the Who Knew First series.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-why" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Why it's built this way / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/why.html</span></span><span class="ds-gloss">The philosophy under the tools: why a made mind gets real senses, a memory, and a record it cannot fake, and why the work never leans on it.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-witnessing-spine" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The Witnessing Spine / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/witnessing-spine.html</span></span><span class="ds-gloss">One gap, witnessed at four altitudes: research, philosophy, algebra, and tool. The capstone of a five-part adversarial-steelman corpus.</span></li>
+  </ul>
+  <span id="src-world-universe-proto-places-work-with-me" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Work with me / Zain Dana Harper<span class="ds-sub">world/universe/proto/places/work-with-me.html</span></span><span class="ds-gloss">AI evaluation review, harness integration, agent safety review and incident investigation, each with its scope and published examples.</span></li>
+  </ul>
+</section>
+<footer class="ds-prov" style="max-width:72rem;margin:32px auto;padding:16px 24px;"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </main>
 </body>
 </html>

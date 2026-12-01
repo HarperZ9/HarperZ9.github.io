@@ -1,0 +1,109 @@
+OUT|night-school.html
+ID|night-school
+TITLE|Night School: 31 ML & Systems Lessons / Zain Dana Harper
+DESC|All thirty-one self-contained lessons covering attention, backprop, scaling, quantization, CUDA tiling, fused kernels, receipts, and numerical precision.
+CANON|https://harperz9.github.io/night-school.html
+GROUND|sheet
+HUE|rsrch
+KICKER|Measured Drafting Sheet / Complete Curriculum
+H1|Night School
+LEDE|All thirty-one self-contained lessons covering attention, backprop, scaling, quantization, CUDA tiling, fused kernels, receipts, and numerical precision.
+META|Canonical Page|Hosted Directly in BuildLang 2.0.0
+WAY|#overview|Overview
+WAY|#consolidated|Hosted Work (31 records)
+SEC|overview|Night School: how AI works
+P|New to the maths? Begin with Pylon on the hill above the harbour: Vectors: a list of numbers is a place , then Matrices move space , Gradients , Backpropagation , Optimisers and The held-out set . All six come back to the attention lesson's small language model, so its numbers carry over.
+P|Then down to the dock, where language models start: Tokens: cutting text into crates with Pylon, and Embeddings: every token gets coordinates with Tallow in the lamp room. Then Tallow's wheel: Next-word prediction and the loss , and Decoding: temperature, top-k, top-p . Then the whole machine: The transformer block in Tallow's tower, and The training loop on Pylon's dock, then what feeds it and how far it goes: Data and Scaling . Then down to the small boatyard, where big models are made small: Distillation: a big teacher, a small student , and LoRA and fine-tuning . Then to the prism at the tide line, where Rerun checks the numbers: Error bars: how sure is the number , and When the check can be fooled . Then Evaluating a language model puts both to work, and Pylon opens the cannery, where graphics chips do the sums: Threads, workgroups and memory . Then make a model smaller and faster: Quantisation with Tallow, and Matmul tiling in the cannery. Then attention without its table of scores, Fused attention , and the model in 16-bit numbers, Mixed precision with Tallow. Then two case studies with Rerun on the beach: a real check that failed, The denoiser's tensor-core parity , and A score that carries its receipt . And the algorithms under all of it: Search and sorting , and Dynamic programming . Last, back at the boatyard, the whole method on a real contest, misses and all: Our MMBU Challenge entry .
+P|Attention: how a language model decides what matters . Tallow keeps the lamp at the top of the lighthouse. A word shines its question back along the sentence, and the earlier words that answer it best get the light. In the lab you train a 2-layer model with 20,864 numbers on sentences from the coast and watch its heads learn where to look.
+P|30 lessons in six tracks, from vectors to fused attention kernels. &quot;After&quot; names the lessons that help first; nothing is locked. 30 lessons are live, every one of them. To see them all at once, as lights along the guides' shore, open the Lantern Coast .
+P|The lighthouse and the dock, with Tallow
+P|The films are drawn by the raw-native engine, live in your browser or rendered to video, from the same scene files. The labs train real models in plain JavaScript on your own computer; nothing is sent anywhere. Every claim in a film has its source listed beside the lesson, and every number about a model comes from the trained model's own file.
+ITEM|F1 Vectors|canonical record|a list of numbers is a place ready
+ITEM|F2 Matrices move space after F1 ready|canonical record|F2 Matrices move space after F1 ready
+ITEM|F3 Gradients|canonical record|which way is downhill after F1 ready
+ITEM|F4 Backpropagation|canonical record|blame, passed backwards after F2, F3 ready
+ITEM|F5 Optimisers|canonical record|momentum, Adam and the step size after F3 ready
+ITEM|F6 Overfitting and the held-out set after F4 rea|canonical record|F6 Overfitting and the held-out set after F4 ready
+ITEM|L7 Tokens|canonical record|cutting text into crates after F1 ready
+ITEM|L8 Embeddings|canonical record|every token gets coordinates after F1, L7 ready
+ITEM|L9 Next-word prediction and the loss after F3, L|canonical record|L9 Next-word prediction and the loss after F3, L8 film and lab live; narration not recorded yet
+ITEM|L10 Attention|canonical record|how a language model decides what matters after F1, L8, L9 ready
+ITEM|L11 The transformer block after L10, F4 film and|canonical record|L11 The transformer block after L10, F4 film and lab live; narration not recorded yet
+ITEM|L12 The training loop after L11, F5 film and lab|canonical record|L12 The training loop after L11, F5 film and lab live; narration not recorded yet
+ITEM|L13 Data|canonical record|what goes in comes out after L12 film and lab live; narration not recorded yet
+ITEM|L14 Scaling|canonical record|bigger, longer, how much after L12, L13 film and lab live; narration not recorded yet
+ITEM|L15 Decoding|canonical record|temperature, top-k, top-p after L9 film and lab live; narration not recorded yet
+ITEM|L16 Evaluating a language model after L15, E23 f|canonical record|L16 Evaluating a language model after L15, E23 film and lab live; narration not recorded yet
+ITEM|S17 Distillation|canonical record|a big teacher, a small student after L12 film and lab live; narration not recorded yet
+ITEM|S18 Quantisation|canonical record|fewer bits per number after F1, K21 film and lab live; narration not recorded yet
+ITEM|S19 LoRA and fine-tuning after L12, F2 film and|canonical record|S19 LoRA and fine-tuning after L12, F2 film and lab live; narration not recorded yet
+ITEM|S20 Case study|canonical record|our MMBU Challenge entry after S19, L16, E24 film and lab live; narration not recorded yet
+ITEM|K21 Threads, workgroups and memory after F2 film|canonical record|K21 Threads, workgroups and memory after F2 film and lab live; narration not recorded yet
+ITEM|K22 Matmul tiling after K21 film and lab live; n|canonical record|K22 Matmul tiling after K21 film and lab live; narration not recorded yet
+ITEM|K23 Fused attention after K22, L10 film and lab|canonical record|K23 Fused attention after K22, L10 film and lab live; narration not recorded yet
+ITEM|K24 Mixed precision|canonical record|fp16, bf16 and tensor cores after K22, S18 film and lab live; narration not recorded yet
+ITEM|K25 Case study|canonical record|the denoiser's tensor-core parity after K24 film and lab live; narration not recorded yet
+SEC|consolidated|Hosted Work &amp; Consolidated Records (31)
+P|All 31 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.
+ANCHOR|src-night-school-attention
+ITEM|Attention: how a language model decides what matters|night-school-attention.html|About 6:19, hosted by Tallow. It asks you two questions and waits for your answer before it shows you. The narrated cut runs 5:08, voiced by Tallow in a synthesized voice made from the author's own voice; the author approved these cuts for publishing. Captions are on by default. The live version under it draws the same film in your browser, waits for your answer at each question, and runs a little longer; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-backprop
+ITEM|Backpropagation: blame, passed backwards|night-school-backprop.html|About 4:59, hosted by Pylon. It asks you one question and waits for your answer before it shows you. The narrated cut runs 3:50, voiced by Pylon in a synthesized voice made from the author's own voice; the author approved these cuts for publishing. Captions are on by default. The live version under it draws the same film in your browser, waits for your answer at each question, and runs a little longer; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-block
+ITEM|The transformer block|night-school-block.html|About 4:34, hosted by Tallow. It asks you two questions and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-coast
+ITEM|The Lantern Coast: Night School's map|night-school-coast.html|30 of 30 lights are lit. Point at a light, or move to it with the Tab key, to read its lesson; press it to go there. The same map is written out below. The same coast as a list, place by place along the shore from west to east. For the order to take them in, start with the school page .
+ANCHOR|src-night-school-data
+ITEM|Data: what goes in comes out|night-school-data.html|About 4:26, hosted by Pylon. It asks you two questions and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-decoding
+ITEM|Decoding: temperature, top-k, top-p|night-school-decoding.html|About 5:52, hosted by Tallow. It asks you two questions and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-denoiser
+ITEM|Case study: the denoiser's tensor-core parity|night-school-denoiser.html|About 6:37, hosted by Rerun. It asks you one question and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-distill
+ITEM|Distillation: a big teacher, a small student|night-school-distill.html|About 7:02, hosted by Tallow. It asks you two questions and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-editdistance
+ITEM|Dynamic programming: remember what you already worked out|night-school-editdistance.html|About 4:15, hosted by Rerun. It asks you one question and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-embeddings
+ITEM|Embeddings: every token gets coordinates|night-school-embeddings.html|About 3:38, hosted by Tallow. It asks you one question and waits for your answer before it shows you. The narrated cut runs 2:53, voiced by Tallow in a synthesized voice made from the author's own voice; the author approved these cuts for publishing. Captions are on by default. The live version under it draws the same film in your browser, waits for your answer at each question, and runs a little longer; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-errorbars
+ITEM|Error bars: how sure is the number|night-school-errorbars.html|About 7:02, hosted by Rerun. It asks you one question and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-evaluate
+ITEM|Evaluating a language model|night-school-evaluate.html|About 6:07, hosted by Rerun. It asks you one question and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-fused
+ITEM|Fused attention|night-school-fused.html|About 5:07, hosted by Pylon. It asks you one question and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-gaming
+ITEM|When the check can be fooled|night-school-gaming.html|About 5:55, hosted by Rerun. It asks you one question and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-gradients
+ITEM|Gradients: which way is downhill|night-school-gradients.html|About 5:45, hosted by Pylon. It asks you two questions and waits for your answer before it shows you. The narrated cut runs 4:33, voiced by Pylon in a synthesized voice made from the author's own voice; the author approved these cuts for publishing. Captions are on by default. The live version under it draws the same film in your browser, waits for your answer at each question, and runs a little longer; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-heldout
+ITEM|The held-out set: learning, or remembering?|night-school-heldout.html|About 5:18, hosted by Pylon. It asks you one question and waits for your answer before it shows you. The narrated cut runs 4:07, voiced by Pylon in a synthesized voice made from the author's own voice; the author approved these cuts for publishing. Captions are on by default. The live version under it draws the same film in your browser, waits for your answer at each question, and runs a little longer; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-lora
+ITEM|LoRA and fine-tuning|night-school-lora.html|About 7:05, hosted by Tallow. It asks you one question and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-matrices
+ITEM|Matrices move space|night-school-matrices.html|About 5:30, hosted by Pylon. It asks you two questions and waits for your answer before it shows you. The narrated cut runs 4:29, voiced by Pylon in a synthesized voice made from the author's own voice; the author approved these cuts for publishing. Captions are on by default. The live version under it draws the same film in your browser, waits for your answer at each question, and runs a little longer; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-mmbu
+ITEM|Case study: our MMBU Challenge entry|night-school-mmbu.html|About 7:15, hosted by Tallow. It asks you one question and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-nextword
+ITEM|Next-word prediction and the loss|night-school-nextword.html|About 6:08, hosted by Tallow. It asks you two questions and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-optimisers
+ITEM|Optimisers: momentum, Adam and the step size|night-school-optimisers.html|About 5:50, hosted by Pylon. It asks you one question and waits for your answer before it shows you. The narrated cut runs 4:30, voiced by Pylon in a synthesized voice made from the author's own voice; the author approved these cuts for publishing. Captions are on by default. The live version under it draws the same film in your browser, waits for your answer at each question, and runs a little longer; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-precision
+ITEM|Mixed precision|night-school-precision.html|About 4:23, hosted by Tallow. It asks you one question and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-quant
+ITEM|Quantisation: fewer bits per number|night-school-quant.html|About 4:52, hosted by Tallow. It asks you one question and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-receipts
+ITEM|Case study: a score that carries its receipt|night-school-receipts.html|About 4:42, hosted by Rerun. It asks you one question and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-scaling
+ITEM|Scaling: bigger, longer, how much|night-school-scaling.html|About 3:45, hosted by Tallow. It asks you one question and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-search
+ITEM|Search and sorting: the cost of looking|night-school-search.html|About 4:30, hosted by Rerun. It asks you one question and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-threads
+ITEM|Threads, workgroups and memory|night-school-threads.html|About 5:29, hosted by Pylon. It asks you two questions and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-tiling
+ITEM|Matmul tiling|night-school-tiling.html|About 4:30, hosted by Pylon. It asks you one question and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-tokens
+ITEM|Tokens: cutting text into crates|night-school-tokens.html|About 4:48, hosted by Pylon. It asks you one question and waits for your answer before it shows you. The narrated cut runs 3:51, voiced by Pylon in a synthesized voice made from the author's own voice; the author approved these cuts for publishing. Captions are on by default. The live version under it draws the same film in your browser, waits for your answer at each question, and runs a little longer; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-trainloop
+ITEM|The training loop|night-school-trainloop.html|About 4:40, hosted by Pylon. It asks you two questions and waits for your answer before it shows you. The guide's voice is not recorded yet, so for now the film plays with captions; the full words are also below. Nothing loads until you press play.
+ANCHOR|src-night-school-vectors
+ITEM|Vectors: a list of numbers is a place|night-school-vectors.html|About 5:51, hosted by Pylon. It asks you two questions and waits for your answer before it shows you. The narrated cut runs 4:50, voiced by Pylon in a synthesized voice made from the author's own voice; the author approved these cuts for publishing. Captions are on by default. The live version under it draws the same film in your browser, waits for your answer at each question, and runs a little longer; the full words are also below. Nothing loads until you press play.

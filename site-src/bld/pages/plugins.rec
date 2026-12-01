@@ -1,0 +1,91 @@
+OUT|plugins.html
+ID|plugins
+TITLE|Agent & Workflow Plugins / Zain Dana Harper
+DESC|All twelve composable verification and workflow plugins (Articulate, Canon, Crucible, Flywheel, Forum, Gather, Index, Learn, Mneme, Plexus, Relay, Telos) hosted directly.
+CANON|https://harperz9.github.io/plugins.html
+GROUND|sheet
+HUE|theflywheel
+KICKER|Measured Drafting Sheet / Plugin Ecosystem
+H1|Agent & Workflow Plugins
+LEDE|All twelve composable verification and workflow plugins (Articulate, Canon, Crucible, Flywheel, Forum, Gather, Index, Learn, Mneme, Plexus, Relay, Telos) hosted directly.
+META|Canonical Page|Compiled by BuildLang 2.0.0
+WAY|#overview|Overview
+WAY|#consolidated|Hosted Work (37 records)
+SEC|overview|Agent &amp; Workflow Plugins
+P|All twelve composable verification and workflow plugins (Articulate, Canon, Crucible, Flywheel, Forum, Gather, Index, Learn, Mneme, Plexus, Relay, Telos) hosted directly.
+SEC|consolidated|Hosted Work &amp; Consolidated Records (37)
+P|All 37 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.
+ANCHOR|src-plugins-articulate-privacy
+ITEM|Articulate plugin privacy policy|plugins/articulate/privacy.html|Last updated: 2026-10-01. This policy covers the Articulate Writing plugin for local Claude Code and Codex hosts. It is also published at https://github.com/HarperZ9/articulate/blob/release/0.5.x/claude-plugin/PRIVACY.md . Hooks. The plugin has one hook. After Claude writes or edits a file (the PostToolUse event for Write, Edit, MultiEdit and apply_patch), Claude Code runs python3 -I -S -B -X utf8 &quot;${CLAUDE_PLUGIN_ROOT}/server/edit_hook.py&quot; for up to 15 seconds. The hook reads the edit event Claude Code sends...
+ANCHOR|src-plugins-articulate-support
+ITEM|Articulate plugin support|plugins/articulate/support.html|Articulate Writing checks prose on your computer before you ship it. It names writing patterns such as filler openers, stacked hedges and unsupported superlatives, shows the line and the words where each one occurs, and gives the label explaining each pattern. Use it on documentation, READMEs, release notes, commit messages and drafts. The checker runs on your computer and sends the text nowhere; the calling model reads the text as part of your conversation. Plugin name: articulate-writing . Runtime: Python 3.9...
+ANCHOR|src-plugins-articulate-terms
+ITEM|Articulate plugin terms of use|plugins/articulate/terms.html|Articulate has no separate terms-of-service document. The license in its repository sets the terms of use: Functional Source License, Version 1.1, MIT Future License . From the privacy policy: It collects no account details, usage statistics or telemetry.
+ANCHOR|src-plugins-canon-privacy
+ITEM|Canon plugin privacy policy|plugins/canon/privacy.html|Canon reads the database and scope explicitly selected at launch. With the ingestion grant enabled, it stores supplied context in that database. Query and get return selected stored content to the connected client. The client's model provider and privacy policy determine how that client handles results. Canon's client package supplies no telemetry, hosted storage, network listener or model compute. Context content is untrusted data. Secret scrubbing reduces accidental exposure but does not establish that...
+ANCHOR|src-plugins-canon-support
+ITEM|Canon plugin support|plugins/canon/support.html|Canon keeps project context in a local database you choose and lets your assistant search and read it, scoped to one workspace and project. Plugin name: canon-local . Runtime: Python 3.11 or newer. The full install steps are in the plugin README .
+ANCHOR|src-plugins-canon-terms
+ITEM|Canon plugin terms of use|plugins/canon/terms.html|Canon has no separate terms-of-service document. The license in its repository sets the terms of use: Functional Source License, Version 1.1, MIT Future License . From the privacy policy: Canon's client package supplies no telemetry, hosted storage, network listener or model compute.
+ANCHOR|src-plugins-crucible-privacy
+ITEM|Crucible plugin privacy policy|plugins/crucible/privacy.html|This local profile reads only submitted paths under the workspace selected at launch. Tool output is returned to the connected client and its chosen model. No publisher service, telemetry endpoint, inference engine, or credential store is used by this profile. Do not include confidential data in the selected workspace unless that client and model are authorized to receive it. The plugin starts one MCP server named crucible . Claude Code launches it with this command:
+ANCHOR|src-plugins-crucible-support
+ITEM|Crucible plugin support|plugins/crucible/support.html|Crucible checks claims against evidence files in a folder you choose and returns a verdict for each claim: MATCH, DRIFT or UNVERIFIABLE. Plugin name: crucible-local . Runtime: Python 3.11 or later. The full install steps are in the plugin README .
+ANCHOR|src-plugins-crucible-terms
+ITEM|Crucible plugin terms of use|plugins/crucible/terms.html|Crucible has no separate terms-of-service document. The license in its repository sets the terms of use: Functional Source License, Version 1.1, MIT Future License . From the privacy policy: No publisher service, telemetry endpoint, inference engine, or credential store is used by this profile.
+ANCHOR|src-plugins-flywheel-privacy
+ITEM|Flywheel plugin privacy policy|plugins/flywheel/privacy.html|Flywheel Evidence Task is a skill: a set of written instructions, a constraints reference and examples. The plugin contains no program, MCP server, hook or script. It runs nothing on your computer and opens no network connection. MCP server. This plugin has no MCP server and no launch command.
+ANCHOR|src-plugins-flywheel-support
+ITEM|Flywheel plugin support|plugins/flywheel/support.html|A skill that turns a claim into a source-linked evidence packet. Give it a claim about Flywheel or Bulletin, the sources it may use, and the decision the answer should inform. It returns what was checked, what was only reported, what stays unknown, the measurements behind each verdict, and a false-success control that would have caught a wrong answer. Plugin name: flywheel-evidence-task . Runtime: none; the plugin carries instructions only. The full install steps are in the plugin README .
+ANCHOR|src-plugins-flywheel-terms
+ITEM|Flywheel plugin terms of use|plugins/flywheel/terms.html|Flywheel has no separate terms-of-service document. The license in its repository sets the terms of use: Functional Source License, Version 1.1, MIT Future License . From the privacy policy: The plugin has no telemetry and no usage statistics, and it sends no data to the author or to any third party.
+ANCHOR|src-plugins-forum-privacy
+ITEM|Forum plugin privacy policy|plugins/forum/privacy.html|Forum's plugin runs on your computer. The publisher operates no backend, account or inference service for it, and the plugin collects no telemetry or usage statistics. What it reads. The request text and optional context fields that the connected model passes to a tool call. It reads no files from your computer beyond its own package.
+ANCHOR|src-plugins-forum-support
+ITEM|Forum plugin support|plugins/forum/support.html|Forum previews how a request would be routed, what context it needs and whether it is ready to run, before anything runs. Plugin name: forum-routing . Runtime: Python 3.11+. The full install steps are in the plugin README .
+ANCHOR|src-plugins-forum-terms
+ITEM|Forum plugin terms of use|plugins/forum/terms.html|Forum has no separate terms-of-service document. The license in its repository sets the terms of use: Functional Source License, Version 1.1, MIT Future License . From the privacy policy: The publisher operates no backend, account or inference service for it, and the plugin collects no telemetry or usage statistics.
+ANCHOR|src-plugins-gather-privacy
+ITEM|Gather plugin privacy policy|plugins/gather/privacy.html|This local profile reads only submitted paths under the workspace selected at launch. Tool output is returned to the connected client and its chosen model. No publisher service, telemetry endpoint, inference engine, or credential store is used by this profile. Do not include confidential data in the selected workspace unless that client and model are authorized to receive it. This profile stores nothing on disk. Network access is off unless the person who installs the plugin names exact origins at launch:...
+ANCHOR|src-plugins-gather-support
+ITEM|Gather plugin support|plugins/gather/support.html|Gather reads documents in a folder you choose and returns each one with a digest receipt, so your assistant can cite exactly what it read. Plugin name: gather-local . Runtime: Python 3.11 or later. The full install steps are in the plugin README .
+ANCHOR|src-plugins-gather-terms
+ITEM|Gather plugin terms of use|plugins/gather/terms.html|Gather has no separate terms-of-service document. The license in its repository sets the terms of use: Functional Source License, Version 1.1, MIT Future License . From the privacy policy: No publisher service, telemetry endpoint, inference engine, or credential store is used by this profile.
+ANCHOR|src-plugins
+ITEM|Plugin support, privacy and terms|plugins/index.html|Each flagship tool ships a plugin for local AI clients. These pages give each plugin's support details, privacy policy and terms of use. Every page quotes the tool's own repository files. A machine-readable list is at plugins.json .
+ANCHOR|src-plugins-privacy
+ITEM|Index plugin privacy policy|plugins/index/privacy.html|This local profile reads only submitted paths under the workspace selected at launch. Tool output is returned to the connected client and its chosen model. No publisher service, telemetry endpoint, inference engine, or credential store is used by this profile. Do not include confidential data in the selected workspace unless that client and model are authorized to receive it. The optional launch flag --state-directory grants reads and writes in one existing private state directory for cached maps and existing...
+ANCHOR|src-plugins-support
+ITEM|Index plugin support|plugins/index/support.html|Index maps a repository you choose and finds symbol definitions, references and implementations from the source itself, with file and line evidence. Plugin name: index-local . Runtime: Python 3.11 or later. The full install steps are in the plugin README .
+ANCHOR|src-plugins-terms
+ITEM|Index plugin terms of use|plugins/index/terms.html|Index has no separate terms-of-service document. The license in its repository sets the terms of use: Functional Source License, Version 1.1, MIT Future License . From the privacy policy: No publisher service, telemetry endpoint, inference engine, or credential store is used by this profile.
+ANCHOR|src-plugins-learn-privacy
+ITEM|Learn plugin privacy policy|plugins/learn/privacy.html|Learn's plugin runs on your computer. The publisher operates no backend, account or inference service for it, and the plugin collects no telemetry or usage statistics. What it reads. The arguments the connected model passes to a tool call, and files inside the Learn state folder that a call names.
+ANCHOR|src-plugins-learn-support
+ITEM|Learn plugin support|plugins/learn/support.html|Learn plans study sessions, records your own practice answers and tells you what to review next. It stops at graded work and never answers an assessment for you. Plugin name: learn-study . Runtime: Node.js 20+. The full install steps are in the plugin README .
+ANCHOR|src-plugins-learn-terms
+ITEM|Learn plugin terms of use|plugins/learn/terms.html|Learn has no separate terms-of-service document. The license in its repository sets the terms of use: Fair Source License . From the privacy policy: The publisher operates no backend, account or inference service for it, and the plugin collects no telemetry or usage statistics.
+ANCHOR|src-plugins-mneme-privacy
+ITEM|Mneme plugin privacy policy|plugins/mneme/privacy.html|Mneme runs on the user's computer. The publisher operates no backend for this package. The connected client and its model can see tool arguments and results under that client's terms. No model is included. Any model endpoint configured by the user belongs to that user. Local access is granted to the running process by the operating system; a client permission dialog is not an OS sandbox. Do not connect private stores or directories to an untrusted client. Stop the client process to disconnect. Snapshot writes...
+ANCHOR|src-plugins-mneme-support
+ITEM|Mneme plugin support|plugins/mneme/support.html|Mneme gives your assistant a local memory in a SQLite file you choose. Every recalled memory carries its provenance, and memory changes stay off until you allow them. Plugin name: mneme-local . Runtime: Python 3.11 or newer. The full install steps are in the plugin README .
+ANCHOR|src-plugins-mneme-terms
+ITEM|Mneme plugin terms of use|plugins/mneme/terms.html|Mneme has no separate terms-of-service document. The license in its repository sets the terms of use: Functional Source License, Version 1.1, MIT Future License . From the privacy policy: The publisher operates no backend for this package.
+ANCHOR|src-plugins-plexus-privacy
+ITEM|Plexus plugin privacy policy|plugins/plexus/privacy.html|Plexus runs on the user's computer. The publisher operates no backend for this package. The connected client and its model can see tool arguments and results under that client's terms. No model is included. Any model endpoint configured by the user belongs to that user. Local access is granted to the running process by the operating system; a client permission dialog is not an OS sandbox. Do not connect private stores or directories to an untrusted client. Stop the client process to disconnect. MCP server. The...
+ANCHOR|src-plugins-plexus-support
+ITEM|Plexus plugin support|plugins/plexus/support.html|Plexus reads the manifests your local tools publish and shows which tool produces each capability, which tool consumes it, and the path between any two tools. Plugin name: plexus-local . Runtime: Python 3.11 or newer. The full install steps are in the plugin README .
+ANCHOR|src-plugins-plexus-terms
+ITEM|Plexus plugin terms of use|plugins/plexus/terms.html|Plexus has no separate terms-of-service document. The license in its repository sets the terms of use: Functional Source License, Version 1.1, MIT Future License . From the privacy policy: The publisher operates no backend for this package.
+ANCHOR|src-plugins-relay-privacy
+ITEM|Relay plugin privacy policy|plugins/relay/privacy.html|Relay runs on your computer. The publisher operates no backend for this package and receives nothing from it. The connected client and its model see tool arguments and results under that client's terms. No model is included. The local model servers and any hosted model API you configure belong to you or your provider. A grant in the plugin settings is not an operating-system sandbox. Do not connect private folders to an untrusted client. Stop the client to disconnect. Relay reads files in the project folder you...
+ANCHOR|src-plugins-relay-support
+ITEM|Relay plugin support|plugins/relay/support.html|Relay connects your assistant to a local coding agent that works in a project folder you choose. The agent uses a model server on your computer, such as Ollama, or one hosted model API you set up. File writes and command execution stay off until you allow them. Plugin name: relay-local . Runtime: Python 3.11 or newer. The full install steps are in the plugin README .
+ANCHOR|src-plugins-relay-terms
+ITEM|Relay plugin terms of use|plugins/relay/terms.html|Relay has no separate terms-of-service document. The license in its repository sets the terms of use: Functional Source License, Version 1.1, MIT Future License . From the privacy policy: The publisher operates no backend for this package and receives nothing from it. The local model servers and any hosted model API you configure belong to you or your provider. When you set a hosted provider and a call asks for online tiers, they also go to that provider's API or the gateway URL you set, with the API key from...
+ANCHOR|src-plugins-telos-privacy
+ITEM|Telos plugin privacy policy|plugins/telos/privacy.html|Telos's plugin runs on your computer. The publisher operates no backend, account or inference service for it, and the plugin collects no telemetry or usage statistics. What it reads. Files inside its own package, fixture data shipped with it, and, for the room and workflow tools, sibling tool checkouts next to the package when they exist.
+ANCHOR|src-plugins-telos-support
+ITEM|Telos plugin support|plugins/telos/support.html|Telos reports the readiness of your local tool workbench and builds proof packets that a verifier can recompute. Plugin name: telos-workbench . Runtime: Node.js 20+. The full install steps are in the plugin README .
+ANCHOR|src-plugins-telos-terms
+ITEM|Telos plugin terms of use|plugins/telos/terms.html|Telos has no separate terms-of-service document. The license in its repository sets the terms of use: Functional Source License, Version 1.1, ALv2 Future License . From the privacy policy: The publisher operates no backend, account or inference service for it, and the plugin collects no telemetry or usage statistics.

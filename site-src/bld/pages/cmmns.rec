@@ -1,0 +1,30 @@
+OUT|cmmns.html
+ID|cmmns
+TITLE|The Commons (CMMNS) / Zain Dana Harper
+DESC|Local-first, account-free browser extension backed by 32 MIT WASM modules and a 178K+ verified corpus surfacing source provenance, coordination cues, Content Credentials (C2PA), and fact-checks across nine social platforms.
+CANON|https://harperz9.github.io/cmmns.html
+GROUND|ocean
+HUE|thecmmns
+KICKER|Open Ocean / Civic Provenance
+H1|The Commons (CMMNS)
+LEDE|Local-first, account-free browser extension backed by 32 MIT WASM modules and a 178K+ verified corpus surfacing source provenance, coordination cues, Content Credentials (C2PA), and fact-checks across nine social platforms.
+META|178K+ Verified Corpus
+META|32 MIT WASM Modules
+META|9 Social Platforms
+META|C2PA Content Credentials
+META|Local-First / Account-Free
+WAY|#overview|Overview
+WAY|#corpus|178K+ Corpus & 32 WASM Modules
+WAY|#consolidated|Consolidated Civic Records
+SEC|overview|Local-First Civic Provenance in the Browser
+P|The Commons (CMMNS) is a local-first, account-free browser extension that brings source provenance, coordination cues, Content Credentials (C2PA), and verifiable fact-check context directly onto nine social platforms without tracking users or routing browsing history through a central server.
+ITEM|178K+ Verified Corpus|Offline-capable index|Structured provenance and fact-check corpus exceeding 178,000 indexed records, queryable locally with cryptographic digest checks.
+ITEM|32 MIT WASM Modules|Zero-telemetry execution|Compiled WebAssembly verification kernels running strictly inside the browser sandbox for C2PA inspection, coordination analysis, and claim matching.
+ITEM|Witnessing Spine &amp; Learn|Public literacy &amp; chain of custody|Documents how public claims travel, how edits and timestamps diverge, and how ordinary readers can inspect provenance independently.
+VERIFIED|1 December 2026: CMMNS 178K+ corpus indexed, 32 MIT WASM modules compiled, zero external user telemetry across 9 supported social platforms.
+SEC|consolidated|Hosted Work &amp; Consolidated Records (2)
+P|All 2 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.
+ANCHOR|src-learn
+ITEM|Learn: study planning and course logistics|learn.html|Learn is a command-line study planner for students and self-learners. You give it your objectives and record your practice attempts, and it tells you what to review next, which mistakes keep repeating and whether you are ready for the next topic. It also runs course logistics from a workflow file. Every graded step halts and waits for you, so Learn never submits graded work on your behalf. Tutor attempts are saved as practice records, separate from anything graded.
+ANCHOR|src-witnessing-spine
+ITEM|The Witnessing Spine · Zain Dana Harper|witnessing-spine.html|Archived research corpus, deposited whole. Stated by its author as a pre-proof synthesis: a bid, not a proof. Dated corrections sit beside the passages they correct and are listed at the end. They are site notes, and the deposited text stays as deposited. Nothing here is peer reviewed. The deposited version at the DOI above is the citable one; this page carries the same text so it can be read, searched, and taken away without leaving the site. Take this page in any format below, or download the typeset copy:...

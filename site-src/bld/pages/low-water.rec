@@ -1,0 +1,22 @@
+OUT|low-water.html
+ID|low-water
+TITLE|Low Water / Zain Dana Harper
+DESC|3D narrative civilization and moral-settlement game powered by deterministic BuildLang rules, spectral atmospheric lighting, and reproducible world state.
+CANON|https://harperz9.github.io/low-water.html
+GROUND|ocean
+HUE|game
+KICKER|Open Ocean / 3D Narrative Game
+H1|Low Water
+LEDE|3D narrative civilization and moral-settlement game powered by deterministic BuildLang rules, spectral atmospheric lighting, and reproducible world state.
+META|3D Narrative Game
+META|Civ & Moral-Settlement
+META|Deterministic BuildLang Rules
+META|Spectral Lighting
+WAY|#world|World & Premise
+WAY|#mechanics|Civ & Moral-Settlement Simulation
+WAY|#tech|BuildLang & Rendering Stack
+SEC|world|Low Water: 3D Narrative Civilization &amp; Moral-Settlement
+P|Low Water is a 3D narrative game and moral-settlement simulation set along a receding tidal basin. Every settlement decision alters physical infrastructure, ecological scarcity, and civic trust under deterministic simulation rules.
+ITEM|Moral-Settlement State Machine|Deterministic BuildLang rules|Settlement compacts, resource rationing, and civic accountability rules are authored in BuildLang so every playthrough state is replayable and inspectable.
+ITEM|Atmospheric &amp; Audio Pipeline|Spectral water &amp; field sound|Built on the shared Playground/Superframe optics and offline-verified procedural sound layer.
+VERIFIED|1 December 2026: Low Water ruleset and world walk assets verified under SHA256SUMS.

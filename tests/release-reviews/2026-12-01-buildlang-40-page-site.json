@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-01",
+  "note": "BuildLang 2.0.0 native site compiler collapses 641 HTML pages (19.23 MB) into 40 canonical pages (1.28 MB) with 0 dead addresses and live BuildLang WASM verifier",
+  "paths": {
+    "cv.html": "887d4e1f0326cfa092600a9823a88b173f87674a3b5c0d87bff8ec5e1128dd95",
+    "flywheel.html": "81b3bd8b14752e8a9cbf28395c55dc374efd5d3e2b655134e7b82eadbf0889cc",
+    "hire.html": "84986ed3da27e14a1ed75bef94112efaf70381b55adfc898d69203e413f8fc43",
+    "index.html": "fee9df0c692dcb55aea93bb942d6df15ff2f2de89483112f4d58441ee1646f25",
+    "publications.html": "ea4b004b904c0c4866e956d350701c347cf51a0a7d6dbd62bda55a67fcd915ea",
+    "research.html": "b3650fd6cb021b95ad492db31a431a80abd3cf801c757a726d07e20c7fff217c",
+    "site-index.html": "ef8a7fc66d253e98c77d98a10b1431e26ca284a89b23102870397107b333f79d",
+    "studio.html": "d98ee6283cd84279ebeea91c56f21785b6919a88e2637924a052c86ef944e929"
+  }
+}

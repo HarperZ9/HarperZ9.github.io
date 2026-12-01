@@ -1,0 +1,1839 @@
+
+
+  <!-- ── LEFT RAIL: source menu + the active source's controls ───────────────────────── -->
+  <aside class="studio-rail" id="studio-rail" aria-label="Media sources and controls" data-sources="closed">
+    <div class="rail-head">
+      <h1 translate="no">The Studio</h1>
+      <p class="rail-lede">A live media instrument for rendering, measuring, transforming, and reading the frame.</p>
+      <p class="rail-lede"><a href="elements.html">The element bench</a> is the studio's front room: pigments, grounds and brushes from the element table, with this page's plot and relief writers.</p>
+    </div>
+
+    <!-- The source switch (studio-shell.js): names the source on stage and folds the 24-source menu
+         away once one is chosen, so the active source's controls sit at the top of the rail. -->
+    <button type="button" class="source-switch" id="source-switch" aria-expanded="false" aria-controls="studio-source">
+      <span class="source-switch-num" data-switch-num>01</span>
+      <span class="source-switch-name" data-switch-name>Atelier</span>
+      <span class="source-switch-cue">Change source</span>
+    </button>
+    <!-- Search every source and control, and the list of keys (studio-palette.js). -->
+    <div class="studio-find" role="group" aria-label="Find">
+      <button type="button" class="btn ghost" id="studio-search" aria-keyshortcuts="Control+K Meta+K /">Search <kbd>Ctrl K</kbd></button>
+      <button type="button" class="btn ghost" id="studio-keys" aria-keyshortcuts="?">Keys <kbd>?</kbd></button>
+    </div>
+    <!-- The source menu: pick what the model looks at. setSource(name) shows ONLY that block. -->
+    <div class="source-menu studio-mode-strip" id="studio-source" role="tablist" aria-label="Choose a media source">
+      <div class="source-group" role="presentation">
+        <span class="source-group-label" aria-hidden="true">Make</span>
+        <button type="button" role="tab" data-source="atelier"  aria-selected="true"  aria-controls="src-atelier"   tabindex="0">Atelier</button>
+        <button type="button" role="tab" data-source="fractal"   aria-selected="false" aria-controls="src-fractal"   tabindex="-1">2D Fractal</button>
+        <button type="button" role="tab" data-source="fractal3d" aria-selected="false" aria-controls="src-fractal3d" tabindex="-1">3D Fractal</button>
+        <button type="button" role="tab" data-source="ndim"      aria-selected="false" aria-controls="src-ndim"      tabindex="-1">Dimensions</button>
+        <button type="button" role="tab" data-source="spatial"   aria-selected="false" aria-controls="src-spatial"   tabindex="-1">Spatial</button>
+        <button type="button" role="tab" data-source="poster"    aria-selected="false" aria-controls="src-poster"    tabindex="-1">Poster</button>
+        <button type="button" role="tab" data-source="neural"    aria-selected="false" aria-controls="src-neural"    tabindex="-1">Living neural</button>
+        <button type="button" role="tab" data-source="sound"     aria-selected="false" aria-controls="src-sound"     tabindex="-1">Seed sound</button>
+        <button type="button" role="tab" data-source="plotmaps"  aria-selected="false" aria-controls="src-plotmaps"  tabindex="-1">Plot maps</button>
+        <button type="button" role="tab" data-source="voxels"    aria-selected="false" aria-controls="src-voxels"    tabindex="-1">Voxels</button>
+        <button type="button" role="tab" data-source="sketch"    aria-selected="false" aria-controls="src-sketch"    tabindex="-1">Sketch</button>
+        <button type="button" role="tab" data-source="threads"   aria-selected="false" aria-controls="src-threads"   tabindex="-1">Threads</button>
+        <button type="button" role="tab" data-source="worlds"    aria-selected="false" aria-controls="src-worlds"    tabindex="-1">Worlds</button>
+        <button type="button" role="tab" data-source="films"     aria-selected="false" aria-controls="src-films"     tabindex="-1">Films</button>
+      </div>
+      <div class="source-group" role="presentation">
+        <span class="source-group-label" aria-hidden="true">Bring</span>
+        <button type="button" role="tab" data-source="byo"       aria-selected="false" aria-controls="src-byo"       tabindex="-1">Bring your own</button>
+        <button type="button" role="tab" data-source="watch"     aria-selected="false" aria-controls="src-watch"     tabindex="-1">Watch with me</button>
+        <button type="button" role="tab" data-source="music"     aria-selected="false" aria-controls="src-music"     tabindex="-1">Music</button>
+      </div>
+      <div class="source-group" role="presentation">
+        <span class="source-group-label" aria-hidden="true">Measure</span>
+        <button type="button" role="tab" data-source="discovery" aria-selected="false" aria-controls="src-discovery" tabindex="-1">Physics</button>
+        <button type="button" role="tab" data-source="showcase" aria-selected="false" aria-controls="src-showcase" tabindex="-1">Showcase</button>
+      </div>
+      <div class="source-group" role="presentation">
+        <span class="source-group-label" aria-hidden="true">Engine</span>
+        <button type="button" role="tab" data-source="retro"     aria-selected="false" aria-controls="src-retro" tabindex="-1">Retro Engine</button>
+        <button type="button" role="tab" data-source="gallery"   aria-selected="false" aria-controls="src-gallery" tabindex="-1">Gallery</button>
+        <button type="button" role="tab" data-source="loom"      aria-selected="false" aria-controls="src-loom" tabindex="-1">Loom</button>
+        <button type="button" role="tab" data-source="type"      aria-selected="false" aria-controls="src-engine" tabindex="-1">Type forge</button>
+        <button type="button" role="tab" data-source="splats"    aria-selected="false" aria-controls="src-spatial" tabindex="-1">Splat Lab</button>
+        <button type="button" role="tab" data-source="brender"   aria-selected="false" aria-controls="src-engine" tabindex="-1">BRender</button>
+        <button type="button" role="tab" data-source="revival"   aria-selected="false" aria-controls="src-engine" tabindex="-1">Engine Revival</button>
+        <button type="button" role="tab" data-source="raw"       aria-selected="false" aria-controls="src-engine" tabindex="-1">RAW</button>
+        <button type="button" role="tab" data-source="viewer"    aria-selected="false" aria-controls="src-viewer" tabindex="-1">Verified viewer</button>
+        <button type="button" role="tab" data-source="sand"      aria-selected="false" aria-controls="src-sand" tabindex="-1">Sand &amp; Glass</button>
+        <button type="button" role="tab" data-source="estuary"   aria-selected="false" aria-controls="src-estuary" tabindex="-1">Estuary</button>
+        <button type="button" role="tab" data-source="elements"  aria-selected="false" aria-controls="src-elements" tabindex="-1">Elements &amp; Optics</button>
+        <button type="button" role="tab" data-source="shaders"   aria-selected="false" aria-controls="src-shaders" tabindex="-1">GLSL Shaders</button>
+        <button type="button" role="tab" data-source="daw"       aria-selected="false" aria-controls="src-daw" tabindex="-1">Instruments &amp; DAW</button>
+        <button type="button" role="tab" data-source="superframe" aria-selected="false" aria-controls="src-superframe" tabindex="-1">Superframe &amp; BuildLang</button>
+      </div>
+    </div>
+
+    <div class="rail-scroll">
+      <!-- The inspector header: the source on stage and what it does (studio-shell.js). -->
+      <header class="inspector-head" id="inspector-head" data-source="atelier">
+        <h2 id="inspector-title" tabindex="-1">Atelier</h2>
+        <p id="inspector-purpose">Draw a generative study from a seed. The same seed always draws the same picture.</p>
+      </header>
+      <!-- One action bar for every source that has joined the shell: the main action, Undo, Redo,
+           Export and Pin, always in that order. Each button runs the control the source already had. -->
+      <div class="inspector-actions" id="inspector-actions" role="toolbar" aria-label="Source actions" hidden></div>
+      <div id="unified-export-mount" class="unified-export-mount"></div>
+      <section class="src-block" id="src-sand" role="tabpanel" aria-label="Sand and Glass physics controls" hidden>
+        <div id="supertool-sand-mount"><p class="transform-note">Loading BuildLang WASM Sand &amp; Glass engine.</p></div>
+      </section>
+      <section class="src-block" id="src-estuary" role="tabpanel" aria-label="Estuary controls" hidden>
+        <div id="supertool-estuary-mount"><p class="transform-note">Loading Estuary Perret lantern.</p></div>
+      </section>
+      <section class="src-block" id="src-elements" role="tabpanel" aria-label="Elements and Optics controls" hidden>
+        <div id="supertool-elements-mount"><p class="transform-note">Loading Elements &amp; Optical Field.</p></div>
+      </section>
+      <section class="src-block" id="src-shaders" role="tabpanel" aria-label="GLSL Shaders controls" hidden>
+        <div id="supertool-shaders-mount"><p class="transform-note">Loading 254-preset GLSL Shaders.</p></div>
+      </section>
+      <section class="src-block" id="src-daw" role="tabpanel" aria-label="Instruments and DAW controls" hidden>
+        <div id="supertool-daw-mount"><p class="transform-note">Loading Coastal Jazz &amp; DAW.</p></div>
+      </section>
+      <section class="src-block" id="src-superframe" role="tabpanel" aria-label="Superframe and BuildLang WASM controls" hidden>
+        <div id="supertool-superframe-mount"><p class="transform-note">Loading Superframe &amp; BuildLang WASM runtime.</p></div>
+      </section>
+      <!-- SOURCE: media engine surfaces (studio-engine.js). One block for all seven; the module
+           fills #engine-mount with the active surface's controls, its page link, and "How we know". -->
+      <!-- SOURCE: the full Retro Engine. studio-retro.js moves retro.html's own engine panel in
+           here on first entry, and its preview onto the stage; retro-studio.js drives both. -->
+      <section class="src-block" id="src-retro" role="tabpanel" aria-label="Retro Engine controls" hidden>
+        <div id="retro-mount"><p class="transform-note">Loading the Retro Engine.</p></div>
+      </section>
+      <section class="src-block" id="src-gallery" role="tabpanel" aria-label="Gallery print desk controls" hidden>
+        <div id="gallery-mount"><p class="transform-note">Loading the Gallery's print desk.</p></div>
+      </section>
+      <section class="src-block" id="src-loom" role="tabpanel" aria-label="Loom controls" hidden>
+        <div id="loom-mount"><p class="transform-note">Loading the Loom.</p></div>
+      </section>
+      <section class="src-block" id="src-films" role="tabpanel" aria-label="Films" hidden>
+        <div id="films-mount"><p class="transform-note">Loading the films.</p></div>
+      </section>
+      <section class="src-block" id="src-engine" role="tabpanel" aria-label="Media engine surface controls" hidden>
+        <div id="engine-mount"></div>
+      </section>
+      <!-- SOURCE: Atelier (Task 7). boot() finds #atelier and, since there is no #at-canvas here,
+           draws into the shared #studio-canvas in the viewport. These are the exact control ids
+           atelier.js boot() binds. Groups wrapped in <details> so the rail never overflows. -->
+      <section class="src-block" id="src-poster" role="tabpanel" aria-label="Poster workshop controls" hidden>
+        <p class="transform-note">The typography workshop: set type in the site's own generated faces over any instrument's art, and the critique reads the poster through the same measured packet the model receives - every note carries its numbers.</p>
+        <div id="poster-mount"></div>
+      </section>
+      <section class="src-block" id="src-neural" role="tabpanel" aria-label="Living neural controls" hidden>
+        <p class="transform-note">The seed's neural instruments, alive. The same network the gallery freezes into a plate runs here under a clock. Press play to set it moving, and the perception panel reads the motion it makes. Until you do, and always with reduced motion, it holds one still frame.</p>
+        <div class="at-actions">
+          <button type="button" class="btn" id="neural-play" aria-pressed="false" aria-label="Play or pause the living neural instrument">play</button>
+        </div>
+        <div class="at-group">
+          <span class="at-glab">Instrument</span>
+          <div class="at-chips" id="neural-instruments" role="group" aria-label="Living neural instrument">
+            <button type="button" class="at-chip" data-neural-instrument="field" aria-pressed="true">Field</button>
+            <button type="button" class="at-chip" data-neural-instrument="solid" aria-pressed="false">Solid</button>
+          </div>
+        </div>
+        <div class="at-group">
+          <span class="at-glab">Seed</span>
+          <div class="poster-artrow">
+            <input type="text" class="poster-seed" id="neural-seed" maxlength="40" value="living" aria-label="Neural seed" />
+            <button type="button" class="at-mini" id="neural-reseed">reseed</button>
+          </div>
+        </div>
+      </section>
+      <section class="src-block" id="src-sound" role="tabpanel" aria-label="Seed sound controls" hidden>
+        <p class="transform-note">A seed authored as sound. The same seed that draws a plate synthesizes a short phrase: key, scale, melody, timbre, and tempo are all derived from the seed with pure math, no samples and no model. Press play to hear it; the perception panel then reads its level, spectrum, and pitch, live. Deterministic: the same seed sounds the same, so the readout is re-checkable.</p>
+        <div class="at-group">
+          <span class="at-glab">Seed</span>
+          <div class="poster-artrow">
+            <input type="text" class="poster-seed" id="sound-seed" maxlength="40" value="aurora" aria-label="Sound seed" />
+            <button type="button" class="at-mini" id="sound-reseed">reseed</button>
+          </div>
+        </div>
+        <div class="at-actions">
+          <button type="button" class="btn" id="sound-play" aria-label="Play the seed's sound and measure it live">play</button>
+          <button type="button" class="btn ghost" id="sound-stop" aria-label="Stop playback">stop</button>
+        </div>
+        <p class="src-hint" id="sound-readout">press play; the audio channels below read what the seed plays</p>
+      </section>
+
+      <section class="src-block" id="src-worlds" role="tabpanel" aria-label="Worlds controls" hidden>
+        <p class="transform-note">The One Step worlds as small rendered places you can walk around. Hold the wheel button and drag to turn the world, scroll to come closer, shift-drag or right-drag to slide, W A S D and Q E to fly, double-click to look at a spot, R to start over. On a touch screen, drag with one finger and pinch with two. Left alone, the camera tours. Rendered on your GPU by raw-native through WebGPU.</p>
+        <div class="at-actions">
+          <button type="button" class="btn" id="worlds-play" aria-pressed="true" aria-label="Pause or play the motion in the world">pause</button>
+          <button type="button" class="btn ghost" id="worlds-reset" aria-label="Put the camera back where it started (R)">reset view</button>
+        </div>
+        <div class="at-group">
+          <span class="at-glab">World</span>
+          <select id="worlds-world" class="at-seed" style="width:100%" aria-label="World">
+            <option value="komorebi">I. Komorebi</option>
+            <option value="droste">II. Droste</option>
+            <option value="voices">III. Two voices</option>
+            <option value="morphogen">IV. Morphogen</option>
+            <option value="making">V. The making</option>
+            <option value="eye" selected>VI. The eye</option>
+            <option value="strings">VII. The strings</option>
+            <option value="stream">VIII. The stream</option>
+            <option value="belly">IX. The belly</option>
+            <option value="draw">X. The draw</option>
+            <option value="elements">XI. The elements</option>
+            <option value="burden">XII. The burden</option>
+            <option value="swing">XIII. The swing</option>
+            <option value="forest">XIV. The forest</option>
+            <option value="many">XV. The many</option>
+          </select>
+        </div>
+        <div class="at-group">
+          <span class="at-glab">Quality <span class="hint">(<span id="worlds-quality-val">0.70</span>)</span></span>
+          <input type="range" class="at-slider" id="worlds-quality" min="0" max="1" step="0.05" value="0.7" aria-label="Render quality: resolution, steps, shadows">
+        </div>
+        <div class="at-group">
+          <span class="at-glab">Light <span class="hint">(<span id="worlds-light-val">1.00</span>)</span></span>
+          <input type="range" class="at-slider" id="worlds-light" min="0.2" max="2.5" step="0.05" value="1" aria-label="Light strength">
+        </div>
+        <div class="at-group">
+          <span class="at-glab">Fog <span class="hint">(<span id="worlds-fog-val">1.00</span>)</span></span>
+          <input type="range" class="at-slider" id="worlds-fog" min="0" max="3" step="0.05" value="1" aria-label="Fog density">
+        </div>
+        <div class="at-group">
+          <span class="at-glab">Motion <span class="hint">(<span id="worlds-motion-val">1.00</span>)</span></span>
+          <input type="range" class="at-slider" id="worlds-motion" min="0" max="3" step="0.05" value="1" aria-label="Speed of the motion in the world">
+        </div>
+        <label class="at-check"><input type="checkbox" id="worlds-tour" checked> Tour when idle</label>
+        <label class="at-check"><input type="checkbox" id="worlds-threads"> Light threads along the surfaces</label>
+        <div class="at-group">
+          <span class="at-glab">Thread trails <span class="hint">(<span id="worlds-trails-val">0.90</span>)</span></span>
+          <input type="range" class="at-slider" id="worlds-trails" min="0.5" max="0.98" step="0.01" value="0.9" aria-label="How long the light threads leave trails">
+        </div>
+        <p class="src-hint" id="worlds-readout" aria-live="off">starting the GPU</p>
+      </section>
+      <section class="src-block" id="src-threads" role="tabpanel" aria-label="Threads controls" hidden>
+        <p class="transform-note">Particles flow along the lines of a drawn field and leave light behind them. Fifteen worlds, from dappled leaves to a puppet on strings. Rendered on your GPU by raw-native through WebGPU; with reduced motion it holds one frame.</p>
+        <div class="at-actions">
+          <button type="button" class="btn" id="threads-play" aria-pressed="true" aria-label="Pause or play the threads">pause</button>
+          <button type="button" class="btn ghost" id="threads-restart" aria-label="Clear the trails and start the world again">restart</button>
+        </div>
+        <div class="at-group">
+          <span class="at-glab">World</span>
+          <select id="threads-world" class="at-seed" style="width:100%" aria-label="Threads world">
+            <option value="0">I. Komorebi</option><option value="1">II. Droste</option><option value="2">III. Two voices</option>
+            <option value="3">IV. Morphogen</option><option value="4">V. The making</option><option value="5">VI. The eye</option>
+            <option value="6">VII. The strings</option><option value="7">VIII. The stream</option><option value="8">IX. The belly</option>
+            <option value="9">X. The draw</option><option value="10">XI. The elements</option><option value="11">XII. The burden</option>
+            <option value="12">XIII. The swing</option><option value="13">XIV. The forest</option><option value="14">XV. The many</option>
+            <option value="tour">Tour all fifteen</option>
+          </select>
+        </div>
+        <div class="at-group">
+          <span class="at-glab">Particles</span>
+          <select id="threads-particles" class="at-seed" style="width:100%" aria-label="Particle count">
+            <option value="65536">65,536</option><option value="262144" selected>262,144</option>
+            <option value="1048576">1,048,576</option><option value="2097152">2,097,152</option><option value="4194304">4,194,304</option>
+          </select>
+        </div>
+        <div class="at-group">
+          <span class="at-glab">Persistence <span class="hint">(<span id="threads-persistence-val">0.82</span>)</span></span>
+          <input type="range" class="at-slider" id="threads-persistence" min="0.5" max="0.97" step="0.01" value="0.82" aria-label="Trail persistence">
+        </div>
+        <div class="at-group">
+          <span class="at-glab">Exposure <span class="hint">(<span id="threads-exposure-val">1.00</span>)</span></span>
+          <input type="range" class="at-slider" id="threads-exposure" min="0.25" max="4" step="0.05" value="1" aria-label="Exposure">
+        </div>
+        <div class="at-group">
+          <span class="at-glab">Spacing <span class="hint">(<span id="threads-spacing-val">0.011</span>)</span></span>
+          <input type="range" class="at-slider" id="threads-spacing" min="0.004" max="0.03" step="0.001" value="0.011" aria-label="Spacing between level lines">
+        </div>
+        <div class="at-group">
+          <span class="at-glab">Levels <span class="hint">(<span id="threads-levels-val">5</span>)</span></span>
+          <input type="range" class="at-slider" id="threads-levels" min="0" max="12" step="1" value="5" aria-label="Level lines on each side of the form">
+        </div>
+        <p class="src-hint" id="threads-readout" aria-live="off">starting the GPU</p>
+      </section>
+
+      <!-- Plot maps: the pen surface. Generative studies, published plates, uploaded pictures,
+           the live canvas of any other source, and voxel builds all become plotter drawings
+           through one pipeline, blendable onto one sheet, exported as plotter-grade SVG. -->
+      <section class="src-block" id="src-plotmaps" role="tabpanel" aria-label="Plot map controls" hidden>
+        <p class="transform-note">The pen surface. Any material drawn as a plotter would draw it,
+        and blendable onto one sheet: a generative field, a published plate, a picture of your own,
+        the frame another source just rendered, or the voxel build. Same seed, same drawing,
+        re-checkable. The SVG export is plotter-grade: real units, ordered paths, one layer per
+        pen pass.</p>
+        <div class="at-group">
+          <span class="at-glab">Material <span class="hint">what the pen draws</span></span>
+          <div class="at-chips" role="group" aria-label="Plot material">
+            <button type="button" class="chip active" data-plot-material="field">Field</button>
+            <button type="button" class="chip" data-plot-material="plate">Plate</button>
+            <button type="button" class="chip" data-plot-material="archive">Archive</button>
+            <button type="button" class="chip" data-plot-material="picture">Picture</button>
+            <button type="button" class="chip" data-plot-material="canvas">Studio canvas</button>
+            <button type="button" class="chip" data-plot-material="voxels">Voxel build</button>
+            <button type="button" class="chip" data-plot-material="sketchsheet">Sketch</button>
+          </div>
+        </div>
+        <div class="at-group" id="plot-plate-row" hidden>
+          <span class="at-glab">Plate <span class="hint">the published corpus, by receipt</span></span>
+          <div class="dropdown" data-dropdown="plot-plate"></div>
+          <div id="plot-plate" hidden>
+            <option value="scene-01" selected>01 · Current Story 01</option>
+          </div>
+        </div>
+        <div class="at-group" id="plot-work-row" hidden>
+          <span class="at-glab">Archive <span class="hint">165 published works, banded by their own measurements</span></span>
+          <div class="at-chips" role="group" aria-label="Filter the archive by band">
+            <button type="button" class="chip active" data-plot-band="all" data-plot-band-label="All">All</button>
+            <button type="button" class="chip" data-plot-band="dark" data-plot-band-label="Dark">Dark</button>
+            <button type="button" class="chip" data-plot-band="mid" data-plot-band-label="Mid">Mid</button>
+            <button type="button" class="chip" data-plot-band="luminous" data-plot-band-label="Luminous">Luminous</button>
+            <button type="button" class="chip" data-plot-band="monochrome" data-plot-band-label="Monochrome">Monochrome</button>
+            <button type="button" class="chip" data-plot-band="warm" data-plot-band-label="Warm">Warm</button>
+            <button type="button" class="chip" data-plot-band="cool" data-plot-band-label="Cool">Cool</button>
+            <button type="button" class="chip" data-plot-band="collage" data-plot-band-label="Collages">Collages</button>
+          </div>
+          <div class="at-chips" role="group" aria-label="Order the archive">
+            <button type="button" class="chip active" aria-pressed="true" data-plot-order="archived">As archived</button>
+            <button type="button" class="chip" aria-pressed="false" data-plot-order="spectrum">By light</button>
+            <button type="button" class="chip" aria-pressed="false" data-plot-order="tone">By tone</button>
+            <button type="button" class="chip" aria-pressed="false" data-plot-order="colour">By colour</button>
+            <button type="button" class="chip" aria-pressed="false" data-plot-order="kind">By kind</button>
+          </div>
+          <div class="dropdown" data-dropdown="plot-work"></div>
+          <div id="plot-work" hidden></div>
+          <span class="hint" id="plot-work-note">the catalogue loads when this material is chosen</span>
+        </div>
+        <div class="at-group" id="plot-file-row" hidden>
+          <span class="at-glab">Picture <span class="hint">never leaves this page</span></span>
+          <input type="file" id="plot-file" accept="image/*" aria-label="Choose a picture to plot">
+        </div>
+        <div class="at-group" id="plot-method-row" hidden>
+          <span class="at-glab">Method <span class="hint">Auto draws several and keeps the one that carries the most tone</span></span>
+          <div class="at-chips" role="group" aria-label="Image plot method">
+            <button type="button" class="chip active" data-plot-method="auto">Auto</button>
+            <button type="button" class="chip" data-plot-method="flowline">Flowline</button>
+            <button type="button" class="chip" data-plot-method="engrave">Engrave</button>
+            <button type="button" class="chip" data-plot-method="stipple">Stipple</button>
+            <button type="button" class="chip" data-plot-method="tsp">One path</button>
+            <button type="button" class="chip" data-plot-method="squiggle">Squiggle</button>
+            <button type="button" class="chip" data-plot-method="spiral">Spiral</button>
+            <button type="button" class="chip" data-plot-method="contour">Contour</button>
+            <button type="button" class="chip" data-plot-method="xdog">Line drawing</button>
+          </div>
+        </div>
+        <div class="at-group" id="plot-blend-row" hidden>
+          <span class="at-glab">Blend <span class="hint">the generative field shares the paper</span></span>
+          <div class="at-chips" role="group" aria-label="Blend with the field">
+            <button type="button" class="chip active" data-plot-blend="alone">Alone</button>
+            <button type="button" class="chip" data-plot-blend="under">Field under</button>
+            <button type="button" class="chip" data-plot-blend="over">Field over</button>
+          </div>
+        </div>
+        <div id="plot-study-rows">
+        <div class="at-group">
+          <span class="at-glab">Study <span class="hint">Auto lets the sheet choose, judge itself, and re-roll what it finds dull</span></span>
+          <div class="at-chips" role="group" aria-label="Plot map study">
+            <button type="button" class="chip active" data-plot-study="auto">Auto</button>
+            <button type="button" class="chip" data-plot-study="basin">River basin</button>
+            <button type="button" class="chip" data-plot-study="moire">Moire</button>
+            <button type="button" class="chip" data-plot-study="lattice">Lattice</button>
+            <button type="button" class="chip" data-plot-study="strata">Strata</button>
+            <button type="button" class="chip" data-plot-study="monolith">Monolith</button>
+            <button type="button" class="chip" data-plot-study="nomogram">Nomogram</button>
+            <button type="button" class="chip" data-plot-study="orbital">Orbital</button>
+            <button type="button" class="chip" data-plot-study="scanline">Scanline</button>
+            <button type="button" class="chip" data-plot-study="horizon">Horizon</button>
+            <button type="button" class="chip" data-plot-study="stitch">Stitch</button>
+            <button type="button" class="chip" data-plot-study="tanaka">Tanaka</button>
+            <button type="button" class="chip" data-plot-study="relief">Relief</button>
+            <button type="button" class="chip" data-plot-study="zigzag">Zigzag</button>
+          </div>
+          <span class="at-glab">Map register <span class="hint">the four cartographic studies</span></span>
+          <div class="at-chips" role="group" aria-label="Cartographic study">
+            <button type="button" class="chip" data-plot-study="topo">Topographic</button>
+            <button type="button" class="chip" data-plot-study="flow">Flow field</button>
+            <button type="button" class="chip" data-plot-study="ridge">Ridgelines</button>
+            <button type="button" class="chip" data-plot-study="chart">Chart</button>
+          </div>
+        </div>
+        </div>
+        <div class="at-group">
+          <span class="at-glab">Mark <span class="hint">how the pen lays the line down</span></span>
+          <div class="at-chips" role="group" aria-label="Mark register">
+            <button type="button" class="chip active" data-plot-register="auto">Auto</button>
+            <button type="button" class="chip" data-plot-register="clean">Clean</button>
+            <button type="button" class="chip" data-plot-register="drawn">Drawn</button>
+            <button type="button" class="chip" data-plot-register="worked">Worked</button>
+            <button type="button" class="chip" data-plot-register="laboured">Laboured</button>
+          </div>
+        </div>
+        <div class="at-group">
+          <span class="at-glab">Seed <span class="hint">names the terrain</span></span>
+          <div class="at-actions">
+            <input type="text" class="at-seed" id="plot-seed" value="aurora" maxlength="48" aria-label="Plot map seed">
+            <button type="button" class="btn ghost" id="plot-reseed" aria-label="New random seed">reseed</button>
+          </div>
+        </div>
+        <div class="at-group" id="plot-levels-row">
+          <span class="at-glab">Contour levels <span class="hint">(<span id="plot-levels-val">14</span>)</span></span>
+          <input type="range" class="at-slider" id="plot-levels" min="4" max="28" step="1" value="14" aria-label="Contour levels">
+        </div>
+        <div class="at-group" id="plot-density-row">
+          <span class="at-glab">Line density <span class="hint">(<span id="plot-density-val">1.00</span>)</span></span>
+          <input type="range" class="at-slider" id="plot-density" min="0.3" max="2.5" step="0.05" value="1" aria-label="Line density">
+        </div>
+        <div class="at-group" id="plot-replay-row">
+          <span class="at-glab">Watch it draw <span class="hint">the sheet replayed as the plotter would run it, pen by pen</span></span>
+          <div class="at-actions">
+            <button type="button" class="btn ghost" id="plot-play" aria-label="Replay the sheet stroke by stroke">Watch</button>
+            <input type="range" class="at-slider" id="plot-speed" min="0.25" max="6" step="0.25" value="1" aria-label="Replay speed">
+          </div>
+          <input type="range" class="at-slider" id="plot-scrub" min="0" max="1000" step="1" value="0" aria-label="Replay position">
+          <p class="src-hint" id="plot-pen-note" aria-live="polite">press Watch; pen changes are called out as they happen</p>
+        </div>
+        <div class="at-actions">
+          <button type="button" class="btn" id="plot-draw" aria-label="Draw the map sheet">Draw</button>
+          <button type="button" class="btn ghost" id="plot-svg" aria-label="Export the sheet as a plotter-grade SVG">SVG sheet</button>
+          <button type="button" class="btn ghost" id="plot-gcode" aria-label="Export the sheet as pen-plotter G-code with pen-change pauses">G-code</button>
+          <button type="button" class="btn ghost" id="plot-pin" aria-label="Pin this sheet to the shelf">Pin</button>
+        </div>
+        <p class="src-hint" id="plot-readout">the sheet's stroke count and sea level report here after a draw</p>
+      </section>
+
+      <!-- Sketch: freehand drawing as a first-class material. Strokes are captured in sheet
+           space, expanded live through a symmetry (the kaleidoscope is the toy), laid down in
+           the same mark registers the pen surface uses, and sent onward as a plot sheet. -->
+      <section class="src-block" id="src-sketch" role="tabpanel" aria-label="Sketch controls" hidden>
+        <p class="transform-note">Draw by hand. Strokes land on the sheet in the pen's own mark
+        registers, a symmetry expands them live as you draw, and the finished drawing is a plot
+        sheet like any other: watch it draw, send it to the pen surface, blend it, export it.
+        Your strokes stay in this browser: the drawing is never uploaded, and a pin is stored on
+        this device. The one exception is the one you make yourself, and it is the same for every
+        source: if you connect your own model below, the frame on the canvas is sent to the
+        endpoint you configure.</p>
+        <div class="at-group">
+          <span class="at-glab">Symmetry <span class="hint">changing it re-expands what you already drew</span></span>
+          <div class="at-chips" role="group" aria-label="Sketch symmetry">
+            <button type="button" class="chip active" data-sketch-sym="none">None</button>
+            <button type="button" class="chip" data-sketch-sym="mirror">Mirror</button>
+            <button type="button" class="chip" data-sketch-sym="radial">Radial</button>
+            <button type="button" class="chip" data-sketch-sym="kaleido">Kaleido</button>
+          </div>
+          <span class="at-glab">Fold <span class="hint">(<span id="sketch-k-val">6</span>)</span></span>
+          <input type="range" class="at-slider" id="sketch-k" min="2" max="12" step="1" value="6" aria-label="Symmetry fold count">
+        </div>
+        <div class="at-group">
+          <span class="at-glab">Guide <span class="hint">drawn light, kept out of exports unless asked</span></span>
+          <div class="at-chips" role="group" aria-label="Sketch guide">
+            <button type="button" class="chip active" data-sketch-guide="none">None</button>
+            <button type="button" class="chip" data-sketch-guide="grid">Grid</button>
+            <button type="button" class="chip" data-sketch-guide="iso">Isometric</button>
+            <button type="button" class="chip" data-sketch-guide="zigzag">Zigzag</button>
+          </div>
+        </div>
+        <div class="at-group">
+          <span class="at-glab">Mark <span class="hint">how the pen lays your line down</span></span>
+          <div class="at-chips" role="group" aria-label="Sketch mark register">
+            <button type="button" class="chip" data-sketch-register="clean">Clean</button>
+            <button type="button" class="chip active" data-sketch-register="drawn">Drawn</button>
+            <button type="button" class="chip" data-sketch-register="worked">Worked</button>
+            <button type="button" class="chip" data-sketch-register="laboured">Laboured</button>
+          </div>
+        </div>
+        <div class="at-actions">
+          <button type="button" class="btn ghost" id="sketch-undo" aria-label="Remove the last stroke">Undo</button>
+          <button type="button" class="btn ghost" id="sketch-clear" aria-label="Clear the sketch">Clear</button>
+        </div>
+        <div class="at-actions">
+          <button type="button" class="btn" id="sketch-plot" aria-label="Send this sketch to the pen surface">To pen surface</button>
+          <button type="button" class="btn ghost" id="sketch-svg" aria-label="Export the sketch as a plotter-grade SVG">SVG sheet</button>
+          <button type="button" class="btn ghost" id="sketch-pin" aria-label="Pin this sketch to the shelf">Pin</button>
+        </div>
+        <p class="src-hint" id="sketch-readout">draw on the canvas; strokes and symmetry report here</p>
+      </section>
+
+      <!-- Voxels: seeded voxel scenes (CSG relics, monuments, terrain shared with Plot maps,
+           accretive growth), lit with per-face baked ambient occlusion, drawn isometrically,
+           exported as MagicaVoxel .vox (byte-deterministic) or an OBJ shell. -->
+      <section class="src-block" id="src-voxels" role="tabpanel" aria-label="Voxel controls" hidden>
+        <p class="transform-note">Voxel tooling from a seed: build, light, export. Terrain shares
+        the Plot maps elevation truth, so a seed's map and its relief agree. The .vox export is
+        byte-deterministic: the same seed always hashes the same file.</p>
+        <div class="at-group">
+          <span class="at-glab">Study <span class="hint">what gets built</span></span>
+          <div class="at-chips" role="group" aria-label="Voxel study">
+            <button type="button" class="chip active" data-voxel-study="relic">Relic</button>
+            <button type="button" class="chip" data-voxel-study="monument">Monument</button>
+            <button type="button" class="chip" data-voxel-study="terrain">Terrain</button>
+            <button type="button" class="chip" data-voxel-study="growth">Growth</button>
+          </div>
+        </div>
+        <div class="at-group">
+          <span class="at-glab">Seed <span class="hint">names the object</span></span>
+          <div class="at-actions">
+            <input type="text" class="at-seed" id="voxel-seed" value="aurora" maxlength="48" aria-label="Voxel seed">
+            <button type="button" class="btn ghost" id="voxel-reseed" aria-label="New random seed">reseed</button>
+          </div>
+        </div>
+        <div class="at-group">
+          <span class="at-glab">Resolution <span class="hint">(<span id="voxel-res-val">48</span>&sup3;)</span></span>
+          <input type="range" class="at-slider" id="voxel-res" min="24" max="96" step="4" value="48" aria-label="Voxel resolution">
+        </div>
+        <div class="at-group">
+          <span class="at-glab">Pointer <span class="hint">what a click on the object does</span></span>
+          <div class="at-chips" role="group" aria-label="Voxel pointer mode">
+            <button type="button" class="chip active" data-voxel-mode="orbit">Orbit</button>
+            <button type="button" class="chip" data-voxel-mode="build">Build</button>
+            <button type="button" class="chip" data-voxel-mode="chisel">Chisel</button>
+            <button type="button" class="chip" data-voxel-mode="paint">Paint</button>
+          </div>
+          <div class="at-actions">
+            <button type="button" class="btn ghost" id="voxel-turn-l" aria-label="Rotate a quarter turn left">&#10226; turn</button>
+            <button type="button" class="btn ghost" id="voxel-turn-r" aria-label="Rotate a quarter turn right">turn &#10227;</button>
+          </div>
+        </div>
+        <div class="at-group">
+          <span class="at-glab">Algorithm <span class="hint">the study's own knobs</span></span>
+          <div class="at-chips" role="group" aria-label="Algorithm tuning mode">
+            <button type="button" class="chip active" data-voxel-tunemode="seeded">Seeded</button>
+            <button type="button" class="chip" data-voxel-tunemode="tuned">Tuned</button>
+          </div>
+          <div id="voxel-tune-rows" hidden>
+            <span class="at-glab"><span id="voxel-tune-a-lab">A</span> <span class="hint">(<span id="voxel-tune-a-val">0.50</span>)</span></span>
+            <input type="range" class="at-slider" id="voxel-tune-a" min="0" max="1" step="0.01" value="0.5" aria-label="Algorithm knob A">
+            <span class="at-glab"><span id="voxel-tune-b-lab">B</span> <span class="hint">(<span id="voxel-tune-b-val">0.50</span>)</span></span>
+            <input type="range" class="at-slider" id="voxel-tune-b" min="0" max="1" step="0.01" value="0.5" aria-label="Algorithm knob B">
+            <span class="at-glab"><span id="voxel-tune-c-lab">C</span> <span class="hint">(<span id="voxel-tune-c-val">0.50</span>)</span></span>
+            <input type="range" class="at-slider" id="voxel-tune-c" min="0" max="1" step="0.01" value="0.5" aria-label="Algorithm knob C">
+          </div>
+        </div>
+        <div class="at-actions">
+          <button type="button" class="btn" id="voxel-draw" aria-label="Build and draw the voxel scene">Build</button>
+          <button type="button" class="btn ghost" id="voxel-vox" aria-label="Export as MagicaVoxel .vox">.vox</button>
+          <button type="button" class="btn ghost" id="voxel-obj" aria-label="Export the exposed shell as OBJ">OBJ</button>
+          <button type="button" class="btn ghost" id="voxel-plot" aria-label="Draw this build as a hidden-line plotter sheet">Plot it</button>
+          <button type="button" class="btn ghost" id="voxel-pin" aria-label="Pin this build to the shelf">Pin</button>
+        </div>
+        <p class="src-hint" id="voxel-readout">voxel count and dimensions report here after a build</p>
+      </section>
+      <section class="src-block" id="src-atelier" role="tabpanel" aria-label="Atelier controls">
+        <div class="atelier studio-atelier" id="atelier">
+          <div class="at-panel">
+            <details class="rail-group" open>
+              <summary>Start &amp; algorithm</summary>
+              <div class="at-group">
+                <span class="at-glab">Start from <span class="hint">a gallery of seeds, or build your own below</span></span>
+                <div class="at-chips" id="at-gallery" role="group" aria-label="Gallery presets"></div>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Algorithm</span>
+                <div class="at-chips" id="at-studies" role="group" aria-label="Algorithm"></div>
+              </div>
+            </details>
+            <details class="rail-group">
+              <summary>Specimen &amp; pens</summary>
+              <div class="at-group">
+                <span class="at-glab">Specimen <span class="hint">the photograph that steers it (or upload your own)</span></span>
+                <div class="at-chips" id="at-specimens" role="group" aria-label="Specimen"></div>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Pens</span>
+                <div class="at-chips" id="at-palettes" role="group" aria-label="Palette"></div>
+              </div>
+            </details>
+            <details class="rail-group">
+              <summary>Parameters</summary>
+              <div class="at-group">
+                <span class="at-glab">Complexity</span>
+                <input type="range" class="at-slider" id="at-complexity" min="0" max="100" value="58" aria-label="Complexity">
+              </div>
+              <div class="at-group" id="at-params-group">
+                <span class="at-glab">Parameters <span class="hint">the algorithm&rsquo;s own knobs, folded into the seed</span></span>
+                <div class="at-params" id="at-params"></div>
+                <div class="at-chips" id="at-presets" role="group" aria-label="Parameter presets"></div>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Seed <span class="hint">editable; the same seed redraws the same thing</span></span>
+                <div class="at-seedrow">
+                  <input type="text" class="at-seed" id="at-seed" spellcheck="false" autocomplete="off" aria-label="Seed">
+                  <button class="at-mini" id="at-newseed" type="button" title="New seed" aria-label="New seed">&#10227;</button>
+                </div>
+              </div>
+            </details>
+            <div class="at-actions">
+              <button class="btn" id="at-draw" type="button">Draw</button>
+              <button class="btn ghost" id="at-export" type="button">Export SVG</button>
+              <button class="btn ghost" id="at-share" type="button">Copy link</button>
+              <button class="btn ghost" id="at-capture" type="button">Capture</button>
+              <button class="at-mini" id="at-overlay" type="button" aria-pressed="false" title="Show the field the camera senses">Field</button>
+            </div>
+            <input type="file" id="at-img" accept="image/*" hidden>
+            <div class="at-gate" id="at-gate" aria-live="polite"></div>
+            <div class="at-scores" id="at-scores" aria-live="polite" aria-label="Reconcile readout: criteria, cohesion, novelty, verdict"></div>
+            <p class="at-blurb" id="at-blurb"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOURCE: 2D fractal engine (Task 7b). Mandelbrot, Julia, Burning Ship. Renders into the
+           shared #studio-canvas then perceive() + greeting. -->
+      <section class="src-block" id="src-fractal" role="tabpanel" aria-label="2D fractal controls" hidden>
+        <div class="fractal-source" id="fractal-source">
+          <div class="at-panel">
+            <details class="rail-group" open>
+              <summary>Type &amp; preset</summary>
+              <div class="at-group">
+                <span class="at-glab">Fractal type</span>
+                <div class="at-chips" role="group" aria-label="Fractal type">
+                  <button type="button" class="chip active" data-ftype="mandelbrot">Mandelbrot</button>
+                  <button type="button" class="chip" data-ftype="julia">Julia</button>
+                  <button type="button" class="chip" data-ftype="burningship">Burning Ship</button>
+                  <button type="button" class="chip" data-ftype="multibrot">Multibrot</button>
+                  <button type="button" class="chip" data-ftype="tricorn">Tricorn</button>
+                  <button type="button" class="chip" data-ftype="celtic">Celtic</button>
+                  <button type="button" class="chip" data-ftype="magnet">Magnet</button>
+                  <button type="button" class="chip" data-ftype="phoenix">Phoenix</button>
+                  <button type="button" class="chip" data-ftype="newton">Newton</button>
+                  <button type="button" class="chip" data-ftype="nova">Nova</button>
+                  <button type="button" class="chip" data-ftype="lyapunov">Lyapunov</button>
+                  <button type="button" class="chip" data-ftype="formula">Formula</button>
+                  <button type="button" class="chip" data-ftype="buddhabrot">Buddhabrot</button>
+                  <button type="button" class="chip" data-ftype="nebulabrot">Nebulabrot</button>
+                </div>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Preset <span class="hint">named deep-zoom targets from the research</span></span>
+                <div class="dropdown" data-dropdown="fractal-preset"></div>
+                <!-- The dropdown's hidden state element keeps the id studio.js binds (set/get .value,
+                     .innerHTML of <option>s, and a "change" event), now a custom listbox, not a raw select. -->
+                <div id="fractal-preset" hidden></div>
+              </div>
+            </details>
+            <details class="rail-group" open>
+              <summary>Palette &amp; detail</summary>
+              <div class="at-group">
+                <span class="at-glab">Palette</span>
+                <div class="at-chips" role="group" aria-label="Fractal palette" id="fractal-palettes"></div>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Detail multiplier <span class="hint">(<span id="fractal-detail-val">1.0</span>x)</span></span>
+                <input type="range" class="at-slider" id="fractal-detail" min="0.5" max="2.5" step="0.1" value="1" aria-label="Fractal detail multiplier">
+              </div>
+            </details>
+            <!-- Flight (9 October 2026): keyframed zooms, previewed on the stage and saved as WebM video.
+                 fractal-flight.js; studio-fractal-flight.js. -->
+            <details class="rail-group" id="fractal-flight-group">
+              <summary>Flight</summary>
+              <div class="at-group">
+                <span class="at-glab">Keyframes <span class="hint">frame a view, add it, frame the next</span></span>
+                <div class="at-chips" id="fractal-flight-keys" role="group" aria-label="Flight keyframes"></div>
+                <div class="at-actions">
+                  <button class="btn" id="fractal-flight-add" type="button">Add keyframe</button>
+                  <button class="btn" id="fractal-flight-clear" type="button">Clear</button>
+                  <button class="btn" id="fractal-flight-preview" type="button">Preview</button>
+                </div>
+                <span class="at-glab">Position along the flight <span class="hint">key it on the timeline (T) to fly with the Studio's timeline (<span id="fractal-flight-pos-val">0.000</span>)</span></span>
+                <input type="range" class="at-slider" id="fractal-flight-pos" min="0" max="1" step="0.0001" value="0" aria-label="Position along the flight">
+                <span class="at-glab">Seconds between keyframes (<span id="fractal-flight-seconds-val">6.0</span>)</span>
+                <input type="range" class="at-slider" id="fractal-flight-seconds" min="1" max="60" step="0.5" value="6" aria-label="Seconds between keyframes">
+                <div class="at-chips" role="group" aria-label="Video frame rate">
+                  <button type="button" class="chip active" data-flight-fps="30">30 fps</button>
+                  <button type="button" class="chip" data-flight-fps="60">60 fps</button>
+                </div>
+                <div class="at-chips" role="group" aria-label="Video size">
+                  <button type="button" class="chip" data-flight-size="720p">720p</button>
+                  <button type="button" class="chip active" data-flight-size="1080p">1080p</button>
+                  <button type="button" class="chip" data-flight-size="4k">4K</button>
+                </div>
+                <div class="at-actions">
+                  <button class="btn" id="fractal-flight-export" type="button">Save video</button>
+                </div>
+                <p class="src-hint" id="fractal-flight-status" role="status" aria-live="polite"></p>
+              </div>
+            </details>
+            <!-- Large stills (9 October 2026): drawn in strips and streamed into one PNG, so a still
+                 can be larger than any canvas. fractal-tiles.js; studio-fractal-still.js. -->
+            <details class="rail-group" id="fractal-still-group">
+              <summary>Large still</summary>
+              <div class="at-group">
+                <span class="at-glab">Size <span class="hint">the view as it is, at print size</span></span>
+                <div class="at-actions">
+                  <button class="btn" id="fractal-still-4k" type="button">4K PNG</button>
+                  <button class="btn" id="fractal-still-8k" type="button">8K PNG</button>
+                  <button class="btn" id="fractal-still-16k" type="button">16K PNG</button>
+                </div>
+                <span class="at-glab">Samples per pixel <span class="hint">(<span id="fractal-still-aa-val">2</span> x <span id="fractal-still-aa-val2">2</span>)</span></span>
+                <input type="range" class="at-slider" id="fractal-still-aa" min="1" max="4" step="1" value="2" aria-label="Samples per pixel axis for the still">
+                <p class="src-hint" id="fractal-still-status" role="status" aria-live="polite"></p>
+              </div>
+            </details>
+            <!-- Colouring (9 October 2026): the colouring algorithm, the palette editor and import,
+                 and colour cycling. studio-fractal-colour.js; the algorithms are fractal-colouring.js. -->
+            <details class="rail-group" open id="fractal-colour-group">
+              <summary>Colouring</summary>
+              <div class="at-group">
+                <span class="at-glab">Algorithm</span>
+                <div class="at-chips" role="group" aria-label="Colouring algorithm">
+                  <button type="button" class="chip active" data-fcolour="smooth">Smooth</button>
+                  <button type="button" class="chip" data-fcolour="distance">Distance</button>
+                  <button type="button" class="chip" data-fcolour="trap-point">Point trap</button>
+                  <button type="button" class="chip" data-fcolour="trap-line">Line trap</button>
+                  <button type="button" class="chip" data-fcolour="trap-cross">Cross trap</button>
+                  <button type="button" class="chip" data-fcolour="trap-image">Image trap</button>
+                  <button type="button" class="chip" data-fcolour="tia">Triangle average</button>
+                  <button type="button" class="chip" data-fcolour="histogram">Histogram</button>
+                </div>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Density <span class="hint">palette cycles (<span id="fractal-density-val">1.00</span>x)</span></span>
+                <input type="range" class="at-slider" id="fractal-density" min="0.1" max="4" step="0.05" value="1" aria-label="Palette density">
+                <span class="at-glab">Offset <span class="hint">palette phase (<span id="fractal-offset-val">0.00</span>)</span></span>
+                <input type="range" class="at-slider" id="fractal-offset" min="0" max="16" step="0.05" value="0" aria-label="Palette offset">
+                <label class="at-check" style="display:block"><input type="checkbox" id="fractal-cycle"> Cycle the colours</label>
+                <span class="at-glab">Cycle speed <span class="hint">stops a second (<span id="fractal-cycle-speed-val">1.0</span>)</span></span>
+                <input type="range" class="at-slider" id="fractal-cycle-speed" min="0.1" max="6" step="0.1" value="1" aria-label="Colour cycle speed">
+              </div>
+              <div class="at-group" id="fractal-trap-row" hidden>
+                <span class="at-glab">Trap <span class="hint">centre (real, imaginary)</span></span>
+                <div class="at-chips">
+                  <input type="number" class="at-seed" id="fractal-trap-x" step="0.01" value="0" style="width:46%" aria-label="Trap centre, real part">
+                  <input type="number" class="at-seed" id="fractal-trap-y" step="0.01" value="0" style="width:46%" aria-label="Trap centre, imaginary part">
+                </div>
+                <span class="at-glab">Line angle <span class="hint">(<span id="fractal-trap-angle-val">30</span> degrees)</span></span>
+                <input type="range" class="at-slider" id="fractal-trap-angle" min="0" max="180" step="1" value="30" aria-label="Line trap angle">
+                <span class="at-glab">Image size <span class="hint">(<span id="fractal-trap-size-val">0.25</span>)</span></span>
+                <input type="range" class="at-slider" id="fractal-trap-size" min="0.02" max="2" step="0.01" value="0.25" aria-label="Image trap size">
+                <label class="at-glab" for="fractal-trap-image">Trap image</label>
+                <input type="file" id="fractal-trap-image" accept="image/*" aria-label="Image for the image trap">
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Gradient <span class="hint">2 to 16 stops; pick a palette above to reset</span></span>
+                <div class="at-chips" id="fractal-stops" role="group" aria-label="Gradient stops"></div>
+                <div class="at-actions">
+                  <button class="btn" id="fractal-stop-add" type="button">Add stop</button>
+                  <button class="btn" id="fractal-stop-remove" type="button">Remove stop</button>
+                  <button class="btn" id="fractal-gradient-copy" type="button">Copy gradient</button>
+                </div>
+                <span class="at-glab">Import <span class="hint">colours, a CSS gradient, a .map or .ggr, or an image</span></span>
+                <textarea id="fractal-gradient-text" class="at-seed" rows="2" spellcheck="false" style="width:100%;font-family:var(--mono, monospace);font-size:12px;padding:.4em .5em;resize:vertical" aria-label="Gradient to import"></textarea>
+                <div class="at-actions">
+                  <button class="btn" id="fractal-gradient-import" type="button">Import</button>
+                </div>
+                <input type="file" id="fractal-gradient-file" accept=".map,.ggr,.txt,.css,image/*" aria-label="Gradient file">
+                <p class="src-hint" id="fractal-gradient-status" role="status" aria-live="polite"></p>
+              </div>
+            </details>
+            <!-- Formula (9 October 2026): the parameters of the formula types, and the formula editor.
+                 Shown for the types that read them. studio-fractal-formula.js. -->
+            <details class="rail-group" open id="fractal-formula-group" hidden>
+              <summary>Formula</summary>
+              <div class="at-group" id="fractal-power-row" hidden>
+                <span class="at-glab">Power <span class="hint">z to the d (<span id="fractal-power-val">3</span>)</span></span>
+                <input type="range" class="at-slider" id="fractal-power" min="2" max="9" step="0.25" value="3" aria-label="Multibrot power">
+              </div>
+              <div class="at-group" id="fractal-newton-row" hidden>
+                <span class="at-glab">f(z) <span class="hint">Newton finds its roots</span></span>
+                <input type="text" class="at-seed" id="fractal-newton-f" value="z^3 - 1" spellcheck="false" style="width:100%" aria-label="Newton function">
+              </div>
+              <div class="at-group" id="fractal-editor-row" hidden>
+                <span class="at-glab">z becomes <span class="hint">z, c, zp (previous z), p, q, i, pi</span></span>
+                <textarea id="fractal-formula" class="at-seed" rows="2" spellcheck="false" style="width:100%;font-family:var(--mono, monospace);font-size:13px;padding:.4em .5em;resize:vertical" aria-label="Iteration formula">z^2 + c</textarea>
+                <div class="at-chips" role="group" aria-label="Formula mode">
+                  <button type="button" class="chip active" data-fmode="escape">Escapes</button>
+                  <button type="button" class="chip" data-fmode="converge">Converges</button>
+                  <button type="button" class="chip" data-fmode="newton">Newton on it</button>
+                </div>
+                <div class="at-chips" role="group" aria-label="Starting z">
+                  <button type="button" class="chip active" data-fz0="zero">Start at 0</button>
+                  <button type="button" class="chip" data-fz0="c">Start at c</button>
+                </div>
+                <p class="src-hint">Functions: sqr cube recip sqrt exp log sin cos tan sinh cosh tanh conj abs absre absim re im flip mod arg pow</p>
+              </div>
+              <div class="at-group" id="fractal-lyap-row" hidden>
+                <span class="at-glab">Sequence <span class="hint">A and B, up to 16 letters</span></span>
+                <input type="text" class="at-seed" id="fractal-lyap-seq" value="AABAB" spellcheck="false" style="width:100%" aria-label="Lyapunov sequence">
+              </div>
+              <div class="at-group" id="fractal-buddha-row" hidden>
+                <span class="at-glab">Orbits <span class="hint">millions sampled (<span id="fractal-orbits-val">20</span>)</span></span>
+                <input type="range" class="at-slider" id="fractal-orbits" min="1" max="200" step="1" value="20" aria-label="Orbits sampled, in millions">
+                <span class="at-glab">Shortest orbit drawn <span class="hint">(<span id="fractal-miniter-val">20</span>)</span></span>
+                <input type="range" class="at-slider" id="fractal-miniter" min="0" max="200" step="1" value="20" aria-label="Shortest orbit drawn">
+                <span class="at-glab">Contrast <span class="hint">gamma (<span id="fractal-gamma-val">2.0</span>)</span></span>
+                <input type="range" class="at-slider" id="fractal-gamma" min="1" max="4" step="0.1" value="2" aria-label="Contrast">
+              </div>
+              <div class="at-group" id="fractal-limits-row" hidden>
+                <span class="at-glab">Bands <span class="hint">orbit length limits: red, green, blue</span></span>
+                <div class="at-chips">
+                  <input type="number" class="at-seed" id="fractal-lim-r" min="20" step="1" value="5000" style="width:31%" aria-label="Red band limit">
+                  <input type="number" class="at-seed" id="fractal-lim-g" min="10" step="1" value="500" style="width:31%" aria-label="Green band limit">
+                  <input type="number" class="at-seed" id="fractal-lim-b" min="4" step="1" value="50" style="width:31%" aria-label="Blue band limit">
+                </div>
+              </div>
+              <div class="at-group" id="fractal-julia-row" hidden>
+                <label class="at-check" style="display:block"><input type="checkbox" id="fractal-julia-mode"> Julia mode (the pixel is the start, c is fixed)</label>
+                <span class="at-glab">c <span class="hint">real, imaginary</span></span>
+                <div class="at-chips">
+                  <input type="number" class="at-seed" id="fractal-jx" step="0.001" value="-0.8" style="width:46%" aria-label="Julia constant, real part">
+                  <input type="number" class="at-seed" id="fractal-jy" step="0.001" value="0.156" style="width:46%" aria-label="Julia constant, imaginary part">
+                </div>
+                <button class="btn" id="fractal-julia-pick" type="button">Julia of the centre</button>
+              </div>
+              <div class="at-group" id="fractal-p-row" hidden>
+                <span class="at-glab">p <span class="hint" id="fractal-p-hint">real, imaginary</span></span>
+                <div class="at-chips">
+                  <input type="number" class="at-seed" id="fractal-pre" step="0.01" value="-0.5" style="width:46%" aria-label="Constant p, real part">
+                  <input type="number" class="at-seed" id="fractal-pim" step="0.01" value="0" style="width:46%" aria-label="Constant p, imaginary part">
+                </div>
+              </div>
+              <!-- A wrapper carries [hidden]: the rail's .at-actions rule sets display:flex, which
+                   would override the attribute on the row itself. -->
+              <div id="fractal-formula-actions" hidden>
+                <div class="at-actions">
+                  <button class="btn" id="fractal-formula-apply" type="button">Draw formula</button>
+                </div>
+              </div>
+              <p class="src-hint" id="fractal-formula-error" role="status" aria-live="polite"></p>
+            </details>
+            <!-- Deep zoom (9 October 2026): perturbation against a high-precision reference orbit,
+                 bilinear approximation and rebasing, down to a view 1e-300 wide. studio-fractal-deep.js. -->
+            <details class="rail-group" open id="fractal-deep-group">
+              <summary>Deep zoom</summary>
+              <div class="at-group">
+                <span class="at-glab">Depth <span class="hint" id="fractal-depth">1x</span></span>
+                <p class="src-hint" id="fractal-deep-readout" aria-live="polite"></p>
+              </div>
+              <div class="at-group">
+                <label class="at-check" style="display:block"><input type="checkbox" id="fractal-auto-iter" checked> Iterations follow the depth</label>
+                <label class="at-check" style="display:block"><input type="checkbox" id="fractal-bla" checked> Skip iterations by bilinear approximation</label>
+                <label class="at-check" style="display:block"><input type="checkbox" id="fractal-glitch"> Show glitches (rebasing off)</label>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Location <span class="hint">centre and width; paste one to fly there</span></span>
+                <textarea id="fractal-location" class="at-seed" rows="4" spellcheck="false" style="width:100%;font-family:var(--mono, monospace);font-size:11px;padding:.4em .5em;resize:vertical" aria-label="Fractal location"></textarea>
+                <div class="at-actions">
+                  <button class="btn" id="fractal-location-go" type="button">Go to location</button>
+                  <button class="btn" id="fractal-location-copy" type="button">Copy location</button>
+                </div>
+              </div>
+            </details>
+            <div class="at-actions">
+              <button class="btn" id="fractal-render" type="button">Render</button>
+            </div>
+            <p class="src-hint">Tip: click into the frame to zoom toward a point.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOURCE: 3D fractal engine (Task 7c). WebGL1 raymarcher, Mandelbox &amp; Mandelbulb. -->
+      <section class="src-block" id="src-fractal3d" role="tabpanel" aria-label="3D fractal controls" hidden>
+        <div class="fractal-source" id="fractal3d-source">
+          <div class="at-panel">
+            <details class="rail-group" open>
+              <summary>Type</summary>
+              <div class="at-group">
+                <span class="at-glab">3D fractal <span class="hint">high-fidelity, raymarched in WebGL</span></span>
+                <div class="at-chips" role="group" aria-label="3D fractal type">
+                  <button type="button" class="chip active" data-f3type="mandelbox">Mandelbox</button>
+                  <button type="button" class="chip" data-f3type="mandelbulb">Mandelbulb</button>
+                  <button type="button" class="chip" data-f3type="surf">Amazing Surf</button>
+                  <button type="button" class="chip" data-f3type="menger">Menger</button>
+                  <button type="button" class="chip" data-f3type="kleinian">Kleinian</button>
+                  <button type="button" class="chip" data-f3type="hybrid">Hybrid</button>
+                </div>
+              </div>
+              <div class="at-group" id="f3-hybrid-row" hidden>
+                <span class="at-glab">Hybrid <span class="hint">one formula per iteration, in turn</span></span>
+                <div class="at-chips">
+                  <select id="f3-seq-0" class="at-seed" aria-label="Hybrid step 1"><option value="box" selected>Box</option><option value="bulb">Bulb</option><option value="surf">Surf</option></select>
+                  <select id="f3-seq-1" class="at-seed" aria-label="Hybrid step 2"><option value="">none</option><option value="box">Box</option><option value="bulb" selected>Bulb</option><option value="surf">Surf</option></select>
+                  <select id="f3-seq-2" class="at-seed" aria-label="Hybrid step 3"><option value="" selected>none</option><option value="box">Box</option><option value="bulb">Bulb</option><option value="surf">Surf</option></select>
+                  <select id="f3-seq-3" class="at-seed" aria-label="Hybrid step 4"><option value="" selected>none</option><option value="box">Box</option><option value="bulb">Bulb</option><option value="surf">Surf</option></select>
+                </div>
+              </div>
+            </details>
+            <details class="rail-group" open>
+              <summary>Parameters</summary>
+              <div class="at-group" id="f3-scale-row">
+                <span class="at-glab">Scale <span class="hint">the box fold strength (<span id="f3-scale-val">-2.00</span>)</span></span>
+                <input type="range" class="at-slider" id="f3-scale" min="-3" max="-1.5" step="0.05" value="-2" aria-label="Mandelbox scale">
+              </div>
+              <div class="at-group" id="f3-power-row" hidden>
+                <span class="at-glab">Power <span class="hint">the bulb exponent (<span id="f3-power-val">8.0</span>)</span></span>
+                <input type="range" class="at-slider" id="f3-power" min="2" max="12" step="0.5" value="8" aria-label="Mandelbulb power">
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Iterations <span class="hint">depth of detail (<span id="f3-iterations-val">12</span>)</span></span>
+                <input type="range" class="at-slider" id="f3-iterations" min="4" max="20" step="1" value="12" aria-label="Iterations">
+              </div>
+              <!-- Progressive renderer parameters (9 October 2026): studio-fractal3d.js, fractal3d-pro.js. -->
+              <div class="at-group" id="f3-fold-row">
+                <span class="at-glab">Fold limit <span class="hint">(<span id="f3-fold-val">1.00</span>)</span></span>
+                <input type="range" class="at-slider" id="f3-fold" min="0.5" max="2" step="0.01" value="1" aria-label="Fold limit">
+                <span class="at-glab">Sphere fold <span class="hint">inner (<span id="f3-minr-val">0.50</span>) and outer (<span id="f3-fixedr-val">1.00</span>) radius</span></span>
+                <input type="range" class="at-slider" id="f3-minr" min="0.05" max="1" step="0.01" value="0.5" aria-label="Inner sphere fold radius">
+                <input type="range" class="at-slider" id="f3-fixedr" min="0.5" max="2" step="0.01" value="1" aria-label="Outer sphere fold radius">
+              </div>
+              <div class="at-group" id="f3-kleinian-row" hidden>
+                <span class="at-glab">Box size (<span id="f3-ksize-val">0.924</span>) and inversion (<span id="f3-kinv-val">1.00</span>)</span>
+                <input type="range" class="at-slider" id="f3-ksize" min="0.6" max="1.2" step="0.005" value="0.924" aria-label="Kleinian box size">
+                <input type="range" class="at-slider" id="f3-kinv" min="0.6" max="1.6" step="0.01" value="1" aria-label="Kleinian inversion">
+              </div>
+              <div class="at-group" id="f3-menger-row" hidden>
+                <span class="at-glab">Menger scale <span class="hint">(<span id="f3-mscale-val">3.00</span>)</span></span>
+                <input type="range" class="at-slider" id="f3-mscale" min="2" max="4" step="0.05" value="3" aria-label="Menger scale">
+              </div>
+            </details>
+            <details class="rail-group" id="f3-look-group">
+              <summary>Material, light and lens</summary>
+              <div class="at-group">
+                <span class="at-glab">Palette</span>
+                <div class="at-chips" role="group" aria-label="3D palette">
+                  <button type="button" class="chip active" data-f3pal="bone">bone</button>
+                  <button type="button" class="chip" data-f3pal="ember">ember</button>
+                  <button type="button" class="chip" data-f3pal="ocean">ocean</button>
+                  <button type="button" class="chip" data-f3pal="dusk">dusk</button>
+                  <button type="button" class="chip" data-f3pal="terminal">terminal</button>
+                </div>
+                <span class="at-glab">Trap colour <span class="hint">cycles (<span id="f3-trap-val">0.60</span>)</span></span>
+                <input type="range" class="at-slider" id="f3-trap" min="0" max="4" step="0.05" value="0.6" aria-label="Orbit trap colour cycles">
+                <span class="at-glab">Roughness (<span id="f3-rough-val">0.45</span>) and metal (<span id="f3-metal-val">0.00</span>)</span>
+                <input type="range" class="at-slider" id="f3-rough" min="0.03" max="1" step="0.01" value="0.45" aria-label="Roughness">
+                <input type="range" class="at-slider" id="f3-metal" min="0" max="1" step="0.01" value="0" aria-label="Metalness">
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Sun azimuth (<span id="f3-sunaz-val">40</span>) and elevation (<span id="f3-sunel-val">50</span>)</span>
+                <input type="range" class="at-slider" id="f3-sunaz" min="0" max="360" step="1" value="40" aria-label="Sun azimuth">
+                <input type="range" class="at-slider" id="f3-sunel" min="2" max="88" step="1" value="50" aria-label="Sun elevation">
+                <span class="at-glab">Shadow sharpness (<span id="f3-shadow-val">12</span>) and occlusion (<span id="f3-ao-val">1.00</span>)</span>
+                <input type="range" class="at-slider" id="f3-shadow" min="2" max="64" step="1" value="12" aria-label="Shadow sharpness">
+                <input type="range" class="at-slider" id="f3-ao" min="0" max="2" step="0.05" value="1" aria-label="Ambient occlusion">
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Fog (<span id="f3-fog-val">0.004</span>) and glow (<span id="f3-glow-val">0.40</span>)</span>
+                <input type="range" class="at-slider" id="f3-fog" min="0" max="0.1" step="0.001" value="0.004" aria-label="Fog density">
+                <input type="range" class="at-slider" id="f3-glow" min="0" max="3" step="0.05" value="0.4" aria-label="Glow">
+                <div class="at-chips" role="group" aria-label="Background">
+                  <button type="button" class="chip active" data-f3bg="0">Studio</button>
+                  <button type="button" class="chip" data-f3bg="1">Palette</button>
+                  <button type="button" class="chip" data-f3bg="2">Black</button>
+                </div>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Aperture <span class="hint">depth of field; double-click to focus (<span id="f3-aperture-val">0.00</span>)</span></span>
+                <input type="range" class="at-slider" id="f3-aperture" min="0" max="2" step="0.01" value="0" aria-label="Aperture">
+                <span class="at-glab">Exposure (<span id="f3-exposure-val">1.50</span>) and samples (<span id="f3-samples-val">64</span>)</span>
+                <input type="range" class="at-slider" id="f3-exposure" min="0.3" max="4" step="0.05" value="1.5" aria-label="Exposure">
+                <input type="range" class="at-slider" id="f3-samples" min="1" max="512" step="1" value="64" aria-label="Samples per pixel">
+                <label class="at-check" style="display:block"><input type="checkbox" id="f3-turntable" checked> Turn while idle</label>
+                <p class="src-hint" id="f3-readout" aria-live="polite"></p>
+              </div>
+            </details>
+            <div class="at-actions">
+              <button class="btn" id="f3-render" type="button">Render</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOURCE: Dimensions (Task 8p). Animated n-dimensional polytope renderer, 1D to 10D.
+           Draws lines into the shared #studio-canvas (a normal 2D context, no WebGL swap needed).
+           Controls: kind chips, projection chips, dimension slider (1 to 10), speed slider, Render button. -->
+      <section class="src-block" id="src-ndim" role="tabpanel" aria-label="Dimensions controls" hidden>
+        <div class="fractal-source" id="ndim-source">
+          <div class="at-panel">
+            <details class="rail-group" open>
+              <summary>Polytope &amp; projection</summary>
+              <div class="at-group">
+                <span class="at-glab">Kind</span>
+                <div class="at-chips" role="group" aria-label="Polytope kind" id="ndim-kind">
+                  <button type="button" class="chip active" data-ndim-kind="cube">Hypercube</button>
+                  <button type="button" class="chip" data-ndim-kind="simplex">Simplex</button>
+                  <button type="button" class="chip" data-ndim-kind="orthoplex">Cross-polytope</button>
+                  <button type="button" class="chip" data-ndim-kind="24cell">24-cell</button>
+                </div>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Projection</span>
+                <div class="at-chips" role="group" aria-label="Projection mode" id="ndim-projection">
+                  <button type="button" class="chip active" data-ndim-proj="perspective">Perspective</button>
+                  <button type="button" class="chip" data-ndim-proj="orthographic">Orthographic</button>
+                  <button type="button" class="chip" data-ndim-proj="stereographic">Stereographic</button>
+                </div>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">4D+ rotation</span>
+                <div class="at-chips" role="group" aria-label="Higher-dimensional rotation mode" id="ndim-rotation">
+                  <button type="button" class="chip active" data-ndim-rot="all">All planes</button>
+                  <button type="button" class="chip" data-ndim-rot="isoclinic">Isoclinic</button>
+                </div>
+              </div>
+            </details>
+            <details class="rail-group" open>
+              <summary>Dimension &amp; speed</summary>
+              <div class="at-group">
+                <span class="at-glab">Dimensions <span class="hint">n=4 is the tesseract; n=10 has 1024 vertices</span></span>
+                <div class="at-seedrow">
+                  <input type="range" class="at-slider" id="ndim-n" min="1" max="10" value="4" aria-label="Number of dimensions">
+                  <span class="at-seed" id="ndim-n-val" style="width:2.2rem;text-align:center">4</span>
+                </div>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Speed <span class="hint">rotation rate (<span id="ndim-speed-val">1.0</span>&times;)</span></span>
+                <input type="range" class="at-slider" id="ndim-speed" min="0.1" max="3" step="0.1" value="1" aria-label="Rotation speed">
+              </div>
+            </details>
+            <details class="rail-group">
+              <summary>Paint &amp; mesh</summary>
+              <div class="at-group">
+                <span class="at-glab">Paint target <span class="hint">click the volume to colour it</span></span>
+                <div class="at-chips" role="group" aria-label="Paint target" id="ndim-paint-target">
+                  <button type="button" class="chip active" data-ndim-paint="face">Face</button>
+                  <button type="button" class="chip" data-ndim-paint="vertex">Vertex</button>
+                  <button type="button" class="chip" data-ndim-paint="edge">Edge</button>
+                </div>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Palette <span class="hint">OKLCH swatches</span></span>
+                <div class="at-chips" role="group" aria-label="Brush colour" id="ndim-palette"></div>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Show</span>
+                <div class="at-chips" role="group" aria-label="Mesh elements" id="ndim-show">
+                  <button type="button" class="chip active" data-ndim-toggle="showFaces" aria-pressed="true">Faces</button>
+                  <button type="button" class="chip active" data-ndim-toggle="showEdges" aria-pressed="true">Edges</button>
+                  <button type="button" class="chip active" data-ndim-toggle="showVertices" aria-pressed="true">Vertices</button>
+                  <button type="button" class="chip" data-ndim-toggle="wireframe" aria-pressed="false">Wireframe</button>
+                </div>
+              </div>
+              <div class="at-actions">
+                <button class="btn ghost" id="ndim-clear-paint" type="button">Clear paint</button>
+              </div>
+            </details>
+            <div class="at-actions">
+              <button class="btn" id="ndim-render" type="button">Render</button>
+            </div>
+            <p class="src-hint">The eye perceives each frame as it rotates through dimensions you can't quite hold. Scroll to dolly the camera in, drag to orbit, click to paint.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOURCE: Spatial. The authored world package on the hybrid renderer: seed-derived light
+           veils on depth planes plus selective Gaussian material, receipt-checked byte for byte
+           before it draws. Wired by studio-spatial.js; the splat budget follows the device tier. -->
+      <section class="src-block" id="src-spatial" role="tabpanel" aria-label="Spatial world controls" hidden>
+        <!-- The Splat Lab's record (gaussian-splats.html, read in on first entry): what counts as a
+             splat, the pilots, the boundary and the held scenes. Shown only on the Splat Lab source. -->
+        <details class="rail-group splats-record" id="splats-record" hidden open>
+          <summary>The Splat Lab record</summary>
+          <div id="splats-record-body"><p class="transform-note">Reading the Splat Lab's record.</p></div>
+        </details>
+        <div class="fractal-source" id="spatial-source">
+          <div class="at-panel">
+            <p class="transform-note">Certified world packages on the hybrid renderer. Every sidecar is re-hashed against its manifest receipt before anything renders. Crystal City is the spatial session's generated artwork: semantic depth meshes carry the composition, Gaussian primitives carry only the atmosphere, and the invented support fill stays labeled. Drag the frame to move inside the disclosed camera boundary; splats follow your device tier's budget.</p>
+            <details class="rail-group" open>
+              <summary>World</summary>
+              <div class="at-group">
+                <span class="at-glab">Package <span class="hint">reconstruction &middot; authored: two lanes, each labeled</span></span>
+                <div class="at-chips" role="group" aria-label="World package">
+                  <button type="button" class="chip active" data-world="atlas">The Atlas</button>
+                  <button type="button" class="chip" data-world="crystal-city">Crystal City</button>
+                  <button type="button" class="chip" data-world="folded-light">Folded light</button>
+                </div>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Receipt <span class="hint">sidecar bytes against the manifest hash</span></span>
+                <span class="at-seed" id="sp-verdict" data-verdict="pending" style="width:auto;text-align:center">pending</span>
+              </div>
+            </details>
+            <details class="rail-group" open id="sp-atlas-block">
+              <summary>Atlas scene</summary>
+              <div class="at-group">
+                <span class="at-glab">Work <span class="hint">27 spatial studies, one per artwork</span></span>
+                <select id="sp-scene" class="at-seed" style="width:100%" aria-label="Atlas scene"></select>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Transform <span class="hint">a spatial transformation of the field, never an image filter</span></span>
+                <div class="at-chips" role="group" aria-label="Atlas transform mode">
+                  <button type="button" class="chip active" data-atlas-mode="0">Field</button>
+                  <button type="button" class="chip" data-atlas-mode="1">Inversphere</button>
+                  <button type="button" class="chip" data-atlas-mode="3">Holo</button>
+                </div>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Depth <span class="hint">(<span id="sp-depth-val">1.00</span>)</span></span>
+                <input type="range" class="at-slider" id="sp-depth" min="0.2" max="2.2" step="0.01" value="1" aria-label="Depth scale">
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Splat size <span class="hint">(<span id="sp-size-val">1.00</span>)</span></span>
+                <input type="range" class="at-slider" id="sp-size" min="0.3" max="2.5" step="0.01" value="1" aria-label="Splat size">
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Exposure <span class="hint">(<span id="sp-exposure-val">1.00</span>)</span></span>
+                <input type="range" class="at-slider" id="sp-exposure" min="0.4" max="2.4" step="0.01" value="1" aria-label="Exposure">
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Source compare <span class="hint">the reconstruction against the artwork it was trained on</span></span>
+                <div class="at-chips" role="group" aria-label="Source compare mode">
+                  <button type="button" class="chip active" data-compare="off">Off</button>
+                  <button type="button" class="chip" data-compare="side">Curtain</button>
+                  <button type="button" class="chip" data-compare="overlay">Overlay</button>
+                </div>
+                <input type="range" class="at-slider" id="sp-compare-mix" min="0" max="1" step="0.01" value="0.5" aria-label="Compare position or overlay mix" hidden>
+                <p class="src-hint" id="sp-compare-note" hidden></p>
+              </div>
+              <p class="src-hint" id="sp-boundary" data-claim-boundary></p>
+              <p class="src-hint">Drag to orbit, wheel to dolly, double-click resets. Needs WebGL2; the hybrid worlds run everywhere.</p>
+            </details>
+            <details class="rail-group" open id="sp-hybrid-block" hidden>
+              <summary>Camera &amp; material</summary>
+              <div class="at-group">
+                <span class="at-glab">Parallax strength <span class="hint">(<span id="sp-parallax-val">0.70</span>)</span></span>
+                <input type="range" class="at-slider" id="sp-parallax" min="0" max="1.2" step="0.01" value="0.7" aria-label="Parallax strength">
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Atmosphere drift <span class="hint">dust + veil breathing (<span id="sp-drift-val">0.35</span>)</span></span>
+                <input type="range" class="at-slider" id="sp-drift" min="0" max="1.5" step="0.01" value="0.35" aria-label="Atmosphere drift">
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Luminous gain <span class="hint">(<span id="sp-glow-val">0.50</span>)</span></span>
+                <input type="range" class="at-slider" id="sp-glow" min="0" max="2.2" step="0.01" value="0.5" aria-label="Luminous gain">
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Water motion <span class="hint">glint shimmer (<span id="sp-water-val">0.25</span>)</span></span>
+                <input type="range" class="at-slider" id="sp-water" min="0" max="1.2" step="0.01" value="0.25" aria-label="Water motion">
+              </div>
+            </details>
+            <div class="at-actions">
+              <button class="btn ghost" id="sp-pause" type="button" aria-pressed="false">pause motion</button>
+              <button class="btn ghost" id="sp-receipt" type="button" title="Export the run receipt: package, boundary, budget, controls">export run receipt</button>
+            </div>
+            <p class="src-hint" id="sp-status" aria-live="polite">the world loads when you enter this source</p>
+            <p class="src-hint">Motion is material-scoped: dust drifts, the beam carries current, water shimmers, and the veils breathe; nothing structural ripples. Reduced motion holds a single still frame.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOURCE: Bring your own (Task 8). Drop zone, transform palette, turn indicator, topography. -->
+      <section class="src-block" id="src-byo" role="tabpanel" aria-label="Bring your own controls" hidden>
+        <div id="studio-drop" class="studio-drop" tabindex="0" role="button" aria-label="Drop or choose a photo, gif, or video">
+          <div class="studio-drop-empty">drop a photo &middot; gif &middot; video<br><span>or click to choose</span></div>
+        </div>
+        <input type="file" id="studio-file" accept="image/*,video/*,audio/*,.obj,.gltf,.glb,.ply,.csv,.json" hidden>
+        <div class="studio-byo-ctrl">
+          <details class="rail-group" open>
+            <summary>Transform it, take turns</summary>
+            <div id="studio-transforms" class="chat-chips"></div>
+            <div id="studio-turn" class="studio-turn"></div>
+          </details>
+          <details class="rail-group" id="model-transform-panel" hidden>
+            <summary>Model transforms</summary>
+            <div class="transform-note" id="model-transform-status">Load OBJ, GLTF, GLB, or PLY to enable model transforms.</div>
+            <div class="at-group">
+              <label class="toggle-line" for="model-normalize">
+                <input type="checkbox" id="model-normalize">
+                <span>Normalize to unit frame</span>
+              </label>
+            </div>
+            <div class="at-group">
+              <span class="at-glab">Shading</span>
+              <div class="at-chips" id="model-shading" role="group" aria-label="Mesh shading mode">
+                <button type="button" class="at-chip" data-shade="wire" aria-pressed="true">wire</button>
+                <button type="button" class="at-chip" data-shade="solid" aria-pressed="false">solid</button>
+                <button type="button" class="at-chip" data-shade="points" aria-pressed="false">points</button>
+              </div>
+            </div>
+            <div class="transform-grid">
+              <label>Scale <span id="model-scale-val">1.00</span>
+                <input type="range" class="at-slider" id="model-scale" min="0.1" max="3" step="0.05" value="1">
+              </label>
+              <label>Rotate X <span id="model-rx-val">0</span>&deg;
+                <input type="range" class="at-slider" id="model-rx" min="-180" max="180" step="1" value="0">
+              </label>
+              <label>Rotate Y <span id="model-ry-val">0</span>&deg;
+                <input type="range" class="at-slider" id="model-ry" min="-180" max="180" step="1" value="0">
+              </label>
+              <label>Rotate Z <span id="model-rz-val">0</span>&deg;
+                <input type="range" class="at-slider" id="model-rz" min="-180" max="180" step="1" value="0">
+              </label>
+              <label>Move X <span id="model-tx-val">0.00</span>
+                <input type="range" class="at-slider" id="model-tx" min="-2" max="2" step="0.05" value="0">
+              </label>
+              <label>Move Y <span id="model-ty-val">0.00</span>
+                <input type="range" class="at-slider" id="model-ty" min="-2" max="2" step="0.05" value="0">
+              </label>
+              <label>Move Z <span id="model-tz-val">0.00</span>
+                <input type="range" class="at-slider" id="model-tz" min="-2" max="2" step="0.05" value="0">
+              </label>
+            </div>
+            <div class="at-actions">
+              <button class="btn ghost" id="model-fit-origin" type="button">Center &amp; fit</button>
+              <button class="btn ghost" id="model-reset" type="button">Reset</button>
+            </div>
+          </details>
+          <details class="rail-group">
+            <summary>Topography</summary>
+            <div class="studio-topo-ctrl">
+              <label>Mode
+                <div class="dropdown" data-dropdown="topo-mode"></div>
+                <div id="topo-mode" hidden>
+                  <option value="hillshade" selected>hillshade</option>
+                  <option value="contours">contours</option>
+                  <option value="oblique">oblique</option>
+                </div>
+              </label>
+              <label>Azimuth <span id="topo-az-val">315</span>&deg;
+                <input type="range" id="topo-azimuth" min="0" max="360" value="315" step="1">
+              </label>
+              <label>Exaggeration <span id="topo-ex-val">2</span>&times;
+                <input type="range" id="topo-exaggeration" min="1" max="8" value="2" step="0.5">
+              </label>
+              <label>Contour interval <span id="topo-iv-val">12</span>
+                <input type="range" id="topo-interval" min="4" max="24" value="12" step="1">
+              </label>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- SOURCE: Watch with me (Task 8c). Screen / camera capture &rarr; the model sees your frames. -->
+      <section class="src-block" id="src-watch" role="tabpanel" aria-label="Watch with me controls" hidden>
+        <div id="studio-watch" class="studio-watch-ctrl">
+          <div class="studio-ctrl-label">Watch with me. The model sees your screen or camera</div>
+          <div class="studio-watch-btns">
+            <button class="btn ghost" id="watch-screen" type="button">Share screen</button>
+            <button class="btn ghost" id="watch-camera" type="button">Camera</button>
+          </div>
+          <p class="studio-watch-note">It perceives only the frames you share, on your machine, with your permission. Nothing is uploaded.</p>
+          <video id="watch-video" autoplay muted playsinline hidden aria-hidden="true"></video>
+          <div class="studio-watch-live" id="studio-watch-live" hidden>
+            <div class="studio-watch-status" id="watch-status"></div>
+            <div class="studio-watch-actions">
+              <button class="btn" id="watch-toggle" type="button" aria-pressed="false">Watch together</button>
+              <button class="btn ghost" id="watch-snap" type="button">See this moment</button>
+              <button class="btn ghost" id="watch-stop" type="button">Stop</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOURCE: Music reactive mode. Zero-dependency WebAudio + Canvas visual engine.
+           Controls: audio source (file / mic / built-in synth), play/stop, visual mode chips,
+           mapping preset chips, sound toggle, sensitivity slider. -->
+      <section class="src-block" id="src-music" role="tabpanel" aria-label="Music reactive controls" hidden>
+        <div class="fractal-source" id="music-source">
+          <div class="at-panel">
+            <details class="rail-group" open>
+              <summary>Audio source</summary>
+              <div class="at-group">
+                <span class="at-glab">Source</span>
+                <div class="at-chips" role="group" aria-label="Audio source">
+                  <button type="button" class="chip active" id="music-src-synth">Built-in synth</button>
+                  <button type="button" class="chip" id="music-src-mic">Microphone</button>
+                  <button type="button" class="chip" id="music-src-file">Load track</button>
+                </div>
+              </div>
+              <div class="at-group" id="music-file-row" hidden>
+                <span class="at-glab">Track file <span class="hint">MP3, WAV, OGG, FLAC</span></span>
+                <div class="at-seedrow">
+                  <input type="file" id="music-file" accept="audio/*" hidden>
+                  <button class="btn ghost" id="music-file-choose" type="button">Choose file</button>
+                  <span class="at-seed" id="music-file-name" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+                </div>
+                <audio id="music-audio-el" controls style="width:100%;margin-top:.5rem" hidden></audio>
+              </div>
+              <div class="at-actions">
+                <button class="btn" id="music-play" type="button">Play</button>
+                <button class="btn ghost" id="music-stop" type="button" disabled>Stop</button>
+              </div>
+              <div class="at-gate" id="music-status" aria-live="polite"></div>
+            </details>
+            <details class="rail-group" open>
+              <summary>Visual mode</summary>
+              <div class="at-group">
+                <span class="at-glab">Mode</span>
+                <div class="at-chips" role="group" aria-label="Visual mode" id="music-modes">
+                  <button type="button" class="chip active" data-music-mode="particles">Particles</button>
+                  <button type="button" class="chip" data-music-mode="attractor">Attractor</button>
+                  <button type="button" class="chip" data-music-mode="harmonograph">Harmonograph</button>
+                  <button type="button" class="chip" data-music-mode="flowfield">Flow field</button>
+                  <button type="button" class="chip" data-music-mode="spectrum">Spectrum</button>
+                </div>
+              </div>
+              <div class="at-group" id="music-attractor-row">
+                <span class="at-glab">Attractor type</span>
+                <div class="at-chips" role="group" aria-label="Attractor type" id="music-attractor-types">
+                  <button type="button" class="chip active" data-attr-type="clifford">Clifford</button>
+                  <button type="button" class="chip" data-attr-type="dejong">de Jong</button>
+                  <button type="button" class="chip" data-attr-type="lorenz2d">Lorenz</button>
+                </div>
+              </div>
+            </details>
+            <details class="rail-group" open>
+              <summary>Mapping &amp; sound</summary>
+              <div class="at-group">
+                <span class="at-glab">Preset</span>
+                <div class="at-chips" role="group" aria-label="Mapping preset" id="music-presets">
+                  <button type="button" class="chip active" data-music-preset="default">Default</button>
+                  <button type="button" class="chip" data-music-preset="pulse">Pulse</button>
+                  <button type="button" class="chip" data-music-preset="ambient">Ambient</button>
+                  <button type="button" class="chip" data-music-preset="bass">Bass</button>
+                  <button type="button" class="chip" data-music-preset="bright">Bright</button>
+                </div>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Sensitivity <span class="hint">(<span id="music-sens-val">1.0</span>x)</span></span>
+                <input type="range" class="at-slider" id="music-sensitivity" min="0.2" max="3" step="0.1" value="1" aria-label="Sensitivity">
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Reactive sound <span class="hint">soft pad following the music</span></span>
+                <button class="at-mini" id="music-sound-toggle" type="button" aria-pressed="false">Sound off</button>
+                <input type="range" class="at-slider" id="music-sound-level" min="0" max="1" step="0.01" value="0.07" aria-label="Sound level" style="margin-top:.4rem">
+              </div>
+            </details>
+            <p class="src-hint">The visuals react to the live audio analysis: beat spawns shapes, bass drives force, chroma sets color. Quiescent when stopped.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOURCE: Physics. The discovery engine: a governed system evolves in the canvas (the
+           measurimeter perceives it); the model proposes which terms a conserved quantity is built
+           from; a tool fits the weights; a sound verifier certifies it. Wired by discovery/studio-discovery.js. -->
+      <section class="src-block" id="src-discovery" role="tabpanel" aria-label="Physics discovery controls" hidden>
+        <div class="fractal-source" id="discovery-source">
+          <div class="at-panel">
+            <details class="rail-group" open>
+              <summary>System</summary>
+              <div class="at-group">
+                <span class="at-glab">Physical system <span class="hint">the model sees only its measured state, never the equations</span></span>
+                <div class="at-chips" role="group" aria-label="Physical system" id="disc-systems"></div>
+              </div>
+            </details>
+            <details class="rail-group" open>
+              <summary>Discover a conserved quantity</summary>
+              <div class="at-group">
+                <span class="at-glab">Candidate terms <span class="hint">which terms the law is built from</span></span>
+                <input type="text" class="at-seed" id="disc-terms" spellcheck="false" autocomplete="off" placeholder="e.g. x^2, v^2" style="width:100%">
+              </div>
+              <div class="at-actions">
+                <button class="btn" id="disc-fit" type="button">Discover &amp; verify</button>
+                <button class="btn ghost" id="disc-model" type="button" title="Run the connected model to discover the law live (connect one in the chat dock)">Let the model discover</button>
+                <button class="btn ghost" id="disc-export" type="button" title="Export the verified law as a witnessed artifact other flagships can re-verify">Export artifact</button>
+              </div>
+              <div id="disc-result" class="studio-readout studio-readout-pre"></div>
+              <div id="disc-cert" class="studio-readout"></div>
+            </details>
+            <div id="disc-live" class="studio-readout"></div>
+            <p class="src-hint">The system evolves in the canvas and the measurimeter perceives it. The model proposes which terms a conserved quantity is built from; a tool fits the weights; a sound verifier certifies it across independent initial conditions. The conserved value stays fixed (tiny drift) as the system moves.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOURCE: Showcase ("First Integral"). One Kepler orbit integrated live over a quiet
+           reconcile flowfield ground; the discovery engine fits the conserved angular momentum
+           from the trace; the same verifier refuses a damped run; the scene is seeded, hashed,
+           and re-checkable. Wave 1 skeleton: the controls below are in place but inert;
+           system/showcase/first-integral.js draws a labeled settled placeholder. Wave 2 wires
+           the live scene, the receipt, and the re-check. -->
+      <!-- SOURCE: raw-native's verified viewer (studio-viewer.js), the release's own page on the stage. -->
+      <section class="src-block" id="src-viewer" role="tabpanel" aria-label="Verified viewer controls" hidden>
+        <p class="transform-note">raw-native renders a glTF model twice, on your GPU through WebGPU and on its CPU reference, then shows both frames, the error map between them and the certificate that says whether they agree within the committed tolerance. This is the engine's own viewer from the raw-native 0.8.0 release, unchanged.</p>
+        <div class="src-actions">
+          <button class="btn" id="viewer-hero" type="button" title="Render raw-hero, the owned test figure">raw-hero</button>
+          <button class="btn" id="viewer-hall" type="button" title="Render raw-hall, the owned hall scene">raw-hall</button>
+        </div>
+        <div id="viewer-status" class="studio-readout" aria-live="polite">not started</div>
+        <p class="src-hint">Everything else is on the stage: open your own glTF or GLB file, choose the size, add the ray-traced AO reference and set the error scale there. raw-hall takes longer, since the CPU reference draws every column. <a href="media/raw-native/viewer-0.8.0/web/viewer/index.html">Open the viewer on its own page</a>.</p>
+      </section>
+      <section class="src-block" id="src-showcase" role="tabpanel" aria-label="Engine showcase controls" hidden>
+        <div class="fractal-source" id="showcase-source">
+          <div class="at-panel">
+            <details class="rail-group" open>
+              <summary>Scene</summary>
+              <div class="at-group">
+                <span class="at-glab">Seed <span class="hint">drives the ground world and the initial condition</span></span>
+                <input type="text" class="at-seed" id="show-seed" value="1" spellcheck="false" autocomplete="off" aria-label="Scene seed" disabled>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">System <span class="hint">only the Kepler path is bit-hashed; sin-based systems verify by tolerance</span></span>
+                <div class="at-chips" role="group" aria-label="Physical system" id="show-system">
+                  <button type="button" class="chip" data-show-system="sho" disabled>SHO</button>
+                  <button type="button" class="chip" data-show-system="pendulum" disabled>Pendulum</button>
+                  <button type="button" class="chip active" data-show-system="kepler" disabled>Kepler</button>
+                  <button type="button" class="chip" data-show-system="oscillator2d" disabled>2D oscillator</button>
+                </div>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Eccentricity <span class="hint">clamped so the shipped orbit stays honest under the drift check</span></span>
+                <input type="range" class="at-slider" id="show-ecc" min="0" max="0.8" step="0.05" value="0.4" aria-label="Orbit eccentricity" disabled>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Step <span class="hint">integrator dt</span></span>
+                <input type="number" class="at-seed" id="show-dt" value="0.004" step="0.001" min="0.001" max="0.05" aria-label="Integrator time step" disabled>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Steps <span class="hint">trajectory length</span></span>
+                <input type="number" class="at-seed" id="show-n" value="2000" step="100" min="200" max="8000" aria-label="Number of integration steps" disabled>
+              </div>
+            </details>
+            <details class="rail-group" open>
+              <summary>Verify</summary>
+              <div class="at-group">
+                <span class="at-glab">Candidate terms <span class="hint">which terms the invariant is built from</span></span>
+                <input type="text" class="at-seed" id="show-terms" value="x*vy, y*vx" spellcheck="false" autocomplete="off" aria-label="Candidate invariant terms" style="width:100%" disabled>
+              </div>
+              <div class="at-group">
+                <span class="at-glab">Refusal run <span class="hint">same system with drag 0.02; the verifier must refuse energy on a damped system</span></span>
+                <button class="btn ghost" id="show-drag" type="button" aria-pressed="true" disabled>Damped negative control</button>
+              </div>
+              <div class="at-actions">
+                <button class="btn" id="show-replay" type="button" title="Replay the four states" disabled>Replay</button>
+                <button class="btn" id="show-verify" type="button" title="Re-integrate from the recorded literals, re-fit, re-hash, compare" disabled>Re-check</button>
+                <button class="btn ghost" id="show-export" type="button" title="Export the ground world and the canonical report JSON" disabled>Export</button>
+              </div>
+              <details class="studio-receipt" id="show-receipt-box" data-print="closed">
+                <summary>Receipt line</summary>
+                <div id="show-receipt" class="studio-readout studio-readout-data">no receipt yet</div>
+              </details>
+              <div id="show-verdict" class="studio-readout"></div>
+            </details>
+            <div id="show-live" class="studio-readout" aria-live="polite"></div>
+            <div id="show-doc" class="studio-doc">
+              <p><code>Studio.connectModel(fn)</code> hands your model the identical readout JSON this scene speaks aloud: system, seed, invariant value, drift ratio, refusal verdict, receipt hash, and the measured frame colours.</p>
+              <p>The studio-perception MCP serves the same channel to a local model, so a screen reader and a model perceive exactly the same numbers.</p>
+              <p>Keyboard: arrows step the focused control, S cycles the system, Space pauses, R replays, key V re-checks the receipt, E exports the world and report JSON. (M is reserved for sound and is not shipped in this version.)</p>
+            </div>
+            <p class="src-hint">One orbit, integrated live by the site&rsquo;s own symplectic integrator; the discovery engine fits the conserved angular momentum from the trace; the same verifier visibly refuses a damped run. The scene is seeded, hashed, and re-checkable in this browser.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYER: the Finish (studio-finish.js). raw-native's post stack draws the stage's frame again
+           through one of the engine's looks, on a WebGPU canvas laid over #studio-canvas. The source
+           itself is untouched; Off, or a browser without WebGPU, shows it as it is. -->
+      <details class="rail-group studio-finish" id="finish-group">
+        <summary>Finish <span class="hint">raw-native looks over the stage</span></summary>
+        <div class="at-group">
+          <span class="at-glab">Look</span>
+          <select id="finish-look" class="at-seed" style="width:100%" aria-label="Finish look" aria-describedby="finish-status">
+            <option value="off" selected>Off</option>
+            <option value="classic">Classic tube</option>
+            <option value="tube">PVM-20 tube</option>
+            <option value="film">500T print</option>
+            <option value="dither">PICO-8 dither</option>
+          </select>
+        </div>
+        <p class="src-hint" id="finish-status" aria-live="polite">Off: the source draws as it is.</p>
+        <p class="src-hint">Applies to sources that draw on the main canvas. Exports save the source's own frame.</p>
+      </details>
+
+      <!-- The shelf: the studio's memory, cross-source, quiet by design. Every pin is a RECIPE
+           (seed + controls, plus raw strokes for sketches) that reproduces the creation exactly;
+           it persists in this browser and travels as a JSON file. No streaks, no scores - the
+           shelf belongs to the visitor, not to the site. -->
+      <section class="rail-group studio-shelf" id="studio-shelf" aria-label="Shelf of pinned creations">
+        <div class="shelf-head">
+          <span class="at-glab">Shelf <span class="hint">pins reproduce exactly; stored in this browser only</span></span>
+        </div>
+        <div class="shelf-strip" id="shelf-strip" role="list" aria-label="Pinned creations"></div>
+        <div class="at-actions">
+          <button type="button" class="btn ghost" id="shelf-export" aria-label="Download the shelf as a JSON file">Export shelf</button>
+          <button type="button" class="btn ghost" id="shelf-import" aria-label="Import a shelf JSON file">Import</button>
+          <input type="file" id="shelf-import-file" accept="application/json,.json" hidden aria-hidden="true">
+        </div>
+        <p class="src-hint" id="shelf-hint">nothing pinned yet; Pin sits beside the exports in Plot maps, Voxels, and Sketch</p>
+      </section>
+
+      <details class="rail-group rail-about">
+        <summary>Studio notes</summary>
+        <p>Render media, watch the measurements move, and export the frame or perception record. Animated sources - the living neural and seed-sound instruments, physics, the orbit, and screen capture - add a WebM button that records the motion itself; the file is named for the source and seed, so a seed's animation is reproducible. Receipts remain available when a source produces checkable evidence.</p>
+      </details>
+      <div class="studio-export-slot" data-export-slot></div>
+    </div>
+  </aside>
+
+  <!-- ── CENTRE: the canvas viewport (the hero) + a slim render toolbar ───────────────── -->
+  <section class="studio-viewport studio-primary-stage" id="studio-viewport" aria-label="The live media frame">
+    <div class="viewport-stage stage" id="viewport-stage">
+      <canvas id="studio-canvas" width="360" height="360"
+        role="img" aria-label="The live render canvas. The measurimeter panel on the right describes what the model currently perceives."
+        aria-live="off"></canvas>
+      <!-- Source-compare layer (spatial atlas): the training artwork aligned over the live
+           reconstruction's content box. Curtain mode clips it at the mix position; overlay mode
+           fades it. Pointer-transparent, so orbit/dolly keep working underneath. -->
+      <div id="sp-compare-layer" hidden aria-hidden="true">
+        <img id="sp-compare-img" alt="" decoding="async">
+        <span id="sp-compare-tag">source</span>
+      </div>
+      <!-- The plate's poster: the Studio's pillar art, shown until the first frame paints
+           (studio.js marks the stage .is-painted) and whenever scripts are off. The plate is
+           black in both themes, so it carries the art's void-ground cut. -->
+      <figure class="stage-poster"><img src="art/aperture/pillar-studio-dark.svg" width="1200" height="900" alt="A bright core inside a ring that breaks into offset slices, like a glitching signal." decoding="async"></figure>
+      <noscript><p class="stage-nojs">The Studio draws in your browser; turn on JavaScript to start.</p></noscript>
+    </div>
+    <div class="render-toolbar" id="render-toolbar" role="toolbar" aria-label="Render controls">
+      <!-- The four keys a visit uses most stay in one row at every width. On a phone, and
+           on a desk narrower than 1280px or shorter than 760px, the other clusters fold
+           behind "More controls"; the inline script after the toolbar keeps the drawer open
+           on a larger desk, where its summary is hidden. -->
+      <div class="rt-group rt-primary" role="group" aria-label="Frame">
+        <span class="rt-group-lab" aria-hidden="true">frame</span>
+      <button class="rt-btn" id="rt-playpause" type="button" aria-pressed="false"
+        title="Pause or resume animated sources" aria-label="Pause animated source" disabled>
+        <span class="rt-ico" aria-hidden="true">&#9208;</span> <span id="rt-playpause-label">Pause</span></button>
+      <button class="rt-btn" id="rt-reset" type="button" title="Restore the source's default framing"
+        aria-label="Reset view to default framing">
+        <span class="rt-ico" aria-hidden="true">&#10226;</span> Reset view</button>
+      <button class="rt-btn" id="rt-snapshot" type="button" title="Freeze this frame and ask the model"
+        aria-label="Snapshot: freeze this frame and ask the model">
+        <span class="rt-ico" aria-hidden="true">&#9677;</span> Snapshot</button>
+      <details class="rt-plot" id="rt-export">
+        <summary class="rt-btn" title="Export the frame across disciplines: raster, print, design, textile, text, relief"
+          aria-label="Export menu: choose a format across disciplines">
+          <span class="rt-ico" aria-hidden="true">&#8659;</span> Export as</summary>
+        <div class="rt-plot-pop" id="rt-export-pop" aria-label="Export formats">
+          <div class="rt-plot-row">
+            <span class="rt-plot-lab">quick</span>
+            <div class="rt-plot-chips">
+      <button class="rt-btn" id="rt-export-json" type="button" title="Save the witnessed perception certificate as JSON"
+        aria-label="Export perception JSON">
+        <span class="rt-ico" aria-hidden="true">&#8659;</span> Perception JSON</button>
+            </div>
+          </div>
+          <div class="rt-plot-row">
+            <span class="rt-plot-lab" id="export-paper-lab">pdf paper</span>
+            <div class="rt-plot-chips" role="group" aria-labelledby="export-paper-lab">
+              <button type="button" class="chip active" data-export-paper="a4" aria-pressed="true">a4</button>
+              <button type="button" class="chip" data-export-paper="a3" aria-pressed="false">a3</button>
+              <button type="button" class="chip" data-export-paper="letter" aria-pressed="false">letter</button>
+            </div>
+          </div>
+          <div id="rt-export-list" class="rt-export-list"></div>
+          <p class="rt-plot-note">Design, textile, and text formats read the live perception packet; PDF paper sets the print page; relief exports a luminance mesh.</p>
+        </div>
+      </details>
+      </div>
+      <details class="deck-more" id="deck-more" open>
+        <summary class="deck-more-toggle">More controls</summary>
+      <div class="rt-group" role="group" aria-label="View">
+        <span class="rt-group-lab" aria-hidden="true">view</span>
+      <button class="rt-btn" id="rt-fit-fill" type="button" aria-pressed="false"
+        title="Toggle canvas between Fit (letterboxed) and Fill (cover)"
+        aria-label="Toggle Fit or Fill canvas scaling">
+        <span class="rt-ico" aria-hidden="true">&#9974;</span> <span id="rt-fit-fill-label">Fit</span></button>
+      <button class="rt-btn" id="rt-overlay" type="button" aria-pressed="false"
+        title="Pop the readout into a floating overlay"
+        aria-label="Open readout overlay panel">
+        <span class="rt-ico" aria-hidden="true">&#9645;</span> Overlay</button>
+      <button class="rt-btn" id="rt-cinema" type="button" aria-pressed="false"
+        title="Cinema mode: collapse the side panels"
+        aria-label="Toggle cinema mode: collapse side panels">
+        <span class="rt-ico" aria-hidden="true">&#9724;</span> Cinema</button>
+      <button class="rt-btn" id="rt-fullscreen" type="button" title="Fill the screen with the canvas"
+        aria-label="Enter fullscreen" aria-pressed="false">
+        <span class="rt-ico" aria-hidden="true">&#10548;</span> Fullscreen</button>
+      </div>
+      <div class="rt-group" role="group" aria-label="Sound">
+        <span class="rt-group-lab" aria-hidden="true">sound</span>
+      <button class="rt-btn" id="rt-sound" type="button" aria-pressed="false"
+        title="Sound on or off: toolbar actions play notes in the house scale"
+        aria-label="Toggle the studio's sound">
+        <span class="rt-ico" aria-hidden="true">&#9835;</span> Sound</button>
+      <button class="rt-btn" id="rt-playframe" type="button" aria-pressed="false"
+        title="Play this frame as a score: rows are pitches, the scan is time"
+        aria-label="Play the current frame as sound">
+        <span class="rt-ico" aria-hidden="true">&#9658;</span> Play frame</button>
+      <button class="rt-btn" id="rt-clip" type="button"
+        title="Record six seconds of the moving canvas as a WebM clip"
+        aria-label="Record a six second clip of the canvas">
+        <span class="rt-ico" aria-hidden="true">&#9679;</span> Clip</button>
+      </div>
+      <div class="rt-group" role="group" aria-label="Send">
+        <span class="rt-group-lab" aria-hidden="true">send</span>
+      <button class="rt-btn" id="rt-retro" type="button" title="Send this frame to the Retro Engine"
+        aria-label="Send this frame to the Retro Engine to pixelate and run effects on it">
+        <span class="rt-ico" aria-hidden="true">&#9638;</span> To Retro</button>
+      <button class="rt-btn" id="rt-loom" type="button" title="Send this frame to the Loom to be woven"
+        aria-label="Send this frame to the Loom to be woven into cloth">
+        <span class="rt-ico" aria-hidden="true">&#9636;</span> To Loom</button>
+      </div>
+      <div class="rt-group" role="group" aria-label="Export">
+        <span class="rt-group-lab" aria-hidden="true">export</span>
+      <button class="rt-btn" id="rt-export-png"  type="button" title="Save the current frame as a PNG image"
+        aria-label="Export PNG image">
+        <span class="rt-ico" aria-hidden="true">&#8659;</span> PNG</button>
+      <details class="rt-plot" id="rt-plot">
+        <summary class="rt-btn" id="rt-export-svg" title="Plot the current frame as pen line art: choose style, pens, paper, and format"
+          aria-label="Plot options: style, pens, paper, and format">
+          <span class="rt-ico" aria-hidden="true">&#8659;</span> SVG plot</summary>
+        <div class="rt-plot-pop" id="rt-plot-pop" aria-label="Plot options">
+          <div class="rt-plot-row">
+            <span class="rt-plot-lab" id="plot-style-lab">style</span>
+            <div class="rt-plot-chips" role="group" aria-labelledby="plot-style-lab">
+              <button type="button" class="chip active" data-plot-key="style" data-plot-value="flow" aria-pressed="true">flow</button>
+              <button type="button" class="chip" data-plot-key="style" data-plot-value="hatch" aria-pressed="false">hatch</button>
+              <button type="button" class="chip" data-plot-key="style" data-plot-value="contour" aria-pressed="false">contour</button>
+            </div>
+          </div>
+          <div class="rt-plot-row">
+            <span class="rt-plot-lab" id="plot-pens-lab">pens</span>
+            <div class="rt-plot-chips" role="group" aria-labelledby="plot-pens-lab">
+              <button type="button" class="chip active" data-plot-key="pens" data-plot-value="1" aria-pressed="true">1</button>
+              <button type="button" class="chip" data-plot-key="pens" data-plot-value="2" aria-pressed="false">2</button>
+              <button type="button" class="chip" data-plot-key="pens" data-plot-value="3" aria-pressed="false">3</button>
+            </div>
+          </div>
+          <div class="rt-plot-row">
+            <span class="rt-plot-lab" id="plot-paper-lab">paper</span>
+            <div class="rt-plot-chips" role="group" aria-labelledby="plot-paper-lab">
+              <button type="button" class="chip active" data-plot-key="paper" data-plot-value="a4" aria-pressed="true">a4</button>
+              <button type="button" class="chip" data-plot-key="paper" data-plot-value="a5" aria-pressed="false">a5</button>
+              <button type="button" class="chip" data-plot-key="paper" data-plot-value="square" aria-pressed="false">square</button>
+            </div>
+          </div>
+          <div class="rt-plot-row">
+            <span class="rt-plot-lab" id="plot-detail-lab">detail</span>
+            <div class="rt-plot-chips" role="group" aria-labelledby="plot-detail-lab">
+              <button type="button" class="chip active" data-plot-key="detail" data-plot-value="standard" aria-pressed="true">standard</button>
+              <button type="button" class="chip" data-plot-key="detail" data-plot-value="fine" aria-pressed="false">fine</button>
+              <button type="button" class="chip" data-plot-key="detail" data-plot-value="ultra" aria-pressed="false">ultra</button>
+            </div>
+          </div>
+          <div class="rt-plot-row">
+            <span class="rt-plot-lab" id="plot-density-lab">density</span>
+            <div class="rt-plot-chips" role="group" aria-labelledby="plot-density-lab">
+              <button type="button" class="chip" data-plot-key="density" data-plot-value="airy" aria-pressed="false">airy</button>
+              <button type="button" class="chip active" data-plot-key="density" data-plot-value="full" aria-pressed="true">full</button>
+              <button type="button" class="chip" data-plot-key="density" data-plot-value="dense" aria-pressed="false">dense</button>
+            </div>
+          </div>
+          <div class="rt-plot-row">
+            <span class="rt-plot-lab" id="plot-format-lab">format</span>
+            <div class="rt-plot-chips" role="group" aria-labelledby="plot-format-lab">
+              <button type="button" class="chip active" data-plot-key="format" data-plot-value="svg" aria-pressed="true">SVG</button>
+              <button type="button" class="chip" data-plot-key="format" data-plot-value="gcode" aria-pressed="false">G-code</button>
+            </div>
+          </div>
+          <div class="rt-plot-actions">
+            <button type="button" class="btn" id="rt-plot-download">Download plot</button>
+          </div>
+          <p class="rt-plot-note">Single-stroke pen line art from the live frame, seeded by its perceptual hash. G-code targets pen plotters; unsupported options fall back to the flow SVG.</p>
+        </div>
+      </details>
+      <button class="rt-btn" id="rt-export-obj"  type="button" title="Save the loaded geometry as OBJ"
+        aria-label="Export OBJ geometry" hidden>
+        <span class="rt-ico" aria-hidden="true">&#8659;</span> OBJ</button>
+      <button class="rt-btn" id="rt-export-gltf" type="button" title="Save the loaded geometry as GLTF"
+        aria-label="Export GLTF geometry" hidden>
+        <span class="rt-ico" aria-hidden="true">&#8659;</span> GLTF</button>
+      <button class="rt-btn" id="rt-export-webm" type="button" title="Record 5 seconds of the canvas as WebM video"
+        aria-label="Record WebM video" hidden>
+        <span class="rt-ico" aria-hidden="true">&#8659;</span> WebM</button>
+      </div>
+      <div class="rt-group" role="group" aria-label="Engine">
+        <span class="rt-group-lab" aria-hidden="true">engine</span>
+      <button class="rt-btn rt-tier" id="rt-tier" type="button"
+        title="Engine tier: Auto / Low / Mid / High / Max"
+        aria-label="Cycle engine tier" hidden>
+        Engine: <span id="rt-tier-val">Auto</span></button>
+      <button class="rt-btn rt-quality" id="rt-quality" type="button"
+        title="Cycle render quality: Standard / High"
+        aria-label="Cycle render quality" disabled>
+        Quality: <span id="rt-quality-val">Standard</span></button>
+      <div id="tp-pane-container" class="tp-pane-container"></div>
+      </div>
+      </details>
+    </div>
+    <!-- "More controls" opens as the visitor last left it (studio-layout.js); it starts folded, so the
+         stage keeps its height. -->
+    <!-- Films: the One Step shorts, for optional viewing. Players are built on first open
+         (system/studio-films.js); nothing loads until play, and nothing plays on its own. -->
+    <details class="engine-status studio-films" id="studio-films">
+      <summary>Films</summary>
+      <p class="studio-films-more">Longer films with sources and recall questions are on <a href="explainers.html">Explainers</a>. Their hosts, Tallow, Pylon and Rerun, introduce themselves on <a href="guides.html">The guides</a>. Each tool, step by step with real commands: <a href="repo-explainers.html">Repository explainers and walkthroughs</a>.</p>
+    </details>
+    <details class="engine-status">
+      <summary>Engine status</summary>
+    <div class="engine-statusbar" id="engine-statusbar" aria-label="Engine runtime status">
+      <span><b>Graph</b> <span id="engine-status-graph">ready</span></span>
+      <span><b>Backend</b> <span id="engine-status-backend">probing</span></span>
+      <span><b>Tier</b> <span id="engine-status-tier">auto</span></span>
+      <span><b>Particles</b> <span id="engine-status-particles">-</span></span>
+      <span><b>Splats</b> <span id="engine-status-splats">-</span></span>
+      <span><b>Media IR</b> <span id="engine-status-media">probing</span></span>
+      <span><b>Readback</b> <span id="engine-status-readback">-</span></span>
+    </div>
+    </details>
+  </section>
+
+  <!-- RIGHT PANEL: live perception, measured channels, receipts, and secondary chat. -->
+  <aside class="studio-panel studio-perception-panel" id="studio-panel" aria-label="Live perception and receipts">
+    <div class="panel-scroll">
+      <section class="panel" id="studio-frame" aria-label="Live perception summary">
+        <h2>Live Perception
+          <span class="mm-live" id="mm-live" hidden aria-hidden="true"><span class="mm-dot"></span>live</span></h2>
+        <div class="row"><span class="rk">size</span><span class="rv" id="sc-size">-</span></div>
+        <div class="grounds" id="sc-feats" role="group" aria-label="Visual feature readings"></div>
+        <p class="mm-describe" id="mm-describe"></p>
+        <details class="mm-fullread">
+          <summary>full read &middot; the no-vision view</summary>
+          <div class="row"><span class="rk">perceptual hash</span><span class="rv" id="sc-phash" aria-label="Perceptual hash">-</span></div>
+          <p class="mm-long" id="mm-long">Render a frame and the long-form read appears here: palette with proportions, the 3&times;3 spatial grid, edge directions, and symmetry.</p>
+          <p class="mm-shapes" id="mm-shapes" hidden aria-label="Salient forms: hue, centre, area share"></p>
+          <div class="mm-readmode" id="mm-readmode" role="group" aria-label="Luminance render mode">
+            <button type="button" class="chip active" id="mm-mode-ascii" data-read-mode="ascii" aria-pressed="true">ascii</button>
+            <button type="button" class="chip" id="mm-mode-braille" data-read-mode="braille" aria-pressed="false" hidden>braille</button>
+          </div>
+          <pre class="mm-ascii" id="mm-ascii" aria-label="ASCII luminance render of the current frame"></pre>
+          <p class="mm-fullread-note">This is the same structured read the model receives: detailed enough to reconstruct the frame without seeing it.</p>
+        </details>
+        <div class="mc-drift" id="sc-drift" hidden aria-live="polite" aria-atomic="true"></div>
+      </section>
+
+      <!-- The MEASURIMETER (Task 8d): every channel the tooling feeds the model. The faithful n×n
+           representation, per-channel meters, a motion sparkline, dominant-colour swatches, and (when
+           the source has sound) audio level / spectrum / pitch. Streams via a throttled rAF loop. -->
+      <section class="panel measurimeter" id="sc-meters" aria-label="Measured perception channels">
+        <h2>Measured frame <span class="mm-sub">color, motion, structure, audio, source</span>
+          <span class="mm-fidelity" id="mm-fidelity" hidden></span></h2>
+        <div class="mm-grid">
+          <div class="mm-col mm-col-repr">
+            <div class="mm-clab" id="mm-lab-mosaic">colour grid <span class="mm-hint">box-averaged, faithful downscale</span></div>
+            <canvas id="mm-mosaic" class="mm-mosaic" width="160" height="160"
+              role="img" aria-labelledby="mm-lab-mosaic"
+              aria-label="The n-by-n box-averaged colour grid: a spatial map of the colours the model receives."></canvas>
+            <div class="mm-clab" style="margin-top:.75rem">dominant colours</div>
+            <div class="mm-swatches" id="mm-swatches" role="list" aria-label="Dominant colour swatches"></div>
+            <div class="mm-clab" style="margin-top:.75rem">motion <span class="mm-hint">frame-to-frame delta</span></div>
+            <canvas id="mm-motion" class="mm-motion" width="220" height="40"
+              role="img" aria-label="Motion: nothing measured yet. Frame-to-frame change in the perceptual hash, 0 to 64 bits, over the last 96 measured frames."></canvas>
+            <p id="mm-motion-live" aria-live="polite" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></p>
+          </div>
+          <div class="mm-col mm-col-meters">
+            <div class="mm-clab">visual channels</div>
+            <div class="mm-meters" id="mm-visual" role="list" aria-label="Visual channel readings"></div>
+            <div class="mm-section">
+              <div class="mm-clab">audio channels <span class="mm-hint">when the source has sound</span></div>
+              <div class="mm-meters" id="mm-audio" role="group" aria-label="Audio channel readings"></div>
+            </div>
+            <div class="mm-section">
+              <div class="mm-clab">source</div>
+              <div class="mm-meters mm-meta" id="mm-meta" role="list" aria-label="Source metadata"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <details class="studio-receipts">
+        <summary>Receipts</summary>
+
+      <!-- Receipts (verdict-diff): the named criterion, the verdict as a state chip,
+           and the re-checkable evidence, rendered BEFORE the model's prose. Accept / reject / dispute
+           is one click; UNVERIFIABLE and DISPUTED are the most visually distinct states; recheck
+           reproduces the verdict live from the certificate's own evidence. Below it, the append-only
+           audit trail (IndexedDB) replays every certificate issued and every owner action stamped.
+           studio.js builds a real certificate (certificate.js) from the live reconcile and renders it
+           here via certificate-panel.js; nothing is faked. -->
+      <section class="panel cert-panel" id="sc-certificate" aria-label="Receipts: criterion, verdict, and re-checkable evidence">
+        <h2>Receipt <span class="mm-sub">criterion, verdict, evidence</span></h2>
+        <div id="cert-render"></div>
+        <div class="cert-audit" id="cert-audit">
+          <div class="cert-audit-head"><span>audit trail <span class="mm-hint">append-only, newest first</span></span><span class="cert-audit-count" id="cert-audit-count"></span></div>
+          <div class="cert-audit-list" id="cert-audit-list"></div>
+        </div>
+        <p class="cert-note" id="cert-note"></p>
+      </section>
+
+      <section class="panel telos-stack" id="project-telos-features" aria-label="Studio media and measurement contracts">
+        <h2>Studio contracts <span class="mm-sub">media, measurement, and export</span></h2>
+        <p class="feature-intro">The Studio is a browser media instrument. These are the concrete rendering, measurement, receipt, and export contracts implemented by this surface. Other products remain separate products.</p>
+        <div class="feature-stack-grid">
+          <article>
+            <h3>Browser media instrument</h3>
+            <p>Live frame controls combine graphics, motion, sound, parameter state, and export without presenting the Studio as a parent or child of another product.</p>
+          </article>
+          <article>
+            <h3>Context and receipts</h3>
+            <p><code translate="no">project-telos.context-envelope/v1</code>, loop ledger entries, action receipts, admission decisions, and verification verdicts.</p>
+          </article>
+          <article>
+            <h3>Renderer and creation</h3>
+            <p>2D effects, model transforms, nD projection, audio-reactive visuals, physics discovery, fractals, topology, and exportable mesh artifacts.</p>
+          </article>
+          <article>
+            <h3>Measurement layers</h3>
+            <p>Perceptual hashes, colour grids, motion, audio spectra, mesh topology, conservation checks, and display calibration contracts.</p>
+          </article>
+          <article>
+            <h3>Revival registry</h3>
+            <p>Build, Build Color, Context Curator, defensive analysis, and creative engines can share the same I/O contract.</p>
+          </article>
+          <article>
+            <h3>Interop target</h3>
+            <p>OpenAI, Anthropic, local models, MCP servers, CLIs, superpowers, plugins, and full applications use the same evidence-first shape.</p>
+          </article>
+          <article>
+            <h3>Universal media engine</h3>
+            <p><b>Canonical Media IR</b>, <b>Format Adapter Contract</b>, node graph runtime, shader graph, timeline, audio, splats, simulation, and conversion receipts.</p>
+          </article>
+        </div>
+        <div class="feature-links" aria-label="Flagship links">
+          <a href="overview.html">Flagships</a>
+          <a href="gather.html">Gather</a>
+          <a href="index-graph.html">Index</a>
+          <a href="forum.html">Forum</a>
+          <a href="crucible.html">Crucible</a>
+          <a href="explainers.html">Explainer films</a>
+          <a href="repo-explainers.html">Repository explainers</a>
+          <a href="https://github.com/HarperZ9/telos">Telos repo</a>
+          <a href="https://github.com/HarperZ9/studio-engine">Studio Engine repo</a>
+        </div>
+      </section>
+      </details>
+    </div>
+
+    <!-- The chat dock: first-class, minimizable. #studio-log scrolls inside its own box; the chips +
+         the free-text input let you actually talk to the model. -->
+    <section class="chat-dock studio-chat-drawer minimized" id="chat-dock" aria-label="Ask about the frame">
+      <div class="chat-dock-head">
+        <h2>Ask about the frame</h2>
+        <button class="chat-min" id="chat-min" type="button" aria-expanded="false" aria-controls="chat-body"
+          title="Expand the chat">+</button>
+      </div>
+      <div class="chat-dock-body" id="chat-body">
+        <div class="chat-log" id="studio-log" role="log" aria-live="polite"></div>
+        <div class="chat-chips" id="studio-chips"></div>
+        <form class="chat-input" id="chat-input" autocomplete="off">
+          <input type="text" id="chat-text" placeholder="Ask the model what it sees…" aria-label="Ask the model"
+            spellcheck="false" autocomplete="off">
+          <button class="btn" id="chat-send" type="submit">Send</button>
+        </form>
+        <details class="model-connect" id="model-connect">
+          <summary>Advanced: connect a model</summary>
+          <form class="mc-body" id="mc-form" autocomplete="off">
+            <p class="mc-note" id="mc-note">Your key stays in your browser and is sent only to the endpoint you choose. When a model is hosted by the maintainer, your message is sent to it to be computed and is not stored.</p>
+            <label class="mc-label" for="mc-endpoint">Endpoint URL
+              <input class="mc-input" type="url" id="mc-endpoint" placeholder="https://api.openai.com/v1/chat/completions" autocomplete="off">
+            </label>
+            <p class="mc-hint">Self-host a model and connect it. Your frames stay between your browser and that endpoint.<br>
+              Ollama: <code translate="no">http://localhost:11434/v1/chat/completions</code><br>
+              LM Studio: <code translate="no">http://localhost:1234/v1/chat/completions</code>
+            </p>
+            <label class="mc-label" for="mc-key">API key <span class="mc-key-optional">(optional, local models need none)</span>
+              <input class="mc-input" type="password" id="mc-key" placeholder="sk-… (leave blank for local endpoints)" autocomplete="off" aria-describedby="mc-note">
+            </label>
+            <label class="mc-label" for="mc-model">Model name (optional)
+              <input class="mc-input" type="text" id="mc-model" placeholder="gpt-4o" autocomplete="off">
+            </label>
+            <div class="mc-actions">
+              <button class="btn btn-ghost" id="mc-detect" type="button">Autodetect local</button>
+              <button class="btn" id="mc-connect" type="button">Connect</button>
+              <button class="btn btn-ghost" id="mc-disconnect" type="button" disabled>Disconnect</button>
+            </div>
+            <p class="mc-status" id="mc-status" aria-live="polite"></p>
+          </form>
+        </details>
+      </div>
+    </section>
+  </aside>
+

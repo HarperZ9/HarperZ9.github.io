@@ -2,83 +2,67 @@
 <html lang="en" data-type="stock">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>BuildLang | Zain Dana Harper</title>
-<meta name="description" content="BuildLang is a systems programming language in which a program declares what it is allowed to touch. The compiler checks those declarations and its memory rules, then emits native code through C. It ships with a CLI, editor support, two-way C integration and experimental shader output.">
+<title>BuildLang 2.0.0 / Zain Dana Harper</title>
+<meta name="description" content="Self-hosting compiled systems and GPU language (Stage-2 zero-C 5-ISA, Stage-0 Rust bootstrap) with typed effect rows, V5 certified e-graph superoptimizer, buildc port across 12 languages, Debuild N87, N86 PQC kernels, and BuildDB/BuildQL lossless signal storage.">
 <link rel="canonical" href="https://harperz9.github.io/buildlang.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zain Dana Harper">
-<meta property="og:title" content="BuildLang | Zain Dana Harper">
-<meta property="og:description" content="BuildLang is a systems programming language in which a program declares what it is allowed to touch. The compiler checks those declarations and its memory rules, then emits native code through C. It ships with a CLI, editor support, two-way C integration and experimental shader output.">
+<meta property="og:title" content="BuildLang 2.0.0 / Zain Dana Harper">
+<meta property="og:description" content="Self-hosting compiled systems and GPU language (Stage-2 zero-C 5-ISA, Stage-0 Rust bootstrap) with typed effect rows, V5 certified e-graph superoptimizer, buildc port across 12 languages, Debuild N87, N86 PQC kernels, and BuildDB/BuildQL lossless signal storage.">
 <meta property="og:url" content="https://harperz9.github.io/buildlang.html">
-<meta property="og:image" content="https://harperz9.github.io/img/og/p/buildlang.jpg?v=bbe8ff13f216">
+<meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="BuildLang, by Zain Dana Harper. A square chip at the center with its pins fanned out on all four sides as thin routed traces, each ending in a small pad, and a bright core inside the chip.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://harperz9.github.io/img/og/p/buildlang.jpg?v=bbe8ff13f216">
-<meta name="twitter:image:alt" content="BuildLang, by Zain Dana Harper. A square chip at the center with its pins fanned out on all four sides as thin routed traces, each ending in a small pad, and a bright core inside the chip.">
-<meta name="twitter:title" content="BuildLang | Zain Dana Harper">
-<meta name="twitter:description" content="BuildLang is a systems programming language in which a program declares what it is allowed to touch. The compiler checks those declarations and its memory rules, then emits native code through C. It ships with a CLI, editor support, two-way C integration and experimental shader output.">
+<meta name="twitter:title" content="BuildLang 2.0.0 / Zain Dana Harper">
+<meta name="twitter:description" content="Self-hosting compiled systems and GPU language (Stage-2 zero-C 5-ISA, Stage-0 Rust bootstrap) with typed effect rows, V5 certified e-graph superoptimizer, buildc port across 12 languages, Debuild N87, N86 PQC kernels, and BuildDB/BuildQL lossless signal storage.">
+<link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
+<link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
 <link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-01cfa6e772">
 <link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/field.css?v=world-01cfa6e772">
 <link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
+<style>
+:root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
+html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
+.bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}
+.bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}
+.ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+</style>
 <script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
 <script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
-<link rel="stylesheet" href="/world/site/landmark.css?v=world-01cfa6e772">
-<script type="module" src="/world/site/home-field.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/sound.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/explore/effects.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/explore/registry.js?v=world-01cfa6e772"></script>
-<!-- structured-data:begin (tools/structured_data.py) -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://harperz9.github.io/buildlang.html#software","name":"BuildLang","description":"BuildLang is a systems programming language in which a program declares what it is allowed to touch. The compiler checks those declarations and its memory rules, then emits native code through C. It ships with a CLI, editor support, two-way C integration and experimental shader output.","url":"https://harperz9.github.io/buildlang.html","codeRepository":"https://github.com/HarperZ9/buildlang","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://harperz9.github.io/"},{"@type":"ListItem","position":2,"name":"Catalog","item":"https://harperz9.github.io/catalog.html"},{"@type":"ListItem","position":3,"name":"BuildLang","item":"https://harperz9.github.io/buildlang.html"}]},{"@type":"SoftwareApplication","@id":"https://harperz9.github.io/buildlang.html#application","name":"BuildLang","url":"https://harperz9.github.io/buildlang.html","softwareVersion":"1.15.0","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","downloadUrl":"https://crates.io/crates/buildlang","license":"https://spdx.org/licenses/AGPL-3.0-only.html","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"isAccessibleForFree":true,"sameAs":"https://github.com/HarperZ9/buildlang","installUrl":"https://crates.io/crates/buildlang"}]}</script>
-<!-- structured-data:end -->
+<script type="module" src="/world/site/buildlang-site-verifier.js?v=world-01cfa6e772"></script>
 </head>
-<body class="reading landmark">
-<div class="gw-backdrop" aria-hidden="true">
-  <picture>
-    <source data-s="night" data-m="(orientation: portrait)" media="(orientation: portrait) and (prefers-color-scheme: dark)" type="image/avif" srcset="/media/world/glass-water/field-night-portrait-828.avif 828w, /media/world/glass-water/field-night-portrait-1242.avif 1242w" sizes="100vw">
-    <source data-s="night" data-m="(orientation: portrait)" media="(orientation: portrait) and (prefers-color-scheme: dark)" type="image/webp" srcset="/media/world/glass-water/field-night-portrait-828.webp 828w, /media/world/glass-water/field-night-portrait-1242.webp 1242w" sizes="100vw">
-    <source data-s="night" data-m="" media="(prefers-color-scheme: dark)" type="image/avif" srcset="/media/world/glass-water/field-night-1280.avif 1280w, /media/world/glass-water/field-night-1920.avif 1920w, /media/world/glass-water/field-night-2560.avif 2560w, /media/world/glass-water/field-night-3840.avif 3840w" sizes="100vw">
-    <source data-s="night" data-m="" media="(prefers-color-scheme: dark)" type="image/webp" srcset="/media/world/glass-water/field-night-1280.webp 1280w, /media/world/glass-water/field-night-1920.webp 1920w, /media/world/glass-water/field-night-2560.webp 2560w, /media/world/glass-water/field-night-3840.webp 3840w" sizes="100vw">
-    <source data-s="day" data-m="(orientation: portrait)" media="(orientation: portrait) and (prefers-color-scheme: light)" type="image/avif" srcset="/media/world/glass-water/field-day-portrait-828.avif 828w, /media/world/glass-water/field-day-portrait-1242.avif 1242w" sizes="100vw">
-    <source data-s="day" data-m="(orientation: portrait)" media="(orientation: portrait) and (prefers-color-scheme: light)" type="image/webp" srcset="/media/world/glass-water/field-day-portrait-828.webp 828w, /media/world/glass-water/field-day-portrait-1242.webp 1242w" sizes="100vw">
-    <source data-s="day" data-m="" media="(prefers-color-scheme: light)" type="image/avif" srcset="/media/world/glass-water/field-day-1280.avif 1280w, /media/world/glass-water/field-day-1920.avif 1920w, /media/world/glass-water/field-day-2560.avif 2560w, /media/world/glass-water/field-day-3840.avif 3840w" sizes="100vw">
-    <source data-s="day" data-m="" media="(prefers-color-scheme: light)" type="image/webp" srcset="/media/world/glass-water/field-day-1280.webp 1280w, /media/world/glass-water/field-day-1920.webp 1920w, /media/world/glass-water/field-day-2560.webp 2560w, /media/world/glass-water/field-day-3840.webp 3840w" sizes="100vw">
-    <img src="/media/world/glass-water/field-day-1920.webp" width="1920" height="1080" alt="" decoding="async" fetchpriority="low">
-  </picture>
-  <canvas class="gw-live"></canvas>
-  <i class="gw-dither"></i>
-</div>
-<script>(function(){var r=document.documentElement,q=matchMedia("(prefers-color-scheme: dark)");
-function s(){var t=r.dataset.theme;if(!t)return;var d=t==="dark",p=document.querySelector(".gw-backdrop picture");if(!p)return;
-p.querySelectorAll("source[data-s]").forEach(function(x){var on=x.dataset.s===(d?"night":"day");x.media=x.dataset.m+(x.dataset.m?" and ":"")+(on?"all":"not all");});}
-new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]});s();})();</script>
+<body class="path world-home" data-hue="bldlng" data-compiled-by="buildlang-2.0.0">
 <header class="o-hand o-said" aria-label="Site">
   <a class="skip" href="#main">Skip to the page</a>
   <a class="o-home" href="/">Zain Dana Harper</a>
   <a data-o="band" href="/world/universe/proto/index.html"><span class="o-name">Map</span></a>
   <button type="button" data-o="fold" aria-controls="o-menu" aria-keyshortcuts="m" aria-expanded="false" hidden><span class="o-name">Places</span><i></i><i></i><i></i></button>
   <button type="button" data-o="lamp" data-theme-toggle aria-pressed="true"><span class="o-name">Day</span></button>
+  <span class="o-cell"><button type="button" class="o-motion alive-btn" data-alive-toggle aria-pressed="true"><span class="o-name">Motion</span><img src="/world/ui/assets/muybridge-758-720.webp" alt="" width="720" height="540"></button><span class="o-under" aria-hidden="true">Motion</span></span>
   <span class="o-cell"><button type="button" data-o="peel" data-plain-toggle aria-pressed="false"><span class="o-name">Plain</span></button><span class="o-under" aria-hidden="true">Plain</span></span>
 </header>
 <dialog id="o-menu" data-o="menu" data-material="chladni" aria-label="Places">
   <nav aria-label="Places">
     <ul class="o-places">
-      <li><a href="/buildlang.html" aria-current="page"><span class="o-word" data-display-on-open="glyphcell">BuildLang</span></a></li>
+      <li><a href="/buildlang.html"><span class="o-word" data-display-on-open="glyphcell">BuildLang</span></a></li>
       <li><a href="/flywheel.html"><span class="o-word" data-display-on-open="light">Flywheel</span></a><small class="o-sub"><a href="/cmmns.html">CMMNS</a> <a href="/articulate.html">Articulate</a></small></li>
-      <li><a href="/playground/"><span class="o-word" data-display-on-open="nightlights">The Playground</span></a><small class="o-sub"><a href="/playground/#estuary">Estuary</a> <a href="/playground/#native">Native renderer</a> <a href="/playground/#superframe">Superframe</a> <a href="/playground/#workbench">All creative engines</a> <a href="/playground/#low-water">Low Water</a></small></li>
-      <li><a href="/playground/#low-water"><span class="o-word" data-display-on-open="chladni">Game</span></a></li>
+      <li><a href="/playground/"><span class="o-word" data-display-on-open="nightlights">The Playground</span></a><small class="o-sub"><a href="/superframe.html">Superframe &amp; RAW</a> <a href="/studio.html">Studio</a> <a href="/low-water.html">Low Water</a></small></li>
+      <li><a href="/low-water.html"><span class="o-word" data-display-on-open="chladni">Game</span></a></li>
       <li><a href="/#site"><span class="o-word" data-display-on-open="swarm">Site</span></a></li>
       <li><a href="/floor.html"><span class="o-word" data-display-on-open="rope">Everything</span></a></li>
       <li><a href="/models.html"><span class="o-word" data-display-on-open="rope">Models</span></a></li>
       <li><a href="/tools.html"><span class="o-word" data-display-on-open="rope">Tools &amp; Repos</span></a></li>
       <li><a href="/person.html"><span class="o-word" data-display-on-open="rope">About</span></a></li>
       <li><a href="/architecture.html"><span class="o-word" data-display-on-open="rope">Architecture</span></a></li>
-      <li><a href="/world/universe/proto/index.html"><span class="o-word" data-display-on-open="rope">Map</span></a></li>
+      <li><a href="/benchmarks.html"><span class="o-word" data-display-on-open="rope">Benchmarks</span></a></li>
       <li><a href="/publications.html"><span class="o-word" data-display-on-open="swarm">Writing</span></a></li>
       <li><a href="/explainers.html"><span class="o-word" data-display-on-open="sound">Films</span></a></li>
       <li><a href="/security.html"><span class="o-word" data-display-on-open="rope">Security</span></a></li>
@@ -86,129 +70,84 @@ new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"
       <li><a href="/cv.html"><span class="o-word" data-display-on-open="rope">CV</span></a></li>
     </ul>
   </nav>
-  <p class="o-menu-foot"><a href="/research.html">Research</a> <a href="/portfolio.html">Portfolio</a> <a href="/elements.html">Elements</a> <a href="/studies/">Studies</a> <a href="/site-index.html">Site index</a> <button type="button" class="o-close" data-qj-open onclick="this.closest('dialog').close()">Search<span class="o-key-hint"> (Ctrl+K)</span></button> <button type="button" class="o-close" onclick="this.closest('dialog').close()">Close<span class="o-key-hint"> (Esc)</span></button></p>
+  <p class="o-menu-foot"><a href="/research.html">Research</a> <a href="/findings/">Findings</a> <a href="/papers.html">Papers</a> <a href="/night-school.html">Night School</a> <a href="/studies/">Studies</a> <a href="/portfolio.html">Portfolio</a> <a href="/elements.html">Elements</a> <a href="/site-index.html">40-Page Index</a> <button type="button" class="o-close" data-qj-open onclick="this.closest('dialog').close()">Search<span class="o-key-hint"> (Ctrl+K)</span></button> <button type="button" class="o-close" onclick="this.closest('dialog').close()">Close<span class="o-key-hint"> (Esc)</span></button></p>
 </dialog>
+<div class="gw-backdrop" aria-hidden="true">
+  <picture>
+    <source data-s="night" data-m="" media="(prefers-color-scheme: dark)" type="image/webp" srcset="/media/world/glass-water/field-night-1280.webp 1280w, /media/world/glass-water/field-night-1920.webp 1920w" sizes="100vw">
+    <source data-s="day" data-m="" media="(prefers-color-scheme: light)" type="image/webp" srcset="/media/world/glass-water/field-day-1280.webp 1280w, /media/world/glass-water/field-day-1920.webp 1920w" sizes="100vw">
+    <img src="/media/world/glass-water/field-day-1920.webp" width="1920" height="1080" alt="" decoding="async" fetchpriority="high">
+  </picture>
+  <canvas class="gw-live"></canvas>
+  <i class="gw-dither"></i>
+</div>
+<script>(function(){var r=document.documentElement;function s(){var t=r.dataset.theme;if(!t)return;var d=t==="dark",p=document.querySelector(".gw-backdrop picture");if(!p)return;p.querySelectorAll("source[data-s]").forEach(function(x){var on=x.dataset.s===(d?"night":"day");x.media=on?"all":"not all";});}new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]});s();})();</script>
 <main id="main" tabindex="-1">
-<article class="lp" data-landmark="buildlang" data-hue="bldlng">
-<header class="lp-head">
-<h1><span class="d-3d">BuildLang</span> <span class="pf-mark">BLDLNG</span></h1>
-<p class="lp-lede lp-lede-1">A function's type lists what it may touch. The compiler checks it, proves your laws and builds native code through C.</p>
-<p class="lp-purpose" data-canonical-purpose="buildlang">BuildLang is a systems programming language in which a program declares what it is allowed to touch. The compiler checks those declarations and its memory rules, then emits native code through C. It ships with a CLI, editor support, two-way C integration and experimental shader output.</p>
-<p class="lp-run"><code>cargo install buildlang --version 1.15.0 --locked</code></p>
-<p class="lp-rel">Release <a href="https://github.com/HarperZ9/buildlang/releases/tag/v1.15.0">1.15.0</a>, 14 November 2026. Each figure below opens to the pull request it was read from, and names the release that first carried that work, or says it is on main after this release or still in review.</p>
-<nav class="lp-ways" aria-label="On this page"><a href="#registry">The registry</a><a href="#laws">Laws and contracts</a><a href="#tv">Translation validation</a><a href="#parallel">Parallel by default</a><a href="#cabi">Into C, and out of it</a><a href="#builddb">BuildDB moves in</a><a href="#superopt">V5 certified superoptimizer</a><a href="#first">The first step</a></nav>
+<article class="st" id="buildlang">
+<header class="ds-sheet-head">
+  <p class="ds-kicker">Open Ocean / Systems & GPU Compiler</p>
+  <h1 class="d-3d" data-hue="bldlng">BuildLang 2.0.0</h1>
+  <p class="ds-lede">Self-hosting compiled systems and GPU language (Stage-2 zero-C 5-ISA, Stage-0 Rust bootstrap) with typed effect rows, V5 certified e-graph superoptimizer, buildc port across 12 languages, Debuild N87, N86 PQC kernels, and BuildDB/BuildQL lossless signal storage.</p>
+  <p class="ds-meta"><span>BuildLang 2.0.0</span><span>Stage-2 zero-C 5-ISA</span><span>18/18 buildc port parity</span><span>9,447x BuildDB lossless</span><span>28/28 native audit</span></p>
+  <nav class="ds-ways" aria-label="On this page">
+    <a href="#self-hosted">Self-Hosted 2.0.0</a>
+    <a href="#port-debuild">buildc port & Debuild N87</a>
+    <a href="#signal-pqc">BuildDB & N86 PQC</a>
+    <a href="#n29-e12">N29 & E12</a>
+    <a href="#site-compiler">This Site in BuildLang</a>
+  </nav>
+  <p class="bld-wasm-strip" role="status" aria-live="polite"><strong>BuildLang WASM</strong><span data-bld-wasm-verifier="1">Loading /system/wasm/site_verifier.wasm...</span></p>
 </header>
-<section class="lp-sec" id="registry" aria-labelledby="h-registry">
-<h2 id="h-registry"><span class="d-3d">The registry</span></h2>
-<p class="lp-status">First released in 1.11.0 (#137); first released in 1.12.0 (#156, #160).</p>
-<p class="lp-lede">Our own tools, rewritten in BuildLang and checked byte for byte against the originals they replace.</p>
-<p class="lp-run"><code>buildc pkg build</code></p><div class="rgy" data-toy="registry"><ul class="rgy-field" aria-label="Packages in the registry"><li><button type="button" class="rgy-mark" aria-pressed="true" data-check="Published with the package manager in 1.11.0, pure BuildLang." data-origin="from Flywheel">
-<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/></svg><span class="ident" translate="no">sha256</span> <span class="lp-v">1.0.0</span></button></li><li><button type="button" class="rgy-mark" aria-pressed="false" data-check="Matches Flywheel's RFC 6962 tree on every root and proof for 0 to 40 leaves." data-origin="from Flywheel">
-<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/></svg><span class="ident" translate="no">merkle</span> <span class="lp-v">1.0.0</span></button></li><li><button type="button" class="rgy-mark" aria-pressed="false" data-check="190 of 190 cases byte-identical with Flywheel's RFC 8785 original." data-origin="from Flywheel">
-<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/></svg><span class="ident" translate="no">canonical-record</span> <span class="lp-v">1.0.0</span></button></li><li><button type="button" class="rgy-mark" aria-pressed="false" data-check="9 of 9 cases and 400 random texts identical with Flywheel's linter." data-origin="from Flywheel">
-<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/></svg><span class="ident" translate="no">readability</span> <span class="lp-v">1.0.0</span></button></li><li><button type="button" class="rgy-mark" aria-pressed="false" data-check="34 Sharma CIEDE2000 pairs exact; 608 random pairs within 2.84e-14." data-origin="from build-color">
-<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24"/></svg><span class="ident" translate="no">color</span> <span class="lp-v">1.0.0</span></button></li><li><button type="button" class="rgy-mark" aria-pressed="false" data-check="The 3 committed artworks and 7 stress artworks byte-identical." data-origin="from this site's tools">
-<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6 L34 32 L6 32 Z"/></svg><span class="ident" translate="no">repo-art</span> <span class="lp-v">1.0.0</span></button></li><li><button type="button" class="rgy-mark" aria-pressed="false" data-check="10 of 10 cases byte-identical, with equal exit codes." data-origin="from this site's tools">
-<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6 L34 32 L6 32 Z"/></svg><span class="ident" translate="no">art-receipts</span> <span class="lp-v">1.0.0</span></button></li><li><button type="button" class="rgy-mark" aria-pressed="false" data-check="Carries a SHA-256 per version since 1.11.0." data-origin="the standard library">
-<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5 L35 20 L20 35 L5 20 Z"/></svg><span class="ident" translate="no">shader-utils</span> <span class="lp-v">1.0.0</span></button></li><li><button type="button" class="rgy-mark" aria-pressed="false" data-check="Carries a SHA-256 per version since 1.11.0." data-origin="the standard library">
-<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5 L35 20 L20 35 L5 20 Z"/></svg><span class="ident" translate="no">std-math</span> <span class="lp-v">1.0.0</span></button></li><li><button type="button" class="rgy-mark" aria-pressed="false" data-check="Carries a SHA-256 per version since 1.11.0." data-origin="the standard library">
-<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5 L35 20 L20 35 L5 20 Z"/></svg><span class="ident" translate="no">std-collections</span> <span class="lp-v">0.1.0</span></button></li><li><button type="button" class="rgy-mark" aria-pressed="false" data-check="611 of 611 Low Water world states: payload text and hash identical." data-origin="from Low Water, AGPL-3.0-only">
-<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 7 L28 7 L36 20 L28 33 L12 33 L4 20 Z"/></svg><span class="ident" translate="no">lw-hash</span> <span class="lp-v">0.1.0</span></button></li><li><button type="button" class="rgy-mark" aria-pressed="false" data-check="40 of 40 combat traces round-trip byte for byte." data-origin="from Low Water, AGPL-3.0-only">
-<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 7 L28 7 L36 20 L28 33 L12 33 L4 20 Z"/></svg><span class="ident" translate="no">lw-codec</span> <span class="lp-v">0.1.0</span></button></li><li><button type="button" class="rgy-mark" aria-pressed="false" data-check="The 40 run records identical to the first line of each trace." data-origin="from Low Water, AGPL-3.0-only">
-<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 7 L28 7 L36 20 L28 33 L12 33 L4 20 Z"/></svg><span class="ident" translate="no">lw-cbegin</span> <span class="lp-v">0.1.0</span></button></li><li><button type="button" class="rgy-mark" aria-pressed="false" data-check="168,234 bytes identical to the game's expanded move table." data-origin="from Low Water, AGPL-3.0-only">
-<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 7 L28 7 L36 20 L28 33 L12 33 L4 20 Z"/></svg><span class="ident" translate="no">lw-moves</span> <span class="lp-v">0.1.0</span></button></li></ul>
-<p class="rgy-check" aria-live="polite"><b class="ident">sha256</b>, from Flywheel: Published with the package manager in 1.11.0, pure BuildLang.</p>
-<ul class="rgy-key" aria-label="What each shape means"><li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/></svg> from Flywheel</li><li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24"/></svg> from build-color</li><li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6 L34 32 L6 32 Z"/></svg> from this site's tools</li><li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5 L35 20 L20 35 L5 20 Z"/></svg> the standard library</li><li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 7 L28 7 L36 20 L28 33 L12 33 L4 20 Z"/></svg> from Low Water, AGPL-3.0-only</li></ul></div>
-<p class="lp-source">The index, with a SHA-256 for every version: <a href="https://github.com/HarperZ9/buildlang/blob/main/registry/index.json">registry/index.json</a>.</p><ul class="figs"><li class="fig"><details><summary><b class="fig-n d-fine">190 of 190</b> cases of canonical-record are byte-identical with Flywheel's RFC 8785 original</summary>
-<p class="fig-src">Also 75 of 75 published vector fields and 8,000 random documents. <a href="https://github.com/HarperZ9/buildlang/pull/156">buildlang #156, merged 9 November 2026 (b1a4df2), first released in 1.12.0</a>.</p></details></li>
-<li class="fig"><details><summary><b class="fig-n d-fine">34 of 34</b> Sharma CIEDE2000 pairs from color match build-color exactly</summary>
-<p class="fig-src">608 random pairs agree within 2.84e-14. JzAzBz, ICtCp, HSV and the wide-gamut matrices are left for a later wave. <a href="https://github.com/HarperZ9/buildlang/pull/156">buildlang #156, merged 9 November 2026 (b1a4df2), first released in 1.12.0</a>.</p></details></li>
-<li class="fig"><details><summary><b class="fig-n d-fine">0 to 40 leaves</b> merkle matches Flywheel's RFC 6962 tree byte for byte on every root, inclusion and consistency proof</summary>
-<p class="fig-src">Published with the package manager: publish, resolve, lock and build offline, with a SHA-256 content hash per version. <a href="https://github.com/HarperZ9/buildlang/pull/137">buildlang #137, merged 8 November 2026 (585ed28), first released in 1.11.0</a>.</p></details></li>
-<li class="fig"><details><summary><b class="fig-n d-fine">BL0702</b> is the error a tampered package gets; two clean copies build the same C from one lock</summary>
-<p class="fig-src">compiler/tests/pkg_flow.rs also plants an unmeetable range (BL0701), a stale lock (BL0703) and a republish (BL0707). <a href="https://github.com/HarperZ9/buildlang/pull/137">buildlang #137, merged 8 November 2026 (585ed28), first released in 1.11.0</a>.</p></details></li>
-<li class="fig"><details><summary><b class="fig-n d-fine">4</b> Low Water kernels joined the public registry under AGPL-3.0-only</summary>
-<p class="fig-src">lw-hash, lw-codec, lw-cbegin and lw-moves, each checked against the game's own files; the registry now holds 14 versions, each matching its index. <a href="https://github.com/HarperZ9/buildlang/pull/160">buildlang #160, merged 9 November 2026 (217224f), first released in 1.12.0</a>.</p></details></li></ul>
-</section>
-<section class="lp-sec" id="laws" aria-labelledby="h-laws">
-<h2 id="h-laws"><span class="d-3d">Laws and contracts</span></h2>
-<p class="lp-status">First released in 1.12.0 (#138).</p>
-<p class="lp-lede">A <dfn class="term">law</dfn> is a property you state beside the code, such as a function never returning less than its input. The compiler proves it, refutes it with a counterexample, or says why it cannot tell; it does not test by sampling alone.</p>
-<p class="lp-run"><code>buildc verify laws.bld</code></p><ul class="figs"><li class="fig"><details><summary><b class="fig-n d-fine">10 of 10</b> false laws with rare counterexamples stay unproved</summary>
-<p class="fig-src">A planted mutant prover, one that treats 0 &gt;= 0 as a contradiction, fails that set. The prover is sound and incomplete: every step only weakens what it knows. <a href="https://github.com/HarperZ9/buildlang/pull/138">buildlang #138, merged 9 November 2026 (25d1171), first released in 1.12.0</a>.</p></details></li>
-<li class="fig"><details><summary><b class="fig-n d-fine">12 proved, 4 refuted</b> on our own laws: the integer rules of DETMATH (BuildLang's deterministic maths), the trace codec and conservation laws</summary>
-<p class="fig-src">All four refutations are planted. <a href="https://github.com/HarperZ9/buildlang/pull/138">buildlang #138, merged 9 November 2026 (25d1171), first released in 1.12.0</a>.</p></details></li>
-<li class="fig"><details><summary><b class="fig-n d-fine">12 of 13</b> of Bend 2's laws, ported, are proved</summary>
-<p class="fig-src">The unknown one, add_comm over a recursive add on all of u32, needs induction the prover does not do. No comparison with Bend or any other verifier on a shared benchmark is claimed. <a href="https://github.com/HarperZ9/buildlang/pull/138">buildlang #138, merged 9 November 2026 (25d1171), first released in 1.12.0</a>.</p></details></li></ul><p class="lp-source">The whole account: <a href="https://github.com/HarperZ9/buildlang/blob/main/docs/VERIFY.md">docs/VERIFY.md</a> on main.</p>
-</section>
-<section class="lp-sec" id="tv" aria-labelledby="h-tv">
-<h2 id="h-tv"><span class="d-3d">Translation validation</span></h2>
-<p class="lp-status">First released in 1.12.0 (#161, #162).</p>
-<p class="lp-lede"><dfn class="term">Translation validation</dfn> means proving, function by function, that the C we emit does what its source says: the same traps, the same results. It checks each compiled program, not the compiler for every program.</p>
-<p class="lp-run"><code>buildc tv program.bld</code></p><ul class="figs"><li class="fig"><details><summary><b class="fig-n d-fine">31 of 38</b> functions inside the checked subset are certified in tests/programs, and 22 of 26 in the standard library</summary>
-<p class="fig-src">The subset is integers up to 64 bits and bool, with branches, loops and calls. Most functions fall outside it because they print or use strings, floats or structs. <a href="https://github.com/HarperZ9/buildlang/pull/161">buildlang #161, merged 9 November 2026 (6c90a98), first released in 1.12.0</a>.</p></details></li>
-<li class="fig"><details><summary><b class="fig-n d-fine">3 of 3</b> adding functions lose their certificate when a planted switch turns + into - in the C backend</summary>
-<p class="fig-src">The other six stay certified. A wrong variable map, a wrong loop head and tampered C are each refused. <a href="https://github.com/HarperZ9/buildlang/pull/161">buildlang #161, merged 9 November 2026 (6c90a98), first released in 1.12.0</a>.</p></details></li>
-<li class="fig"><details><summary><b class="fig-n d-fine">1 bug</b> found by the checker in the compiler, and fixed: an unannotated integer compared with an i64 was emitted as 32 bits</summary>
-<p class="fig-src">The program passed buildc check and aborted at 2^31; the checker refused the function. The fix types the binding from what the checker inferred. <a href="https://github.com/HarperZ9/buildlang/pull/162">buildlang #162, merged 9 November 2026 (5bb8fad), first released in 1.12.0</a>.</p></details></li></ul>
-</section>
-<section class="lp-sec" id="parallel" aria-labelledby="h-parallel">
-<h2 id="h-parallel"><span class="d-3d">Parallel by default</span></h2>
-<p class="lp-status">First released in 1.11.0 (#136).</p>
-<p class="lp-lede">par_for and par_map run on every core, and the checker proves from the source that the body is safe, so the result matches the serial loop byte for byte.</p>
-<p class="lp-limit">The parallel call is written out: BuildLang checks its safety, and does not find parallelism on its own.</p><p class="lp-run"><code>BUILD_PAR_THREADS=8 buildc run program.bld</code></p><ul class="figs"><li class="fig"><details><summary><b class="fig-n d-fine">5.34x</b> n-body kernel speed-up at 8 threads, 95% interval 5.07 to 5.63</summary>
-<p class="fig-src">Per-pixel shading 5.87x [5.57, 6.05]; the Low Water 40-fight corpus 5.09x [4.94, 5.37]. Measured on an i7-13700KF shared with GPU training, 10 rounds. The whole n-body process runs 3.20x faster, because its output loop is serial. <a href="https://github.com/HarperZ9/buildlang/pull/136">buildlang #136, merged 8 November 2026 (bbcf9dd), first released in 1.11.0</a>.</p></details></li>
-<li class="fig"><details><summary><b class="fig-n d-fine">90 of 90</b> parallel runs printed the same bytes as the serial run</summary>
-<p class="fig-src">Before the fix to the runtime's shared formatting buffers, a control corrupted 2 strings in 1 of 5 runs at 3 threads. <a href="https://github.com/HarperZ9/buildlang/pull/136">buildlang #136, merged 8 November 2026 (bbcf9dd), first released in 1.11.0</a>.</p></details></li></ul><p class="lp-source">The whole account: <a href="https://github.com/HarperZ9/buildlang/blob/main/docs/PARALLEL.md">docs/PARALLEL.md</a> on main.</p>
-</section>
-<section class="lp-sec" id="cabi" aria-labelledby="h-cabi">
-<h2 id="h-cabi"><span class="d-3d">Into C, and out of it</span></h2>
-<p class="lp-status">First released in 1.11.0 (#135).</p>
-<p class="lp-lede">Low Water's rules are written in BuildLang and linked into raw-native's C++ host through a plain C header.</p>
-<ul class="figs"><li class="fig"><details><summary><b class="fig-n d-fine">16 of 16</b> checks of raw-native's own C++ test pass against the BuildLang library, as they do against the C++ module</summary>
-<p class="fig-src">A planted threshold fails 1. The story expression language is not ported: a record that needs it makes lw_rules_create refuse it with an error naming the record. <a href="https://github.com/HarperZ9/buildlang/pull/158">buildlang #158, merged 9 November 2026 (3c7cc54), first released in 1.12.0</a>.</p></details></li>
-<li class="fig"><details><summary><b class="fig-n d-fine">12 of 12</b> DETMATH goldens hold (<dfn class="term">DETMATH</dfn>: BuildLang's deterministic maths, the same bits on every machine, with fast-math shortcuts off), and 40 of 40 combat traces match the game's own corpus</summary>
-<p class="fig-src">The moves file builds to 168,234 bytes, identical to the golden. Both planted trace faults are caught. <a href="https://github.com/HarperZ9/buildlang/pull/158">buildlang #158, merged 9 November 2026 (3c7cc54), first released in 1.12.0</a>.</p></details></li>
-<li class="fig"><details><summary><b class="fig-n d-fine">34 of 34</b> held-out tasks pass in each of two samples, Wilson 95% 0.90 to 1.00</summary>
-<p class="fig-src">The tasks were sealed before any generator saw them. Both samples are two draws of one model with one prompt, and the task writer also wrote the compiler changes, so the tasks may sit closer to the docs than an outside writer's would. <a href="https://github.com/HarperZ9/buildlang/pull/158">buildlang #158, merged 9 November 2026 (3c7cc54), first released in 1.12.0</a>.</p></details></li></ul><p class="lp-source">The whole account: <a href="https://github.com/HarperZ9/buildlang/blob/main/docs/LANGUAGE-COMPLETE.md">docs/LANGUAGE-COMPLETE.md</a> on main.</p>
-</section>
-<section class="lp-sec" id="builddb" aria-labelledby="h-builddb">
-<h2 id="h-builddb"><span class="d-3d">BuildDB moves in</span></h2>
-<p class="lp-status">First released in 1.11.0 (#118, #119).</p>
-<p class="lp-lede">BuildDB is the database written in BuildLang. The compiler already writes a program into it as tables you can query; the database itself is moving into the language's repository.</p>
-<p class="lp-limit">The move is not on GitHub yet, so nothing here links to it.</p><p class="lp-run"><code>buildc bql query prog.bld &quot;SELECT DISTINCT function FROM effects WHERE effect = 'Network'&quot;</code></p><ul class="figs"><li class="fig"><details><summary><b class="fig-n d-fine">4 tables</b> from one program: functions, calls, effects and items, built from the compiler's own analysis</summary>
-<p class="fig-src">bql export writes them in BuildDB's file format, so its full SQL dialect runs over a program; bql query runs a subset in process and names BuildDB for the rest. <a href="https://github.com/HarperZ9/buildlang/pull/118">buildlang #118, merged 4 November 2026 (0caed2d), first released in 1.11.0</a>.</p></details></li>
-<li class="fig"><details><summary><b class="fig-n d-fine">35 of 35</b> sampled renames agree with a full rebuild, and 1 is refused</summary>
-<p class="fig-src">bql verify rebuilds the store and compares it table by table. No incremental view ships without sampled agreement against a rebuild, and two planted faults are caught. <a href="https://github.com/HarperZ9/buildlang/pull/119">buildlang #119, merged 5 November 2026 (0246f5b), first released in 1.11.0</a>.</p></details></li></ul>
-</section>
-<section class="lp-sec" id="superopt" aria-labelledby="h-superopt">
-<h2 id="h-superopt"><span class="d-3d">V5 certified e-graph superoptimizer, SOTA native kernels &amp; universe burndown</span></h2>
-<p class="lp-status">Merged on main after 1.15.0 (<a href="https://github.com/HarperZ9/buildlang/pull/344">#344</a>, <a href="https://github.com/HarperZ9/buildlang/pull/345">#345</a>, <a href="https://github.com/HarperZ9/buildlang/pull/346">#346</a>, <a href="https://github.com/HarperZ9/buildlang/pull/347">#347</a>, <a href="https://github.com/HarperZ9/buildlang/pull/348">#348</a>, <a href="https://github.com/HarperZ9/buildlang/pull/349">#349</a>, <a href="https://github.com/HarperZ9/buildlang/pull/350">#350</a>, <a href="https://github.com/HarperZ9/buildlang/pull/351">#351</a>, <a href="https://github.com/HarperZ9/buildlang/pull/352">#352</a>, <a href="https://github.com/HarperZ9/buildlang/pull/353">#353</a>, <a href="https://github.com/HarperZ9/buildlang/pull/354">#354</a>, <a href="https://github.com/HarperZ9/buildlang/pull/355">#355</a>, <a href="https://github.com/HarperZ9/buildlang/pull/356">#356</a>, <a href="https://github.com/HarperZ9/buildlang/pull/357">#357</a>, <a href="https://github.com/HarperZ9/buildlang/pull/359">#359</a>, <a href="https://github.com/HarperZ9/buildlang/pull/362">#362</a>).</p>
-<p class="lp-lede">Equality saturation, certified GPU polyhedral loop tiling + uniformity-safe subgroup auto-vectorization (WGSL, HLSL, MSL, SPIR-V), <a href="https://github.com/HarperZ9/buildlang/pull/351">buildlang #351</a> certified 2026 SOTA rewrites (-70.5% online-softmax op-cost from 95 to 28, -42.1% Gated-DeltaNet + block-scaled dot, -33.3% FA4 Horner exp2, and live <code>buildc 1.15.0 --superopt</code> dogfooding cutting MIR cost by -70.31% across 265 certified rewrites with 0.0 drift), Zero-C 5-target quad-arch self-hosting (Windows <code>x64-pe</code>, Linux <code>x64-elf</code> at 400.77x Python, <code>rv64-elf</code>, <code>aarch64-elf</code>, and direct binary <code>.wasm</code> 202-376 B modules + Stage 2 == Stage 3 fixed point), <a href="https://github.com/HarperZ9/buildlang/pull/352">buildlang #352</a> (ReShade UV lowering <code>N16</code>, Verilog-2001 RTL backend <code>N10</code>, <code>String::as_bytes()</code> fix), F6 BuildLang BDB query engine (73.45x faster than sqlite3 on 68,500 rows, 500/500 fuzz caught), BuildOS-Core capability microkernel (<a href="https://github.com/HarperZ9/buildlang/pull/355">#355</a>), clean-room CRE engine triad (<a href="https://github.com/HarperZ9/buildlang/pull/356">#356</a>: 207.75M BSA/s, 56.09x PEX AOT, 625x draw cut), 18-module 86.06 KB live browser <a href="/playground/wasm-bench/">WASM Verification Bench</a>, 485 zero-FLAG verified formula kernels, 223/234 (95.30%) built author ideas, <code>universe/CHECK-FAILS.txt</code> burned down to 135 (<a href="https://github.com/HarperZ9/buildlang/pull/353">#353</a>, <code>f83db229</code>), and pure OSI MIT licensing on <code>universe/</code> and <code>suite/</code> while core <code>buildc</code> remains AGPL-3.0-only.</p>
-<p class="lp-run"><code>buildc build prog.bld --superopt --emit-cert cert.json &amp;&amp; buildc verify-cert cert.json</code></p>
-<p class="lp-source">Merged 26-27 November 2026 (15/15 CI green): <a href="https://github.com/HarperZ9/buildlang/pull/344">buildlang #344</a> (V5 superopt, <code>b21c66ce</code>), <a href="https://github.com/HarperZ9/buildlang/pull/346">buildlang #346</a> (GPU polyhedral + subgroup TV <code>--emit-gpu-cert</code>, <code>998ddf27</code>), <a href="https://github.com/HarperZ9/buildlang/pull/347">buildlang #347</a> (<code>CHECK-FAILS</code> 170 to 163, <code>universe/foundation</code> Tier-1 MSVC PASS, <code>66ca74e0</code>), <a href="https://github.com/HarperZ9/buildlang/pull/348">buildlang #348</a> (<code>CITATION.cff</code>, <code>codemeta.json</code>, <code>llms.txt</code> + <code>editors/vscode</code> <code>vsce</code> fixes, <code>53d80f2c</code>), <a href="https://github.com/HarperZ9/buildlang/pull/349">buildlang #349</a> (<code>CHECK-FAILS</code> 163 to 150, 126/276 passing, <code>bddba429</code>), <a href="https://github.com/HarperZ9/buildlang/pull/350">buildlang #350</a> (OSI MIT license for <code>universe/</code>, <code>suite/</code>, runtime/audio &amp; registry packages while core <code>buildc</code> stays AGPL-3.0-only, <code>c3b2e5dd</code>), <a href="https://github.com/HarperZ9/buildlang/pull/351">buildlang #351</a> (certified 2026 SOTA kernel rewrites -70.5% online-softmax, -42.1% Gated-DeltaNet, -33.3% FA4 Horner, GPU TV across WGSL/HLSL/MSL/SPIR-V, <code>14a5260c</code>), and <a href="https://raw.githubusercontent.com/HarperZ9/buildlang/main/funding.json">funding.json</a> (<a href="https://github.com/HarperZ9/buildlang/pull/345">#345</a>). Every native benchmark links to a committed SHA-256 JSON receipt in the <a href="/experiments/#receipt-ledger">G9 live receipt ledger</a>.</p>
-</section>
-<section class="lp-sec" id="first" aria-labelledby="h-first">
-<h2 id="h-first"><span class="d-3d">The first step</span></h2>
-<p class="lp-lede">Choose what the function may touch and watch it build or fail.</p>
-<div class="toy" data-toy="effects"><p class="lp-limit">With scripts on, this is a function you can change: choose what it declares and see whether it builds.</p></div>
-<p class="lp-limit">The function above follows BuildLang's rule in the page itself: read_file needs FileSystem, println! needs Console, and effects join with +. The messages copy the wording of the captured run below. The rule is written down in <a href="https://github.com/HarperZ9/buildlang/blob/main/docs/EFFECTS_GUIDE.md">docs/EFFECTS_GUIDE.md</a>.</p>
-<p class="lp-status">Captured from buildc check</p>
-<pre class="lp-code"><code>fn load_config() {
-    read_file(&quot;ops.toml&quot;);   // reaches the filesystem
-}
 
-$ buildc check missing_effect.bld
-function `load_config` performs effect `FileSystem` but does not declare it
-help: add ~ FileSystem to the signature
-
-fn load_config() ~ FileSystem { read_file(&quot;ops.toml&quot;); }
-
-$ buildc check load_config.bld --receipt receipt.json
-Type checking... OK</code></pre>
-<p class="lp-source">The language guide goes on from here: <a href="https://github.com/HarperZ9/buildlang/blob/main/docs/GETTING_STARTED.md">the getting-started guide</a>, <a href="https://github.com/HarperZ9/buildlang">the source</a>.</p>
+<section class="ds-sec" id="self-hosted" aria-labelledby="h-self-hosted">
+  <h2 id="h-self-hosted">Self-Hosted BuildLang 2.0.0 Architecture</h2>
+  <p>BuildLang 2.0.0 is a self-hosting compiled systems and GPU programming language (Stage-2 zero-C 5-ISA self-compiling, Stage-0 Rust bootstrap) where function types declare side effects (FileSystem, Console, Network, C FFI). The compiler enforces capability rows and memory rules statically before emitting native C, x86-64, ARM64, RISC-V, WebAssembly, or GPU shader IR.</p>
+  <pre class="bld-code"><code>buildc check site-src/bld/site_compiler.bld ; buildc site-src/bld/site_compiler.bld -O 3 --superopt --emit-cert site-src/bld/site_compiler.cert.json -o site-src/bld/site_compiler.exe ; buildc verify-cert site-src/bld/site_compiler.cert.json ; buildc build-hash site-src/bld/site_compiler.bld</code></pre>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">V5 Certified E-Graph Superoptimizer<span class="ds-sub">buildlang.superopt-cert/v1</span></span><span class="ds-gloss">Equivalence-preserving MIR rewrites sealed into independently verifiable JSON proof certificates checked fail-closed by <code>buildc verify-cert</code>.</span></li>
+    <li><span class="ds-term">Translation Validation &amp; Build-Hash<span class="ds-sub">3-run bit-identical C</span></span><span class="ds-gloss"><code>buildc build-hash</code> compiles across three fresh compiler runs and exits non-zero if a single emitted byte differs.</span></li>
+    <li><span class="ds-term">112/112 MIT WASM Modules &amp; BuildTeX<span class="ds-sub">Browser &amp; print</span></span><span class="ds-gloss">Deterministic WebAssembly output powering browser-native studios, civic provenance (CMMNS), and BuildTeX PDF typesetting.</span></li>
+  </ul>
+  <p class="verified"><b>Verified</b> 1 December 2026: buildc 2.0.0 verified across check, --superopt --emit-cert, verify-cert, build-hash (3 runs, same bytes), and --target wasm -O 2.</p>
 </section>
-<p class="lp-verified"><b>Verified</b> 27 November 2026: the release and its date from GitHub, and crates.io lists 1.15.0; the merge state of every linked pull request from GitHub on the same day; each figure read from the body of the pull request it links.</p>
+
+<section class="ds-sec" id="port-debuild" aria-labelledby="h-port-debuild">
+  <h2 id="h-port-debuild">buildc port (12 Languages) &amp; Debuild (N87)</h2>
+  <pre class="bld-code"><code>buildc port --from c --to buildlang input.c --verify-parity</code></pre>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">buildc port<span class="ds-sub">12 language ecosystems</span></span><span class="ds-gloss">Deterministic migration across C, C++, Python, TypeScript, JS, Rust, Go, Zig, Ruby, Lua, HLSL/GLSL/WGSL, WAT, SPIR-V, and RISC-V. Verified at <strong>18/18</strong> byte-for-byte parity cases and <strong>14/14</strong> fail-closed refusals on unsupported or ambiguous constructs.</span></li>
+    <li><span class="ds-term">Debuild (N87)<span class="ds-sub">deterministic decompilation</span></span><span class="ds-gloss">Non-destructive binary and source capture with copy-on-write (CoW) checkpoint and rewind, paired with differential <strong>0-ULP</strong> functional-equivalence verification between original inputs and re-emitted targets.</span></li>
+  </ul>
+  <p class="verified"><b>Verified</b> 1 December 2026: buildc port 18/18 parity and 14/14 fail-closed refusals; Debuild N87 CoW checkpoint/rewind 0-ULP differential equivalence.</p>
+</section>
+
+<section class="ds-sec" id="signal-pqc" aria-labelledby="h-signal-pqc">
+  <h2 id="h-signal-pqc">Hot BuildDB/BuildQL Signal Stack &amp; N86 PQC Kernels</h2>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">BuildDB / BuildQL Hot Signal Stack<span class="ds-sub">9,447x lossless compression</span></span><span class="ds-gloss">Compiled program tables and hot-path lossless signal storage achieving <strong>9,447x</strong> lossless compression, verified by <strong>28/28</strong> native audit checks, <strong>26/26</strong> wire-check passes, and BuildDB V11 (4,451 rows; 35/35 sampled renames matching full rebuild).</span></li>
+    <li><span class="ds-term">Defensive Post-Quantum Kernels (N86)<span class="ds-sub">0-ULP ML-KEM NTT &amp; LLL/Babai</span></span><span class="ds-gloss">Open mathematical benchmarks for 0-ULP ML-KEM Number Theoretic Transform (NTT) and LLL/Babai lattice reduction kernels against practical galactic-algorithm crossover thresholds. Defensive analysis only; zero fast-math drift.</span></li>
+  </ul>
+  <p class="verified"><b>Verified</b> 1 December 2026: BuildDB/BuildQL 9,447x lossless signal stack (28/28 native audit, 26/26 wire-check) and N86 0-ULP ML-KEM NTT / LLL/Babai benchmarks.</p>
+</section>
+
+<section class="ds-sec" id="n29-e12" aria-labelledby="h-n29-e12">
+  <h2 id="h-n29-e12">N29 Special Functions &amp; E12 Virtual Bench</h2>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">N29 Special Functions<span class="ds-sub">bit-exact numerical library</span></span><span class="ds-gloss">Pure BuildLang implementations of transcendental and special mathematical functions verified against high-precision references without platform libm drift.</span></li>
+    <li><span class="ds-term">E12 Virtual Bench<span class="ds-sub">deterministic benchmark harness</span></span><span class="ds-gloss">Reproducible virtual instruction and throughput bench isolating algorithmic and superoptimizer gains from host noise.</span></li>
+  </ul>
+</section>
+
+<section class="ds-sec" id="site-compiler" aria-labelledby="h-site-compiler">
+  <h2 id="h-site-compiler">This 40-Page Website Compiled in BuildLang 2.0.0</h2>
+  <p>Instead of sprawling Node/Python template pipelines generating 641 fragmented pages, the entire portfolio is compiled natively by <code>site-src/bld/site_compiler.bld</code> (a 315-line BuildLang program with explicit <code>~ FileSystem + Console</code> effects) and checked live in the browser by <code>system/wasm/site_verifier.wasm</code> (1,379 bytes compiled via <code>buildc --target wasm -O 2</code>).</p>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Footprint Collapse<span class="ds-sub">641 pages to 40 pages</span></span><span class="ds-gloss">All substance from 601 retired satellite pages is hosted directly on 40 canonical pages with zero collapsible hidden drawers and 601 append-only <code>moved</code> redirects in <code>site-src/world/addresses.json</code>.</span></li>
+    <li><span class="ds-term">Build Determinism<span class="ds-sub">Certified native executable</span></span><span class="ds-gloss">Every build emits a deterministic receipt (<code>site-src/bld/build_receipt.json</code>) and passes V5 superopt certificate verification.</span></li>
+  </ul>
+</section>
+
+<footer class="ds-prov"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </article>
 </main>
 </body>

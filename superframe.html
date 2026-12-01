@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-type="stock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Superframe 40/40 & RAW v7.0 4K / Zain Dana Harper</title>
+<meta name="description" content="Deterministic BLD rendering (Superframe 40/40), C++23 multi-backend RAW v7.0 4K engine (CPU/D3D12/Vulkan/WebGPU, 39/39 0-ULP parity), live DX12 Skyrim SE graphics replacement, and Elder ENB.">
+<link rel="canonical" href="https://harperz9.github.io/superframe.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zain Dana Harper">
+<meta property="og:title" content="Superframe 40/40 & RAW v7.0 4K / Zain Dana Harper">
+<meta property="og:description" content="Deterministic BLD rendering (Superframe 40/40), C++23 multi-backend RAW v7.0 4K engine (CPU/D3D12/Vulkan/WebGPU, 39/39 0-ULP parity), live DX12 Skyrim SE graphics replacement, and Elder ENB.">
+<meta property="og:url" content="https://harperz9.github.io/superframe.html">
+<meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Superframe 40/40 & RAW v7.0 4K / Zain Dana Harper">
+<meta name="twitter:description" content="Deterministic BLD rendering (Superframe 40/40), C++23 multi-backend RAW v7.0 4K engine (CPU/D3D12/Vulkan/WebGPU, 39/39 0-ULP parity), live DX12 Skyrim SE graphics replacement, and Elder ENB.">
+<link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
+<link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
+<link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/field.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
+<style>
+:root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
+html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
+.bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}
+.bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}
+.ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+</style>
+<script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
+</head>
+<body class="path world-home" data-hue="theplygrnd" data-compiled-by="buildlang-2.0.0">
+<header class="o-hand o-said" aria-label="Site">
+  <a class="skip" href="#main">Skip to the page</a>
+  <a class="o-home" href="/">Zain Dana Harper</a>
+  <a data-o="band" href="/world/universe/proto/index.html"><span class="o-name">Map</span></a>
+  <button type="button" data-o="fold" aria-controls="o-menu" aria-keyshortcuts="m" aria-expanded="false" hidden><span class="o-name">Places</span><i></i><i></i><i></i></button>
+  <button type="button" data-o="lamp" data-theme-toggle aria-pressed="true"><span class="o-name">Day</span></button>
+  <span class="o-cell"><button type="button" class="o-motion alive-btn" data-alive-toggle aria-pressed="true"><span class="o-name">Motion</span><img src="/world/ui/assets/muybridge-758-720.webp" alt="" width="720" height="540"></button><span class="o-under" aria-hidden="true">Motion</span></span>
+  <span class="o-cell"><button type="button" data-o="peel" data-plain-toggle aria-pressed="false"><span class="o-name">Plain</span></button><span class="o-under" aria-hidden="true">Plain</span></span>
+</header>
+<dialog id="o-menu" data-o="menu" data-material="chladni" aria-label="Places">
+  <nav aria-label="Places">
+    <ul class="o-places">
+      <li><a href="/buildlang.html"><span class="o-word" data-display-on-open="glyphcell">BuildLang</span></a></li>
+      <li><a href="/flywheel.html"><span class="o-word" data-display-on-open="light">Flywheel</span></a><small class="o-sub"><a href="/cmmns.html">CMMNS</a> <a href="/articulate.html">Articulate</a></small></li>
+      <li><a href="/playground/"><span class="o-word" data-display-on-open="nightlights">The Playground</span></a><small class="o-sub"><a href="/superframe.html">Superframe &amp; RAW</a> <a href="/studio.html">Studio</a> <a href="/low-water.html">Low Water</a></small></li>
+      <li><a href="/low-water.html"><span class="o-word" data-display-on-open="chladni">Game</span></a></li>
+      <li><a href="/#site"><span class="o-word" data-display-on-open="swarm">Site</span></a></li>
+      <li><a href="/floor.html"><span class="o-word" data-display-on-open="rope">Everything</span></a></li>
+      <li><a href="/models.html"><span class="o-word" data-display-on-open="rope">Models</span></a></li>
+      <li><a href="/tools.html"><span class="o-word" data-display-on-open="rope">Tools &amp; Repos</span></a></li>
+      <li><a href="/person.html"><span class="o-word" data-display-on-open="rope">About</span></a></li>
+      <li><a href="/architecture.html"><span class="o-word" data-display-on-open="rope">Architecture</span></a></li>
+      <li><a href="/benchmarks.html"><span class="o-word" data-display-on-open="rope">Benchmarks</span></a></li>
+      <li><a href="/publications.html"><span class="o-word" data-display-on-open="swarm">Writing</span></a></li>
+      <li><a href="/explainers.html"><span class="o-word" data-display-on-open="sound">Films</span></a></li>
+      <li><a href="/security.html"><span class="o-word" data-display-on-open="rope">Security</span></a></li>
+      <li><a href="/hire.html"><span class="o-word" data-display-on-open="rope">Work</span></a></li>
+      <li><a href="/cv.html"><span class="o-word" data-display-on-open="rope">CV</span></a></li>
+    </ul>
+  </nav>
+  <p class="o-menu-foot"><a href="/research.html">Research</a> <a href="/findings/">Findings</a> <a href="/papers.html">Papers</a> <a href="/night-school.html">Night School</a> <a href="/studies/">Studies</a> <a href="/portfolio.html">Portfolio</a> <a href="/elements.html">Elements</a> <a href="/site-index.html">40-Page Index</a> <button type="button" class="o-close" data-qj-open onclick="this.closest('dialog').close()">Search<span class="o-key-hint"> (Ctrl+K)</span></button> <button type="button" class="o-close" onclick="this.closest('dialog').close()">Close<span class="o-key-hint"> (Esc)</span></button></p>
+</dialog>
+<div class="gw-backdrop" aria-hidden="true">
+  <picture>
+    <source data-s="night" data-m="" media="(prefers-color-scheme: dark)" type="image/webp" srcset="/media/world/glass-water/field-night-1280.webp 1280w, /media/world/glass-water/field-night-1920.webp 1920w" sizes="100vw">
+    <source data-s="day" data-m="" media="(prefers-color-scheme: light)" type="image/webp" srcset="/media/world/glass-water/field-day-1280.webp 1280w, /media/world/glass-water/field-day-1920.webp 1920w" sizes="100vw">
+    <img src="/media/world/glass-water/field-day-1920.webp" width="1920" height="1080" alt="" decoding="async" fetchpriority="high">
+  </picture>
+  <canvas class="gw-live"></canvas>
+  <i class="gw-dither"></i>
+</div>
+<script>(function(){var r=document.documentElement;function s(){var t=r.dataset.theme;if(!t)return;var d=t==="dark",p=document.querySelector(".gw-backdrop picture");if(!p)return;p.querySelectorAll("source[data-s]").forEach(function(x){var on=x.dataset.s===(d?"night":"day");x.media=on?"all":"not all";});}new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]});s();})();</script>
+<main id="main" tabindex="-1">
+<article class="st" id="superframe">
+<header class="ds-sheet-head">
+  <p class="ds-kicker">Open Ocean / Rendering Engines</p>
+  <h1 class="d-3d" data-hue="theplygrnd">Superframe 40/40 & RAW v7.0 4K</h1>
+  <p class="ds-lede">Deterministic BLD rendering (Superframe 40/40), C++23 multi-backend RAW v7.0 4K engine (CPU/D3D12/Vulkan/WebGPU, 39/39 0-ULP parity), live DX12 Skyrim SE graphics replacement, and Elder ENB.</p>
+  <p class="ds-meta"><span>Superframe 40/40 BLD</span><span>RAW v7.0 4K</span><span>39/39 0-ULP C++23</span><span>600/600 5-Backend GPU</span><span>1,004,693 Elder ENB Downloads</span></p>
+  <nav class="ds-ways" aria-label="On this page">
+    <a href="#superframe">Superframe 40/40</a>
+    <a href="#raw-v7">RAW v7.0 4K</a>
+    <a href="#skyrim-enb">DX12 Skyrim & Elder ENB</a>
+    <a href="#consolidated">Archived Rendering Records</a>
+  </nav>
+</header>
+
+<section class="ds-sec" id="superframe" aria-labelledby="h-superframe">
+  <h2 id="h-superframe">Superframe 40/40 Deterministic BLD Renderer</h2>
+  <p>Superframe is a deterministic multi-medium rendering core written in BuildLang passing <strong>40/40</strong> verification plates across spectral optics, typographic layout, and procedural geometry with bit-exact reproducibility.</p>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">40/40 BLD Render Parity<span class="ds-sub">Deterministic frame receipts</span></span><span class="ds-gloss">Every frame is reproducible from seed and scene graph, audited by perceptual and pixel-level reference checkers.</span></li>
+  </ul>
+  <p class="verified"><b>Verified</b> 1 December 2026: Superframe 40/40 BLD render suite green; deterministic frame hashes verified.</p>
+</section>
+
+<section class="ds-sec" id="raw-v7" aria-labelledby="h-raw-v7">
+  <h2 id="h-raw-v7">RAW v7.0 4K Multi-Backend Engine</h2>
+  <p>RAW v7.0 is a C++23 multi-backend 4K renderer unifying CPU reference, DirectX 12, Vulkan 1.3, and WebGPU under one shared mathematical contract.</p>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">39/39 0-ULP Parity<span class="ds-sub">CPU vs D3D12 vs Vulkan vs WebGPU</span></span><span class="ds-gloss">All 39 reference kernels match to 0 ULP across CPU and GPU backends, paired with <strong>600/600</strong> 5-backend GPU shaders verified with 5-way GLSL FMA parity.</span></li>
+  </ul>
+  <p class="verified"><b>Verified</b> 1 December 2026: RAW v7.0 4K 39/39 0-ULP C++23 parity and 600/600 5-backend GPU shaders.</p>
+</section>
+
+<section class="ds-sec" id="skyrim-enb" aria-labelledby="h-skyrim-enb">
+  <h2 id="h-skyrim-enb">Live DX12 Skyrim SE Replacement &amp; E L D E R . E N B</h2>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">SkyrimBridge &amp; DX12 Replacement<span class="ds-sub">96/96 moving-camera pass</span></span><span class="ds-gloss">Live DirectX 12 graphics replacement and runtime core for Skyrim SE passing 96/96 moving-camera verification sweeps.</span></li>
+    <li><span class="ds-term">E L D E R . E N B<span class="ds-sub">1,004,693 downloads</span></span><span class="ds-gloss">Atmospheric lighting and weather preset with 1,004,693 total downloads and 179,218 unique accounts on Nexus Mods (counted 13 November 2026).</span></li>
+  </ul>
+</section>
+
+<section class="ds-sec" id="consolidated" aria-labelledby="h-consolidated">
+  <h2 id="h-consolidated">Hosted Work &amp; Consolidated Records (7)</h2>
+  <p>All 7 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.</p>
+  <span id="src-brender-archival" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">BRender Archival · Retro Systems Lab<span class="ds-sub">brender-archival.html</span></span><span class="ds-gloss">Release v0.1.1 is built from commit 11b5a8d539e911a9c07991b751402a7d51bf1bde and passes 21 of 21 native CTest targets. It references the upstream BRender MIT source from a public checkout. The repository itself is AGPL-3.0-or-later. Textured TIA output and x64 builds are not finished.</span></li>
+  </ul>
+  <span id="src-elder-enb" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Elder ENB · Zain Dana Harper<span class="ds-sub">elder-enb.html</span></span><span class="ds-gloss">Public source identifies version 0.1.0 and latest tag v1.0.0-rc.5; no release claim is made. The pinned public-main CMake source builds and links ENB Runtime Core into Elder's optional native runtime.</span></li>
+  </ul>
+  <span id="src-enb-runtime-core" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">ENB Runtime Core · Zain Dana Harper<span class="ds-sub">enb-runtime-core.html</span></span><span class="ds-gloss">The public README identifies a C++23 runtime library for an already-loaded ENBSeries host, callback queueing, save quiescence, fail-closed bridge behavior, and no third-party runtime dependencies; no GitHub release tag was returned. Authorization boundary. Use only with a permitted host runtime and the rights required by its owners.</span></li>
+  </ul>
+  <span id="src-engine-revival" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Engine Revival · Retro Systems Lab<span class="ds-sub">engine-revival.html</span></span><span class="ds-gloss">Release v0.1.0 is built from commit 0af6d527860a63c418b5775dc0efe9ba89557604 under the MIT license. Its own materializer generates a 12-target BRender build scaffold. The full 21-target BRender build and its test results come from BRender Archival v0.1.1, which Engine Revival imports as a record.</span></li>
+  </ul>
+  <span id="src-playground-renderer-35" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">35-Module 0-ULP Renderer Parity &amp; Live WASM / Zain Dana Harper<span class="ds-sub">playground/renderer-35/index.html</span></span><span class="ds-gloss">GGX-VNDF specular albedo (16x16x256), Smith masking, Schlick Fresnel, 64-pt Gauss-Legendre. superframe_art_brdf.wasm / sha256:6e64a886cde6de...</span></li>
+  </ul>
+  <span id="src-skyrimbridge" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">SkyrimBridge · Zain Dana Harper<span class="ds-sub">skyrimbridge.html</span></span><span class="ds-gloss">The public README describes an SKSE plugin with live state domains, versioned ABI, record editing, asset pipelines, command channel, optional D3D11 rendering tier, 17 offline harnesses, and public builds with native replacements off by default. Authorization boundary. Use only with the game, runtime, and asset rights required by their owners.</span></li>
+  </ul>
+  <span id="src-truth-enb" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Truth ENB · Zain Dana Harper<span class="ds-sub">truth-enb.html</span></span><span class="ds-gloss">CMake identifies project version 1.0.0. Current main is c2eaa9f, 32 commits after release-candidate tag v1.0.0-rc.1. Public upload remains blocked until the required live Skyrim SE/AE and ENB 0.504 acceptance runs are recorded. The pinned CMake source compiles and links ENB Runtime Core into the Truth runtime target.</span></li>
+  </ul>
+</section>
+
+<footer class="ds-prov"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
+</article>
+</main>
+</body>
+</html>

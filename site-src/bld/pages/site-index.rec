@@ -1,0 +1,61 @@
+OUT|site-index.html
+ID|site-index
+TITLE|40-Page Canonical Site Index / Zain Dana Harper
+DESC|Complete human-readable map of all 40 canonical pages compiled natively in BuildLang 2.0.0 and how every retired URL resolves via addresses.json.
+CANON|https://harperz9.github.io/site-index.html
+GROUND|sheet
+HUE|brass
+KICKER|Measured Drafting Sheet / Complete 40-Page Map
+H1|40-Page Canonical Site Index
+LEDE|Complete human-readable map of all 40 canonical pages compiled natively in BuildLang 2.0.0 and how every retired URL resolves via addresses.json.
+META|40 Canonical HTML Pages
+META|601 Retired URLs Redirected
+META|0 Dead Addresses
+META|Compiled by BuildLang 2.0.0
+WAY|#canonical-40|All 40 Canonical Pages
+WAY|#redirect-guarantee|Zero-Dead-Address Guarantee
+SEC|canonical-40|Complete 40-Page Canonical Sitemap
+P|Every page below is live on the site. Thirty-seven pages are compiled natively by <code>site-src/bld/site_compiler.bld</code>, <code>404.html</code> is generated from the append-only address ledger, and <code>isomorph.html</code> and <code>sofer.html</code> remain untouched.
+ITEM|<a href="/">Zain Dana Harper</a>|index.html &middot; ocean|Deterministic software checked against a reference: BuildLang 2.0.0, Flywheel, The Playground, The Commons, and Research, compiled natively into 40 canonical pages.
+ITEM|<a href="/buildlang.html">BuildLang 2.0.0</a>|buildlang.html &middot; ocean|Self-hosting compiled systems and GPU language (Stage-2 zero-C 5-ISA, Stage-0 Rust bootstrap) with typed effect rows, V5 certified e-graph superoptimizer, buildc port across 12 languages, Debuild N87, N86 PQC kernels, and BuildDB/BuildQL lossless signal storage.
+ITEM|<a href="/flywheel.html">The Flywheel</a>|flywheel.html &middot; ocean|Self-hosted AI workstation and verification harness unifying 31 packages behind cryptographic offline receipts, durable_log_rag retrieval, Three-Plate Verification Oracle (115/115 recall, 0 false accepts), RLVR v14 (1,280 tasks), and EMET witnessing.
+ITEM|<a href="/cmmns.html">The Commons (CMMNS)</a>|cmmns.html &middot; ocean|Local-first, account-free browser extension backed by 32 MIT WASM modules and a 178K+ verified corpus surfacing source provenance, coordination cues, Content Credentials (C2PA), and fact-checks across nine social platforms.
+ITEM|<a href="/articulate.html">Articulate</a>|articulate.html &middot; sheet|Deterministic prose linter and register-adaptive writing standard (STE) enforcing claim boundaries, zero em-dashes, active precision, and verifiable technical prose.
+ITEM|<a href="/playground/">The Playground</a>|playground/index.html &middot; ocean|Unified interactive workbench bringing together Estuary, Native DX12/Vulkan/WebGPU RAW v7.0 4K rendering, Superframe 40/40 BLD renderer, Low Water, Type Forge, Shaders, Sound, and 600/600 5-backend GPU shaders.
+ITEM|<a href="/playground/omnistudio/">OmniStudio</a>|playground/omnistudio/index.html &middot; ocean|Unified BuildLang-WASM creative and audio-visual workbench.
+ITEM|<a href="/studio.html">Multimedia Studio</a>|studio.html &middot; ocean|34-engine BuildLang-WASM multimedia super-tool and 13-format deterministic export pipeline.
+ITEM|<a href="/floor.html">Everything</a>|floor.html &middot; ocean|Live 7-kernel BuildLang WASM runner, recorded workflow library, and interactive verification demos across all platforms.
+ITEM|<a href="/architecture.html">Platform Architecture</a>|architecture.html &middot; ocean|How BuildLang 2.0.0, The Flywheel, The Playground, The Commons, Articulate, and Research interlock into one deterministic, receipt-backed stack.
+ITEM|<a href="/models.html">Local Frontier Model Lab</a>|models.html &middot; ocean|Local GPU reinforcement learning (RLVR v14), Reverse-KL distillation, quantization benchmarks, and frontier safety evaluation.
+ITEM|<a href="/tools.html">Tools, 159 Public Repositories &amp; Explainers</a>|tools.html &middot; sheet|Complete index of all 159 public repositories, native installers, and full repository explainers hosted directly on one measured drafting sheet.
+ITEM|<a href="/research.html">Research Program</a>|research.html &middot; sheet|Defensive post-quantum kernels (N86), Debuild (N87), N29 special functions, E12 virtual bench, 30 empirical studies, 13 DOI preprints, and core research theses.
+ITEM|<a href="/findings/">Empirical Findings</a>|findings/index.html &middot; sheet|All thirty reproducible empirical studies and twelve published null results (F14 through F675) hosted directly with measured numbers, methods, and verification paths.
+ITEM|<a href="/studies/">Measured Drafting Studies</a>|studies/index.html &middot; sheet|All thirty drafting studies and six visual plates consolidated directly on one archival drafting sheet.
+ITEM|<a href="/publications.html">Writing &amp; Publications</a>|publications.html &middot; sheet|Complete catalog of signed essays, DOI-indexed preprints, empirical studies, talks, and technical records.
+ITEM|<a href="/essays-verification.html">Essays: Verification &amp; Accountability</a>|essays-verification.html &middot; sheet|Twelve signed essays on verification, planted-fault oracles, receipts, sandboxes, referees, and honest measurement hosted directly in full substance.
+ITEM|<a href="/essays-history.html">Essays: Provenance, History &amp; Craft</a>|essays-history.html &middot; sheet|Fifteen signed essays on historical provenance, Who Knew First, archival records, craft, music, and why independent tools matter.
+ITEM|<a href="/night-school.html">Night School</a>|night-school.html &middot; sheet|All thirty-one self-contained lessons covering attention, backprop, scaling, quantization, CUDA tiling, fused kernels, receipts, and numerical precision.
+ITEM|<a href="/explainers.html">Films, Talks &amp; Explainers</a>|explainers.html &middot; sheet|Recorded walkthroughs, the two-minute Astera residency introduction, Pick the Lock for Everyone talk, and visual explainers.
+ITEM|<a href="/person.html">Zain Dana Harper</a>|person.html &middot; sheet|Eleven years of commercial arboriculture rigging, thirteen years of systems programming, 1,004,693 Elder ENB downloads, 41 merged upstream PRs, and five open platforms.
+ITEM|<a href="/hire.html">Work With Me &amp; Targeted Resumes</a>|hire.html &middot; sheet|Five targeted resumes (Evaluation Tooling, Graphics &amp; DevTools, Grounds, Public Operations, Support Operations), cover letter, and Flywheel pilot intake hosted directly.
+ITEM|<a href="/cv.html">Curriculum Vitae</a>|cv.html &middot; sheet|Complete chronological curriculum vitae covering systems engineering, compilers, verification tooling, publications, upstream open-source PRs, and arboriculture rigging.
+ITEM|<a href="/security.html">Security &amp; Purple-Team Hierarchy</a>|security.html &middot; sheet|Capability-public security posture, purple-team verification hierarchy, security toolkit, frontier safety incident analysis, and disclosure policy.
+ITEM|<a href="/portfolio.html">Engineering Portfolio</a>|portfolio.html &middot; sheet|41 merged upstream pull requests across 34 repositories (DeepEval, Pydantic AI, Datasette, TOMLKit, Biome), release receipts, income ledger, and private practice.
+ITEM|<a href="/superframe.html">Superframe 40/40 &amp; RAW v7.0 4K</a>|superframe.html &middot; ocean|Deterministic BLD rendering (Superframe 40/40), C++23 multi-backend RAW v7.0 4K engine (CPU/D3D12/Vulkan/WebGPU, 39/39 0-ULP parity), live DX12 Skyrim SE graphics replacement, and Elder ENB.
+ITEM|<a href="/low-water.html">Low Water</a>|low-water.html &middot; ocean|3D narrative civilization and moral-settlement game powered by deterministic BuildLang rules, spectral atmospheric lighting, and reproducible world state.
+ITEM|<a href="/elements.html">Design Elements &amp; Accession Type</a>|elements.html &middot; sheet|Open Ocean and Measured Drafting Sheet tokens, Accession OFL 1.1 typeface family, Type Forge, Build-Color spectral swatches, Glass-Water, Loom, and Gaussian Splats.
+ITEM|<a href="/benchmarks.html">Verified Benchmarks &amp; Audit Ledger</a>|benchmarks.html &middot; sheet|Complete quantitative proof ledger: BuildLang 2.0.0 V5 superopt certs, 3-run build-hash, 28/28 native audit, 9,447x BuildDB compression, 600/600 GPU shaders, 112/112 WASM, 115/115 Three-Plate Oracle, and 641-to-40 site compiler telemetry.
+ITEM|<a href="/papers.html">DOI Preprints &amp; 10-Paper Systems Decet</a>|papers.html &middot; sheet|All thirteen DOI-indexed preprints and the ten-paper BuildLang/Flywheel systems decet with full abstracts, claims, and verification commands.
+ITEM|<a href="/plugins.html">Agent &amp; Workflow Plugins</a>|plugins.html &middot; sheet|All twelve composable verification and workflow plugins (Articulate, Canon, Crucible, Flywheel, Forum, Gather, Index, Learn, Mneme, Plexus, Relay, Telos) hosted directly.
+ITEM|<a href="/guides.html">Field Guides, Glossary &amp; Operator Manuals</a>|guides.html &middot; sheet|Operator field guides, technical glossary, workshop recipes, session archive, bulletin, and architectural reference notes.
+ITEM|<a href="/systems.html">Systems Stack: BuildOS-2.2, MIR, N29 &amp; E12</a>|systems.html &middot; sheet|BuildOS-2.2 zero-C 5-ISA compilation, 4-pillar MIR assurance verifiers, threshold storage, N29 bit-exact special functions, and E12 virtual bench.
+ITEM|<a href="/analytics.html">Site Analytics &amp; Build Provenance</a>|analytics.html &middot; sheet|Zero-tracker static telemetry, byte budgets, and before/after BuildLang 2.0.0 compilation metrics (641 pages to 40 pages).
+ITEM|<a href="/credits.html">Credits, Third-Party Notices &amp; Licenses</a>|credits.html &middot; sheet|SIL Open Font License 1.1 for Accession, MIT licenses, Prelinger Archives public domain media, and third-party attribution with removal contact.
+ITEM|<a href="/site-index.html">40-Page Canonical Site Index</a>|site-index.html &middot; sheet|Complete human-readable map of all 40 canonical pages compiled natively in BuildLang 2.0.0 and how every retired URL resolves via addresses.json.
+ITEM|<a href="/world/universe/proto/">The World Map</a>|world/universe/proto/index.html &middot; ocean|Interactive universe map unifying all 112 legacy place nodes directly on one live surface.
+ITEM|<a href="/404.html">404 Smart Address Resolver</a>|404.html &middot; ledger|Reads site-src/world/addresses.json and redirects all 601 retired URLs to their exact canonical page and section anchor.
+ITEM|<a href="/isomorph.html">Isomorph</a>|isomorph.html &middot; preserved|Preserved untouched canonical standalone artifact.
+ITEM|<a href="/sofer.html">Sofer</a>|sofer.html &middot; preserved|Preserved untouched canonical standalone artifact.
+VERIFIED|1 December 2026: Exact 40 canonical HTML pages verified against site-src/world/addresses.json with 0 dead addresses.
+SEC|redirect-guarantee|Append-Only Address Ledger
+P|Every one of the 601 retired URLs retains its permanent row in <code>site-src/world/addresses.json</code> as <code>kind: "moved"</code> pointing to its exact target page and <code>#anchor</code>. No bookmark, citation, or inbound link breaks.

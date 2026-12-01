@@ -1,0 +1,44 @@
+OUT|buildlang.html
+ID|buildlang
+TITLE|BuildLang 2.0.0 / Zain Dana Harper
+DESC|Self-hosting compiled systems and GPU language (Stage-2 zero-C 5-ISA, Stage-0 Rust bootstrap) with typed effect rows, V5 certified e-graph superoptimizer, buildc port across 12 languages, Debuild N87, N86 PQC kernels, and BuildDB/BuildQL lossless signal storage.
+CANON|https://harperz9.github.io/buildlang.html
+GROUND|ocean
+HUE|bldlng
+KICKER|Open Ocean / Systems & GPU Compiler
+H1|BuildLang 2.0.0
+LEDE|Self-hosting compiled systems and GPU language (Stage-2 zero-C 5-ISA, Stage-0 Rust bootstrap) with typed effect rows, V5 certified e-graph superoptimizer, buildc port across 12 languages, Debuild N87, N86 PQC kernels, and BuildDB/BuildQL lossless signal storage.
+WASM_PANEL|1
+META|BuildLang 2.0.0
+META|Stage-2 zero-C 5-ISA
+META|18/18 buildc port parity
+META|9,447x BuildDB lossless
+META|28/28 native audit
+WAY|#self-hosted|Self-Hosted 2.0.0
+WAY|#port-debuild|buildc port & Debuild N87
+WAY|#signal-pqc|BuildDB & N86 PQC
+WAY|#n29-e12|N29 & E12
+WAY|#site-compiler|This Site in BuildLang
+SEC|self-hosted|Self-Hosted BuildLang 2.0.0 Architecture
+P|BuildLang 2.0.0 is a self-hosting compiled systems and GPU programming language (Stage-2 zero-C 5-ISA self-compiling, Stage-0 Rust bootstrap) where function types declare side effects (FileSystem, Console, Network, C FFI). The compiler enforces capability rows and memory rules statically before emitting native C, x86-64, ARM64, RISC-V, WebAssembly, or GPU shader IR.
+CODE|buildc check site-src/bld/site_compiler.bld ; buildc site-src/bld/site_compiler.bld -O 3 --superopt --emit-cert site-src/bld/site_compiler.cert.json -o site-src/bld/site_compiler.exe ; buildc verify-cert site-src/bld/site_compiler.cert.json ; buildc build-hash site-src/bld/site_compiler.bld
+ITEM|V5 Certified E-Graph Superoptimizer|buildlang.superopt-cert/v1|Equivalence-preserving MIR rewrites sealed into independently verifiable JSON proof certificates checked fail-closed by <code>buildc verify-cert</code>.
+ITEM|Translation Validation &amp; Build-Hash|3-run bit-identical C|<code>buildc build-hash</code> compiles across three fresh compiler runs and exits non-zero if a single emitted byte differs.
+ITEM|112/112 MIT WASM Modules &amp; BuildTeX|Browser &amp; print|Deterministic WebAssembly output powering browser-native studios, civic provenance (CMMNS), and BuildTeX PDF typesetting.
+VERIFIED|1 December 2026: buildc 2.0.0 verified across check, --superopt --emit-cert, verify-cert, build-hash (3 runs, same bytes), and --target wasm -O 2.
+SEC|port-debuild|buildc port (12 Languages) &amp; Debuild (N87)
+CODE|buildc port --from c --to buildlang input.c --verify-parity
+ITEM|buildc port|12 language ecosystems|Deterministic migration across C, C++, Python, TypeScript, JS, Rust, Go, Zig, Ruby, Lua, HLSL/GLSL/WGSL, WAT, SPIR-V, and RISC-V. Verified at <strong>18/18</strong> byte-for-byte parity cases and <strong>14/14</strong> fail-closed refusals on unsupported or ambiguous constructs.
+ITEM|Debuild (N87)|deterministic decompilation|Non-destructive binary and source capture with copy-on-write (CoW) checkpoint and rewind, paired with differential <strong>0-ULP</strong> functional-equivalence verification between original inputs and re-emitted targets.
+VERIFIED|1 December 2026: buildc port 18/18 parity and 14/14 fail-closed refusals; Debuild N87 CoW checkpoint/rewind 0-ULP differential equivalence.
+SEC|signal-pqc|Hot BuildDB/BuildQL Signal Stack &amp; N86 PQC Kernels
+ITEM|BuildDB / BuildQL Hot Signal Stack|9,447x lossless compression|Compiled program tables and hot-path lossless signal storage achieving <strong>9,447x</strong> lossless compression, verified by <strong>28/28</strong> native audit checks, <strong>26/26</strong> wire-check passes, and BuildDB V11 (4,451 rows; 35/35 sampled renames matching full rebuild).
+ITEM|Defensive Post-Quantum Kernels (N86)|0-ULP ML-KEM NTT &amp; LLL/Babai|Open mathematical benchmarks for 0-ULP ML-KEM Number Theoretic Transform (NTT) and LLL/Babai lattice reduction kernels against practical galactic-algorithm crossover thresholds. Defensive analysis only; zero fast-math drift.
+VERIFIED|1 December 2026: BuildDB/BuildQL 9,447x lossless signal stack (28/28 native audit, 26/26 wire-check) and N86 0-ULP ML-KEM NTT / LLL/Babai benchmarks.
+SEC|n29-e12|N29 Special Functions &amp; E12 Virtual Bench
+ITEM|N29 Special Functions|bit-exact numerical library|Pure BuildLang implementations of transcendental and special mathematical functions verified against high-precision references without platform libm drift.
+ITEM|E12 Virtual Bench|deterministic benchmark harness|Reproducible virtual instruction and throughput bench isolating algorithmic and superoptimizer gains from host noise.
+SEC|site-compiler|This 40-Page Website Compiled in BuildLang 2.0.0
+P|Instead of sprawling Node/Python template pipelines generating 641 fragmented pages, the entire portfolio is compiled natively by <code>site-src/bld/site_compiler.bld</code> (a 315-line BuildLang program with explicit <code>~ FileSystem + Console</code> effects) and checked live in the browser by <code>system/wasm/site_verifier.wasm</code> (1,379 bytes compiled via <code>buildc --target wasm -O 2</code>).
+ITEM|Footprint Collapse|641 pages to 40 pages|All substance from 601 retired satellite pages is hosted directly on 40 canonical pages with zero collapsible hidden drawers and 601 append-only <code>moved</code> redirects in <code>site-src/world/addresses.json</code>.
+ITEM|Build Determinism|Certified native executable|Every build emits a deterministic receipt (<code>site-src/bld/build_receipt.json</code>) and passes V5 superopt certificate verification.

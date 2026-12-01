@@ -1,0 +1,620 @@
+
+
+  <!-- CANONICAL SITE MASTHEAD (.frame / .bar / .mid / .seal + STEPPED ART DECO ACCESSION SVG) -->
+  <div class="site-frame">
+    <div class="frame-bar font-conso">
+      <span><strong>Zain Dana Harper</strong> &middot; The Playground consolidated creative engine</span>
+      <span id="hdrReceiptBadge" style="color: var(--amber);">seed: HarperZ9.github.io (4032715359) &middot; Verified</span>
+    </div>
+    <div class="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="space-y-2">
+        <!-- Inline stepped Art-Deco Accession display banner -->
+        <svg class="deco-ornament h-7 sm:h-8 w-auto block" viewBox="0 0 540 38" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+            <path d="M4 8 H28 M16 8 V32 M36 32 V8 M36 20 H56 M56 8 V32 M66 32 V8 H88 M66 20 H84 M66 32 H88"/>
+            <path d="M106 32 V8 H126 V20 H106 M136 8 V32 H156 M164 32 L176 8 L188 32 M168 24 H184 M196 8 L208 20 L220 8 M208 20 V32"/>
+            <path d="M232 8 H254 V14 M232 8 V32 H254 V20 H243 M264 32 V8 H284 V20 H264 M276 20 L286 32 M296 32 V8 L316 32 V8 M328 32 V8 H346 L352 14 V26 L346 32 Z"/>
+          </g>
+          <line x1="368" y1="19" x2="532" y2="19" stroke="#C89B4F" stroke-width="1.2"/>
+          <polygon points="368,15 376,19 368,23" fill="#D97736"/>
+        </svg>
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight" style="color: var(--ink-bright);">
+          One seed comes back as paint, living type, lines, carved relief, cloth, sound and touch.
+        </h1>
+        <p class="text-xs sm:text-sm measure-56" style="color: var(--ink-muted);">
+          I built The Playground so every creative tool on my machine shares one physical field instead of living in thirty separate folders. Pick an edition or type your own words: the same seed drives the plate, Distill's ten swatches, Hum v4 and the 10-engine DAW, Accession lettering, the pen plotter, the Jacquard loom, and the C2PA receipt.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <button id="btnQuickBundle" class="studio-btn studio-btn-amber">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Export 7-Medium Piece Bundle</span>
+        </button>
+        <button id="btnJumpDeploy" class="studio-btn">
+          <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+          <span>32-Repo Consolidation &amp; Push</span>
+        </button>
+      </div>
+    </div>
+    <div class="frame-seal font-conso">
+      <span>Open editions, given away. The seed is the provenance.</span>
+      <span class="metric-only" id="sealTelemetry">xmur3-mulberry32/1 &middot; 705,600,000 flicks/s &middot; CPU/Fast parity: MATCH (err 0.000 &lt;= 0.12)</span>
+    </div>
+  </div>
+
+  <!-- ==================== STAGE 00.1: THE ENGINE & EDITIONS ==================== -->
+  <section id="stage-field" class="stage-panel space-y-4">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- LEFT: VIEWPORT + SEED / EDITIONS + FORMULA + 10x DIVERGENT STRIP -->
+      <div class="lg:col-span-7 space-y-3">
+        <div class="studio-panel p-3.5 space-y-3">
+          <!-- SEED WORDS + CANONICAL EDITIONS.JSON SELECTOR -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <div class="sm:col-span-6">
+              <label for="inpSeedText" class="block font-conso text-[11px] mb-1" style="color: var(--ink-muted);">Named Seed (xmur3-mulberry32/1)</label>
+              <div class="flex gap-1.5">
+                <input id="inpSeedText" type="text" value="HarperZ9.github.io" class="studio-input font-conso w-full" />
+                <button id="btnApplySeed" class="studio-btn studio-btn-primary">Seed</button>
+                <button id="btnRandomSeed" class="studio-btn" title="Roll a fresh seed">Dice</button>
+              </div>
+            </div>
+            <div class="sm:col-span-6">
+              <label for="selEdition" class="block font-conso text-[11px] mb-1" style="color: var(--ink-muted);">Canonical Editions &amp; Setpieces (art/editions.json)</label>
+              <select id="selEdition" class="studio-select w-full">
+                <option value="brand">00. HarperZ9.github.io (Brand Seed 4032715359)</option>
+                <option value="p01">Plate 01: Today's plate, folded light (caustic-veils)</option>
+                <option value="p02">Plate 02: Obsidian burst, aurora rim</option>
+                <option value="p03">Plate 03: Dendrite over riso ground</option>
+                <option value="p08">Plate 08: Monument, pixel-sorted (databend-collage)</option>
+                <option value="p09">Plate 09: Coral accretion, thermal (Gray-Scott)</option>
+                <option value="p14">Plate 14: Seeded typeface (Accession intaglio)</option>
+                <option value="p17">Plate 17: Clifford, a strange attractor's cloud</option>
+                <option value="lowwater">Setpiece: Low Water Seattle sodium &amp; incandescent rain</option>
+                <option value="elder">Setpiece: Elder ENB subsurface gold &amp; radiance cascades</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- VIEWPORT TOOLBAR -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t" style="border-color: var(--rule);">
+            <div class="flex items-center gap-2 flex-wrap">
+              <select id="selViewMode" class="studio-select text-xs font-semibold">
+                <option value="2d">2D Pigment &amp; Relief Plate</option>
+                <option value="3d">3D Clay Relief &amp; Gaussian Splat Orbit</option>
+                <option value="hybrid">Cross-Sense Waveform &amp; Lissajous</option>
+              </select>
+              <select id="selReduction" class="studio-select text-xs" title="Hardware reductions from the Newton's rings study on harperz9.github.io">
+                <option value="none">24-Bit Spectral Source</option>
+                <option value="bayer4">Four Greens, Ordered Bayer Dither</option>
+                <option value="atkinson">One Bit, Atkinson Error Diffusion</option>
+                <option value="overprint">Two Inks, Red &amp; Blue Overprint</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button id="btnCheckParity" class="studio-btn text-xs" title="Run raw-native dual-pass CPU vs fast buffer check">Check Parity</button>
+              <button id="btnHearPlate" class="studio-btn studio-btn-teal text-xs">Hear This Picture</button>
+              <button id="btnSavePng" class="studio-btn text-xs">Save PNG</button>
+            </div>
+          </div>
+
+          <!-- MAIN 512x512 PLATE CANVAS -->
+          <div class="relative w-full aspect-square max-h-[530px] mx-auto overflow-hidden border" style="border-color: var(--rule-strong); background: #070605;">
+            <canvas id="fieldCanvas" width="512" height="512" class="w-full h-full block cursor-crosshair touch-none"></canvas>
+            <div class="absolute bottom-2 left-2 right-2 flex flex-wrap items-center justify-between gap-2 pointer-events-none font-conso text-[11px] px-2.5 py-1" style="background: rgba(13,12,10,0.82); color: #F4F0E6; border: 1px solid rgba(230,225,214,0.18);">
+              <span id="overlayLawLabel">LAW 01: Gray-Scott Coral</span>
+              <span id="overlayParity">Verified: CPU/Fast diff 0.000 (MATCH)</span>
+            </div>
+          </div>
+
+          <!-- TIXY MICROKERNEL FORMULA BAR -->
+          <div class="studio-elev p-2.5 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="inpFormula" class="font-conso text-[11px] font-semibold" style="color: var(--brass);">Microkernel expression f(x, y, t, r, a, f):</label>
+              <div class="flex flex-wrap gap-1">
+                <button type="button" class="studio-btn text-[11px] py-0.5 px-2 expr-preset" data-expr="sin(r*14.0 - t*1.5) * 0.16">Caustic Ring</button>
+                <button type="button" class="studio-btn text-[11px] py-0.5 px-2 expr-preset" data-expr="sin(x*9.0 + t) * cos(y*9.0 - f*3.14) * 0.22">Standing Grid</button>
+                <button type="button" class="studio-btn text-[11px] py-0.5 px-2 expr-preset" data-expr="cos(a*5.0 + r*12.0 - t) * 0.2">5-Fold Star</button>
+                <button type="button" class="studio-btn text-[11px] py-0.5 px-2 expr-preset" data-expr="0">Pure Law (0)</button>
+              </div>
+            </div>
+            <div class="flex gap-1.5">
+              <input id="inpFormula" type="text" value="sin(r*14.0 - t*1.5) * 0.16" class="studio-input font-conso flex-1 text-xs" />
+              <button id="btnApplyFormula" class="studio-btn studio-btn-primary text-xs">Apply</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10x DIVERGENT EXPLORATION GALLERY (ART-IS-EXPLORATION-MAKE-MANY + WATABOU LOCKS) -->
+        <div class="studio-panel p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider">10 Divergent Sketches (Lock What Works, Reroll the Rest)</div>
+              <div class="text-[11px]" style="color: var(--ink-muted);">Exploration comes before convergence: inspect ten live variations side by side and click any tile to adopt it.</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-conso">
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="chkLockLaw" type="checkbox" /> Lock Law</label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="chkLockPalette" type="checkbox" /> Lock Palette</label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="chkLockOptics" type="checkbox" /> Lock Optics</label>
+              <button id="btnReroll10" class="studio-btn studio-btn-amber text-xs">Roll 10 Variations</button>
+            </div>
+          </div>
+          <div id="divergentGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: LAWS + IRIS APERTURE SIGNAL GATE + FINISHERS -->
+      <div class="lg:col-span-5 space-y-3">
+        <!-- 12 FIELD LAWS -->
+        <div class="studio-panel p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--amber);">1. Physical Law (superframe + world/physai)</h2>
+            <span class="font-conso text-[11px]" style="color: var(--ink-muted);">K25 + K19</span>
+          </div>
+          <div>
+            <label for="selLaw" class="block text-[11px] mb-1" style="color: var(--ink-muted);">Active Field Law (brush directly on the plate to inject energy)</label>
+            <select id="selLaw" class="studio-select w-full">
+              <option value="0">01. Reaction-Diffusion Coral (Gray-Scott)</option>
+              <option value="1">02. Ink in Water (r ~ t^0.5 Navier-Stokes Advection)</option>
+              <option value="2">03. Slime-Mould Network (Physarum Chemotaxis)</option>
+              <option value="3">04. Vapor Crystal Frost (6-Fold Anisotropic Dendrite)</option>
+              <option value="4">05. Chladni Sand Plate (Standing-Wave Nodal Lines)</option>
+              <option value="5">06. Vogel Phyllotaxis (Golden-Angle Spiral Packing)</option>
+              <option value="6">07. Clifford Strange Attractor Cloud</option>
+              <option value="7">08. Penrose 5-Fold Quasicrystal Interference</option>
+              <option value="8">09. Kepler N-Body Gravitational Orbits</option>
+              <option value="9">10. Combed Paper Marbling (Kubelka-Munk)</option>
+              <option value="10">11. Falling Sand &amp; Ash Cellular Cascade</option>
+              <option value="11">12. Seattle Rain: Sodium &amp; Incandescent Refraction</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <div class="flex justify-between text-[11px]"><span>Pace</span><span id="valRate" class="font-conso">1.00x</span></div>
+              <input id="rngRate" type="range" min="0.1" max="2.4" step="0.05" value="1.0" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>Brush Size</span><span id="valBrush" class="font-conso">10 px</span></div>
+              <input id="rngBrush" type="range" min="3" max="28" step="1" value="10" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>Coupling</span><span id="valVisc" class="font-conso">0.42</span></div>
+              <input id="rngVisc" type="range" min="0.05" max="0.95" step="0.01" value="0.42" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>Carved Relief Depth</span><span id="valRelief" class="font-conso">1.35</span></div>
+              <input id="rngRelief" type="range" min="0.2" max="3.0" step="0.05" value="1.35" class="w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- IRIS DIAPHRAGM SIGNAL-TO-NOISE GATE & LENSPIPE -->
+        <div class="studio-panel p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--teal);">2. Iris Aperture Signal Gate &amp; Lenspipe</h2>
+            <span class="font-conso text-[11px]" style="color: var(--ink-muted);">OPT-008 / OPT-025</span>
+          </div>
+          <p class="text-[11px]" style="color: var(--ink-muted);">
+            One stop halves photon flux (SNR steps by root two) and trades aberration for Airy diffraction; watch the header iris blades close as you stop down.
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <div class="flex justify-between text-[11px]"><span>Iris Stop</span><span id="valFstop" class="font-conso">f/2.8</span></div>
+              <input id="rngFstop" type="range" min="1.4" max="22" step="0.2" value="2.8" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>Luneburg GRIN</span><span id="valLuneburg" class="font-conso">0.22</span></div>
+              <input id="rngLuneburg" type="range" min="0" max="1" step="0.02" value="0.22" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>Sellmeier Split</span><span id="valDispersion" class="font-conso">1.50 px</span></div>
+              <input id="rngDispersion" type="range" min="0" max="6" step="0.25" value="1.5" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px]"><span>Raking Light Angle</span><span id="valAzimuth" class="font-conso">135 deg</span></div>
+              <input id="rngAzimuth" type="range" min="0" max="360" step="5" value="135" class="w-full" />
+            </div>
+          </div>
+          <div class="metric-only studio-elev p-2 grid grid-cols-3 text-center font-conso text-[11px]">
+            <div><div style="color: var(--ink-muted);">Photon SNR</div><div id="readoutSnr" class="font-bold" style="color: var(--teal);">+42.8 dB</div></div>
+            <div><div style="color: var(--ink-muted);">Airy Disc</div><div id="readoutAiry" class="font-bold" style="color: var(--amber);">1.88 um</div></div>
+            <div><div style="color: var(--ink-muted);">Luneburg n(r)</div><div id="readoutLuneburgN" class="font-bold" style="color: var(--brass);">1.397</div></div>
+          </div>
+        </div>
+
+        <!-- KREATE 37 + APEX 11 + CROSSOVER FINISHERS -->
+        <div class="studio-panel p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--brass);">3. KREATE Grade, APEX Curve &amp; Crossover Mediums</h2>
+            <span class="font-conso text-[11px]" style="color: var(--ink-muted);">37 Presets / 29 Families</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label for="selPalette" class="block text-[11px] mb-1" style="color: var(--ink-muted);">Pigment &amp; Film Stock</label>
+              <select id="selPalette" class="studio-select w-full">
+                <option value="0">Laid Bone &amp; Sodium Amber (Site Canon)</option>
+                <option value="1">Caustic Veils (Black + Cyan/White Silk)</option>
+                <option value="2">Oxblood &amp; Bone (Databend Collage)</option>
+                <option value="3">Elder ENB Subsurface Gold</option>
+                <option value="4">Stalker Sepia &amp; Storm Teal</option>
+                <option value="5">Grey Clay Relief (Upper-Left Light)</option>
+                <option value="6">Pale Caustics on Warm Paper</option>
+              </select>
+            </div>
+            <div>
+              <label for="selTonemap" class="block text-[11px] mb-1" style="color: var(--ink-muted);">APEX / RAW DX12 Tonemapper</label>
+              <select id="selTonemap" class="studio-select w-full">
+                <option value="agx">AgX Filmic</option>
+                <option value="aces">ACES RRT+ODT</option>
+                <option value="hable">Hable Uncharted</option>
+                <option value="elder">Elder ENB Atmospheric</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <label class="studio-elev p-2 flex items-center gap-2 cursor-pointer"><input id="chkClayNormals" type="checkbox" checked /> Raking Relief Light</label>
+            <label class="studio-elev p-2 flex items-center gap-2 cursor-pointer"><input id="chkCrt" type="checkbox" /> CRT P22 Scanlines</label>
+            <label class="studio-elev p-2 flex items-center gap-2 cursor-pointer"><input id="chkDatabend" type="checkbox" /> Databend Self-Shred</label>
+            <label class="studio-elev p-2 flex items-center gap-2 cursor-pointer"><input id="chkSabattier" type="checkbox" /> Sabattier Solarize</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STAGE 00.2: SOUND, HUM V4 & ANCIENT IPA ==================== -->
+  <section id="stage-daw" class="stage-panel hidden space-y-4">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-8 space-y-3">
+        <div class="studio-panel p-3.5 space-y-3">
+          <!-- CANONICAL SOUND PRESETS: HUM V4 / HEAR THE PICTURE / LTJ BUKEM / YAMAHA K21 -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btnDawPlay" class="studio-btn studio-btn-amber text-xs"><span id="lblDawPlay">Play Hum v4 (112 BPM)</span></button>
+              <button id="btnPresetHum" class="studio-btn text-xs" title="Hum v4, the site's theme: 112 BPM in half time with -5.9 dB pad ducking under each kick">Hum v4 Theme</button>
+              <button id="btnSonifyField" class="studio-btn studio-btn-teal text-xs" title="Left-to-right is time, top-to-bottom is pitch, density is loudness">Hear Active Picture</button>
+              <button id="btnPresetBukem" class="studio-btn text-xs" title="165 BPM atmospheric breakbeat + warm Rhodes study">LTJ Bukem Study</button>
+              <button id="btnClearSeq" class="studio-btn text-xs">Clear</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-conso">
+              <label>BPM <input id="inpBpm" type="number" min="50" max="200" value="112" class="studio-input w-16 font-conso ml-1" /></label>
+              <select id="selScale" class="studio-select text-xs">
+                <option value="12tet">12-TET Minor9</option>
+                <option value="just">5-Limit Just Intonation</option>
+                <option value="bp">Bohlen-Pierce (3:1)</option>
+                <option value="pelog">Pelog 7-Tone</option>
+              </select>
+              <label class="inline-flex items-center gap-1 cursor-pointer" title="Pad dips 5.9 dB under each kick: separation by ducking">
+                <input id="chkDucking" type="checkbox" checked /> -5.9dB Kick Duck
+              </label>
+            </div>
+          </div>
+
+          <!-- 8-TRACK x 16-STEP MATRIX -->
+          <div id="seqMatrix" class="space-y-1.5 overflow-x-auto pb-1"></div>
+
+          <!-- RIBBON KEYBOARD + HALF-DAMPER -->
+          <div class="studio-elev p-2.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="font-bold" style="color: var(--brass);">Physical Instrument Model:</span>
+                <select id="selLiveEngine" class="studio-select text-xs">
+                  <option value="0">00. Sympathetic Stiff-String Grand (Yamaha K21)</option>
+                  <option value="1">01. Karplus-Strong Plucked String</option>
+                  <option value="2">02. 8-Op FM-X Rhodes / Bell</option>
+                  <option value="3">03. Atmospheric Jungle Pad (Ducked)</option>
+                  <option value="4">04. 2-Pole SVF Modal Glass Bar</option>
+                  <option value="5">05. ZDF Ladder Sub-Bass</option>
+                  <option value="6">06. Field-Scrubbing Granular Cloud</option>
+                  <option value="7">07. Ancient IPA 3-Formant Vocal Tract</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-2 font-conso text-[11px]">
+                <span>Half-Damper</span>
+                <input id="rngDamper" type="range" min="0.15" max="2.8" step="0.05" value="1.15" class="w-24" />
+                <span id="valDamper">1.15s</span>
+              </div>
+            </div>
+            <div id="ribbonKeys" class="grid grid-cols-12 gap-1"></div>
+          </div>
+        </div>
+
+        <!-- AGENT-READABLE NOTESCRIPT -->
+        <div class="studio-panel p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--teal);">Deterministic NoteScript Score (Human &amp; Agent Editable)</div>
+              <div class="text-[11px]" style="color: var(--ink-muted);">AI sits in the authoring path, never the execution path: hand-written and model-written scores produce identical audio.</div>
+            </div>
+            <button id="btnCompileNoteScript" class="studio-btn studio-btn-primary text-xs">Apply Score to Grid</button>
+          </div>
+          <textarea id="txtNoteScript" rows="5" class="studio-input font-conso w-full text-xs leading-relaxed"></textarea>
+        </div>
+      </div>
+
+      <!-- RIGHT: HUM V4 BEAT LINE / WAVEFORM + IPA RECONSTRUCTION + WAV/SYX -->
+      <div class="lg:col-span-4 space-y-3">
+        <div class="studio-panel p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--amber);">Two-Bar Beat Line, Spectrum &amp; Lissajous</h2>
+            <span class="font-conso text-[11px]" style="color: var(--ink-muted);">At rest: 2 bars &middot; Playing: live wave</span>
+          </div>
+          <div class="relative h-48 overflow-hidden border" style="border-color: var(--rule-strong); background: #070605;">
+            <canvas id="audioScopeCanvas" width="420" height="192" class="w-full h-full block"></canvas>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnExportWav" class="studio-btn studio-btn-amber text-xs flex-1 justify-center">Download 48kHz .WAV (smpl Loop)</button>
+            <button id="btnExportSyx" class="studio-btn text-xs">Yamaha .SYX</button>
+          </div>
+        </div>
+
+        <!-- ANCIENT PHONOLOGICAL IPA SYNTH -->
+        <div class="studio-panel p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--brass);">Ancient Languages IPA Vocal Tract</h2>
+            <span class="font-conso text-[11px]" style="color: var(--ink-muted);">K18 / F1-F3</span>
+          </div>
+          <p class="text-[11px]" style="color: var(--ink-muted);">
+            Synthesizes published scholarly IPA phonologies for ancient attested corpora, with stated reconstruction confidence. Living Indigenous nations retain full authority over their own speech and recordings.
+          </p>
+          <select id="selIpaWord" class="studio-select w-full text-xs">
+            <option value="dingir">Sumerian (c. 2100 BCE): dingir [di.ngir] "sky / divinity"</option>
+            <option value="abzu">Sumerian (c. 2100 BCE): abzu [ab.zu] "primeval deep water"</option>
+            <option value="xochitl">Classical Nahuatl (attested): xochitl [sho:.tshi.tl] "flower"</option>
+            <option value="h2ster">Proto-Indo-European (reconstructed): *h2ster [xas.ter] "star"</option>
+          </select>
+          <div id="ipaReadout" class="studio-elev p-2 font-conso text-[11px]" style="color: var(--teal);">
+            IPA: [di.ngir] &middot; F1=310Hz F2=2220Hz F3=2960Hz &middot; Attested cuneiform phonology
+          </div>
+          <button id="btnSpeakIpa" class="studio-btn studio-btn-teal w-full justify-center text-xs">Speak Reconstructed IPA</button>
+        </div>
+
+        <!-- YAMAHA WEBMIDI -->
+        <div class="studio-panel p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider">Yamaha USB / WebMIDI</h2>
+            <span id="midiStatusBadge" class="font-conso text-[11px]" style="color: var(--ink-muted);">Local Standby</span>
+          </div>
+          <div class="flex gap-2">
+            <button id="btnConnectMidi" class="studio-btn text-xs flex-1 justify-center">Scan MIDI Ports</button>
+            <button id="btnSendLocalOff" class="studio-btn text-xs">CC#122=0 Local Off</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STAGE 00.3: ACCESSION TYPE, PLOTTER & LOOM ==================== -->
+  <section id="stage-print" class="stage-panel hidden space-y-4">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- ACCESSION STEPPED DECO + LIVING TYPE + BUILDTEX -->
+      <div class="lg:col-span-4 studio-panel p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--amber);">1. Accession &amp; Living Type (BuildTeX)</h2>
+          <span class="font-conso text-[11px]" style="color: var(--ink-muted);">typeengine + K16</span>
+        </div>
+        <p class="text-[11px]" style="color: var(--ink-muted);">
+          Accession sets stepped Art-Deco intaglio strokes a letter at a time; below it, each letter's weight and raking relief read the active field directly.
+        </p>
+        <div class="flex gap-1.5">
+          <input id="inpLivingText" type="text" value="NO RECEIPT NO ACCEPT" class="studio-input font-conso text-xs flex-1" />
+          <button id="btnRefreshType" class="studio-btn text-xs">Set Type</button>
+        </div>
+        <!-- Stepped Deco Accession SVG Display Canvas -->
+        <div class="studio-elev p-2">
+          <canvas id="accessionCanvas" width="340" height="72" class="w-full h-16 block"></canvas>
+        </div>
+        <div id="livingTypeGrid" class="studio-elev p-3 min-h-[180px] grid grid-cols-8 gap-1 items-center justify-items-center select-none"></div>
+        <div class="metric-only font-conso text-[11px] flex justify-between" style="color: var(--ink-muted);">
+          <span>Measure target: <strong>56ch (~70 chars)</strong></span>
+          <span>Mean weight: <strong id="lblGlyphWeight" style="color: var(--amber);">610</strong></span>
+        </div>
+      </div>
+
+      <!-- PLOTTER DESK (PLOT.SVG / GCODE / HPGL / JSON) -->
+      <div class="lg:col-span-4 studio-panel p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--teal);">2. Plotter Desk (packages/plot-sheet)</h2>
+          <span class="font-conso text-[11px]" style="color: var(--ink-muted);">A4 / 180mm</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <label>Pen Layers:
+            <select id="selPenCount" class="studio-select text-xs ml-1">
+              <option value="1">1 Pen (0.35mm Ink)</option>
+              <option value="2">2 Pens (Ink + Sodium)</option>
+              <option value="3" selected>3 Pens (+ Caustic Teal)</option>
+              <option value="4">4 Pens (+ Cobalt)</option>
+            </select>
+          </label>
+          <button id="btnReplayPlot" class="studio-btn studio-btn-teal text-xs">Watch It Plot</button>
+        </div>
+        <div class="relative aspect-square max-h-[260px] mx-auto overflow-hidden border" style="border-color: var(--rule-strong); background: #070605;">
+          <canvas id="plotCanvas" width="320" height="320" class="w-full h-full block"></canvas>
+        </div>
+        <div class="metric-only studio-elev p-2 grid grid-cols-3 text-center font-conso text-[11px]">
+          <div><div style="color: var(--ink-muted);">Drawn</div><div id="lblPlotMm" class="font-bold" style="color: var(--teal);">0 mm</div></div>
+          <div><div style="color: var(--ink-muted);">Pen-Up</div><div id="lblTravelMm" class="font-bold" style="color: var(--amber);">0 mm</div></div>
+          <div><div style="color: var(--ink-muted);">Lifts</div><div id="lblPenLifts" class="font-bold">0</div></div>
+        </div>
+        <div class="grid grid-cols-4 gap-1">
+          <button id="btnDlSvg" class="studio-btn justify-center text-[11px] px-1">plot.svg</button>
+          <button id="btnDlGcode" class="studio-btn justify-center text-[11px] px-1">plot.gcode</button>
+          <button id="btnDlHpgl" class="studio-btn justify-center text-[11px] px-1">plot.hpgl</button>
+          <button id="btnDlPlotJson" class="studio-btn justify-center text-[11px] px-1">plot.json</button>
+        </div>
+      </div>
+
+      <!-- THE LOOM (96x72 CLOTH + 8-SHAFT .WIF) -->
+      <div class="lg:col-span-4 studio-panel p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--brass);">3. The Loom (96x72 Jacquard &amp; .WIF)</h2>
+          <span class="font-conso text-[11px]" style="color: var(--ink-muted);">loom.html + weave</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <span style="color: var(--ink-muted);">Woven in the picture's own Distill colours</span>
+          <button id="btnSeedLoom" class="studio-btn text-xs">Re-Weave Plate</button>
+        </div>
+        <div class="relative aspect-square max-h-[260px] mx-auto overflow-hidden border" style="border-color: var(--rule-strong); background: #070605;">
+          <canvas id="loomCanvas" width="320" height="320" class="w-full h-full block cursor-pointer" title="Click to toggle 8-shaft tie-up"></canvas>
+        </div>
+        <div class="metric-only font-conso text-[11px] flex justify-between" style="color: var(--ink-muted);">
+          <span>Draft: <strong>96 warp ends &times; 72 weft picks</strong></span>
+          <span>Warp-up: <strong id="lblWifDensity" style="color: var(--brass);">50%</strong></span>
+        </div>
+        <button id="btnDlWif" class="studio-btn studio-btn-primary w-full justify-center text-xs">Download Loom Draft (.WIF)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STAGE 00.4: DISTILL, SWATCHES & .CUBE LUT ==================== -->
+  <section id="stage-color" class="stage-panel hidden space-y-4">
+    <!-- CANONICAL 4-STEP DISTILL EXHIBIT FROM HARPERZ9.GITHUB.IO -->
+    <div class="studio-panel p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold uppercase tracking-wider" style="color: var(--amber);">Distill: Break a Picture Into Its Pieces, Measure the Loss, Use It Somewhere New</h2>
+          <p class="text-xs measure-56" style="color: var(--ink-muted);">
+            Distill takes the active plate (or any picture you drop in this tab, read locally and never uploaded) apart into ten swatches, rebuilds the image from those ten colours alone to measure Delta-E loss, and hands them to the Loom and 3D LUT forge.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnDistillPlate" class="studio-btn studio-btn-primary text-xs">Distill Active Plate</button>
+          <label class="studio-btn text-xs cursor-pointer">
+            <span>Use Your Own Picture</span>
+            <input id="inpDropImage" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- 4-STEP DISTILL VISUAL COMPARISON -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="studio-elev p-2.5 space-y-1.5">
+          <div class="font-conso text-[11px] font-bold" style="color: var(--ink-bright);">1. The picture (source)</div>
+          <canvas id="distillOrigCanvas" width="256" height="192" class="w-full h-44 object-cover border" style="border-color: var(--rule);"></canvas>
+        </div>
+        <div class="studio-elev p-2.5 space-y-1.5">
+          <div class="font-conso text-[11px] font-bold" style="color: var(--amber);">2. Its 10 pieces (proportional share)</div>
+          <div id="distillShareBar" class="w-full h-10 flex overflow-hidden border" style="border-color: var(--rule);"></div>
+          <div id="distillSwatchList" class="grid grid-cols-2 gap-1 font-conso text-[10px] pt-1"></div>
+        </div>
+        <div class="studio-elev p-2.5 space-y-1.5">
+          <div class="font-conso text-[11px] font-bold" style="color: var(--teal);">3. Rebuilt from the 10 swatches alone</div>
+          <canvas id="distillRebuildCanvas" width="256" height="192" class="w-full h-44 object-cover border" style="border-color: var(--rule);"></canvas>
+        </div>
+      </div>
+
+      <div id="distillSummaryLine" class="metric-only studio-elev px-3 py-2 font-conso text-xs" style="color: var(--ink-bright);">
+        Verified: measuring 10-swatch Oklab reconstruction error...
+      </div>
+    </div>
+
+    <!-- CALIBRATE-PRO SENSORLESS TARGET & .CUBE 3D LUT FORGE -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-7 studio-panel p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--teal);">4. Used for Something New: 17&times;17&times;17 .CUBE 3D LUT Forge (build-color + Calibrate-Pro)</h2>
+            <p class="text-[11px]" style="color: var(--ink-muted);">Bakes your Distill palette and APEX tonemapper into a 4,913-node .CUBE LUT for RAW DX12, Resolve, or OBS.</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="btnPushDistillToLoom" class="studio-btn text-xs">Send Swatches to Loom</button>
+            <button id="btnDlCube" class="studio-btn studio-btn-amber text-xs">Download 17&times;17&times;17 .CUBE</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div>
+            <div class="flex justify-between text-[11px]"><span>LUT Grade Mix</span><span id="valLutMix" class="font-conso">0.65</span></div>
+            <input id="rngLutMix" type="range" min="0" max="1" step="0.05" value="0.65" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px]"><span>Shadow Oklab b</span><span id="valLutShadow" class="font-conso">-0.03</span></div>
+            <input id="rngLutShadow" type="range" min="-0.12" max="0.12" step="0.01" value="-0.03" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px]"><span>Highlight Warmth</span><span id="valLutHigh" class="font-conso">+0.04</span></div>
+            <input id="rngLutHigh" type="range" min="-0.12" max="0.12" step="0.01" value="0.04" class="w-full" />
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 studio-panel p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--brass);">Calibrate-Pro EOTF Reference Check</h2>
+          <span class="font-conso text-[11px]" style="color: var(--ink-muted);">0.1-0.2 dE Goal</span>
+        </div>
+        <div class="relative h-36 overflow-hidden border" style="border-color: var(--rule-strong); background: #000;">
+          <canvas id="gammaCanvas" width="380" height="144" class="w-full h-full block"></canvas>
+        </div>
+        <div class="flex items-center justify-between gap-3 text-xs font-conso">
+          <span>Gamma <strong id="valGamma" style="color: var(--amber);">2.20</strong></span>
+          <input id="rngGamma" type="range" min="1.60" max="2.60" step="0.02" value="2.20" class="flex-1" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STAGE 00.5: CONSOLIDATED 32-REPO STACK & SITE CANON ==================== -->
+  <section id="stage-repo" class="stage-panel hidden space-y-4">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-7 studio-panel p-4 space-y-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider" style="color: var(--amber);">Bring Everything Forward: 32 Creative Projects in HarperZ9/superframe</h2>
+        <p class="text-xs measure-56" style="color: var(--ink-muted);">
+          Every standalone renderer, shader pack, DAW plugin, colour library, plotter tool, loom codec, and revival consolidates into one home repository (<code>HarperZ9/superframe</code>) and publishes live onto <code>harperz9.github.io/playground/omnistudio/</code>.
+        </p>
+        <div class="studio-elev p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-conso text-xs font-bold" style="color: var(--teal);">Reproducible BuildLang 2.0.0 Surface Build Command:</span>
+            <button id="btnCopyDeployCmd" class="studio-btn studio-btn-amber text-xs">Copy Build Command</button>
+          </div>
+          <code id="deployCmdText" class="block font-conso text-[11px] p-2 overflow-x-auto" style="background: var(--bg-void); color: var(--ink-bright);">node scripts/build-surfaces.mjs &amp;&amp; node scripts/world-asset-revision.mjs</code>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 studio-panel p-4 space-y-2.5">
+        <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--brass);">For Every Kind of Reader: Piece Study &amp; superstack.receipt/1</h2>
+        <p class="text-[11px]" style="color: var(--ink-muted);">
+          Each render writes `study.md` (plain words and alt text), `study.json` (machine-readable laws and survival per medium), `tactile.json` (vibration/relief pattern), `piece_recipe.bld` (BuildLang 2.0.0), and `receipts.json` (`superstack.receipt/1`).
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <button id="btnDlStudyMd" class="studio-btn justify-center text-xs">study.md</button>
+          <button id="btnDlStudyJson" class="studio-btn justify-center text-xs">study.json</button>
+          <button id="btnDlTactile" class="studio-btn justify-center text-xs">tactile.json</button>
+          <button id="btnDlRecipeBld" class="studio-btn justify-center text-xs">piece_recipe.bld</button>
+          <button id="btnDlC2pa" class="studio-btn justify-center text-xs">receipts.json</button>
+          <button id="btnDlAllJson" class="studio-btn studio-btn-primary justify-center text-xs">Full Bundle</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 32-PROJECT BRING-FORWARD LEDGER TABLE -->
+    <div class="studio-panel p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" class="studio-btn text-xs repo-filter studio-btn-primary" data-lane="ALL">All 32</button>
+          <button type="button" class="studio-btn text-xs repo-filter" data-lane="Engine & Field">Engine &amp; ENB</button>
+          <button type="button" class="studio-btn text-xs repo-filter" data-lane="Audio & DAW">Sound &amp; DAW</button>
+          <button type="button" class="studio-btn text-xs repo-filter" data-lane="Print, Type & Loom">Type, Plot &amp; Loom</button>
+          <button type="button" class="studio-btn text-xs repo-filter" data-lane="Color & Optics">Colour &amp; Optics</button>
+          <button type="button" class="studio-btn text-xs repo-filter" data-lane="Worlds & Archives">Worlds &amp; Revivals</button>
+        </div>
+        <input id="inpRepoSearch" type="search" placeholder="Filter ledger (elder-enb, buildlang, loom, bukem, calibrate)..." class="studio-input font-conso text-xs w-full sm:w-72" />
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b font-conso text-[11px] uppercase" style="border-color: var(--rule-strong); color: var(--ink-muted);">
+              <th class="py-2 pr-3">ID</th>
+              <th class="py-2 pr-3">Creative Capability / Source</th>
+              <th class="py-2 pr-3">Home in HarperZ9/superframe</th>
+              <th class="py-2 pr-3">Site Route</th>
+              <th class="py-2 pr-3 metric-only">Verified Record</th>
+              <th class="py-2 pr-3">Kernel</th>
+              <th class="py-2 text-right">Run in Studio</th>
+            </tr>
+          </thead>
+          <tbody id="repoTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+

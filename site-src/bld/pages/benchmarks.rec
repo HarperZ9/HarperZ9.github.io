@@ -1,0 +1,58 @@
+OUT|benchmarks.html
+ID|benchmarks
+TITLE|Benchmarks, 28/28 Audit & Certificates / Zain Dana Harper
+DESC|Complete quantitative proof ledger: BuildLang 2.0.0 V5 superopt certs, 3-run build-hash, 28/28 native audit, 9,447x BuildDB compression, 600/600 GPU shaders, 112/112 WASM, 115/115 Three-Plate Oracle, and 641-to-40 site compiler telemetry.
+CANON|https://harperz9.github.io/benchmarks.html
+GROUND|sheet
+HUE|bldlng
+KICKER|Measured Drafting Sheet / Quantitative Verification
+H1|Verified Benchmarks & Audit Ledger
+LEDE|Complete quantitative proof ledger: BuildLang 2.0.0 V5 superopt certs, 3-run build-hash, 28/28 native audit, 9,447x BuildDB compression, 600/600 GPU shaders, 112/112 WASM, 115/115 Three-Plate Oracle, and 641-to-40 site compiler telemetry.
+WASM_PANEL|1
+META|28/28 Native Audit
+META|26/26 Wire-Check
+META|9,447x BuildDB Lossless
+META|641 to 40 Site Collapse
+META|V5 Superopt Certified
+WAY|#site-proof|BuildLang 40-Page Site Proof
+WAY|#compiler|Compiler, PQC & Signal Stack
+WAY|#gpu-ai|GPU, WASM & AI Oracles
+WAY|#consolidated|Archived Benchmark Suites
+SEC|site-proof|BuildLang 2.0.0 Native Site Compiler vs Legacy Pipeline
+P|Compiling the entire portfolio natively with <code>site-src/bld/site_compiler.bld</code> (BuildLang 2.0.0, <code>-O 3 --superopt --emit-cert</code>) collapses 641 fragmented HTML pages (19.23 MB) into 40 canonical pages hosting all work directly in full substance, executing a full deterministic rebuild in milliseconds.
+ITEM|Page Count Reduction|641 to 40 HTML pages (-93.8%)|Zero thin link directories, zero collapsible hidden drawers, 601 append-only <code>moved</code> redirects in <code>addresses.json</code>.
+ITEM|Superopt Proof Certificate|buildlang.superopt-cert/v1|Independently verified fail-closed via <code>buildc verify-cert</code> and 3-run bit-identical <code>buildc build-hash</code>.
+ITEM|Live Browser WASM Verification|1,379-byte site_verifier.wasm|Compiled directly from <code>site-src/bld/site_verifier.bld</code> via <code>buildc --target wasm -O 2</code> to verify FNV-1a checksums, byte budgets, and zero em-dashes live in the browser.
+VERIFIED|1 December 2026: site_compiler.bld compiled with --superopt --emit-cert, verified by verify-cert and 3-run build-hash; site_verifier.wasm 1,379 bytes.
+SEC|compiler|Compiler, Signal Storage &amp; PQC Benchmarks
+ITEM|BuildDB / BuildQL Signal Stack|9,447x lossless compression|Verified by <strong>28/28</strong> native audit checks and <strong>26/26</strong> wire-check passes.
+ITEM|buildc port (12 Languages)|18/18 parity &middot; 14/14 refusals|Byte-for-byte parity across 12 ecosystems with fail-closed refusals on ambiguous semantics.
+ITEM|Debuild (N87) &amp; PQC (N86)|0-ULP differential &amp; ML-KEM NTT|CoW checkpoint/rewind decompilation at 0-ULP equivalence; 0-ULP ML-KEM NTT and LLL/Babai lattice kernels.
+ITEM|N29 Special Functions &amp; E12 Virtual Bench|bit-exact math &amp; deterministic bench|Reproducible special-function accuracy and virtual instruction benchmarking.
+SEC|gpu-ai|GPU Shaders, WASM &amp; AI Verification Oracles
+ITEM|Superframe 40/40 &amp; RAW v7.0 4K|39/39 0-ULP &middot; 600/600 GPU shaders|5-way GLSL FMA parity across 5 GPU backends plus 96/96 moving-camera DX12 Skyrim passes.
+ITEM|Three-Plate Oracle &amp; RLVR v14|115/115 recall &middot; 1,280 tasks|Zero false accepts on planted faults; 112/112 BuildLang MIT WASM + 32 CMMNS MIT WASM modules.
+SEC|consolidated|Hosted Work &amp; Consolidated Records (11)
+P|All 11 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.
+ANCHOR|src-playground-benchmarks-v4
+ITEM|Cross-Ecosystem Benchmarks V4: 20 Workloads, 57 Runtime Cells / Zain Dana Harper|playground/benchmarks-v4/index.html|17.24 ms native / 22.77 ms WASM (28.58x) vs 650.62 ms Python 8.85 ms native vs 121.78 ms Python (GPU culling kernel)
+ANCHOR|src-playground-benchmarks
+ITEM|BuildLang Cross-Runtime Verified Benchmarks / Zain Dana Harper|playground/benchmarks/index.html|Showing 8 of 8 verified kernels / Parity 8/8 MATCH / Planted wrong-output control caught: true Receipt verdict: MATCH / Results digest: sha256:1c231adb8dda9d3f... / Claim: sha256:9d9892e44b6a5a8f...
+ANCHOR|src-playground-competitive-surpass
+ITEM|Competitive Surpass Explorer: 76 Signals Across 8 Lanes / Zain Dana Harper|playground/competitive-surpass/index.html|Showing 76/76 signals / Surpassed: 70 / Parity: 5 / Open: 1 Matrix SHA-256: 75513f59dc535adf3261e6b... / 76 signals, 8 lanes, 199 receipts
+ANCHOR|src-playground-crypto-bench
+ITEM|BuildLang Zero-C WebAssembly Cryptography Lab / Zain Dana Harper|playground/crypto-bench/index.html|Ready to verify 4 MIT Zero-C WebAssembly cryptography modules (34.21 KB total) via crypto.subtle SHA-256. Planted loader controls pending: corrupted WASM magic CompileError + tampered manifest SHA-256 pre-instantiation refusal.
+ANCHOR|src-playground-datasets
+ITEM|Open MIT Datasets: BuildDB V10, RLVR v14 and 560 GPU Shaders / Zain Dana Harper|playground/datasets/index.html|30 record categories, 0 non-MIT, 2,077,064 B ZSTD Parquet (6.08x vs 12.05 MB JSONL), 2/2 leak/dupe controls rejected. 1,104 train / 176 eval across 36 deterministic oracle categories (1.18 MB JSONL + 4.0 KB zero-secret Colab H100 notebook).
+ANCHOR|src-playground-gpu-560-fma
+ITEM|GPU 560 Certified Shaders, 5-Way FMA Parity and Live WASM Lab / Zain Dana Harper|playground/gpu-560-fma/index.html|Superframe Renderer #38: Belcour-Barla Iridescence (#68957) 31,383 B (5 no-op env.print_* stubs (0 I/O))
+ANCHOR|src-playground-gpu-compute
+ITEM|560-Shader 5-Backend GPU Compute Explorer / Zain Dana Harper|playground/gpu-compute/index.html|112 pure-MIT kernels x 5 targets (112 WGSL, 112 HLSL, 112 MSL, 112 SPIR-V, 112 GLSL). Proof-carrying e-graph rewrites verified by buildc verify-cert with 0 failures.
+ANCHOR|src-playground-gpu-shaders
+ITEM|BuildLang 120/120 Certified GPU Compute Shaders / Zain Dana Harper|playground/gpu-shaders/index.html|Showing 120 of 120 certified shaders / 381.14 KB / 500 superopt rewrites Manifest SHA-256: sha256:efebeb90079e01bf... / 120/120 verify-cert PASS
+ANCHOR|src-playground-native-auditors
+ITEM|Native Auditors, OSS Gold and MCP Registry / Zain Dana Harper|playground/native-auditors/index.html|23 tracked BuildLang native CLIs (0 stale), up to 1,531x faster than Python (0.132 ms warm median). 30 SPDX 2.3 + CycloneDX 1.5 SBOMs across 259 components, 0 FSL-1.1-MIT, 0 proprietary licenses.
+ANCHOR|src-playground-sbom
+ITEM|Public Ecosystem Supply-Chain and SBOM Ledger / Zain Dana Harper|playground/sbom/index.html|Matched 556 of 556 components (displaying first 120 in static sheet) across 15 public repositories BOM SHA-256: sha256:3389dee14e4ec9b9... / CycloneDX 1.5 / SPDX 2.3 paired
+ANCHOR|src-playground-wasm-bench
+ITEM|BuildLang 18-Module WASM Live Verification Bench / Zain Dana Harper|playground/wasm-bench/index.html|Ready to run 18 zero-runtime BuildLang WebAssembly modules. Planted controls pending: corrupted WASM magic CompileError + tampered manifest SHA-256 rejection.

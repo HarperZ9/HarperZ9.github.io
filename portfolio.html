@@ -1,171 +1,149 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="stock">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#14041b">
-<title>Zain Dana Harper: Portfolio</title>
-<meta name="description" content="Zain Dana Harper portfolio: 41 merged upstream PRs across 34 repos (DeepEval, Pydantic AI, Datasette, Biome) plus Flywheel, BuildLang, and D3D12/Vulkan engines.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Engineering Portfolio & Upstream PRs / Zain Dana Harper</title>
+<meta name="description" content="41 merged upstream pull requests across 34 repositories (DeepEval, Pydantic AI, Datasette, TOMLKit, Biome), release receipts, income ledger, and private practice.">
 <link rel="canonical" href="https://harperz9.github.io/portfolio.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zain Dana Harper">
-<meta property="og:title" content="Zain Dana Harper: Portfolio">
-<meta property="og:description" content="Merged contributions to other projects, then Flywheel, evaluation tools and retro systems.">
+<meta property="og:title" content="Engineering Portfolio & Upstream PRs / Zain Dana Harper">
+<meta property="og:description" content="41 merged upstream pull requests across 34 repositories (DeepEval, Pydantic AI, Datasette, TOMLKit, Biome), release receipts, income ledger, and private practice.">
 <meta property="og:url" content="https://harperz9.github.io/portfolio.html">
-<meta property="og:image" content="https://harperz9.github.io/img/og/portfolio-home.png">
-<meta property="og:image:alt" content="Zain Dana Harper portfolio card for the public system catalog.">
+<meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Zain Dana Harper: Portfolio">
-<meta name="twitter:description" content="Merged contributions to other projects, then my own tools.">
-<meta name="twitter:image" content="https://harperz9.github.io/img/og/portfolio-home.png">
-<meta name="twitter:image:alt" content="Zain Dana Harper portfolio card for the public system catalog.">
-<link rel="preload" href="system/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="system/doc.css?v=20260907-reading-completion">
-<link rel="stylesheet" href="system/career.css?v=20260925-void-plates">
+<meta name="twitter:title" content="Engineering Portfolio & Upstream PRs / Zain Dana Harper">
+<meta name="twitter:description" content="41 merged upstream pull requests across 34 repositories (DeepEval, Pydantic AI, Datasette, TOMLKit, Biome), release receipts, income ledger, and private practice.">
+<link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
+<link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
+<link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
+<style>
+:root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
+html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
+.bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}
+.bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}
+.ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+</style>
+<script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
 </head>
-<body class="doc">
-<a class="skip-link" href="#main">Skip to content</a>
-<div id="site-nav" class="site-nav"></div>
-<noscript><nav class="site-nav" aria-label="Primary"><a href="index.html">Home</a> <a href="hire.html">Hire</a> <a href="resume.html">Resume</a> <a href="portfolio.html">Portfolio</a> <a href="cover-letter.html">Letter</a> <a href="cv.html">Full CV</a> <a href="dossier.html">Dossier</a></nav></noscript>
-<script type="module" src="system/nav.js?v=20260909-pillar-navigation"></script>
+<body class="reading ds-sheet" data-hue="brass" data-compiled-by="buildlang-2.0.0">
+<header class="o-hand o-said" aria-label="Site">
+  <a class="skip" href="#main">Skip to the page</a>
+  <a class="o-home" href="/">Zain Dana Harper</a>
+  <a data-o="band" href="/world/universe/proto/index.html"><span class="o-name">Map</span></a>
+  <button type="button" data-o="fold" aria-controls="o-menu" aria-keyshortcuts="m" aria-expanded="false" hidden><span class="o-name">Places</span><i></i><i></i><i></i></button>
+  <button type="button" data-o="lamp" data-theme-toggle aria-pressed="true"><span class="o-name">Day</span></button>
+  <span class="o-cell"><button type="button" data-o="peel" data-plain-toggle aria-pressed="false"><span class="o-name">Plain</span></button><span class="o-under" aria-hidden="true">Plain</span></span>
+</header>
+<dialog id="o-menu" data-o="menu" data-material="chladni" aria-label="Places">
+  <nav aria-label="Places">
+    <ul class="o-places">
+      <li><a href="/buildlang.html"><span class="o-word" data-display-on-open="glyphcell">BuildLang</span></a></li>
+      <li><a href="/flywheel.html"><span class="o-word" data-display-on-open="light">Flywheel</span></a><small class="o-sub"><a href="/cmmns.html">CMMNS</a> <a href="/articulate.html">Articulate</a></small></li>
+      <li><a href="/playground/"><span class="o-word" data-display-on-open="nightlights">The Playground</span></a><small class="o-sub"><a href="/superframe.html">Superframe &amp; RAW</a> <a href="/studio.html">Studio</a> <a href="/low-water.html">Low Water</a></small></li>
+      <li><a href="/low-water.html"><span class="o-word" data-display-on-open="chladni">Game</span></a></li>
+      <li><a href="/#site"><span class="o-word" data-display-on-open="swarm">Site</span></a></li>
+      <li><a href="/floor.html"><span class="o-word" data-display-on-open="rope">Everything</span></a></li>
+      <li><a href="/models.html"><span class="o-word" data-display-on-open="rope">Models</span></a></li>
+      <li><a href="/tools.html"><span class="o-word" data-display-on-open="rope">Tools &amp; Repos</span></a></li>
+      <li><a href="/person.html"><span class="o-word" data-display-on-open="rope">About</span></a></li>
+      <li><a href="/architecture.html"><span class="o-word" data-display-on-open="rope">Architecture</span></a></li>
+      <li><a href="/benchmarks.html"><span class="o-word" data-display-on-open="rope">Benchmarks</span></a></li>
+      <li><a href="/publications.html"><span class="o-word" data-display-on-open="swarm">Writing</span></a></li>
+      <li><a href="/explainers.html"><span class="o-word" data-display-on-open="sound">Films</span></a></li>
+      <li><a href="/security.html"><span class="o-word" data-display-on-open="rope">Security</span></a></li>
+      <li><a href="/hire.html"><span class="o-word" data-display-on-open="rope">Work</span></a></li>
+      <li><a href="/cv.html"><span class="o-word" data-display-on-open="rope">CV</span></a></li>
+    </ul>
+  </nav>
+  <p class="o-menu-foot"><a href="/research.html">Research</a> <a href="/findings/">Findings</a> <a href="/papers.html">Papers</a> <a href="/night-school.html">Night School</a> <a href="/studies/">Studies</a> <a href="/portfolio.html">Portfolio</a> <a href="/elements.html">Elements</a> <a href="/site-index.html">40-Page Index</a> <button type="button" class="o-close" data-qj-open onclick="this.closest('dialog').close()">Search<span class="o-key-hint"> (Ctrl+K)</span></button> <button type="button" class="o-close" onclick="this.closest('dialog').close()">Close<span class="o-key-hint"> (Esc)</span></button></p>
+</dialog>
+<main id="main" tabindex="-1">
+<article class="st" id="portfolio">
+<header class="ds-sheet-head">
+  <p class="ds-kicker">Measured Drafting Sheet / Engineering Portfolio</p>
+  <h1>Engineering Portfolio</h1>
+  <p class="ds-lede">41 merged upstream pull requests across 34 repositories (DeepEval, Pydantic AI, Datasette, TOMLKit, Biome), release receipts, income ledger, and private practice.</p>
+  <p class="ds-meta"><span>Canonical Page|Hosted Directly in BuildLang 2.0.0</span></p>
+  <nav class="ds-ways" aria-label="On this page">
+    <a href="#overview">Overview</a>
+    <a href="#consolidated">Hosted Work (5 records)</a>
+  </nav>
+</header>
 
-<div class="docnav">
-  <span class="where">Career</span>
-  <span class="switch"><a href="hire.html">Hire</a><a href="resume.html">Resume</a><a href="portfolio.html" aria-current="page">Portfolio</a><a href="cv.html">Full CV</a></span>
-</div>
+<section class="ds-sec" id="overview" aria-labelledby="h-overview">
+  <h2 id="h-overview">Zain Dana Harper: Portfolio</h2>
+  <p>Every pull request I have sent to a project I do not own, with its outcome.</p>
+  <p>Download portfolio brief PDF · DOCX · Plain text · Markdown</p>
+  <p>I have sent 82 pull requests to 66 projects I do not own. Maintainers merged 41 , 20 are open, and 21 were closed without merge. Of the merged, 38 change code, tests or documentation and 3 add one line to a public tool list. Read from the GitHub API on 2026-11-14 (UTC).</p>
+  <p>Open is not accepted: an open pull request counts only once a maintainer merges it. The contribution census holds the same record as data.</p>
+  <p>Five unified platforms consolidate the standalone repositories into shared monorepos, documented on the Five-Platform Architecture page; current versions for Index, Gather, Forum, BuildLang, EMET, Crucible, Calibrate Pro and Phantom are in the product catalog .</p>
+  <p>One-page resumes for AI evaluation and test engineering , graphics and tools programming , and technical support and QA , plus the full CV .</p>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">smdysk/cc-parachute #12 , merged 2026-11-04. Wro<span class="ds-sub">canonical record</span></span><span class="ds-gloss">smdysk/cc-parachute #12 , merged 2026-11-04. Wrote the filler strategy and cost ceiling section of a benchmark design document.</span></li>
+    <li><span class="ds-term">gkroiz/agent-interp-envs #55 , merged 2026-09-17<span class="ds-sub">canonical record</span></span><span class="ds-gloss">gkroiz/agent-interp-envs #55 , merged 2026-09-17. Corrected documentation and comments about one experiment arm and resume behaviour. Six lines.</span></li>
+    <li><span class="ds-term">simonw/datasette #2861 , merged 2026-09-08. Gave<span class="ds-sub">canonical record</span></span><span class="ds-gloss">simonw/datasette #2861 , merged 2026-09-08. Gave each non-blocking write its own task id. The id had been a constant.</span></li>
+    <li><span class="ds-term">YoadElkayam/mcp-fuse #9 , merged 2026-09-05. Add<span class="ds-sub">canonical record</span></span><span class="ds-gloss">YoadElkayam/mcp-fuse #9 , merged 2026-09-05. Added conformance fixtures and negative controls that expose a retry identity gap after a dropped response.</span></li>
+    <li><span class="ds-term">tylerjrbuell/reactive-agents-ts #202 , merged 20<span class="ds-sub">canonical record</span></span><span class="ds-gloss">tylerjrbuell/reactive-agents-ts #202 , merged 2026-09-05. Made path traversal rejections name the working root and the relative-path rule. What is refused is unchanged.</span></li>
+    <li><span class="ds-term">biomejs/biome #11518 , merged 2026-08-29. Fixed<span class="ds-sub">canonical record</span></span><span class="ds-gloss">biomejs/biome #11518 , merged 2026-08-29. Fixed the formatter so the TypeScript declare modifier prints before accessibility modifiers.</span></li>
+    <li><span class="ds-term">hsaghir/looplet #109 , merged 2026-08-28. Added<span class="ds-sub">canonical record</span></span><span class="ds-gloss">hsaghir/looplet #109 , merged 2026-08-28. Added a migration recipe with a runnable example and one regression contract.</span></li>
+    <li><span class="ds-term">freelawproject/litigant-portal #820 , merged 202<span class="ds-sub">canonical record</span></span><span class="ds-gloss">freelawproject/litigant-portal #820 , merged 2026-08-25. Documented how to run the database-free fast tests. Documentation only, three lines.</span></li>
+    <li><span class="ds-term">Hebbian-Robotics/hflow #157 , merged 2026-08-25.<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Hebbian-Robotics/hflow #157 , merged 2026-08-25. Added a test that compares the episodes view columns with the reserved-column list and reports drift in both directions.</span></li>
+    <li><span class="ds-term">dgenio/agentfence #262 , merged 2026-08-21. Adde<span class="ds-sub">canonical record</span></span><span class="ds-gloss">dgenio/agentfence #262 , merged 2026-08-21. Added a document that maps AIUC-1 review questions to controls and evidence.</span></li>
+    <li><span class="ds-term">dgenio/agentfence #261 , merged 2026-08-21. Prec<span class="ds-sub">canonical record</span></span><span class="ds-gloss">dgenio/agentfence #261 , merged 2026-08-21. Precomputed the rule lookup order so a lookup allocates and sorts nothing per call. Match behaviour is unchanged.</span></li>
+    <li><span class="ds-term">dgenio/agentfence #253 , merged 2026-08-21. Adde<span class="ds-sub">canonical record</span></span><span class="ds-gloss">dgenio/agentfence #253 , merged 2026-08-21. Added a deterministic large-trace benchmark baseline for rule evaluation.</span></li>
+    <li><span class="ds-term">WagnerAgent/awesome-mcp-servers-devops #55 , mer<span class="ds-sub">canonical record</span></span><span class="ds-gloss">WagnerAgent/awesome-mcp-servers-devops #55 , merged 2026-08-20. List entry: one line naming Project Telos.</span></li>
+    <li><span class="ds-term">community-shaders/skyrim-community-shaders #2663<span class="ds-sub">canonical record</span></span><span class="ds-gloss">community-shaders/skyrim-community-shaders #2663 , merged 2026-08-19. Added three setting names so two ENB presets are recognised. Data only, seven lines.</span></li>
+    <li><span class="ds-term">vectorvoyager358/voxwire #44 , merged 2026-08-15<span class="ds-sub">canonical record</span></span><span class="ds-gloss">vectorvoyager358/voxwire #44 , merged 2026-08-15. Added an offline test of a degraded voice turn through the websocket handler, with a replay fixture.</span></li>
+    <li><span class="ds-term">sundeep-dayalan/sentient-trader #53 , merged 202<span class="ds-sub">canonical record</span></span><span class="ds-gloss">sundeep-dayalan/sentient-trader #53 , merged 2026-08-14. Added a replay mode, set in configuration, that runs a deterministic stub when no model key is present.</span></li>
+    <li><span class="ds-term">haeliotang/agent-runtime-observatory #42 , merge<span class="ds-sub">canonical record</span></span><span class="ds-gloss">haeliotang/agent-runtime-observatory #42 , merged 2026-08-11. Made committed golden traces content-only, so recording twice leaves a clean diff.</span></li>
+    <li><span class="ds-term">open-multi-agent/open-multi-agent #452 , merged<span class="ds-sub">canonical record</span></span><span class="ds-gloss">open-multi-agent/open-multi-agent #452 , merged 2026-07-29. Added a conformance test for four mid-task recovery cases.</span></li>
+    <li><span class="ds-term">redxzeta/runtrail #154 , merged 2026-07-25. Kept<span class="ds-sub">canonical record</span></span><span class="ds-gloss">redxzeta/runtrail #154 , merged 2026-07-25. Kept the bridge startup diagnostic in the MCP initialize response and bounded startup to five seconds.</span></li>
+    <li><span class="ds-term">tylerjrbuell/reactive-agents-ts #197 , merged 20<span class="ds-sub">canonical record</span></span><span class="ds-gloss">tylerjrbuell/reactive-agents-ts #197 , merged 2026-07-22. Moved replayed-step capture into a harness handle, a follow-up to pull request 196.</span></li>
+    <li><span class="ds-term">michalstrnadel/scorekeeper #7 , merged 2026-07-2<span class="ds-sub">canonical record</span></span><span class="ds-gloss">michalstrnadel/scorekeeper #7 , merged 2026-07-21. Added a file-lock fallback and UTF-8 file handling for Windows, plus one local model report.</span></li>
+    <li><span class="ds-term">adammmmmm/LoopCompass #19 , merged 2026-07-21. A<span class="ds-sub">canonical record</span></span><span class="ds-gloss">adammmmmm/LoopCompass #19 , merged 2026-07-21. Added evaluation benchmark fixtures and a script that renders a metric report from receipts.</span></li>
+    <li><span class="ds-term">AjnasNB/maqam #28 , merged 2026-07-20. Added an<span class="ds-sub">canonical record</span></span><span class="ds-gloss">AjnasNB/maqam #28 , merged 2026-07-20. Added an offline contract test for Google ADK FunctionTool routing, covering the allowed case and the policy-denied case.</span></li>
+    <li><span class="ds-term">0xzr/freellmpool #79 , merged 2026-07-20. Added<span class="ds-sub">canonical record</span></span><span class="ds-gloss">0xzr/freellmpool #79 , merged 2026-07-20. Added a command-line test fixture for capacity status edge cases, isolated from local credentials.</span></li>
+    <li><span class="ds-term">Liuyanfeng1234/governance-spec #1 , merged 2026-<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Liuyanfeng1234/governance-spec #1 , merged 2026-07-20. Added JSON fixtures and a validator that reject duplicate keys before canonicalization.</span></li>
+  </ul>
+</section>
 
-<main id="main" class="career-page">
-<article class="sheet doc-rail">
-  <header class="mast">
-    <h1>Portfolio evidence</h1>
-    <p class="role">Merged contributions to other projects, then my own tools.</p>
-    <p class="contact contact--fields"><span>Kent, Washington</span><span><a href="mailto:zaindharper@gmail.com">zaindharper@gmail.com</a></span><span><a href="https://www.linkedin.com/in/zaindanaharper/" rel="noopener">LinkedIn</a></span><span><a href="https://github.com/HarperZ9" rel="noopener">GitHub</a></span></p>
-  </header>
+<section class="ds-sec" id="consolidated" aria-labelledby="h-consolidated">
+  <h2 id="h-consolidated">Hosted Work &amp; Consolidated Records (5)</h2>
+  <p>All 5 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.</p>
+  <span id="src-catalog" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Product catalog · Zain Dana Harper<span class="ds-sub">catalog.html</span></span><span class="ds-gloss">This registry is the detailed evidence view. The product map is the compact route with one entry per product; this page can repeat a product under secondary domains so its evidence and boundaries stay visible in context. Model routing, agent execution, and durable workflow state.</span></li>
+  </ul>
+  <span id="src-dossier" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Zain Dana Harper: Dossier<span class="ds-sub">dossier.html</span></span><span class="ds-gloss">Start with Who I am for personal background, convictions, and craft, Platform Architecture for how all five platforms and eight pipelines connect, Hire and Resume for one-page resumes and cover letters in HTML, PDF, Designed PDF, DOCX, plain text, and Markdown, and Portfolio or Full CV for full supporting evidence. Third-party accepted work comes first (41 merged pull requests across 34 external repositories): Python Grimp (#303, #304, #305), DeepEval (#2822), Pydantic AI (#6205), Datasette (#2815, #2861),...</span></li>
+  </ul>
+  <span id="src-income-ledger" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Zain Dana Harper / Income ledger<span class="ds-sub">income-ledger.html</span></span><span class="ds-gloss">No income from this work has been received yet. The table stays empty until the first payment, grant or credit arrives. An application is not income. The independence policy lists every open application, with its request and status. An entry appears here only when money or credits arrive.</span></li>
+  </ul>
+  <span id="src-overview" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Products · Zain Dana Harper<span class="ds-sub">overview.html</span></span><span class="ds-gloss">This page is the compact product map: one entry per product under its primary domain. The evidence registry is separate and may list the same product under additional domains with its source evidence and limitations. Model routing, agent execution, and durable workflow state.</span></li>
+  </ul>
+  <span id="src-private-practice" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Authorized private security practice<span class="ds-sub">private-practice.html</span></span><span class="ds-gloss">For work that fits this boundary, start with the public hiring map or email . State the role, the lawful basis, and the review objective at a high level.</span></li>
+  </ul>
+</section>
 
-  <section id="contributions">
-    <h2>Accepted external work</h2>
-    <p class="lead">Every pull request I have sent to a project I do not own, with its outcome.</p>
-    <p><a class="inline" href="career/Zain-Dana-Harper-Portfolio-Brief.pdf" download>Download portfolio brief PDF</a> · <a class="inline" href="career/Zain-Dana-Harper-Portfolio-Brief.docx" download>DOCX</a> · <a class="inline" href="career/Zain-Dana-Harper-Portfolio-Brief.txt" download>Plain text</a> · <a class="inline" href="career/Zain-Dana-Harper-Portfolio-Brief.md" download>Markdown</a></p>
-    <!-- contribution-record:start -->
-    <p>I have sent <span data-census="all">82</span> pull requests to <span data-census="repos">66</span> projects I do not own. Maintainers merged <span data-census="merged">41</span>, <span data-census="open">20</span> are open, and <span data-census="closed">21</span> were closed without merge. Of the merged, <span data-census="merged-engineering">38</span> change code, tests or documentation and <span data-census="merged-listings">3</span> add one line to a public tool list. Read from the GitHub API on <span data-census="read-on">2026-11-14</span> (UTC).</p>
-    <h3>Merged (<span data-census="merged">41</span>)</h3>
-    <ol class="bul">
-      <li><a class="inline" href="https://github.com/smdysk/cc-parachute/pull/12" rel="noopener">smdysk/cc-parachute #12</a>, merged 2026-11-04. Wrote the filler strategy and cost ceiling section of a benchmark design document.</li>
-      <li><a class="inline" href="https://github.com/gkroiz/agent-interp-envs/pull/55" rel="noopener">gkroiz/agent-interp-envs #55</a>, merged 2026-09-17. Corrected documentation and comments about one experiment arm and resume behaviour. Six lines.</li>
-      <li><a class="inline" href="https://github.com/simonw/datasette/pull/2861" rel="noopener">simonw/datasette #2861</a>, merged 2026-09-08. Gave each non-blocking write its own task id. The id had been a constant.</li>
-      <li><a class="inline" href="https://github.com/YoadElkayam/mcp-fuse/pull/9" rel="noopener">YoadElkayam/mcp-fuse #9</a>, merged 2026-09-05. Added conformance fixtures and negative controls that expose a retry identity gap after a dropped response.</li>
-      <li><a class="inline" href="https://github.com/tylerjrbuell/reactive-agents-ts/pull/202" rel="noopener">tylerjrbuell/reactive-agents-ts #202</a>, merged 2026-09-05. Made path traversal rejections name the working root and the relative-path rule. What is refused is unchanged.</li>
-      <li><a class="inline" href="https://github.com/biomejs/biome/pull/11518" rel="noopener">biomejs/biome #11518</a>, merged 2026-08-29. Fixed the formatter so the TypeScript declare modifier prints before accessibility modifiers.</li>
-      <li><a class="inline" href="https://github.com/hsaghir/looplet/pull/109" rel="noopener">hsaghir/looplet #109</a>, merged 2026-08-28. Added a migration recipe with a runnable example and one regression contract.</li>
-      <li><a class="inline" href="https://github.com/freelawproject/litigant-portal/pull/820" rel="noopener">freelawproject/litigant-portal #820</a>, merged 2026-08-25. Documented how to run the database-free fast tests. Documentation only, three lines.</li>
-      <li><a class="inline" href="https://github.com/Hebbian-Robotics/hflow/pull/157" rel="noopener">Hebbian-Robotics/hflow #157</a>, merged 2026-08-25. Added a test that compares the episodes view columns with the reserved-column list and reports drift in both directions.</li>
-      <li><a class="inline" href="https://github.com/dgenio/agentfence/pull/262" rel="noopener">dgenio/agentfence #262</a>, merged 2026-08-21. Added a document that maps AIUC-1 review questions to controls and evidence.</li>
-      <li><a class="inline" href="https://github.com/dgenio/agentfence/pull/261" rel="noopener">dgenio/agentfence #261</a>, merged 2026-08-21. Precomputed the rule lookup order so a lookup allocates and sorts nothing per call. Match behaviour is unchanged.</li>
-      <li><a class="inline" href="https://github.com/dgenio/agentfence/pull/253" rel="noopener">dgenio/agentfence #253</a>, merged 2026-08-21. Added a deterministic large-trace benchmark baseline for rule evaluation.</li>
-      <li><a class="inline" href="https://github.com/WagnerAgent/awesome-mcp-servers-devops/pull/55" rel="noopener">WagnerAgent/awesome-mcp-servers-devops #55</a>, merged 2026-08-20. List entry: one line naming Project Telos.</li>
-      <li><a class="inline" href="https://github.com/community-shaders/skyrim-community-shaders/pull/2663" rel="noopener">community-shaders/skyrim-community-shaders #2663</a>, merged 2026-08-19. Added three setting names so two ENB presets are recognised. Data only, seven lines.</li>
-      <li><a class="inline" href="https://github.com/vectorvoyager358/voxwire/pull/44" rel="noopener">vectorvoyager358/voxwire #44</a>, merged 2026-08-15. Added an offline test of a degraded voice turn through the websocket handler, with a replay fixture.</li>
-      <li><a class="inline" href="https://github.com/sundeep-dayalan/sentient-trader/pull/53" rel="noopener">sundeep-dayalan/sentient-trader #53</a>, merged 2026-08-14. Added a replay mode, set in configuration, that runs a deterministic stub when no model key is present.</li>
-      <li><a class="inline" href="https://github.com/haeliotang/agent-runtime-observatory/pull/42" rel="noopener">haeliotang/agent-runtime-observatory #42</a>, merged 2026-08-11. Made committed golden traces content-only, so recording twice leaves a clean diff.</li>
-      <li><a class="inline" href="https://github.com/open-multi-agent/open-multi-agent/pull/452" rel="noopener">open-multi-agent/open-multi-agent #452</a>, merged 2026-07-29. Added a conformance test for four mid-task recovery cases.</li>
-      <li><a class="inline" href="https://github.com/redxzeta/runtrail/pull/154" rel="noopener">redxzeta/runtrail #154</a>, merged 2026-07-25. Kept the bridge startup diagnostic in the MCP initialize response and bounded startup to five seconds.</li>
-      <li><a class="inline" href="https://github.com/tylerjrbuell/reactive-agents-ts/pull/197" rel="noopener">tylerjrbuell/reactive-agents-ts #197</a>, merged 2026-07-22. Moved replayed-step capture into a harness handle, a follow-up to pull request 196.</li>
-      <li><a class="inline" href="https://github.com/michalstrnadel/scorekeeper/pull/7" rel="noopener">michalstrnadel/scorekeeper #7</a>, merged 2026-07-21. Added a file-lock fallback and UTF-8 file handling for Windows, plus one local model report.</li>
-      <li><a class="inline" href="https://github.com/adammmmmm/LoopCompass/pull/19" rel="noopener">adammmmmm/LoopCompass #19</a>, merged 2026-07-21. Added evaluation benchmark fixtures and a script that renders a metric report from receipts.</li>
-      <li><a class="inline" href="https://github.com/AjnasNB/maqam/pull/28" rel="noopener">AjnasNB/maqam #28</a>, merged 2026-07-20. Added an offline contract test for Google ADK FunctionTool routing, covering the allowed case and the policy-denied case.</li>
-      <li><a class="inline" href="https://github.com/0xzr/freellmpool/pull/79" rel="noopener">0xzr/freellmpool #79</a>, merged 2026-07-20. Added a command-line test fixture for capacity status edge cases, isolated from local credentials.</li>
-      <li><a class="inline" href="https://github.com/Liuyanfeng1234/governance-spec/pull/1" rel="noopener">Liuyanfeng1234/governance-spec #1</a>, merged 2026-07-20. Added JSON fixtures and a validator that reject duplicate keys before canonicalization.</li>
-      <li><a class="inline" href="https://github.com/tylerjrbuell/reactive-agents-ts/pull/196" rel="noopener">tylerjrbuell/reactive-agents-ts #196</a>, merged 2026-07-19. Added an end-to-end replay determinism test that needs no network.</li>
-      <li><a class="inline" href="https://github.com/lliangcol/llm-plugins-fusion/pull/104" rel="noopener">lliangcol/llm-plugins-fusion #104</a>, merged 2026-07-18. Added a completed example of a workflow evaluation record, marked as fictional.</li>
-      <li><a class="inline" href="https://github.com/sjh9714/mergewarden/pull/107" rel="noopener">sjh9714/mergewarden #107</a>, merged 2026-07-17. Added replay fixtures for reusable workflows pinned by branch and by commit hash.</li>
-      <li><a class="inline" href="https://github.com/python-poetry/tomlkit/pull/549" rel="noopener">python-poetry/tomlkit #549</a>, merged 2026-07-14. Fixed an array of tables that replaced a dotted key and captured the next sibling key.</li>
-      <li><a class="inline" href="https://github.com/punkpeye/awesome-mcp-servers/pull/8911" rel="noopener">punkpeye/awesome-mcp-servers #8911</a>, merged 2026-07-13. List entry: one line naming Project Telos.</li>
-      <li><a class="inline" href="https://github.com/simonw/datasette/pull/2815" rel="noopener">simonw/datasette #2815</a>, merged 2026-07-07. Made row URLs with the wrong number of composite primary key parts return HTTP 400. They returned HTTP 500 before.</li>
-      <li><a class="inline" href="https://github.com/AvAdiii/rewardspy/pull/7" rel="noopener">AvAdiii/rewardspy #7</a>, merged 2026-07-07. Added an optional ASCII chart mode for terminals that cannot draw block glyphs.</li>
-      <li><a class="inline" href="https://github.com/dgilland/pydash/pull/250" rel="noopener">dgilland/pydash #250</a>, merged 2026-07-06. Fixed to_list() so a dict input returns a list.</li>
-      <li><a class="inline" href="https://github.com/pydantic/pydantic-ai/pull/6205" rel="noopener">pydantic/pydantic-ai #6205</a>, merged 2026-07-06. Kept the FileUrl force_download setting through message round trips in two UI adapters.</li>
-      <li><a class="inline" href="https://github.com/python-grimp/grimp/pull/304" rel="noopener">python-grimp/grimp #304</a>, merged 2026-07-03. Replaced a Rust panic with a ValueError when one module is assigned to two layers.</li>
-      <li><a class="inline" href="https://github.com/python-grimp/grimp/pull/303" rel="noopener">python-grimp/grimp #303</a>, merged 2026-07-03. Made direct-import queries raise ModuleNotPresent for a module that is absent from the graph.</li>
-      <li><a class="inline" href="https://github.com/python-grimp/grimp/pull/305" rel="noopener">python-grimp/grimp #305</a>, merged 2026-07-03. Fixed two lint failures that were failing continuous integration on the main branch.</li>
-      <li><a class="inline" href="https://github.com/TensorBlock/awesome-mcp-servers/pull/1017" rel="noopener">TensorBlock/awesome-mcp-servers #1017</a>, merged 2026-07-03. List entry: one line naming Project Telos.</li>
-      <li><a class="inline" href="https://github.com/confident-ai/deepeval/pull/2822" rel="noopener">confident-ai/deepeval #2822</a>, merged 2026-07-02. Fixed a TypeError in the tool correctness metric when a tool output or a nested parameter is unhashable.</li>
-      <li><a class="inline" href="https://github.com/sguruvar/ai-inference-observability-eks/pull/1" rel="noopener">sguruvar/ai-inference-observability-eks #1</a>, merged 2026-07-02. Fixed the local MCP entry point import and added a static check for it.</li>
-      <li><a class="inline" href="https://github.com/morganlinton/Albatross/pull/13" rel="noopener">morganlinton/Albatross #13</a>, merged 2026-06-29. Added loading of evaluation fixtures from external files, with path traversal rejected.</li>
-    </ol>
-    <h3>Open (<span data-census="open">20</span>)</h3>
-    <ol class="bul">
-      <li><a class="inline" href="https://github.com/Codelab-Davis/Anchor/pull/102" rel="noopener">Codelab-Davis/Anchor #102</a>, opened 2026-09-04. Adds integration tests that show which extractor metadata is dropped before storage.</li>
-      <li><a class="inline" href="https://github.com/rfingerlin9284/coinbase_clean_rbotz/pull/2" rel="noopener">rfingerlin9284/coinbase_clean_rbotz #2</a>, opened 2026-09-03. Adds a startup check that reports credential-shaped values found in the environment.</li>
-      <li><a class="inline" href="https://github.com/finos/opengris-scaler/pull/961" rel="noopener">finos/opengris-scaler #961</a>, opened 2026-08-24. Makes PyYMQ exception types survive a pickle round trip.</li>
-      <li><a class="inline" href="https://github.com/python-poetry/tomlkit/pull/588" rel="noopener">python-poetry/tomlkit #588</a>, opened 2026-08-24. Fixes a dotted-key child that is promoted to a table and captures the keys that follow it.</li>
-      <li><a class="inline" href="https://github.com/METR/vivaria/pull/1122" rel="noopener">METR/vivaria #1122</a>, opened 2026-08-23. Adds an example fixture that classifies terminal run states across 324 combinations.</li>
-      <li><a class="inline" href="https://github.com/gkroiz/agent-interp-envs/pull/56" rel="noopener">gkroiz/agent-interp-envs #56</a>, opened 2026-08-23. Adds a deterministic five-player claim-and-vote environment.</li>
-      <li><a class="inline" href="https://github.com/gkroiz/model_forensics_paper/pull/54" rel="noopener">gkroiz/model_forensics_paper #54</a>, opened 2026-08-22. Implements the documented dataset download script, with an access check before download.</li>
-      <li><a class="inline" href="https://github.com/confident-ai/deepeval/pull/3091" rel="noopener">confident-ai/deepeval #3091</a>, opened 2026-08-21. Makes measure() return the score in async mode across 46 metrics.</li>
-      <li><a class="inline" href="https://github.com/huangyikai05/Tabulint/pull/20" rel="noopener">huangyikai05/Tabulint #20</a>, opened 2026-07-29. Adds a deterministic benchmark for large workbooks.</li>
-      <li><a class="inline" href="https://github.com/jim-schwoebel/awesome_ai_agents/pull/372" rel="noopener">jim-schwoebel/awesome_ai_agents #372</a>, opened 2026-07-02. List entry: one line naming Project Telos.</li>
-      <li><a class="inline" href="https://github.com/caramaschiHG/awesome-ai-agents-2026/pull/395" rel="noopener">caramaschiHG/awesome-ai-agents-2026 #395</a>, opened 2026-07-02. List entry: one line naming Project Telos.</li>
-      <li><a class="inline" href="https://github.com/ProjectRecon/awesome-ai-agents-security/pull/66" rel="noopener">ProjectRecon/awesome-ai-agents-security #66</a>, opened 2026-07-02. List entry: one line naming Project Telos.</li>
-      <li><a class="inline" href="https://github.com/Puliczek/awesome-mcp-security/pull/222" rel="noopener">Puliczek/awesome-mcp-security #222</a>, opened 2026-07-02. List entry: one line naming Project Telos.</li>
-      <li><a class="inline" href="https://github.com/rohitg00/awesome-devops-mcp-servers/pull/270" rel="noopener">rohitg00/awesome-devops-mcp-servers #270</a>, opened 2026-07-02. List entry: one line naming Project Telos.</li>
-      <li><a class="inline" href="https://github.com/punkpeye/awesome-mcp-devtools/pull/216" rel="noopener">punkpeye/awesome-mcp-devtools #216</a>, opened 2026-07-02. List entry: one line naming Project Telos.</li>
-      <li><a class="inline" href="https://github.com/simonw/llm/pull/1506" rel="noopener">simonw/llm #1506</a>, opened 2026-07-02. Adds timeout and retry options for OpenAI Responses models.</li>
-      <li><a class="inline" href="https://github.com/confident-ai/deepeval/pull/2823" rel="noopener">confident-ai/deepeval #2823</a>, opened 2026-06-30. Formats two TypeScript files so the lint workflow passes.</li>
-      <li><a class="inline" href="https://github.com/drizzle-team/drizzle-orm/pull/5961" rel="noopener">drizzle-team/drizzle-orm #5961</a>, opened 2026-06-29. Keeps commas inside MySQL enum values when snapshots are serialized.</li>
-      <li><a class="inline" href="https://github.com/zilliztech/claude-context/pull/406" rel="noopener">zilliztech/claude-context #406</a>, opened 2026-06-29. Adds an optional receipt to code search results that carries hashes of the query and paths.</li>
-      <li><a class="inline" href="https://github.com/ai-boost/awesome-harness-engineering/pull/90" rel="noopener">ai-boost/awesome-harness-engineering #90</a>, opened 2026-06-27. List entry: one line naming Project Telos.</li>
-    </ol>
-    <h3>Closed without merge (<span data-census="closed">21</span>)</h3>
-    <ol class="bul">
-      <li><a class="inline" href="https://github.com/modelcontextprotocol/python-sdk/pull/3053" rel="noopener">modelcontextprotocol/python-sdk #3053</a>, closed 2026-10-05. A clearer validation error when a tool result is missing.</li>
-      <li><a class="inline" href="https://github.com/slavakurilyak/awesome-ai-agents/pull/330" rel="noopener">slavakurilyak/awesome-ai-agents #330</a>, closed 2026-09-24. List entry naming Project Telos: 36 lines across three files.</li>
-      <li><a class="inline" href="https://github.com/MobinX/awesome-mcp-list/pull/336" rel="noopener">MobinX/awesome-mcp-list #336</a>, closed 2026-09-14. List entry: one line naming Project Telos.</li>
-      <li><a class="inline" href="https://github.com/Codelab-Davis/Anchor/pull/101" rel="noopener">Codelab-Davis/Anchor #101</a>, closed 2026-09-07. Integration tests for file metadata propagation. Pull request 102 carries the same work.</li>
-      <li><a class="inline" href="https://github.com/kysely-org/kysely/pull/1993" rel="noopener">kysely-org/kysely #1993</a>, closed 2026-08-25. A test that a connection is released when the abort strategy is unsupported.</li>
-      <li><a class="inline" href="https://github.com/sigstore/sigstore-python/pull/1884" rel="noopener">sigstore/sigstore-python #1884</a>, closed 2026-08-24. Closing of the OAuth redirect server socket on exit.</li>
-      <li><a class="inline" href="https://github.com/astropy/astropy/pull/20258" rel="noopener">astropy/astropy #20258</a>, closed 2026-08-22. A fix that keeps masks when values are inserted into a Time object.</li>
-      <li><a class="inline" href="https://github.com/pypa/pip/pull/14271" rel="noopener">pypa/pip #14271</a>, closed 2026-08-22. An error message that names the wheel file when a corrupt wheel fails to install.</li>
-      <li><a class="inline" href="https://github.com/frostney/lwpt/pull/122" rel="noopener">frostney/lwpt #122</a>, closed 2026-08-02. Deterministic tests for HTTP fetch failures through a loopback override.</li>
-      <li><a class="inline" href="https://github.com/python-poetry/poetry/pull/10968" rel="noopener">python-poetry/poetry #10968</a>, closed 2026-08-01. Launchers for gui-scripts in editable installs.</li>
-      <li><a class="inline" href="https://github.com/modelcontextprotocol/inspector/pull/1728" rel="noopener">modelcontextprotocol/inspector #1728</a>, closed 2026-07-31. Waking of task polling when a terminal status notification arrives.</li>
-      <li><a class="inline" href="https://github.com/modelcontextprotocol/inspector/pull/1729" rel="noopener">modelcontextprotocol/inspector #1729</a>, closed 2026-07-31. A cancel control for tool calls that run as polled tasks.</li>
-      <li><a class="inline" href="https://github.com/pydantic/pydantic-ai/pull/6135" rel="noopener">pydantic/pydantic-ai #6135</a>, closed 2026-07-30. A turn index attribute on agent chat spans.</li>
-      <li><a class="inline" href="https://github.com/agronholm/typeguard/pull/558" rel="noopener">agronholm/typeguard #558</a>, closed 2026-07-19. A fix for type checks on annotated walrus assignments.</li>
-      <li><a class="inline" href="https://github.com/langfuse/langfuse/pull/14636" rel="noopener">langfuse/langfuse #14636</a>, closed 2026-07-19. Mapping of GenAI input and output attributes on AI SDK spans.</li>
-      <li><a class="inline" href="https://github.com/PyCQA/isort/pull/2573" rel="noopener">PyCQA/isort #2573</a>, closed 2026-07-12. Wrapping of sorted literals that exceed the line length under the Black profile.</li>
-      <li><a class="inline" href="https://github.com/pypa/setuptools/pull/5245" rel="noopener">pypa/setuptools #5245</a>, closed 2026-07-04. A fix for one broken cross-reference that was failing the documentation build.</li>
-      <li><a class="inline" href="https://github.com/punkpeye/awesome-mcp-servers/pull/8966" rel="noopener">punkpeye/awesome-mcp-servers #8966</a>, closed 2026-07-02. List entries: five lines naming Project Telos servers.</li>
-      <li><a class="inline" href="https://github.com/modelcontextprotocol/registry/pull/1405" rel="noopener">modelcontextprotocol/registry #1405</a>, closed 2026-06-29. Optional security scan receipt metadata in the server schema.</li>
-      <li><a class="inline" href="https://github.com/ai-boost/awesome-harness-engineering/pull/89" rel="noopener">ai-boost/awesome-harness-engineering #89</a>, closed 2026-06-27. List entry: one line naming Project Telos.</li>
-      <li><a class="inline" href="https://github.com/github-linguist/linguist/pull/7913" rel="noopener">github-linguist/linguist #7913</a>, closed 2026-04-12. A request to add QuantaLang as a recognised language.</li>
-    </ol>
-    <!-- contribution-record:end -->
-    <p>Open is not accepted: an open pull request counts only once a maintainer merges it. The <a class="inline" href="career/open-source-census.json">contribution census</a> holds the same record as data.</p>
-  </section>
-
-  <section>
-    <h2>Owned systems</h2>
-    <p>Five unified platforms consolidate the standalone repositories into shared monorepos, documented on the <a class="inline" href="architecture.html">Five-Platform Architecture</a> page; current versions for Index, Gather, Forum, BuildLang, EMET, Crucible, Calibrate Pro and Phantom are in the <a href="catalog.html">product catalog</a>.</p>
-    <ol class="bul">
-      <li><b><a class="inline" href="flywheel.html">Flywheel</a>.</b> Runs AI tasks with the model you choose, routes tools and gated actions, and checks answers against a task contract (30 consolidated packages).</li>
-      <li><b><a class="inline" href="emet.html">EMET</a>.</b> A CLI that checks whether content still matches its source and returns Match, Drift or Unverifiable.</li>
-      <li><b><a class="inline" href="https://github.com/HarperZ9/flywheel/tree/main/packages/terminal-state-fixtures" rel="noopener">Terminal State Fixtures</a>.</b> Test fixtures that evaluate AI agents by the end state they leave (consolidated under Flywheel).</li>
-      <li><b><a class="inline" href="buildlang.html">BuildLang</a>.</b> A systems language and compiler with typed effects, native output, shader backends, a CLI and a language server.</li>
-      <li><b><a class="inline" href="brender-archival.html">Brender Archival</a>.</b> Rebuilds and tests the BRender engine from its public source.</li>
-      <li><b><a class="inline" href="engine-revival.html">Engine Revival</a>.</b> Tooling for reviving historical game engines.</li>
-      <li><b><a class="inline" href="security.html">Security work</a>.</b> Security and evaluation tools, with private systems described at a high level.</li>
-    </ol>
-  </section>
-
-  <section>
-    <h2>Resumes</h2>
-    <p>One-page resumes for <a class="inline" href="resume-evaluation-tooling.html">AI evaluation and test engineering</a>, <a class="inline" href="resume-graphics-developer-tools.html">graphics and tools programming</a>, and <a class="inline" href="resume-support-operations.html">technical support and QA</a>, plus the <a class="inline" href="cv.html">full CV</a>.</p>
-  </section>
-
-  <div data-export-slot></div>
-  <p class="note">Updated 2026-11-14.</p>
+<footer class="ds-prov"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </article>
 </main>
 </body>

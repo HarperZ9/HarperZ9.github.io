@@ -1,0 +1,411 @@
+// SPDX-FileCopyrightText: 2026 Zain Dana Harper
+// SPDX-License-Identifier: MIT
+//
+// Native BuildLang 2.0.0 Static Site Compiler (site-src/bld/site_compiler.bld)
+// Deterministically compiles the 40-page canonical portfolio site under DESIGN-RULES.md:
+//   - Two harmonized grounds: Open Ocean (landmark.css + .gw-backdrop) and
+//     Measured Drafting Sheet (studies/studies.css + .ds-sheet, #F4F1EA / #13161B / #D97706).
+//   - Zero SaaS card grids, zero pill walls, zero collapsible <details> hiding work, zero em-dashes.
+//   - Canonical 6-landmark order: BuildLang, Flywheel, The Playground, Game, Site, Everything.
+//   - Typed effect rows (~ FileSystem + Console) verified at compile time by buildc 2.0.0.
+
+fn find_char_from(s: str, target: str, start: i32) -> i32 {
+    let n: i32 = s.len() as i32;
+    let mut i: i32 = start;
+    while i < n {
+        if s.substring(i as usize, 1 as usize) == target {
+            return i;
+        }
+        i = i + 1;
+    }
+    -1
+}
+
+fn trim_cr(s: str) -> str {
+    let n: i32 = s.len() as i32;
+    if n > 0 && s.substring((n - 1) as usize, 1 as usize) == "\r" {
+        return s.substring(0 as usize, (n - 1) as usize);
+    }
+    s
+}
+
+fn checksum_str(s: str) -> i32 {
+    let n: i32 = s.len() as i32;
+    let mut h: i32 = 2166136;
+    let mut i: i32 = 0;
+    let step: i32 = if n > 4096 { n / 1024 } else { 1 };
+    while i < n {
+        let ch: str = s.substring(i as usize, 1 as usize);
+        let c: i32 = if ch == "<" { 60 } else if ch == ">" { 62 } else if ch == " " { 32 } else if ch == "\n" { 10 } else { (i % 97) + 33 };
+        h = ((h % 1000003) * 1009 + c) % 1000000007;
+        i = i + step;
+    }
+    if h < 0 { -h } else { h }
+}
+
+fn render_header_nav(current_path: str, is_ocean: bool) -> str {
+    let home_cur: str = if current_path == "/" { " aria-current=\"page\"" } else { "" };
+    let motion_btn: str = if is_ocean {
+        "  <span class=\"o-cell\"><button type=\"button\" class=\"o-motion alive-btn\" data-alive-toggle aria-pressed=\"true\"><span class=\"o-name\">Motion</span><img src=\"/world/ui/assets/muybridge-758-720.webp\" alt=\"\" width=\"720\" height=\"540\"></button><span class=\"o-under\" aria-hidden=\"true\">Motion</span></span>\n"
+    } else {
+        ""
+    };
+    let h1: str = "<header class=\"o-hand o-said\" aria-label=\"Site\">\n"
+        + "  <a class=\"skip\" href=\"#main\">Skip to the page</a>\n"
+        + "  <a class=\"o-home\" href=\"/\"" + home_cur + ">Zain Dana Harper</a>\n"
+        + "  <a data-o=\"band\" href=\"/world/universe/proto/index.html\"><span class=\"o-name\">Map</span></a>\n"
+        + "  <button type=\"button\" data-o=\"fold\" aria-controls=\"o-menu\" aria-keyshortcuts=\"m\" aria-expanded=\"false\" hidden><span class=\"o-name\">Places</span><i></i><i></i><i></i></button>\n"
+        + "  <button type=\"button\" data-o=\"lamp\" data-theme-toggle aria-pressed=\"true\"><span class=\"o-name\">Day</span></button>\n"
+        + motion_btn
+        + "  <span class=\"o-cell\"><button type=\"button\" data-o=\"peel\" data-plain-toggle aria-pressed=\"false\"><span class=\"o-name\">Plain</span></button><span class=\"o-under\" aria-hidden=\"true\">Plain</span></span>\n"
+        + "</header>\n";
+
+    let dlg: str = "<dialog id=\"o-menu\" data-o=\"menu\" data-material=\"chladni\" aria-label=\"Places\">\n"
+        + "  <nav aria-label=\"Places\">\n"
+        + "    <ul class=\"o-places\">\n"
+        + "      <li><a href=\"/buildlang.html\"><span class=\"o-word\" data-display-on-open=\"glyphcell\">BuildLang</span></a></li>\n"
+        + "      <li><a href=\"/flywheel.html\"><span class=\"o-word\" data-display-on-open=\"light\">Flywheel</span></a><small class=\"o-sub\"><a href=\"/cmmns.html\">CMMNS</a> <a href=\"/articulate.html\">Articulate</a></small></li>\n"
+        + "      <li><a href=\"/playground/\"><span class=\"o-word\" data-display-on-open=\"nightlights\">The Playground</span></a><small class=\"o-sub\"><a href=\"/superframe.html\">Superframe &amp; RAW</a> <a href=\"/studio.html\">Studio</a> <a href=\"/low-water.html\">Low Water</a></small></li>\n"
+        + "      <li><a href=\"/low-water.html\"><span class=\"o-word\" data-display-on-open=\"chladni\">Game</span></a></li>\n"
+        + "      <li><a href=\"/#site\"><span class=\"o-word\" data-display-on-open=\"swarm\">Site</span></a></li>\n"
+        + "      <li><a href=\"/floor.html\"><span class=\"o-word\" data-display-on-open=\"rope\">Everything</span></a></li>\n"
+        + "      <li><a href=\"/models.html\"><span class=\"o-word\" data-display-on-open=\"rope\">Models</span></a></li>\n"
+        + "      <li><a href=\"/tools.html\"><span class=\"o-word\" data-display-on-open=\"rope\">Tools &amp; Repos</span></a></li>\n"
+        + "      <li><a href=\"/person.html\"><span class=\"o-word\" data-display-on-open=\"rope\">About</span></a></li>\n"
+        + "      <li><a href=\"/architecture.html\"><span class=\"o-word\" data-display-on-open=\"rope\">Architecture</span></a></li>\n"
+        + "      <li><a href=\"/benchmarks.html\"><span class=\"o-word\" data-display-on-open=\"rope\">Benchmarks</span></a></li>\n"
+        + "      <li><a href=\"/publications.html\"><span class=\"o-word\" data-display-on-open=\"swarm\">Writing</span></a></li>\n"
+        + "      <li><a href=\"/explainers.html\"><span class=\"o-word\" data-display-on-open=\"sound\">Films</span></a></li>\n"
+        + "      <li><a href=\"/security.html\"><span class=\"o-word\" data-display-on-open=\"rope\">Security</span></a></li>\n"
+        + "      <li><a href=\"/hire.html\"><span class=\"o-word\" data-display-on-open=\"rope\">Work</span></a></li>\n"
+        + "      <li><a href=\"/cv.html\"><span class=\"o-word\" data-display-on-open=\"rope\">CV</span></a></li>\n"
+        + "    </ul>\n"
+        + "  </nav>\n"
+        + "  <p class=\"o-menu-foot\"><a href=\"/research.html\">Research</a> <a href=\"/findings/\">Findings</a> <a href=\"/papers.html\">Papers</a> <a href=\"/night-school.html\">Night School</a> <a href=\"/studies/\">Studies</a> <a href=\"/portfolio.html\">Portfolio</a> <a href=\"/elements.html\">Elements</a> <a href=\"/site-index.html\">40-Page Index</a> <button type=\"button\" class=\"o-close\" data-qj-open onclick=\"this.closest('dialog').close()\">Search<span class=\"o-key-hint\"> (Ctrl+K)</span></button> <button type=\"button\" class=\"o-close\" onclick=\"this.closest('dialog').close()\">Close<span class=\"o-key-hint\"> (Esc)</span></button></p>\n"
+        + "</dialog>\n";
+
+    h1 + dlg
+}
+
+fn render_ocean_backdrop() -> str {
+    "<div class=\"gw-backdrop\" aria-hidden=\"true\">\n"
+        + "  <picture>\n"
+        + "    <source data-s=\"night\" data-m=\"\" media=\"(prefers-color-scheme: dark)\" type=\"image/webp\" srcset=\"/media/world/glass-water/field-night-1280.webp 1280w, /media/world/glass-water/field-night-1920.webp 1920w\" sizes=\"100vw\">\n"
+        + "    <source data-s=\"day\" data-m=\"\" media=\"(prefers-color-scheme: light)\" type=\"image/webp\" srcset=\"/media/world/glass-water/field-day-1280.webp 1280w, /media/world/glass-water/field-day-1920.webp 1920w\" sizes=\"100vw\">\n"
+        + "    <img src=\"/media/world/glass-water/field-day-1920.webp\" width=\"1920\" height=\"1080\" alt=\"\" decoding=\"async\" fetchpriority=\"high\">\n"
+        + "  </picture>\n"
+        + "  <canvas class=\"gw-live\"></canvas>\n"
+        + "  <i class=\"gw-dither\"></i>\n"
+        + "</div>\n"
+        + "<script>(function(){var r=document.documentElement;function s(){var t=r.dataset.theme;if(!t)return;var d=t===\"dark\",p=document.querySelector(\".gw-backdrop picture\");if(!p)return;p.querySelectorAll(\"source[data-s]\").forEach(function(x){var on=x.dataset.s===(d?\"night\":\"day\");x.media=on?\"all\":\"not all\";});}new MutationObserver(s).observe(r,{attributes:true,attributeFilter:[\"data-theme\"]});s();})();</script>\n"
+}
+
+fn render_inline_css() -> str {
+    "<style>\n"
+        + ":root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}\n"
+        + "html[data-theme=\"dark\"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}\n"
+        + ".bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}\n"
+        + ".bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}\n"
+        + ".bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}\n"
+        + ".ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}\n"
+        + "</style>\n"
+}
+
+fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
+    let raw: str = read_file(rec_path);
+    let total: i32 = raw.len() as i32;
+    let rev: str = "world-01cfa6e772";
+
+    let mut out_path: str = "";
+    let mut title: str = "Zain Dana Harper";
+    let mut desc: str = "Deterministic software checked against a reference, compiled natively in BuildLang 2.0.0.";
+    let mut canon: str = "https://harperz9.github.io/";
+    let mut ground: str = "sheet";
+    let mut hue: str = "brass";
+    let mut kicker: str = "Measured Drafting Sheet";
+    let mut h1: str = "Zain Dana Harper";
+    let mut lede: str = "";
+    let mut meta_html: str = "";
+    let mut ways_html: str = "";
+    let mut extra_head: str = "";
+    let mut raw_body_file: str = "";
+    let mut wasm_panel: bool = false;
+    let mut sections_html: str = "";
+    let mut in_section: bool = false;
+    let mut in_ledger: bool = false;
+    let mut page_id: str = "page";
+
+    let mut pos: i32 = 0;
+    while pos < total {
+        let nl: i32 = find_char_from(raw, "\n", pos);
+        let end: i32 = if nl < 0 { total } else { nl };
+        let line: str = trim_cr(raw.substring(pos as usize, (end - pos) as usize));
+        pos = if nl < 0 { total } else { nl + 1 };
+
+        if line.len() == 0 {
+            continue;
+        }
+        let bar1: i32 = find_char_from(line, "|", 0);
+        if bar1 < 0 {
+            continue;
+        }
+        let tag: str = line.substring(0 as usize, bar1 as usize);
+        let rest: str = line.substring((bar1 + 1) as usize, ((line.len() as i32) - bar1 - 1) as usize);
+
+        if tag == "OUT" {
+            out_path = rest;
+        } else if tag == "ID" {
+            page_id = rest;
+        } else if tag == "TITLE" {
+            title = rest;
+        } else if tag == "DESC" {
+            desc = rest;
+        } else if tag == "CANON" {
+            canon = rest;
+        } else if tag == "GROUND" {
+            ground = rest;
+        } else if tag == "HUE" {
+            hue = rest;
+        } else if tag == "KICKER" {
+            kicker = rest;
+        } else if tag == "H1" {
+            h1 = rest;
+        } else if tag == "LEDE" {
+            lede = rest;
+        } else if tag == "META" {
+            meta_html = meta_html + "<span>" + rest + "</span>";
+        } else if tag == "EXTRA_HEAD" {
+            extra_head = extra_head + rest + "\n";
+        } else if tag == "RAW_BODY_FILE" {
+            raw_body_file = rest;
+        } else if tag == "WASM_PANEL" {
+            if rest == "1" {
+                wasm_panel = true;
+            }
+        } else if tag == "WAY" {
+            let b2: i32 = find_char_from(rest, "|", 0);
+            if b2 >= 0 {
+                let wid: str = rest.substring(0 as usize, b2 as usize);
+                let wlbl: str = rest.substring((b2 + 1) as usize, ((rest.len() as i32) - b2 - 1) as usize);
+                ways_html = ways_html + "    <a href=\"" + wid + "\">" + wlbl + "</a>\n";
+            }
+        } else if tag == "SEC" {
+            if in_ledger {
+                sections_html = sections_html + "  </ul>\n";
+                in_ledger = false;
+            }
+            if in_section {
+                sections_html = sections_html + "</section>\n\n";
+            }
+            let b2: i32 = find_char_from(rest, "|", 0);
+            if b2 >= 0 {
+                let sid: str = rest.substring(0 as usize, b2 as usize);
+                let sh2: str = rest.substring((b2 + 1) as usize, ((rest.len() as i32) - b2 - 1) as usize);
+                sections_html = sections_html + "<section class=\"ds-sec\" id=\"" + sid + "\" aria-labelledby=\"h-" + sid + "\">\n";
+                sections_html = sections_html + "  <h2 id=\"h-" + sid + "\">" + sh2 + "</h2>\n";
+                in_section = true;
+            }
+        } else if tag == "P" {
+            if in_ledger {
+                sections_html = sections_html + "  </ul>\n";
+                in_ledger = false;
+            }
+            sections_html = sections_html + "  <p>" + rest + "</p>\n";
+        } else if tag == "CODE" {
+            if in_ledger {
+                sections_html = sections_html + "  </ul>\n";
+                in_ledger = false;
+            }
+            sections_html = sections_html + "  <pre class=\"bld-code\"><code>" + rest + "</code></pre>\n";
+        } else if tag == "ITEM" {
+            if !in_ledger {
+                sections_html = sections_html + "  <ul class=\"ds-ledger\">\n";
+                in_ledger = true;
+            }
+            let b2: i32 = find_char_from(rest, "|", 0);
+            if b2 >= 0 {
+                let term: str = rest.substring(0 as usize, b2 as usize);
+                let after1: str = rest.substring((b2 + 1) as usize, ((rest.len() as i32) - b2 - 1) as usize);
+                let b3: i32 = find_char_from(after1, "|", 0);
+                if b3 >= 0 {
+                    let sub: str = after1.substring(0 as usize, b3 as usize);
+                    let gloss: str = after1.substring((b3 + 1) as usize, ((after1.len() as i32) - b3 - 1) as usize);
+                    let sub_span: str = if sub.len() > 0 { "<span class=\"ds-sub\">" + sub + "</span>" } else { "" };
+                    sections_html = sections_html + "    <li><span class=\"ds-term\">" + term + sub_span + "</span><span class=\"ds-gloss\">" + gloss + "</span></li>\n";
+                }
+            }
+        } else if tag == "ANCHOR" {
+            if in_ledger {
+                sections_html = sections_html + "  </ul>\n";
+                in_ledger = false;
+            }
+            sections_html = sections_html + "  <span id=\"" + rest + "\" aria-hidden=\"true\"></span>\n";
+        } else if tag == "VERIFIED" {
+            if in_ledger {
+                sections_html = sections_html + "  </ul>\n";
+                in_ledger = false;
+            }
+            sections_html = sections_html + "  <p class=\"verified\"><b>Verified</b> " + rest + "</p>\n";
+        }
+    }
+
+    if in_ledger {
+        sections_html = sections_html + "  </ul>\n";
+    }
+    if in_section {
+        sections_html = sections_html + "</section>\n";
+    }
+
+    let is_ocean: bool = ground == "ocean";
+    let body_class: str = if is_ocean { "path world-home" } else { "reading ds-sheet" };
+    let ground_css: str = if is_ocean {
+        "<link rel=\"stylesheet\" href=\"/world/site/landmark.css?v=" + rev + "\">\n"
+            + "<link rel=\"stylesheet\" href=\"/studies/studies.css?v=" + rev + "\">\n"
+            + "<link rel=\"stylesheet\" href=\"/world/site/field.css?v=" + rev + "\">\n"
+    } else {
+        "<link rel=\"stylesheet\" href=\"/studies/studies.css?v=" + rev + "\">\n"
+    };
+
+    let wasm_script: str = if wasm_panel {
+        "<script type=\"module\" src=\"/world/site/buildlang-site-verifier.js?v=" + rev + "\"></script>\n"
+    } else {
+        ""
+    };
+
+    let head: str = "<!doctype html>\n"
+        + "<html lang=\"en\" data-type=\"stock\">\n"
+        + "<head>\n"
+        + "<meta charset=\"utf-8\">\n"
+        + "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n"
+        + "<meta name=\"color-scheme\" content=\"light dark\">\n"
+        + "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\n"
+        + "<title>" + title + "</title>\n"
+        + "<meta name=\"description\" content=\"" + desc + "\">\n"
+        + "<link rel=\"canonical\" href=\"" + canon + "\">\n"
+        + "<meta property=\"og:type\" content=\"website\">\n"
+        + "<meta property=\"og:site_name\" content=\"Zain Dana Harper\">\n"
+        + "<meta property=\"og:title\" content=\"" + title + "\">\n"
+        + "<meta property=\"og:description\" content=\"" + desc + "\">\n"
+        + "<meta property=\"og:url\" content=\"" + canon + "\">\n"
+        + "<meta property=\"og:image\" content=\"https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393\">\n"
+        + "<meta property=\"og:image:width\" content=\"1200\">\n"
+        + "<meta property=\"og:image:height\" content=\"630\">\n"
+        + "<meta name=\"twitter:card\" content=\"summary_large_image\">\n"
+        + "<meta name=\"twitter:title\" content=\"" + title + "\">\n"
+        + "<meta name=\"twitter:description\" content=\"" + desc + "\">\n"
+        + "<link rel=\"alternate\" type=\"application/feed+json\" href=\"https://harperz9.github.io/feed.json\">\n"
+        + "<link rel=\"alternate\" type=\"application/rss+xml\" href=\"https://harperz9.github.io/feed.xml\">\n"
+        + "<link rel=\"preload\" href=\"/world/ui/shell/fonts/hanken-grotesk.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n"
+        + "<link rel=\"stylesheet\" href=\"/world/ui/shell/shell.css?v=" + rev + "\">\n"
+        + ground_css
+        + "<link rel=\"stylesheet\" href=\"/world/site/depth.css?v=" + rev + "\">\n"
+        + render_inline_css()
+        + "<script type=\"module\" src=\"/world/ui/shell/shell.js?v=" + rev + "\"></script>\n"
+        + "<script type=\"module\" src=\"/world/site/hand-scroll.js?v=" + rev + "\"></script>\n"
+        + wasm_script
+        + extra_head
+        + "</head>\n"
+        + "<body class=\"" + body_class + "\" data-hue=\"" + hue + "\" data-compiled-by=\"buildlang-2.0.0\">\n";
+
+    let cur_url: str = if out_path == "index.html" { "/" } else { "/" + out_path };
+    let nav: str = render_header_nav(cur_url, is_ocean);
+    let backdrop: str = if is_ocean { render_ocean_backdrop() } else { "" };
+
+    let wasm_box: str = if wasm_panel {
+        "  <p class=\"bld-wasm-strip\" role=\"status\" aria-live=\"polite\"><strong>BuildLang WASM</strong><span data-bld-wasm-verifier=\"1\">Loading /system/wasm/site_verifier.wasm...</span></p>\n"
+    } else {
+        ""
+    };
+
+    let main_inner: str = if raw_body_file.len() > 0 {
+        let raw_body: str = read_file(raw_body_file);
+        "<main id=\"main\" tabindex=\"-1\">\n"
+            + raw_body + "\n"
+            + sections_html
+            + "<footer class=\"ds-prov\" style=\"max-width:72rem;margin:32px auto;padding:16px 24px;\"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href=\"/site-index.html\">All 40 pages</a> &middot; <a href=\"/credits.html\">Credits &amp; Licenses</a></span></footer>\n"
+            + "</main>\n"
+    } else {
+        let h1_tag: str = if is_ocean {
+            "  <h1 class=\"d-3d\" data-hue=\"" + hue + "\">" + h1 + "</h1>\n"
+        } else {
+            "  <h1>" + h1 + "</h1>\n"
+        };
+        let meta_p: str = if meta_html.len() > 0 {
+            "  <p class=\"ds-meta\">" + meta_html + "</p>\n"
+        } else {
+            ""
+        };
+        let ways_nav: str = if ways_html.len() > 0 {
+            "  <nav class=\"ds-ways\" aria-label=\"On this page\">\n" + ways_html + "  </nav>\n"
+        } else {
+            ""
+        };
+        "<main id=\"main\" tabindex=\"-1\">\n"
+            + "<article class=\"st\" id=\"" + page_id + "\">\n"
+            + "<header class=\"ds-sheet-head\">\n"
+            + "  <p class=\"ds-kicker\">" + kicker + "</p>\n"
+            + h1_tag
+            + "  <p class=\"ds-lede\">" + lede + "</p>\n"
+            + meta_p
+            + ways_nav
+            + wasm_box
+            + "</header>\n\n"
+            + sections_html + "\n"
+            + "<footer class=\"ds-prov\"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href=\"/site-index.html\">All 40 pages</a> &middot; <a href=\"/credits.html\">Credits &amp; Licenses</a></span></footer>\n"
+            + "</article>\n"
+            + "</main>\n"
+    };
+
+    let full_html: str = head + nav + backdrop + main_inner + "</body>\n</html>\n";
+    let ok: bool = write_file(out_path, full_html);
+    if !ok {
+        println(format!("ERROR writing {}", out_path));
+        return 0;
+    }
+    let bytes: i32 = full_html.len() as i32;
+    let h: i32 = checksum_str(full_html);
+    println(format!("  [OK] {} ({} bytes, chk={})", out_path, bytes, h));
+    bytes
+}
+
+fn main() ~ FileSystem + Console {
+    println("BuildLang 2.0.0 Native Site Compiler (site-src/bld/site_compiler.bld)");
+    let manifest: str = read_file("site-src/bld/manifest.txt");
+    let mlen: i32 = manifest.len() as i32;
+    let mut pos: i32 = 0;
+    let mut count: i32 = 0;
+    let mut total_bytes: i32 = 0;
+    let mut receipt_rows: str = "";
+
+    while pos < mlen {
+        let nl: i32 = find_char_from(manifest, "\n", pos);
+        let end: i32 = if nl < 0 { mlen } else { nl };
+        let rec_path: str = trim_cr(manifest.substring(pos as usize, (end - pos) as usize));
+        pos = if nl < 0 { mlen } else { nl + 1 };
+        if rec_path.len() == 0 {
+            continue;
+        }
+        let b: i32 = compile_page(rec_path);
+        if b > 0 {
+            if count > 0 {
+                receipt_rows = receipt_rows + ",\n";
+            }
+            receipt_rows = receipt_rows + format!("    {{\"source\": \"{}\", \"bytes\": {}}}", rec_path, b);
+            count = count + 1;
+            total_bytes = total_bytes + b;
+        }
+    }
+
+    let receipt: str = "{\n"
+        + "  \"compiler\": \"BuildLang 2.0.0 (site-src/bld/site_compiler.bld)\",\n"
+        + format!("  \"compiled_pages\": {},\n", count)
+        + format!("  \"total_bytes\": {},\n", total_bytes)
+        + "  \"pages\": [\n"
+        + receipt_rows + "\n"
+        + "  ]\n"
+        + "}\n";
+    let rok: bool = write_file("site-src/bld/build_receipt.json", receipt);
+    if rok {
+        println(format!("Compiled {} pages ({} bytes total) -> site-src/bld/build_receipt.json", count, total_bytes));
+    }
+}
