@@ -91,6 +91,7 @@ export const TOOLS = Object.freeze([
   row('world/site', 'The site’s own parts, this registry among them', ['well', 'chart', 'blend', 'field', 'export'], ['elements', 'settings'], ['blend', 'palette', 'png', 'json'], 'bench', ''),
   row('world/alive', 'The alive layer', ['field', 'motion'], [], ['image'], 'frame', 'on most pages already'),
   row('world/ui', 'The shell, the hand and the old well', ['field', 'type'], ['elements'], ['image'], 'frame', 'on most pages already'),
+  row('world/buildui', 'BuildUI: reading pace, aperture and domain map', ['field', 'motion', 'chart'], [], ['image', 'motion'], 'frame', 'on every canonical page already'),
 ]);
 // Disciplines the vocabulary holds a place for and no tool on the site serves yet.
 // Tools that are single files, or live outside world/ and system/ folders, so the folder walk above cannot see them.

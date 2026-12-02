@@ -1,11 +1,11 @@
-/* BuildUI 4.0 (v4): Living Bio-Cybernetic, Crystalline-Iris & Mycelial Interaction Engine
+/* BuildUI 4.0 (v4): Site Navigation, Reading-Pace Governor & Domain Map
    Author: Zain Dana Harper (SPDX-License-Identifier: MIT)
-   - Ashby/Friston Cybernetic Homeostat tracking scroll_velocity, dwell_seconds, pointer_entropy,
-     and Variational Free Energy (regulating --bui-iris-aperture & --bui-reverie cognitive load)
-   - Bioelectric & Mycelial Living Constellation: organic dendrochronological contours, curved
-     braided hyphal anastomoses, and Michael Levin V_mem gap-junction traveling light pulses
-   - Stratified Historical Time & Growth-Ring Margin (3300 BCE Uruk to 2026 Sovereign Stack)
-   - Unified Exhibit Navigation & Command Palette (Ctrl+K / /): 40 pages + 5 platforms + videos + 8 resumes
+   - Feedback pacing governor (Ashby/Friston) tracking scroll_velocity, dwell_seconds, pointer_entropy,
+     and prediction error (regulating --bui-iris-aperture & --bui-reverie visual quietness)
+   - Connected Domains Map: dendrochronological contour lines, curved branching filaments,
+     and coupled signal pulses across eight disciplines
+   - Stratified Historical Time & Growth-Ring Margin (3300 BCE Uruk to 2026)
+   - Unified Site Navigation & Command Palette (Ctrl+K / /): 40 pages + 5 platforms + videos + 8 resumes
    - Full keyboard navigation, prefers-reduced-motion, html.plain, and embedded iframe compliance */
 
 const REDUCED = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -18,9 +18,9 @@ const EPISTEMIC_DOMAINS = [
     label: "Philosophy",
     x: 215, y: 102,
     color: "#e5a93c",
-    title: "Philosophy, Epistemology & Civic Counterculture",
-    thesis: "Nothing self-warrants. Existence, standing, and verified meaning are conferred relationally from outside, making checking cheaper than lying across tooling, science, and public institutions.",
-    bridges: "Connects through bioelectric and historical filaments to Playground & Flywheel (Three-Plate Oracle), History & Commons (3300 BCE Uruk receipts), and Ecology (Just Culture modeled on CODIT compartmentalization).",
+    title: "Philosophy, Epistemology & Civic Accountability",
+    thesis: "Epistemology (from Greek episteme, grounded knowledge, and logos, reasoned account) asks how a claim earns standing. Nothing self-warrants: a measurement, a proof, or an institutional record holds weight only when an independent party can check it for less effort than it took to produce.",
+    bridges: "Links directly to Playground & Flywheel (separating the model that proposes from the oracle that checks), History & Commons (3300 BCE Uruk accounting tablets to modern Merkle logs), and Ecology & Trees (blameless safety halts on rigging crews).",
     artifacts: "Conferred Existence, The Witnessing Spine, Just Culture, Environment Makes the Organism, Rosetta-Iso Cross-Domain Morphisms (N110).",
     links: [
       { label: "Verification Essays", href: "/essays-verification.html" },
@@ -35,8 +35,8 @@ const EPISTEMIC_DOMAINS = [
     x: 455, y: 88,
     color: "#5eead4",
     title: "Literature, Lived Memory & Low Water",
-    thesis: "Stories live in people, memory, and craft rather than counts: 36 signed essays, cultural criticism on magnetic and optical keepsakes, and Low Water, a five-era moral fiction built on deterministic world rules.",
-    bridges: "Connects to Art & Optics (1988-1991 VHS home-movie sunlight, Sony VX2100 3CCD keepsake warmth, LTJ Bukem spaciousness), Playground (Low Water in Superframe/RAW DX12), and History & Commons.",
+    thesis: "Good prose names concrete things at human scale rather than hiding behind institutional passive voice. Across 36 signed essays, criticism on magnetic and optical keepsakes, and Low Water, a five-era moral fiction, narrative stakes rest on clear rules and accountable choices.",
+    bridges: "Connects to Art & Optics (1988-1991 VHS home-movie light, Sony VX2100 three-CCD keepsakes, and LTJ Bukem's acoustic space), Playground (Low Water rendered in Superframe and RAW DX12), and History & Commons (Articulate local prose checking).",
     artifacts: "Low Water (5 eras, 40/40 combat traces), Current Story, The Second Hearing, Borrowed Ground, Pick the Lock for Everyone.",
     links: [
       { label: "Low Water Exhibit", href: "/low-water.html" },
@@ -50,10 +50,10 @@ const EPISTEMIC_DOMAINS = [
     label: "Bio & Cybernetics",
     x: 112, y: 242,
     color: "#a3e67a",
-    title: "Biology, Neurobiology, Cybernetics & Robotics",
-    thesis: "Living and embodied systems regulate themselves without central tyrants: Bertalanffy open-system steady states, Levin V_mem bioelectric regeneration, Sapolsky four-timescale neurobiology, Friston active inference, Ashby ultrastability, and Sim2Real robotics.",
-    bridges: "Drives BuildUI's live sensory-active iris homeostat, connects to Ecology & Arboriculture (cellular regeneration and damping), and compiles natively in BuildLang (N108 & N110 Multi-Timescale Homeostatic SSM).",
-    artifacts: "N108 Unified Bio-Cybernetics & Robotics Engine, PHY-076 Staged Sensorimotor Development, Levin Gap-Junction Regeneration, Ashby Homeostat, Sapolsky Relief-Valve Attribution.",
+    title: "Cybernetics, Physiology, Neurobiology & Robotics",
+    thesis: "Cybernetics comes from Greek kybernetes, steersman: how feedback keeps a vessel, organism, or machine within safe bounds under disturbance. We model open-system steady states (Bertalanffy), gap-junction signaling (Levin), multi-timescale physiology (Sapolsky), active inference (Friston), ultrastable regulators (Ashby), and Sim2Real robotics.",
+    bridges: "Informs BuildUI's reading-pace governor, pairs with Ecology & Trees on structural damping and injury response, and compiles into verified BuildLang simulation modules (N108 and N110 multi-timescale state-space models).",
+    artifacts: "N108 Bio-Cybernetics & Sim2Real Robotics Module, PHY-076 Staged Sensorimotor Control, Gap-Junction Signaling Models, Ashby Ultrastable Regulator, Multi-Timescale Attribution.",
     links: [
       { label: "Platform Architecture", href: "/architecture.html" },
       { label: "Models & Rosetta-Iso", href: "/models.html" },
@@ -66,10 +66,10 @@ const EPISTEMIC_DOMAINS = [
     label: "Ecology & Trees",
     x: 158, y: 406,
     color: "#4ade80",
-    title: "Ecology, Arboriculture, Thigmomorphogenesis & Mycelium",
-    thesis: "Trees thicken reaction wood along mechanical wind stress (thigmomorphogenesis), wall off injury via CODIT without central command, record directional climate history in annual rings, and route nutrients across forest mycelial networks.",
-    bridges: "Directly inspires v4's viscoelastic 3D Accession grain field, the mycelial gap-junction constellation, and preregistered boreal conifer ring-width causation studies (P04 / S1b).",
-    artifacts: "S1b Boreal Tree-Ring Granger Causation (161 chronologies), Wind-Sway Tree Damping, CODIT Compartmentalization, Hyphal Context Routing.",
+    title: "Arboriculture, Forest Ecology & Dendrochronology",
+    thesis: "Grounded in eleven years of commercial tree-care and rigging work. Arboriculture (from Latin arbor, tree, and colere, to tend) studies how woody plants lay down reaction wood along wind load (thigmomorphogenesis), wall off decay in four stages (Shigo's CODIT model), and record seasonal climate in annual growth rings.",
+    bridges: "Shapes our engineering safety culture (anyone on the crew can call an immediate halt), motivates preregistered boreal tree-ring Granger-causation tests (161 chronologies, including published null findings), and informs damped mechanical motion models.",
+    artifacts: "S1b Boreal Tree-Ring Granger Causation (161 chronologies), F63 & F675 Preregistered Ring Studies, Wind-Load Damping Models, CODIT Compartmentalization, Bounded-Envelope Context Routing.",
     links: [
       { label: "Empirical Findings", href: "/findings/" },
       { label: "Studies & Plates", href: "/studies/" },
@@ -82,10 +82,10 @@ const EPISTEMIC_DOMAINS = [
     label: "Art & Optics",
     x: 648, y: 176,
     color: "#fda4af",
-    title: "Crystalline Optics, 3CCD/VHS Light, Cinema & Acoustics",
-    thesis: "Real organic optics are beautiful: continuous 380nm-780nm light refracting through a curved crystalline lens, radial iris fibers, and breathing pupil, paired with Sony VX2100 3CCD prism dispersion, Eames/Tarkovsky pacing, and physical-model acoustics.",
-    bridges: "Links directly to Playground (16x-SSAA RTX 4090 plates, 60fps 4-Act Engine Reel, 86s Wave 2 FDTD/Navier DAW score) and Silicon (N107 Art-into-Code procedural reconstruction & marbling).",
-    artifacts: "Crystalline-Lens & 3CCD Stage, Pass 2 16x-SSAA Plates, N107 Art-into-Code (28.80 dB PSNR, 27.42x compression), Wave 2 DAW (254/254 tests), Accession Variable Typeface.",
+    title: "Physical Optics, Colorimetry, Cinema & Acoustics",
+    thesis: "Optics and acoustics bridge physical measurement and human perception: visible-spectrum refraction (380nm to 780nm), three-CCD dichroic prism color separation, soft highlight rolloff on magnetic tape, unhurried documentary pacing, and finite-difference physical modeling of strings and plates.",
+    bridges: "Connects to Playground & Flywheel (16x-SSAA reference plates, 60fps 4-act engine reel, and 86s Wave 2 physical-model DAW score) and BuildLang & RTL (N107 DCT-II, OKLab, and signed-distance-field image reconstruction).",
+    artifacts: "Superframe Spectral & 3CCD Passes, 16x-SSAA Reference Plates, N107 Procedural Reconstruction (28.80 dB PSNR, 27.42x compression), Wave 2 DAW (254/254 tests), Accession Variable Typeface.",
     links: [
       { label: "Optical Bench", href: "#exhibit-hall" },
       { label: "Superframe & RAW", href: "/superframe.html" },
@@ -98,10 +98,10 @@ const EPISTEMIC_DOMAINS = [
     label: "History & Commons",
     x: 442, y: 458,
     color: "#93c5fd",
-    title: "Historical Strata, CMMNS 3.11 & Articulate",
-    thesis: "From 3300 BCE Uruk clay bullae and 1540 paper volvelles to C2PA Content Credentials and RFC 6962 Merkle trees: public records held in common so any stranger can inspect source provenance and prose craft at the edge.",
-    bridges: "Connects Philosophy (conferred standing), Literature (protecting human voice from synthetic flattening), and Playground & Flywheel (cryptographic receipts and 465,147-record multimodal ontology).",
-    artifacts: "CMMNS 3.11.0 (178K+ verified corpus, 32 MIT WASM modules), Articulate 0.19.1 (27,606 docs/s native BuildLang core, 2,096 tests), Uruk-to-Merkle Provenance.",
+    title: "Archival Provenance, CMMNS & Articulate",
+    thesis: "Provenance (from French provenir, to come forth from a source) predates computing by five millennia, from 3300 BCE Uruk clay bullae and 1540 paper volvelles to C2PA Content Credentials and RFC 6962 Merkle trees: public records arranged so a reader can trace where a claim came from.",
+    bridges: "Connects Philosophy (independent verification), Literature (preserving distinct human prose without rewriting the author's facts), and Playground & Flywheel (offline SHA-256 receipts and a 465,147-record corpus).",
+    artifacts: "CMMNS 3.11.0 (178K+ verified corpus, 32 MIT WASM modules), Articulate 0.19.1 (27,606 docs/s native BuildLang core, 2,096 tests), Uruk-to-Merkle Provenance Studies.",
     links: [
       { label: "The Commons (CMMNS)", href: "/cmmns.html" },
       { label: "Articulate", href: "/articulate.html" },
@@ -114,10 +114,10 @@ const EPISTEMIC_DOMAINS = [
     label: "BuildLang & RTL",
     x: 332, y: 318,
     color: "#c4b5fd",
-    title: "Silicon RTL, BuildOS, BuildLang 2.0 & BuildSDK",
-    thesis: "Self-hosted Stage-2 zero-C 5-ISA compiler (GAPS=0) beating gcc -O3 and rustc -O3, with linear + Polonius ownership, unified 5-backend GPU Shader IR, 8.29x Ozaki-II FP64, 1.799 BPB CPU HyperSym-SDM, and seamless 4-substrate BuildSDK porting.",
-    bridges: "Compiles Ring -1 Verilog RTL, Ring 0 BuildOS, all 40 pages of this site, N108 bio-cybernetics, N109 digital+analog BuildSDK adoption, and N110 Rosetta-Iso specialist architectures.",
-    artifacts: "BuildLang 2.0.0 (N105 15-cat 0-ULP), N106 Unified Shader IR (3.88M inv/s VM), N97 Ozaki-II (8.29x FP64), N104 HyperSym-SDM (1.799 BPB CPU), Debuild (192K fn/s), BuildSDK (N109).",
+    title: "Compilers, Silicon RTL, BuildOS & Isomorphisms",
+    thesis: "Isomorphism (from Greek isos, equal, and morphe, form) appears whenever two domains obey the same structure: an electrical RC network, a mechanical damper, and a discrete filter share one differential operator. BuildLang 2.0 is a self-hosted 5-ISA compiler (GAPS=0) where function types declare side effects.",
+    bridges: "Compiles Ring -1 Verilog RTL, Ring 0 BuildOS, 5-backend GPU shaders, all 40 pages of this site, N108 control kernels, N109 digital and analog BuildSDK targets, and N110 Rosetta-Iso structure-preserving models.",
+    artifacts: "BuildLang 2.0.0 (N105 15-category 0-ULP suite), N106 Unified Shader IR (3.88M inv/s VM), N97 Ozaki-II (8.29x FP64), N104 HyperSym-SDM (1.799 BPB CPU), Debuild (192K fn/s), BuildSDK (N109).",
     links: [
       { label: "BuildLang 2.0.0", href: "/buildlang.html" },
       { label: "Migration & Guides", href: "/guides.html#getting-started" },
@@ -131,8 +131,8 @@ const EPISTEMIC_DOMAINS = [
     x: 598, y: 356,
     color: "#f5b95b",
     title: "The Playground, RAW DX12 & Flywheel 2.1 Oracles",
-    thesis: "Models propose; independent external oracles dispose. Deterministic hybrid voxel+polygon rendering and 600/600 GPU shaders checked against CPU ray-traced ground truth, paired with 31 Flywheel packages behind offline SHA-256 receipts.",
-    bridges: "Unites Art & Optics (real-time DX12/WebGPU + DAW studio), BuildLang & RTL (single-source GPU kernels and native Data Forge at 283.7K rows/s), and Philosophy (115/115 Three-Plate Oracle recall).",
+    thesis: "Models propose; independent external checks dispose. Deterministic hybrid voxel and polygon rendering and 600/600 GPU shaders are checked against CPU ray-traced references, paired with 31 Flywheel packages that seal offline SHA-256 verification receipts.",
+    bridges: "Joins Art & Optics (real-time DX12/WebGPU rendering and physical-model audio), BuildLang & RTL (single-source GPU kernels and Data Forge at 283.7K rows/s), and Philosophy (115/115 Three-Plate Oracle fault recall).",
     artifacts: "Superframe 40/40, RAW DX12 (583/583 raw-rt9 checks, N99 70.17% impostor cut), Flywheel 2.1.0 (31 packages, 115/115 Three-Plate Oracle), 34-Engine Studio.",
     links: [
       { label: "Superframe & RAW", href: "/superframe.html" },
@@ -163,8 +163,8 @@ const RESUME_TRACKS = [
 ];
 
 const CANONICAL_PAGES = [
-  { t: "Home (Living Bio-Cybernetic Stage)", u: "/", c: "pages", k: "Page", s: "Thigmomorphogenetic 3D Accession, Crystalline-Iris Homeostat, Mycelial V_mem Constellation, Pass 2 16x-SSAA exhibit." },
-  { t: "Platform Architecture", u: "/architecture.html", c: "pages", k: "Page", s: "How all 5 platforms, bio-cybernetic layers, and 8 pipelines interlock into one receipt-backed stack." },
+  { t: "Home (Overview & Optical Bench)", u: "/", c: "pages", k: "Page", s: "Connected domains map, optical bench, 16x-SSAA reference plates, 60fps engine reel, and five-platform doors." },
+  { t: "Platform Architecture", u: "/architecture.html", c: "pages", k: "Page", s: "How all 5 platforms, six-generation engineering lineage, and 8 verification pipelines fit together." },
   { t: "Engineering Portfolio (41 Upstream PRs)", u: "/portfolio.html", c: "pages", k: "Page", s: "41 merged external PRs across 34 repos plus owned flagship systems." },
   { t: "Who I Am (Biography & Craft)", u: "/person.html", c: "pages", k: "Page", s: "Zain Dana Harper: personal background, visual identity, and engineering convictions." },
   { t: "BuildLang 2.0.0", u: "/buildlang.html", c: "pages", k: "Page", s: "Effect-typed systems compiler beating gcc/rustc, N88-N110 breakthroughs, and live WASM verifier." },
@@ -801,7 +801,7 @@ function initCommandPalette() {
     <p class="bui-pal-status" role="status" aria-live="polite"></p>
     <ul class="bui-pal-list" role="listbox" aria-label="Results"></ul>
     <div class="bui-pal-foot">
-      <span>BuildUI 4.0 &middot; Bio-Cybernetic Zero-Dependency Navigator</span>
+      <span>BuildUI 4.0 &middot; Zero-Dependency Site Navigator</span>
       <span>Up/Down to move &middot; Enter to open &middot; Esc to close</span>
     </div>
   `;

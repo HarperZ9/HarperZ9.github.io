@@ -1,22 +1,22 @@
 OUT|architecture.html
 ID|architecture
 TITLE|Platform Architecture / Zain Dana Harper
-DESC|Epistemics engine and sovereign stack rooted in citizen science: turning art, physics, and knowledge into verifiable deterministic code across 5 platforms.
+DESC|How BuildLang, Flywheel, The Playground, The Commons, and Articulate fit together: six engineering generations and eight verification pipelines.
 CANON|https://harperz9.github.io/architecture.html
 GROUND|ocean
 HUE|brass
 H1|Platform Architecture
-LEDE|An epistemics engine and sovereign stack rooted in citizen science: making checking cheaper than lying across BuildLang, Flywheel, The Playground, The Commons, and Articulate.
+LEDE|How five open platforms fit together: making checking cheaper than lying across BuildLang, Flywheel, The Playground, The Commons, and Articulate.
 META|Canonical Page|Hosted Directly in BuildLang 2.0.0
 WAY|#overview|Overview
 WAY|#lineage-rings|Six-Generation Lineage
-SEC|overview|Tools Are Philosophy: From Human Ideal to Sovereign Silicon RTL
+SEC|overview|Tools Are Philosophy: From Human Judgment to Verified Silicon
 P|<img class="xh-hero-plate" src="/media/showcase-2026-12/hero-ecosystem-2026-12.png" width="1600" height="480" decoding="async" alt="Unified five-platform architectural panorama rendered at 16x-SSAA on RTX 4090.">
-P|Tools are philosophy. Every instrument in this stack exists to enact one human ideal: making checking cheaper than lying across tooling, science, culture, and institutions, grounded in stewardship, archival preservation, open knowledge commons (properties over property), and zero-entropy isomorphism bridging physics (Newton) and information (Shannon).
+P|Tools are philosophy. Every instrument in this stack is built around a practical rule: make independent checking cheaper than fabrication across software, research, and public records. Shared mathematical structure (from Greek isos + morphe, equal form) lets the same verification habits hold from silicon RTL and compilers up to rendering and prose.
 ITEM|<a href="/publications.html">Human Ideal, Philosophy &amp; 36 Public Essays</a>|Conferred Existence &middot; Just Culture &middot; Low Water|No-Aseity, <em>The Witnessing Spine</em>, reseating relief valves, <em>Environment Makes the Organism</em>, <em>The Dual-Edge Rope</em>, 36 essays, and <em>Low Water</em> as moral literature and live engine demo.
 ITEM|<a href="/security.html#defensive-assurance">L1: Ring -1 &amp; Ring 0 (Silicon &amp; Bare Metal)</a>|N90 &middot; N100|<code>verilog.rs</code> RTL + <code>BuildOS</code> zero-C kernel, GPU VRAM, NVMe CoW, and IOMMU/DMA capability isolation.
 ITEM|<a href="/buildlang.html">L2: BuildLang 2.0.0 &amp; Debuild</a>|GAPS=0 &middot; 6-Pillar Audit|Self-hosted compiler with Polonius CFG <code>--strict-ownership</code>, beating <code>gcc -O3</code> and <code>rustc -O3</code>, <code>debuild.exe</code> (192,797 funcs/s CFF/MBA/VM deobfuscator), and 12-language <code>buildc port</code>.
-ITEM|<a href="/benchmarks.html">L3: Math, Physics, Bio-Cybernetics &amp; Robotics</a>|N91 &middot; N92 &middot; N96 &middot; N98 &middot; N101 &middot; N108|<code>Ozaki-II</code> Fused GPU RNS-CRT (8.29x faster, 120x more accurate than RTX 4090 FP64), <code>HyperSym-SDM</code> (1.799 BPB CPU-only with 0 VRAM), <code>N108</code> Unified Bio-Cybernetics &amp; Embodied Robotics (Bertalanffy open systems, Levin bioelectric regeneration, Sapolsky 4-timescale neurobiology, Friston active inference, Wiener/Ashby ultrastable homeostat, PHY-076 Sim2Real), and 465,147-file Multimodal BuildLang Ontology.
+ITEM|<a href="/benchmarks.html">L3: Math, Physics, Control Theory &amp; Robotics</a>|N91 &middot; N92 &middot; N96 &middot; N98 &middot; N101 &middot; N108|<code>Ozaki-II</code> Fused GPU RNS-CRT (8.29x faster, 120x more accurate than RTX 4090 FP64), <code>HyperSym-SDM</code> (1.799 BPB CPU-only with 0 VRAM), <code>N108</code> Control, Physiology &amp; Sim2Real Robotics (Bertalanffy open systems, gap-junction signaling, multi-timescale physiology, Friston active inference, Wiener/Ashby feedback regulation, PHY-076 Sim2Real), and 465,147-file Multimodal BuildLang Ontology.
 ITEM|<a href="/superframe.html">L4: Unified Engine (Playground, RAW DX12, Low Water &amp; DAW)</a>|N99 &middot; N102 &middot; 583/583|Hybrid Voxel + Polygon zero-clipping core, 8-Strip Octahedral Impostors (70.17% overdraw cut), physical-model DAW (254/254 tests), and RAW DX12 modding showcase (583/583 runtime checks).
 ITEM|<a href="/flywheel.html">L5: Verification, Civic Truth &amp; Craft</a>|Flywheel &middot; CMMNS &middot; Articulate &middot; BuildUI|Offline hash-chained receipts, 40/40 BuildLang-compiled interactive exhibit hall, 42 playable videos, and 8 resume tracks (<a href="/hire.html">Hire &amp; Resumes</a>).
 P|Select any platform in the diagram or button row to trace what it consumes, what it produces, and how its receipts cross into the other platforms. With scripts off, all five platforms and every cross-platform flow remain listed in full below.
@@ -50,14 +50,14 @@ ITEM|freelawproject/litigant-portal (2026-08-25)|canonical record|docs: document
 ITEM|tylerjrbuell/reactive-agents-ts (2026-09-05)|canonical record|feat(tools): corrective path-traversal rejections + relative-path schema hints
 ITEM|dgenio/agentfence (2026-08-21)|canonical record|docs(aiuc-1): add AIUC-1 evidence mapping
 ITEM|dgenio/agentfence (2026-08-21)|canonical record|perf(engine): precompute lookupRule group and pattern order
-SEC|lineage-rings|Tree Rings of the Stack: Six-Generation Evolutionary Lineage (2024 to December 2026)
-P|Like annual growth rings in a tree, nothing built across earlier iterations was discarded: every generation folded inward as structural heartwood supporting the current five-platform Sovereign Epistemics Stack under Zain Dana Harper (Washington sole proprietorship).
+SEC|lineage-rings|Six-Generation Engineering Lineage (2024 to December 2026)
+P|Across six iterations since 2024, earlier work was consolidated rather than discarded: standalone shader presets, color-calibration kernels, capability DSLs, and verification CLI tools folded inward to form five maintained platforms under Zain Dana Harper (Washington sole proprietorship).
 ITEM|Ring 0 (2024 to Dec 2025)|Optical &amp; Antigravity Genesis|Elder ENB (1,004,693+ Nexus Mods downloads), Truth ENB, Kreate ENB, Omni-Render, Sensorless Display Calibration, Universal DX12 experiments, and the initial December 2025 Quanta Universe architecture.
 ITEM|Ring 1 (Mar to May 2026)|Language, Capability &amp; Engine Foundations|Early language bootstrap evolving into BuildLang, perceptual color kernels (build-color), Calibrate-Pro, Aurora capability DSL (143K LOC), RAW DX12, Apex D3D11, and early multi-agent routing primitives.
 ITEM|Ring 2 (May to Sep 2026)|Consolidation Into Sole Proprietorship|Early experimental studio umbrellas retired cleanly into direct personal authorship under Zain Dana Harper as a Washington sole proprietorship.
 ITEM|Ring 3 (Jun to Oct 2026)|Distributed Verification Senses|Standalone verification and provenance instruments built and battle-tested in the open: EMET, Crucible, Gather, Forum, Index, Mneme, Plexus, Relay, Learn, Chorus, Canon, Accountable Surface, Phantom, Articulate, Bulletin, BRender Archival, Bounds, and Isomorph.
 ITEM|Ring 4 (Oct to Nov 2026)|First Super-Project Convergence|30+ standalone repositories merged with full history and conformance vectors into unified homes: BuildLang, The Playground (Superframe + RAW), The Flywheel, The Commons (CMMNS), and Low Water.
-ITEM|Ring 5 (1 December 2026)|Unified Bio-Cybernetic Sovereign Epistemics Stack|Self-hosted Stage-2 zero-C BuildLang (GAPS=0, beating gcc/rustc), N97 Ozaki-II GPU FP64, N104 CPU HyperSym-SDM (1.799 BPB), N105-N110 (stdlib, Shader IR, Art-into-Code, Bio-Cybernetics &amp; Sim2Real Robotics, 4-substrate BuildSDK, Rosetta-Iso specialist models), 31-package Flywheel, and BuildUI 4.0 across 40 canonical pages.
+ITEM|Ring 5 (1 December 2026)|Five-Platform Verification &amp; Rendering Stack|Self-hosted Stage-2 zero-C BuildLang (GAPS=0, beating gcc/rustc), N97 Ozaki-II GPU FP64, N104 CPU HyperSym-SDM (1.799 BPB), N105-N110 (stdlib, Shader IR, Art-into-Code, Control &amp; Sim2Real Robotics, 4-substrate BuildSDK, Rosetta-Iso specialist models), 31-package Flywheel, and BuildUI 4.0 across 40 canonical pages.
 VERIFIED|1 December 2026: all 8 pipelines (WF-01 to WF-08) and 6 evolutionary generations mapped directly from verified repository commits, SHA-256 receipts, and capability-public security boundaries.
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/architecture.css?v=world-01cfa6e772">
 EXTRA_HEAD|<script type="module" src="/world/site/architecture.js?v=world-01cfa6e772"></script>
