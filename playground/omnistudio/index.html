@@ -21,26 +21,30 @@
 <meta name="twitter:description" content="Unified BuildLang-WASM creative and audio-visual workbench.">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
-<link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/landmark.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/field.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/field.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-20261202-v2">
 <style>
-:root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
-html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
-.bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}
-.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}
-.bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}
-.ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+:root{--bld-bone:#F6F5F0;--bld-ink:#111318;--bld-amber:#8A4405;--bld-rule:rgba(17,19,24,0.16);}
+html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F0E8;--bld-amber:#E5A93C;--bld-rule:rgba(244,240,232,0.16);}
+.bld-wasm-strip{margin:24px 0 0;padding:14px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.06em;text-transform:uppercase;margin-right:10px;}
+.bld-code{margin:14px 0;padding:14px 18px;border:1px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
+.ds-prov{margin-top:48px;padding-top:18px;border-top:1px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/ui/shell/shell.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-20261202-v2"></script>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 </head>
-<body class="path world-home" data-hue="theplygrnd" data-compiled-by="buildlang-2.0.0">
+<body class="path world-home" data-hue="theplygrnd" data-compiled-by="buildlang-2.1.0">
 <header class="o-hand o-said" aria-label="Site">
   <a class="skip" href="#main">Skip to the page</a>
   <a class="o-home" href="/">Zain Dana Harper</a>
@@ -87,8 +91,8 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 <!-- CANONICAL SITE MASTHEAD (.frame / .bar / .mid / .seal + STEPPED ART DECO ACCESSION SVG) -->
   <div class="site-frame">
     <div class="frame-bar font-conso">
-      <span><strong>Zain Dana Harper</strong> &middot; The Playground consolidated creative engine</span>
-      <span id="hdrReceiptBadge" style="color: var(--amber);">seed: HarperZ9.github.io (4032715359) &middot; Verified</span>
+      <span><strong>Zain Dana Harper</strong>, The Playground consolidated creative engine</span>
+      <span id="hdrReceiptBadge" style="color: var(--amber);">seed: HarperZ9.github.io (4032715359), verified</span>
     </div>
     <div class="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div class="space-y-2">
@@ -122,7 +126,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
     </div>
     <div class="frame-seal font-conso">
       <span>Open editions, given away. The seed is the provenance.</span>
-      <span class="metric-only" id="sealTelemetry">xmur3-mulberry32/1 &middot; 705,600,000 flicks/s &middot; CPU/Fast parity: MATCH (err 0.000 &lt;= 0.12)</span>
+      <span class="metric-only" id="sealTelemetry">xmur3-mulberry32 at 705,600,000 flicks/s, CPU parity MATCH (err 0.000)</span>
     </div>
   </div>
 
@@ -646,7 +650,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
         </p>
         <div class="studio-elev p-3 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-conso text-xs font-bold" style="color: var(--teal);">Reproducible BuildLang 2.0.0 Surface Build Command:</span>
+            <span class="font-conso text-xs font-bold" style="color: var(--teal);">Reproducible BuildLang v2.1.0 Surface Build Command:</span>
             <button id="btnCopyDeployCmd" class="studio-btn studio-btn-amber text-xs">Copy Build Command</button>
           </div>
           <code id="deployCmdText" class="block font-conso text-[11px] p-2 overflow-x-auto" style="background: var(--bg-void); color: var(--ink-bright);">node scripts/build-surfaces.mjs &amp;&amp; node scripts/world-asset-revision.mjs</code>
@@ -656,7 +660,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
       <div class="lg:col-span-5 studio-panel p-4 space-y-2.5">
         <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--brass);">For Every Kind of Reader: Piece Study &amp; superstack.receipt/1</h2>
         <p class="text-[11px]" style="color: var(--ink-muted);">
-          Each render writes `study.md` (plain words and alt text), `study.json` (machine-readable laws and survival per medium), `tactile.json` (vibration/relief pattern), `piece_recipe.bld` (BuildLang 2.0.0), and `receipts.json` (`superstack.receipt/1`).
+          Each render writes `study.md` (plain words and alt text), `study.json` (machine-readable laws and survival per medium), `tactile.json` (vibration/relief pattern), `piece_recipe.bld` (BuildLang v2.1.0), and `receipts.json` (`superstack.receipt/1`).
         </p>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
           <button id="btnDlStudyMd" class="studio-btn justify-center text-xs">study.md</button>
@@ -704,7 +708,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 <!-- CANONICAL SITE COLOPHON -->
 <footer class="border-t px-3 sm:px-5 py-3 mt-4 font-conso text-[11px]" style="background: var(--bg-frame); border-color: var(--rule);">
   <div class="max-w-[1560px] mx-auto flex flex-wrap items-center justify-between gap-2" style="color: var(--ink-muted);">
-    <span>Zain Dana Harper &middot; Kent, Washington &middot; THEPLAYGRND / Superframe v0.3+ &middot; BuildLang 2.0.0 (K25)</span>
+    <span>Zain Dana Harper &middot; Kent, Washington &middot; THEPLAYGRND / Superframe v2.1.0 &middot; BuildLang v2.1.0 (GAPS=0)</span>
     <span>No receipt, no accept &middot; Zero third-party telemetry &middot; Everything runs locally in this tab</span>
   </div>
 </footer>
@@ -752,9 +756,9 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 
   // ==================== 32 CONSOLIDATED CREATIVE PROJECTS (CONSOLIDATION.MD) ====================
   const PROJECTS = [
-    { id: "SF-01", name: "Superframe Core (15 Laws, 181 Nodes, 31 Converters)", lane: "Engine & Field", target: "superframe/ + creation/", route: "playground/", loc: "v0.3.0 | 429 tests", kernel: "K25", preset: { edition: "brand", stage: "stage-field" } },
-    { id: "SF-02", name: "raw-native C++23 Renderer (DX12 / Vulkan / WebGPU)", lane: "Engine & Field", target: "native/", route: "raw.html", loc: "v0.8.0 | Radiance cascades", kernel: "K24", preset: { edition: "elder", stage: "stage-field" } },
-    { id: "SF-03", name: "RAW DX12 Skyrim Runtime & PE64 Lifter", lane: "Engine & Field", target: "enb/raw/", route: "raw.html", loc: "296,641 LOC | 534/534 checks", kernel: "K16", preset: { edition: "elder", stage: "stage-field" } },
+    { id: "SF-01", name: "Superframe Core (40/40 BLD Shaders, N102 Watertight Core, 37 Pkgs)", lane: "Engine & Field", target: "superframe/ + creation/", route: "playground/", loc: "v2.1.0 | 600/600 GPU", kernel: "K25", preset: { edition: "brand", stage: "stage-field" } },
+    { id: "SF-02", name: "raw-native C++23 Renderer (DX12 / Vulkan / WebGPU)", lane: "Engine & Field", target: "native/", route: "raw.html", loc: "v2.1.0 | 39/39 0-ULP", kernel: "K24", preset: { edition: "elder", stage: "stage-field" } },
+    { id: "SF-03", name: "RAW DX12 Skyrim Runtime & PE64 Lifter", lane: "Engine & Field", target: "enb/raw/", route: "raw.html", loc: "v7.1.0 | 583/583 checks", kernel: "K16", preset: { edition: "elder", stage: "stage-field" } },
     { id: "SF-04", name: "Elder ENB (Atmospheric PBR Lighting)", lane: "Engine & Field", target: "enb/elder-enb/", route: "elder-enb.html", loc: "1,004,693 Nexus DLs | 2,418 end.", kernel: "K24", preset: { edition: "elder", stage: "stage-field" } },
     { id: "SF-05", name: "Truth ENB + Elder Weathers + ENB Runtime Core", lane: "Engine & Field", target: "enb/truth-weathers/", route: "enb-runtime-core.html", loc: "29,180 LOC HLSL", kernel: "K24", preset: { edition: "p03", stage: "stage-field" } },
     { id: "SF-06", name: "ENB Validation Lab & GPU Trace Validator", lane: "Engine & Field", target: "packages/quality/", route: "proof-surface.html", loc: "Dual-pass parity checks", kernel: "K24", preset: { edition: "p02", stage: "stage-field" } },
@@ -2201,7 +2205,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
     const tactileJson = { schema: "superframe.tactile/1", units: "um", grid: 24, relief_um: relief };
 
     const recipeBld = [
-      "// BuildLang 2.0.0 Piece Recipe (THEPLAYGRND)",
+      "// BuildLang v2.1.0 Piece Recipe (THEPLAYGRND)",
       "fn main() ~ Console + Process {",
       "    let seed_u32: i64 = " + state.seedU32 + ";",
       "    let law_id: i64 = " + state.law + ";",
@@ -2717,7 +2721,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 })();
 </script>
 
-<footer class="ds-prov" style="max-width:72rem;margin:32px auto;padding:16px 24px;"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
+<footer class="ds-prov" style="max-width:1360px;margin:32px auto;padding:18px clamp(20px,4vw,56px);"><span>Compiled natively by BuildLang 2.1.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture, <a href="/site-index.html">All 40 pages</a>, <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </main>
 </body>
 </html>

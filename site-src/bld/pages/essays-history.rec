@@ -5,13 +5,20 @@ DESC|Fifteen signed essays on historical provenance, Who Knew First, archival re
 CANON|https://harperz9.github.io/essays-history.html
 GROUND|sheet
 HUE|rsrch
+BODY_ATTR|data-v5-mount="sheet"
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/live-3d-worlds.css?v=world-20261202-v2">
+EXTRA_HEAD|<script type="module" src="/world/site/live-3d-worlds.js?v=world-20261202-v2"></script>
 H1|Essays: Provenance, History & Craft
-LEDE|Fifteen signed essays on historical provenance, Who Knew First, archival records, craft, music, and why independent tools matter.
-META|Canonical Page|Compiled by BuildLang 2.0.0
+LEDE|Signed essays on historical provenance, visible infrastructure, catenary dusk thresholds, archival records, music, and why independent tools matter.
+META|Canonical Page|Compiled by BuildLang v2.1.0
 WAY|#overview|Overview
+WAY|#wires-and-the-sacred|Wires &amp; the Sacred
 WAY|#consolidated|Hosted Work (16 records)
 SEC|overview|Essays: Provenance, History &amp; Craft
-P|Fifteen signed essays on historical provenance, Who Knew First, archival records, craft, music, and why independent tools matter.
+P|Signed essays on historical provenance, Who Knew First, archival records, craft, music, and why independent tools matter.
+SEC|wires-and-the-sacred|Wires and the Sacred: Catenary Overhead Grids, Twilight Thresholds &amp; Repairable Infrastructure
+P|Hang a flexible copper cable between two timber poles and gravity pulls it into a catenary curve, <code>y = a cosh(x / a)</code>, derived independently in 1691 by Christiaan Huygens, Gottfried Leibniz, and Johann Bernoulli. Step out into a residential street at dusk, when silicon-steel transformer laminations hum at 60Hz (or 50Hz east of Japan's Itoigawa-Shizuoka grid seam), and those sagging overhead spans frame the apricot-to-indigo sky the way Ozu's pillow shots hold negative space (<em>ma</em>) or braided <em>shimenawa</em> ropes and <em>torii</em> lintels mark a threshold in plain view.
+P|Across <em>Serial Experiments Lain</em>, <em>Neon Genesis Evangelion</em>, Makoto Shinkai's twilight crossings, and our own snowy substation keepsakes, overhead wires carry emotional weight because they refuse to hide what keeps a town lit. After earthquakes, engineers kept neighborhood distribution overhead so a crew on a truck could trace a fault with their eyes and splice it before nightfall. That is the same conviction behind open compilers and offline receipts: infrastructure you can see, trace, and repair in daylight outlasts black-box clouds buried out of sight.
 SEC|consolidated|Hosted Work &amp; Consolidated Records (16)
 P|All 16 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.
 ANCHOR|src-availability-is-not-reach

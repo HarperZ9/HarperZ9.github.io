@@ -4,11 +4,34 @@
    the light). Without scripts every panel reads in order under its own heading. */
 
 .work {
-  --w-mono: "Conso", ui-monospace, monospace; --field: #0d0b12; --field-ink: rgba(226, 218, 202, .86); --field-faint: rgba(214, 205, 188, .2); --lamp: #ffd9a0;
-  position: relative; z-index: 6; isolation: isolate; background: var(--wall); color: var(--ink);
-  display: grid; grid-template-columns: minmax(200px, 260px) minmax(340px, 1fr) minmax(340px, 540px);
-  grid-template-areas: "list dial panel"; gap: clamp(20px, 3vw, 48px); align-items: start;
-  padding: clamp(48px, 9vh, 96px) clamp(16px, 4vw, 56px); min-height: 100vh;
+  --w-mono: var(--face-mono, ui-monospace, monospace);
+  --field: #0d1016;
+  --field-ink: rgba(244, 240, 232, 0.9);
+  --field-faint: rgba(244, 240, 232, 0.22);
+  --lamp: #e5a93c;
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  max-width: 1360px;
+  margin: 0 auto;
+  background: transparent;
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: minmax(180px, 230px) minmax(240px, 360px) minmax(0, 1fr);
+  grid-template-areas: "list dial panel";
+  gap: clamp(24px, 3.5vw, 48px);
+  align-items: start;
+  padding: clamp(48px, 8vh, 88px) clamp(20px, 4vw, 56px);
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 1080px) {
+  .work {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "list" "panel" "dial";
+  }
+  .w-dial {
+    max-width: 340px;
+  }
 }
 .w-list { grid-area: list; align-self: center; }
 .w-list ol { margin: 0; padding: 0; list-style: none; display: grid; }
@@ -104,12 +127,9 @@
 /* The Playground: its account, Distill's four stages, and what is inside. The stages are a numbered run with a
    hairline between them and no boxes; each names itself on the stage. */
 /* the panel's words sit on the moving field: the same halo the places' words carry holds them readable over it */
-.w-panel { text-shadow: 0 0 14px var(--halo), 0 0 4px var(--halo), 0 0 1px var(--halo), 0 0 22px var(--halo); }
-.w-panel :is(button, .w-try, .ds4-pick, pre, code, mark, .w-verdict) { text-shadow: none; }
-/* The Playground's words lie on the moving field with no ground of their own: a denser halo, and the swatch codes keep
-   it. Measured from pixels at the worst of five frames (mission notes, 15 November 2026). */
-#w-engine .w-lede, #w-engine .ds4, #w-engine .w-inside { text-shadow: 0 0 1px var(--halo), 0 0 3px var(--halo), 0 0 3px var(--halo), 0 0 8px var(--halo), 0 0 14px var(--halo), 0 0 22px var(--halo); }
-#w-engine .w-strip li code { text-shadow: 0 0 1px var(--halo), 0 0 3px var(--halo), 0 0 3px var(--halo), 0 0 8px var(--halo), 0 0 14px var(--halo), 0 0 22px var(--halo); }
+.w-panel { text-shadow: none; }
+#w-engine .w-lede, #w-engine .ds4, #w-engine .w-inside { text-shadow: none; }
+#w-engine .w-strip li code { text-shadow: none; }
 .w-lede { margin: 0; font: 400 var(--fs-3, 1.0625rem)/1.5 var(--face-text); max-width: 68ch; }
 .ds4 { display: grid; gap: 16px; }
 .ds4.over { outline: 2px dashed var(--ink); outline-offset: 8px; }

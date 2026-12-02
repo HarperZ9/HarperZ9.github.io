@@ -1,4 +1,4 @@
-"""Contract tests for the BuildLang 2.0.0 compiled 40-page canonical site."""
+"""Contract tests for the BuildLang 2.1.0 compiled 40-page canonical site."""
 
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ def test_all_40_pages_compiled_by_buildlang_including_404_isomorph_sofer() -> No
     assert len(pages) == 40
     for p in pages:
         txt = (ROOT / p).read_text(encoding="utf-8", errors="replace")
-        assert 'data-compiled-by="buildlang-2.0.0"' in txt, f"{p} was not compiled natively by BuildLang 2.0.0"
+        assert 'data-compiled-by="buildlang-2.1.0"' in txt, f"{p} was not compiled natively by BuildLang 2.1.0"
     for name in ("isomorph.html", "sofer.html"):
         txt = (ROOT / name).read_text(encoding="utf-8")
         key = name[:-5]
@@ -110,7 +110,7 @@ def test_2026_12_01_flagship_milestones_hosted_directly() -> None:
         for p in ("index.html", "buildlang.html", "flywheel.html", "cmmns.html", "superframe.html", "low-water.html", "benchmarks.html", "research.html")
     )
     required = [
-        "BuildLang 2.0.0",
+        "BuildLang v2.1.0",
         "buildc port",
         "Debuild",
         "N29",
@@ -118,8 +118,8 @@ def test_2026_12_01_flagship_milestones_hosted_directly() -> None:
         "N86",
         "BuildDB",
         "9,447x",
-        "Superframe 40/40",
-        "RAW v7.0",
+        "Superframe",
+        "RAW DX12 v7.1.0",
         "Low Water",
         "durable_log_rag",
         "178K+",

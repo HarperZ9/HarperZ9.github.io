@@ -19,7 +19,7 @@ Multi-domain field leader, independent researcher, systems architect, and educat
 - **Field Leadership & Education:** Tree-Care Crew Leadership, High-Hazard Aerial Rigging & Crane Coordination, Site Scoping & Client Expectations, Explaining Tree Biology & Structure via Organic Analogies, Safety Checklist Discipline
 - **Research, Policy & Synthesis:** Empirical Study Design, Preregistered Controls & Honest Null Publication, AI Accountability & Disclosure Investigations, Cross-Domain Associative Synthesis (Ecology, Ethics, History, Optics, AI)
 - **Verification & AI Systems:** Fail-Closed Oracles (Three-Plate 115/115), SHA-256 engine-receipt/1 Ledgers, RLVR/Oracle Post-Training (JFC3P-7B-Oracle-v1), Neural Operators (NOH-3/NOH-4), Multi-Agent Research Direction
-- **Graphics, Compilers & Data:** DirectX 12, HLSL SM 6.10, Vulkan 1.3, WebGPU, BT.2020/2100 Spectral Optics, Rust (BuildLang 1.15.0), Embedded SQL (BuildDB qdb.exe), C++23, Python, TypeScript (MV3), SQLite FTS5, DuckDB/Parquet
+- **Graphics, Compilers & Data:** DirectX 12, HLSL SM 6.10, Vulkan 1.3, WebGPU, BT.2020/2100 Spectral Optics, Rust (BuildLang v2.1.0), Embedded SQL (BuildDB qdb.exe), C++23, Python, TypeScript (MV3), SQLite FTS5, DuckDB/Parquet
 
 ## 1. Field Leadership, Arboriculture & Client Education
 
@@ -56,10 +56,10 @@ Architected, directed, verified, and released five unified open-source platforms
 - **Multi-API Engine, Optics & Audio:** Engineered Superframe (DX12/Vulkan 1.3/WebGPU, commit e3091922; 600 Vulkan frames matching D3D12 WARP hash for hash) uniting BT.2020/2100 spectral optics, 6-DOF/EKF dynamics, Williams/Almeras tree biomechanics, physical-model CLAP/VST3 instruments, and the Low Water playable slice (250 tests).
 - **Real-World Visual Shipping:** Shipped Elder ENB (38 HLSL lighting/atmosphere presets) reaching 1,004,693 total downloads, 179,218 unique downloads, and 2,418 endorsements on Nexus Mods; released build-color 1.0.2 and calibrate-pro 2.0.1 on PyPI.
 
-### BuildLang 1.15.0, BuildDB (qdb.exe), CMMNS & Multimodal Corpus Brain | HarperZ9/buildlang & HarperZ9/cmmns
+### BuildLang v2.1.0, BuildDB (qdb.exe), CMMNS & Multimodal Corpus Brain | HarperZ9/buildlang & HarperZ9/cmmns
 *github.com/HarperZ9/buildlang | github.com/HarperZ9/cmmns*
 
-- **12-Target Compiler, Universal Hourglass & V5 Superoptimizer:** Shipped BuildLang 1.15.0 on crates.io (self-hosting BuildLang compiler (Stage-2 zero-C 5-ISA, Stage-0 Rust bootstrap) adding MSL, WGSL, and RISC-V64; 147/147 reproducible hashes; 2,132.3x procgen and 115x-191x f64 kernels), deterministic Universal Hourglass lifters (C/Python/Plain-English -> .bld with 0 LLM in loop), V5 certified e-graph superoptimization (1.88x to 2.59x at -O3, 0.0 error), BuildDB qdb.exe (2.89 MB paging, 31.31 ms query, 0/500 fuzz), and a 1.18M-record pure-BuildLang corpus engine (156 ms cold, 86 MB RSS).
+- **12-Target Compiler, Universal Hourglass & V5 Superoptimizer:** Shipped BuildLang v2.1.0 on crates.io (self-hosting BuildLang compiler (Stage-2 zero-C 5-ISA, Stage-0 Rust bootstrap) adding MSL, WGSL, and RISC-V64; 147/147 reproducible hashes; 2,132.3x procgen and 115x-191x f64 kernels), deterministic Universal Hourglass lifters (C/Python/Plain-English -> .bld with 0 LLM in loop), V5 certified e-graph superoptimization (1.88x to 2.59x at -O3, 0.0 error), BuildDB qdb.exe (2.89 MB paging, 31.31 ms query, 0/500 fuzz), and a 1.18M-record pure-BuildLang corpus engine (156 ms cold, 86 MB RSS).
 - **Civic Provenance, Multimodal Brain & Zero-Friction Distribution:** Shipped CMMNS 3.10.0 (cross-browser MV3 universal web-archival and provenance tool, 1,735 tests, 91.0% pooled precision), fail-closed 1-command SHA256SUMS installers across all flagships (159 public repos including bio-research and crypto-margins), and a streaming workstation decompiler indexing 14.45M files, 6,558 videos (304x reduction), and 6.01M scrubbed FTS5 words in 3.66 ms.
 
 ## 3. Empirical Studies, Zenodo DOIs & Upstream Open-Source Record

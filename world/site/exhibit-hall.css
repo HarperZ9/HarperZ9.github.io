@@ -1,0 +1,458 @@
+/* exhibit-hall.css: Edge-to-Edge Museum Exhibition Stages & Optical Bench.
+   Zero dark-navy SaaS boxes, zero thin-orange borders, zero 01/02 corner ticks,
+   zero side-stripe callouts, zero text ghosting. Full AAA contrast in Night & Day modes. */
+
+/* Scope exhibit-hall tokens to actual surface context so dark observatory pages ALWAYS get AAA alabaster ink */
+.xh-hall {
+  --xh-bg: var(--bui-bg, #090c12);
+  --xh-surface: var(--bui-surface, #121721);
+  --xh-ink: var(--bui-ink, #f4f0e8);
+  --xh-muted: var(--bui-ink-muted, #c5beb2);
+  --xh-accent: var(--bui-accent, #e5a93c);
+  --xh-rule: var(--bui-rule, rgba(244, 240, 232, 0.16));
+}
+
+.lp-head + .xh-hall {
+  border-top: 0;
+  margin-top: 20px;
+  padding-top: 12px;
+}
+
+/* --- Open Architectural Exhibition Band (No boxed card container) --- */
+.xh-hall {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1360px;
+  margin: clamp(48px, 8vh, 96px) auto;
+  padding: clamp(36px, 6vh, 64px) 0 0;
+  background: transparent;
+  color: var(--xh-ink);
+  border: 0;
+  border-top: 1px solid var(--xh-rule);
+  box-shadow: none;
+  isolation: isolate;
+}
+
+.world-home .xh-hall {
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+
+.xh-hall::before,
+.xh-hall::after {
+  display: none;
+}
+
+.xh-hall a {
+  color: var(--xh-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--xh-accent);
+  text-underline-offset: 0.28em;
+}
+
+.xh-hall a:hover,
+.xh-hall a:focus-visible {
+  color: var(--xh-accent);
+  text-decoration-thickness: 2px;
+}
+
+/* --- Editorial Exhibition Header (Asymmetric, Crisp, No 01/02 Slop) --- */
+.xh-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 18px 48px;
+  margin-bottom: clamp(28px, 4vh, 44px);
+}
+
+.xh-kicker {
+  margin: 0 0 10px;
+  font: 600 0.8rem/1.3 var(--face-mono, ui-monospace, monospace);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--xh-accent);
+}
+
+.xh-title {
+  margin: 0;
+  font: 800 clamp(2rem, 4.2vw, 3.6rem)/0.98 var(--face-display);
+  letter-spacing: -0.025em;
+  color: var(--xh-ink);
+  text-wrap: balance;
+  text-shadow: none !important;
+}
+
+.xh-num {
+  display: none;
+}
+
+.xh-lede {
+  margin: 14px 0 0;
+  max-width: 62ch;
+  font: 400 clamp(1.02rem, 1.25vw, 1.15rem)/1.6 var(--face-text);
+  color: var(--xh-muted);
+  text-wrap: pretty;
+}
+
+/* --- Full-Bleed Architectural Panorama Plate --- */
+.xh-hero-plate {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 10 / 3;
+  object-fit: cover;
+  margin: 0 0 28px;
+  background: #07090e;
+  border: 1px solid var(--xh-rule);
+}
+
+/* --- Tactile Optical & Crossover Control Bars --- */
+.xh-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0 0 16px;
+}
+
+.xh-controls-label {
+  font: 600 0.78rem/1 var(--face-mono, ui-monospace, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--xh-muted);
+  margin-right: 8px;
+}
+
+.xh-btn {
+  appearance: none;
+  background: transparent;
+  color: var(--xh-ink);
+  border: 1px solid var(--xh-rule);
+  padding: 9px 15px;
+  min-height: 40px;
+  font: 600 0.84rem/1.1 var(--face-text);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.xh-btn:hover {
+  border-color: var(--xh-accent);
+  background: color-mix(in srgb, var(--xh-accent) 12%, transparent);
+}
+
+.xh-btn:focus-visible {
+  outline: 3px solid var(--xh-accent);
+  outline-offset: 2px;
+}
+
+.xh-btn[aria-pressed="true"] {
+  background: var(--xh-ink);
+  color: var(--xh-bg);
+  border-color: var(--xh-ink);
+}
+
+/* --- Primary 16:9 Optical Stage & Crossover Shaders --- */
+.xh-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #06080c;
+  border: 1px solid var(--xh-rule);
+}
+
+.xh-stage img,
+.xh-stage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 220ms ease;
+}
+
+.xh-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.xh-stage[data-xh-mode="film"] img,
+.xh-stage[data-xh-mode="film"] video {
+  filter: contrast(1.1) saturate(0.88) sepia(0.16) brightness(0.98);
+}
+
+.xh-stage[data-xh-mode="film"]::after {
+  opacity: 0.28;
+  background-image:
+    radial-gradient(rgba(255, 244, 224, 0.2) 1px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.42) 1px, transparent 0);
+  background-size: 5px 5px, 3px 3px;
+  mix-blend-mode: overlay;
+}
+
+.xh-stage[data-xh-mode="crt"] img,
+.xh-stage[data-xh-mode="crt"] video {
+  filter: contrast(1.16) saturate(1.22) brightness(1.03);
+}
+
+.xh-stage[data-xh-mode="crt"]::after {
+  opacity: 0.36;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.5) 0px,
+    rgba(0, 0, 0, 0.5) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.xh-stage[data-xh-mode="halftone"] img,
+.xh-stage[data-xh-mode="halftone"] video {
+  filter: grayscale(0.78) contrast(1.38) brightness(1.04);
+}
+
+.xh-stage[data-xh-mode="halftone"]::after {
+  opacity: 0.34;
+  background-image: radial-gradient(circle, rgba(17, 19, 24, 0.72) 1.1px, transparent 1.2px);
+  background-size: 4px 4px;
+  mix-blend-mode: multiply;
+}
+
+.xh-stage[data-xh-mode="spectral"] img,
+.xh-stage[data-xh-mode="spectral"] video {
+  filter: contrast(1.28) hue-rotate(165deg) saturate(1.55);
+}
+
+.xh-stage[data-xh-mode="spectral"]::after {
+  opacity: 0.22;
+  background:
+    linear-gradient(90deg, rgba(229, 169, 60, 0.22) 1px, transparent 1px),
+    linear-gradient(rgba(229, 169, 60, 0.22) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* --- Integrated Mastered DAW Audio Bar (Clean Hairline, Zero Side-Stripe) --- */
+.xh-audio-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin: 24px 0 32px;
+  padding: 16px 20px;
+  background: var(--xh-surface);
+  border: 1px solid var(--xh-rule);
+}
+
+.xh-audio-meta {
+  font: 400 0.92rem/1.5 var(--face-text);
+  color: var(--xh-muted);
+  max-width: 60ch;
+}
+
+.xh-audio-meta strong {
+  display: inline-block;
+  color: var(--xh-ink);
+  font: 700 0.84rem/1.2 var(--face-mono, ui-monospace, monospace);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-right: 10px;
+}
+
+.xh-audio-bar audio {
+  height: 38px;
+  max-width: 100%;
+}
+
+/* --- Editorial Media Galleries (No Boxed Cards, Clean Figure Framing) --- */
+.xh-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: clamp(24px, 3vw, 40px);
+  margin: 32px 0;
+}
+
+.xh-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: clamp(20px, 2.5vw, 32px);
+  margin: 28px 0;
+}
+
+.xh-plate {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.xh-plate video,
+.xh-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #07090e;
+  border: 1px solid var(--xh-rule);
+}
+
+.xh-plate video {
+  object-fit: contain;
+}
+
+.xh-plate.is-square img {
+  aspect-ratio: 4 / 3;
+}
+
+.xh-plate figcaption {
+  padding: 0;
+  font: 400 0.94rem/1.55 var(--face-text);
+  color: var(--xh-muted);
+}
+
+.xh-plate figcaption strong {
+  display: block;
+  margin-bottom: 4px;
+  font: 700 1.06rem/1.25 var(--face-display);
+  color: var(--xh-ink);
+  letter-spacing: -0.01em;
+}
+
+.xh-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 0;
+  font: 600 0.74rem/1.2 var(--face-mono, ui-monospace, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--xh-accent);
+  background: none;
+  border: 0;
+}
+
+/* --- Editorial Ledger Strip (Replaces SaaS KPI Box Grid) --- */
+.xh-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 20px 32px;
+  margin: 36px 0 0;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--xh-rule);
+  list-style: none;
+}
+
+.xh-metrics li {
+  padding: 0 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--xh-rule);
+  background: transparent;
+}
+
+.xh-metrics .xh-m-val {
+  display: block;
+  font: 800 1.45rem/1.1 var(--face-display);
+  letter-spacing: -0.02em;
+  color: var(--xh-ink);
+  margin-bottom: 6px;
+}
+
+.xh-metrics .xh-m-lbl {
+  display: block;
+  font: 400 0.9rem/1.5 var(--face-text);
+  color: var(--xh-muted);
+}
+
+/* --- Interactive Optical Split Slider --- */
+.xh-split {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--xh-rule);
+  background: #07090e;
+}
+
+.xh-split > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+}
+
+.xh-split-clip {
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  overflow: hidden;
+  border-right: 2px solid var(--xh-accent);
+}
+
+.xh-split-clip img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  border: 0;
+}
+
+.xh-split-range {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  width: calc(100% - 32px);
+  accent-color: var(--xh-accent);
+  z-index: 4;
+}
+
+.xh-split-badge {
+  position: absolute;
+  top: 12px;
+  padding: 4px 10px;
+  font: 600 0.74rem/1.2 var(--face-mono, ui-monospace, monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(9, 12, 18, 0.88);
+  color: #f4f0e8;
+  border: 1px solid rgba(244, 240, 232, 0.28);
+  z-index: 3;
+}
+
+.xh-split-badge.is-left { left: 12px; }
+.xh-split-badge.is-right { right: 12px; }
+
+/* --- Plain & Reduced Motion --- */
+html.plain .xh-stage::after {
+  display: none;
+}
+
+html.plain .xh-stage img,
+html.plain .xh-stage video {
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xh-stage img,
+  .xh-stage video,
+  .xh-btn {
+    transition: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .xh-head {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

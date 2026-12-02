@@ -1,0 +1,272 @@
+/* v9-masterpiece.css: Borderless Living Impasto, Cauchy Optics, BuildStudio-Pipe & BuildMotion Styling
+   Author: Zain Dana Harper (SPDX-License-Identifier: MIT)
+   - Zero boxed cards, zero <hr> dividers, zero rigid tab bars, zero separated label strips
+   - Harmonized with Open Ocean (landmark.css + aperture-estuary.css) and Playground surfaces
+   - 0px horizontal overflow (1920px to 390px), full prefers-reduced-motion and html.plain support */
+
+.v9-atmosphere,
+.v9-studio-section {
+  position: relative;
+  width: 100%;
+  margin-top: clamp(36px, 6vh, 74px);
+  display: grid;
+  gap: clamp(14px, 2vh, 22px);
+}
+
+.v9-head,
+.v9-controls-bar,
+.v9-studio-wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--ae-pad-r, clamp(20px, 4vw, 56px)) 0 var(--ae-pad-l, clamp(20px, 4vw, 56px));
+  box-sizing: border-box;
+}
+
+.v9-head {
+  display: grid;
+  gap: 8px;
+}
+
+.v9-atmo-caption {
+  margin: 0;
+  max-width: 66ch;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: rgba(246, 240, 228, 0.84);
+  text-shadow: 0 1px 10px rgba(4, 8, 14, 0.88);
+}
+
+.v9-stage-bleed {
+  position: relative;
+  width: 100%;
+  height: clamp(360px, 56vh, 620px);
+  overflow: hidden;
+}
+
+.v9-live-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+  background: transparent;
+}
+
+.v9-orbit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+
+.v9-orbit-btn {
+  appearance: none;
+  border: 0;
+  border-bottom: 1.5px solid rgba(246, 240, 228, 0.22);
+  background: transparent;
+  color: rgba(248, 243, 232, 0.86);
+  font-family: var(--face-text, system-ui, sans-serif);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  min-height: 36px;
+  padding: 6px 4px;
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  text-shadow: 0 1px 10px rgba(4, 7, 12, 0.86);
+}
+
+.v9-orbit-btn:hover,
+.v9-orbit-btn:focus-visible {
+  color: #fcf7ee;
+  border-bottom-color: #67e8dc;
+  outline: none;
+}
+
+.v9-orbit-btn[aria-pressed="true"] {
+  color: #e5b762;
+  border-bottom-color: #e5b762;
+}
+
+.v9-paint-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+
+.v9-swatch-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 6px 4px 2px;
+  cursor: pointer;
+  color: rgba(250, 245, 236, 0.84);
+  font-family: var(--face-text, system-ui, sans-serif);
+  font-size: 0.84rem;
+  text-shadow: 0 1px 10px rgba(4, 7, 12, 0.88);
+}
+
+.v9-swatch-dab {
+  width: 14px;
+  height: 14px;
+  border-radius: 54% 46% 58% 42% / 44% 56% 42% 58%;
+  background: var(--swatch-col, #e5b762);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.42), 0 0 0 1.5px rgba(255, 255, 255, 0.25);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.v9-swatch-btn[aria-pressed="true"] .v9-swatch-dab {
+  transform: scale(1.26);
+  box-shadow: 0 0 0 2px #fcf6ea, 0 0 14px var(--swatch-col, #e5b762);
+}
+
+/* BUILDSTUDIO-PIPE 3D MODELER + BUILDMOTION TIMELINE */
+.v9-studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.96fr);
+  gap: clamp(22px, 3.6vw, 48px);
+  align-items: start;
+}
+
+.v9-gl-stage {
+  position: relative;
+  width: 100%;
+  display: grid;
+  gap: 10px;
+}
+
+.v9-gl-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: clamp(260px, 34vw, 440px);
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 49% 49% at 50% 50%, #000 66%, rgba(0, 0, 0, 0.88) 86%, transparent 100%);
+  mask-image: radial-gradient(ellipse 49% 49% at 50% 50%, #000 66%, rgba(0, 0, 0, 0.88) 86%, transparent 100%);
+}
+
+.v9-gl-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  background: transparent;
+}
+
+.v9-gl-canvas:active {
+  cursor: grabbing;
+}
+
+.v9-stats-line {
+  margin: 0;
+  font-family: var(--face-mono, ui-monospace, monospace);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #67e8dc;
+  text-shadow: 0 1px 10px rgba(4, 7, 12, 0.9);
+}
+
+.v9-meta-line {
+  margin: 0;
+  font-family: var(--face-mono, ui-monospace, monospace);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: rgba(246, 240, 228, 0.78);
+}
+
+.v9-studio-panel {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.v9-pipe-label {
+  display: grid;
+  gap: 6px;
+  font-family: var(--face-text, system-ui, sans-serif);
+  font-size: 0.86rem;
+  color: rgba(250, 245, 236, 0.86);
+}
+
+.v9-pipe-editor {
+  width: 100%;
+  min-height: 106px;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 0;
+  border-left: 2px solid rgba(229, 183, 98, 0.72);
+  background: rgba(8, 12, 18, 0.48);
+  color: #fcf7ee;
+  font-family: var(--face-mono, ui-monospace, monospace);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.v9-pipe-editor:focus {
+  outline: 1.5px solid #67e8dc;
+  outline-offset: 2px;
+}
+
+.v9-motion-box {
+  display: grid;
+  gap: 8px;
+}
+
+.v9-curve-canvas {
+  display: block;
+  width: 100%;
+  height: 132px;
+  cursor: crosshair;
+  touch-action: none;
+  border-left: 1.5px solid rgba(103, 232, 220, 0.42);
+  background: rgba(8, 12, 18, 0.34);
+}
+
+.v9-range-row,
+.v9-timeline-row,
+.v9-export-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.v9-range-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--face-mono, ui-monospace, monospace);
+  font-size: 0.78rem;
+  color: rgba(248, 243, 232, 0.84);
+}
+
+.v9-scrub-range {
+  flex: 1 1 130px;
+  min-width: 110px;
+  accent-color: #67e8dc;
+}
+
+/* Playground page adaptation (borderless sculptural filaments) */
+.lp .v9-head, .lp .v9-studio-wrap { padding-left: 0; padding-right: 0; }
+.lp .v9-studio-section { margin-top: 28px; margin-bottom: 32px; }
+.lp .v9-orbit-btn, .sx .v9-orbit-btn {
+  border: 0; border-bottom: 1.5px solid rgba(246, 240, 228, 0.24);
+  border-radius: 0; background: transparent; padding: 6px 4px; min-height: 36px; box-shadow: none;
+}
+.lp .v9-orbit-btn[aria-pressed="true"], .sx .v9-orbit-btn[aria-pressed="true"] {
+  color: #e5b762; border-bottom-color: #e5b762;
+}
+.lp .v9-pipe-editor { background: rgba(10, 15, 22, 0.82); color: #fcf7ee; }
+html.plain .v9-stage-bleed, html.plain .v9-gl-viewport, html.plain .v9-curve-canvas { display: none !important; }
+@media (max-width: 960px) {
+  .v9-studio-grid { grid-template-columns: 1fr; }
+  .v9-stage-bleed { height: clamp(280px, 44vh, 420px); }
+}

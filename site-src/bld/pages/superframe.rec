@@ -1,11 +1,15 @@
 OUT|superframe.html
 ID|superframe
-TITLE|Superframe 40/40 & RAW v7.0 4K / Zain Dana Harper
-DESC|Deterministic multi-medium BLD renderer (Superframe 40/40) and live DX12 RAW v7.0 4K graphics replacement with interactive before/after comparisons.
+TITLE|Superframe 40/40 & RAW DX12 v7.1.0 4K / Zain Dana Harper
+DESC|Deterministic multi-medium BLD renderer (Superframe 40/40) and live DX12 RAW DX12 v7.1.0 4K graphics replacement with interactive before/after comparisons.
 CANON|https://harperz9.github.io/superframe.html
 GROUND|ocean
 HUE|theplygrnd
-BODY_CLASS|reading landmark
+BODY_CLASS|reading landmark v3-flagship-page
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v3-stage.css?v=world-20261202-v3">
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/live-3d-worlds.css?v=world-20261202-v2">
+EXTRA_HEAD|<script type="module" src="/world/site/v3-stage.js?v=world-20261202-v3"></script>
+EXTRA_HEAD|<script type="module" src="/world/site/live-3d-worlds.js?v=world-20261202-v2"></script>
 RAW_BODY_FILE|site-src/bld/bodies/superframe.htm
 ANCHOR|src-brender-archival
 ANCHOR|src-elder-enb
@@ -14,3 +18,4 @@ ANCHOR|src-engine-revival
 ANCHOR|src-playground-renderer-35
 ANCHOR|src-skyrimbridge
 ANCHOR|src-truth-enb
+EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Superframe 40/40 & RAW DX12 Engine Films","description":"Deterministic 1080p engine renders including Cathedral, Droste, Retro Room Path-Traced Dolly, Threads Bloom, and One Step.","thumbnailUrl":"https://harperz9.github.io/media/work/cathedral-poster-960.webp","contentUrl":"https://harperz9.github.io/media/work/cathedral-1080.mp4","uploadDate":"2026-12-01"}</script>

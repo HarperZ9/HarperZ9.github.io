@@ -1,0 +1,952 @@
+/* BuildUI 4.0 (v4): Living Bio-Cybernetic, Crystalline-Iris & Mycelial Design System
+   Author: Zain Dana Harper (SPDX-License-Identifier: MIT)
+   - Accession Variable Living Typography (Display[wght], Text[INKS,wght], Mono[wght])
+   - Ashby/Friston Cybernetic Homeostat (--bui-iris-aperture, --bui-reverie, data-bui-state)
+   - Bioelectric & Mycelial Living Constellation (curved hyphal anastomoses + Levin V_mem pulses)
+   - Stratified Historical Time & Growth-Ring Margin (replaces generic SaaS top progress bars)
+   - AAA >= 7:1 Contrast in both Observatory Night (#090c12 / #f4f0e8) and Drafting Day (#f6f5f0 / #111318)
+   - Zero text ghosting, zero SaaS card grids, zero bordered pill clutter, zero uppercase eyebrows
+   - Full prefers-reduced-motion, html.plain, keyboard nav, and forced-colors compliance */
+
+@font-face {
+  font-family: "Accession Display Var";
+  src: url("/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Accession Text Var";
+  src: url("/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Accession Mono Var";
+  src: url("/world/ui/shell/fonts/accession/variable/AccessionMono[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  /* Living Typeface Canon: Accession Variable Family */
+  --face-display: "Accession Display Var", "Accession Display", system-ui, sans-serif;
+  --face-sans: "Accession Text Var", "Accession Text", system-ui, sans-serif;
+  --face-body: "Accession Text Var", "Accession Text", system-ui, sans-serif;
+  --face-text: "Accession Text Var", "Accession Text", system-ui, sans-serif;
+  --face-mono: "Accession Mono Var", "Accession Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --face-utility: var(--face-mono);
+
+  /* Cybernetic Homeostat Optical Variables */
+  --bui-iris-aperture: 0.72;
+  --bui-reverie: 0.28;
+  --bui-scroll: 0;
+
+  /* Fluid Modular Scale (ratio >= 1.25) */
+  --bui-step--1: clamp(0.84rem, 0.81rem + 0.14vw, 0.94rem);
+  --bui-step-0: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+  --bui-step-1: clamp(1.22rem, 1.12rem + 0.45vw, 1.48rem);
+  --bui-step-2: clamp(1.55rem, 1.34rem + 0.95vw, 2.15rem);
+  --bui-step-3: clamp(2.05rem, 1.62rem + 1.8vw, 3.1rem);
+  --bui-step-4: clamp(2.6rem, 1.92rem + 2.8vw, 4.3rem);
+  --bui-step-5: clamp(3.1rem, 2.1rem + 4.1vw, 5.5rem);
+
+  /* Observatory Night & Drafting Day Tokens (AAA >= 7:1 contrast) */
+  --bui-bg: #f6f5f0;
+  --bui-surface: #ece9e0;
+  --bui-ink: #111318;
+  --bui-ink-muted: #3d424c;
+  --bui-accent: #8a4405;
+  --bui-rule: rgba(17, 19, 24, 0.16);
+  --bui-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bui-fast: 160ms;
+  --bui-med: 220ms;
+}
+
+body:has(.gw-backdrop),
+html[data-theme="dark"] {
+  --bui-bg: #090c12;
+  --bui-surface: #121721;
+  --bui-ink: #f4f0e8;
+  --bui-ink-muted: #c8c1b4;
+  --bui-accent: #e5a93c;
+  --bui-rule: rgba(244, 240, 232, 0.16);
+}
+
+:root[data-theme="light"],
+:root[data-theme="light"] body:has(.gw-backdrop) {
+  --bui-bg: #f6f5f0;
+  --bui-surface: #ece9e0;
+  --bui-ink: #111318;
+  --bui-ink-muted: #3d424c;
+  --bui-accent: #8a4405;
+  --bui-rule: rgba(17, 19, 24, 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --bui-bg: #090c12;
+    --bui-surface: #121721;
+    --bui-ink: #f4f0e8;
+    --bui-ink-muted: #c8c1b4;
+    --bui-accent: #e5a93c;
+    --bui-rule: rgba(244, 240, 232, 0.16);
+  }
+}
+
+/* Cybernetic Homeostat Reverie State:
+   In deep reading (high dwell, low scroll velocity), warm incandescent calm settles in
+   and prose contrast stays crisp without peripheral visual clamor. */
+html[data-bui-state="reverie"] body:has(.gw-backdrop),
+html[data-bui-state="reverie"][data-theme="dark"] {
+  --bui-ink: #f7f2e7;
+  --bui-ink-muted: #d2cabd;
+}
+
+html[data-bui-state="reverie"] .gw-backdrop canvas.gw-live {
+  opacity: 0.62;
+  transition: opacity 900ms ease;
+}
+
+html[data-bui-state="transit"] .gw-backdrop canvas.gw-live {
+  opacity: 1;
+  transition: opacity 420ms ease;
+}
+
+/* --- 1. Base Crisp Typography & Focus Accessibility --- */
+body {
+  font-family: var(--face-body);
+  font-variation-settings: "wght" 420, "INKS" var(--v3-inks, 16);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--face-display);
+  text-shadow: none !important;
+}
+
+code, pre, kbd {
+  font-family: var(--face-mono);
+}
+
+:focus-visible {
+  outline: 3px solid var(--bui-accent) !important;
+  outline-offset: 3px !important;
+}
+
+/* --- 2. Stratified Historical Time & Growth-Ring Margin (Replaces SaaS Top Bar) --- */
+.bui-strata-margin {
+  position: fixed;
+  right: max(8px, env(safe-area-inset-right));
+  top: 18vh;
+  height: 64vh;
+  width: 14px;
+  z-index: 44;
+  pointer-events: none;
+  user-select: none;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  opacity: calc(0.46 + 0.28 * var(--bui-iris-aperture, 0.72));
+  transition: opacity 420ms var(--bui-ease);
+}
+
+.bui-strata-spine {
+  position: relative;
+  width: 10px;
+  height: 100%;
+  border-right: 1px solid var(--bui-rule);
+}
+
+.bui-strata-ring {
+  position: absolute;
+  right: 0;
+  height: 1px;
+  background: var(--bui-rule);
+  transform-origin: right center;
+}
+
+.bui-strata-ring.is-epoch {
+  width: 9px;
+  background: color-mix(in srgb, var(--bui-ink-muted) 52%, transparent);
+}
+
+.bui-strata-ring.is-grain {
+  width: 5px;
+  opacity: 0.72;
+}
+
+.bui-strata-fill {
+  position: absolute;
+  right: -1px;
+  top: 0;
+  width: 1.5px;
+  height: 100%;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bui-accent) 32%, transparent), var(--bui-accent));
+  transform-origin: 50% 0;
+  transform: scaleY(var(--bui-scroll, 0));
+  will-change: transform;
+}
+
+.bui-strata-bead {
+  position: absolute;
+  right: -3px;
+  top: calc(var(--bui-scroll, 0) * 100%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--bui-accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--bui-accent) 65%, transparent);
+  transform: translateY(-50%);
+  will-change: top;
+}
+
+@media (max-width: 960px) {
+  .bui-strata-margin {
+    right: 2px;
+    top: 22vh;
+    height: 56vh;
+    width: 6px;
+    opacity: 0.4;
+  }
+  .bui-strata-ring.is-grain {
+    display: none;
+  }
+  .bui-strata-ring.is-epoch {
+    width: 4px;
+  }
+}
+
+/* --- 3. Bioelectric & Mycelial Living Epistemics Constellation --- */
+.bui-constellation {
+  position: relative;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(56px, 9vh, 104px) clamp(20px, 4vw, 56px);
+  border-top: 1px solid var(--bui-rule);
+}
+
+.bui-const-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px 48px;
+  align-items: end;
+  margin-bottom: clamp(28px, 4vh, 44px);
+}
+
+.bui-const-head h2 {
+  margin: 0;
+  font: 800 var(--bui-step-3)/1.02 var(--face-display);
+  letter-spacing: -0.025em;
+  color: var(--bui-ink);
+  text-wrap: balance;
+}
+
+.bui-const-head p {
+  margin: 0;
+  font: 400 var(--bui-step-0)/1.6 var(--face-text);
+  color: var(--bui-ink-muted);
+  max-width: 58ch;
+}
+
+.bui-const-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.94fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.bui-const-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  min-height: 360px;
+  border-top: 1px solid var(--bui-rule);
+  border-bottom: 1px solid var(--bui-rule);
+  background:
+    radial-gradient(64% 58% at 48% 50%, color-mix(in srgb, var(--bui-const-active, var(--bui-accent)) 13%, transparent) 0%, transparent 72%),
+    radial-gradient(45% 45% at 24% 34%, rgba(163, 230, 122, 0.05) 0%, transparent 70%),
+    radial-gradient(50% 50% at 76% 68%, rgba(103, 232, 220, 0.05) 0%, transparent 72%),
+    color-mix(in srgb, var(--bui-surface) 78%, var(--bui-bg));
+  overflow: hidden;
+  transition: background 360ms var(--bui-ease);
+}
+
+.bui-const-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Organic dendrochronological tree-ring & iris stroma growth contours */
+.bui-const-ring {
+  fill: none;
+  stroke: var(--bui-rule);
+  stroke-width: 0.9;
+  opacity: 0.52;
+}
+
+/* Fine branching mycelial rootlets near domain somata */
+.bui-const-tendril {
+  fill: none;
+  stroke: var(--bui-rule);
+  stroke-width: 0.85;
+  stroke-linecap: round;
+  opacity: 0.45;
+  transition: stroke 240ms var(--bui-ease), opacity 240ms var(--bui-ease);
+}
+
+.bui-const-tendril.is-lit {
+  stroke: var(--bui-const-active, var(--bui-accent));
+  opacity: 0.78;
+}
+
+/* Braided collateral fungal hyphae (anastomoses) */
+.bui-const-hypha {
+  fill: none;
+  stroke: var(--bui-rule);
+  stroke-width: 0.85;
+  stroke-linecap: round;
+  opacity: 0.34;
+  transition: stroke 240ms var(--bui-ease), opacity 240ms var(--bui-ease), stroke-width 240ms var(--bui-ease);
+}
+
+.bui-const-hypha.is-lit {
+  stroke: color-mix(in srgb, var(--bui-const-active, var(--bui-accent)) 72%, #5eead4);
+  stroke-width: 1.25;
+  opacity: 0.68;
+}
+
+/* Primary bioelectric gap-junction hyphal filaments */
+.bui-const-edge {
+  fill: none;
+  stroke: var(--bui-rule);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  opacity: 0.54;
+  transition: stroke 220ms var(--bui-ease), stroke-width 220ms var(--bui-ease), opacity 220ms var(--bui-ease);
+}
+
+.bui-const-edge.is-lit {
+  stroke: var(--bui-const-active, var(--bui-accent));
+  stroke-width: 2.35;
+  opacity: 0.96;
+}
+
+/* Michael Levin V_mem traveling bioelectric light pulses */
+.bui-vmem-pulse {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.bui-vmem-pulse.is-lit {
+  opacity: 0.95;
+}
+
+.bui-vmem-halo {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.bui-vmem-halo.is-lit {
+  opacity: 0.36;
+}
+
+/* Domain cellular soma / ocular lens nodes */
+.bui-const-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.bui-const-node .bui-node-membrane {
+  fill: color-mix(in srgb, var(--node-color, var(--bui-accent)) 14%, transparent);
+  stroke: var(--node-color, var(--bui-accent));
+  stroke-width: 1.1;
+  opacity: 0.28;
+  transition: opacity 220ms var(--bui-ease), r 220ms var(--bui-ease);
+}
+
+.bui-const-node .bui-node-dot {
+  fill: var(--bui-bg);
+  stroke: var(--node-color, var(--bui-ink));
+  stroke-width: 2.1;
+  transition: fill 180ms var(--bui-ease), stroke 180ms var(--bui-ease), r 180ms var(--bui-ease);
+}
+
+.bui-const-node .bui-node-nucleus {
+  fill: var(--node-color, var(--bui-accent));
+  opacity: 0.88;
+  transition: fill 180ms var(--bui-ease), opacity 180ms var(--bui-ease);
+}
+
+.bui-const-node .bui-node-halo {
+  fill: none;
+  stroke: var(--node-color, var(--bui-accent));
+  stroke-width: 1.6;
+  opacity: 0;
+  transition: opacity 220ms var(--bui-ease);
+}
+
+.bui-const-node.is-active .bui-node-membrane,
+.bui-const-node:hover .bui-node-membrane {
+  opacity: 0.65;
+}
+
+.bui-const-node.is-active .bui-node-dot,
+.bui-const-node:hover .bui-node-dot,
+.bui-const-node:focus-visible .bui-node-dot {
+  fill: var(--node-color, var(--bui-accent));
+  stroke: var(--bui-ink);
+}
+
+.bui-const-node.is-active .bui-node-nucleus,
+.bui-const-node:hover .bui-node-nucleus {
+  fill: var(--bui-bg);
+  opacity: 1;
+}
+
+.bui-const-node.is-active .bui-node-halo,
+.bui-const-node:focus-visible .bui-node-halo {
+  opacity: 0.95;
+}
+
+.bui-const-node.is-bridge .bui-node-membrane {
+  opacity: 0.46;
+}
+
+.bui-const-node text {
+  fill: var(--bui-ink);
+  stroke: var(--bui-bg);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  font: 680 14px/1.2 var(--face-text);
+  letter-spacing: -0.01em;
+  user-select: none;
+}
+
+@media (max-width: 720px) {
+  .bui-const-node text {
+    font-size: 16.5px;
+    stroke-width: 5px;
+  }
+}
+
+.bui-const-node.is-active text {
+  font-weight: 800;
+  fill: var(--node-color, var(--bui-accent));
+}
+
+:root[data-theme="light"] .bui-const-node.is-active text {
+  fill: var(--bui-ink);
+}
+
+/* Specimen Readout beside Constellation (Borderless Typographic Selector, Zero Pill Boxes) */
+.bui-const-panel {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  padding: 20px 0 0;
+  border-top: 1.5px solid var(--bui-ink);
+}
+
+.bui-const-domain-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--bui-rule);
+}
+
+.bui-const-pill {
+  position: relative;
+  appearance: none;
+  background: transparent;
+  color: var(--bui-ink-muted);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 6px 0;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 600 0.86rem/1.15 var(--face-text);
+  cursor: pointer;
+  transition: color 160ms ease, border-color 180ms var(--bui-ease);
+}
+
+.bui-const-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pill-color, var(--bui-accent));
+  opacity: 0.72;
+  transition: transform 180ms var(--bui-ease), opacity 180ms ease;
+}
+
+.bui-const-pill:hover,
+.bui-const-pill:focus-visible {
+  color: var(--bui-ink);
+  border-bottom-color: color-mix(in srgb, var(--pill-color, var(--bui-accent)) 60%, transparent);
+}
+
+.bui-const-pill[aria-pressed="true"] {
+  background: transparent;
+  color: var(--bui-ink);
+  border-bottom-color: var(--pill-color, var(--bui-accent));
+}
+
+.bui-const-pill[aria-pressed="true"]::before {
+  opacity: 1;
+  transform: scale(1.28);
+}
+
+.bui-const-title {
+  margin: 0;
+  font: 800 var(--bui-step-2)/1.08 var(--face-display);
+  letter-spacing: -0.02em;
+  color: var(--bui-ink);
+  text-wrap: balance;
+}
+
+.bui-const-thesis {
+  margin: 0;
+  font: 400 var(--bui-step-0)/1.62 var(--face-text);
+  color: var(--bui-ink);
+  text-wrap: pretty;
+}
+
+.bui-const-bridges {
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--bui-rule);
+  display: grid;
+  gap: 8px;
+}
+
+.bui-const-bridges dt {
+  font: 650 0.8rem/1.2 var(--face-text);
+  color: var(--bui-ink);
+}
+
+.bui-const-bridges dd {
+  margin: 0 0 6px;
+  font: 400 0.94rem/1.56 var(--face-text);
+  color: var(--bui-ink-muted);
+}
+
+.bui-const-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  padding-top: 4px;
+}
+
+.bui-const-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font: 600 0.94rem/1.2 var(--face-text);
+  color: var(--bui-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--bui-const-active, var(--bui-accent));
+  text-underline-offset: 0.28em;
+}
+
+.bui-const-links a:hover {
+  color: var(--bui-accent);
+}
+
+@media (max-width: 960px) {
+  .bui-const-head,
+  .bui-const-grid {
+    grid-template-columns: 1fr;
+  }
+  .bui-const-stage {
+    aspect-ratio: 4 / 3;
+    min-height: 290px;
+  }
+}
+
+/* --- 4. Story Architectural Ribbon (Clean Hairline, No Box) --- */
+.bui-story-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin: 28px 0 32px;
+  padding: 14px 0;
+  border-top: 1px solid var(--bui-rule);
+  border-bottom: 1px solid var(--bui-rule);
+  font-size: var(--bui-step--1);
+}
+
+.bui-story-kicker {
+  font: 600 0.84rem/1.2 var(--face-text);
+  color: var(--bui-accent);
+}
+
+.bui-story-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+}
+
+.bui-story-links a {
+  color: var(--bui-ink);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--bui-fast) var(--bui-ease), color var(--bui-fast) var(--bui-ease);
+}
+
+.bui-story-links a:hover,
+.bui-story-links a:focus-visible,
+.bui-story-links a[aria-current="page"] {
+  color: var(--bui-accent);
+  border-bottom-color: var(--bui-accent);
+}
+
+/* --- 5. Drafting Sheet Typography & Architectural Ledger --- */
+.ds-sheet .ds-sheet-head {
+  padding: 0 0 28px;
+  margin: 0 0 40px;
+  border-top: 0;
+  border-bottom: 1px solid var(--bui-rule);
+}
+
+.ds-sheet .ds-sheet-head h1 {
+  font-family: var(--face-display);
+  font-variation-settings: "wght" 840;
+  font-size: var(--bui-step-4);
+  line-height: 0.98;
+  letter-spacing: -0.028em;
+  color: var(--bui-ink);
+  text-wrap: balance;
+  margin: 0 0 16px;
+}
+
+.ds-sheet .ds-lede {
+  font-size: var(--bui-step-1);
+  line-height: 1.54;
+  max-width: 64ch;
+  color: var(--bui-ink-muted);
+}
+
+.ds-sheet .ds-sec {
+  margin-top: clamp(44px, 7vh, 72px);
+  padding-top: 28px;
+  border-top: 1px solid var(--bui-rule);
+}
+
+.ds-sheet .ds-sec h2 {
+  font-family: var(--face-display);
+  font-size: var(--bui-step-2);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--bui-ink);
+  text-wrap: balance;
+}
+
+.ds-sheet .ds-ledger {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+  border-top: 1px solid var(--bui-rule);
+}
+
+.ds-sheet .ds-ledger li {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.05fr) minmax(0, 2.2fr);
+  gap: 8px 28px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--bui-rule);
+}
+
+@media (max-width: 720px) {
+  .ds-sheet .ds-ledger li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+/* --- 6. Self-Effacing Cybernetic Wayfinder Dock (t=9s OSD Law: surfaces only on upward transit) --- */
+.bui-dock {
+  position: fixed;
+  right: max(26px, env(safe-area-inset-right));
+  top: max(14px, env(safe-area-inset-top));
+  bottom: auto;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 4px;
+  background: color-mix(in srgb, var(--bui-surface) 92%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--bui-ink);
+  border: 1px solid var(--bui-rule);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, -8px, 0);
+  transition: opacity 220ms var(--bui-ease), transform 220ms var(--bui-ease);
+}
+
+.bui-dock.is-shown {
+  opacity: 0.94;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 760px) {
+  .bui-dock {
+    display: none !important;
+  }
+}
+
+.bui-dock button,
+.bui-dock a {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--bui-ink);
+  text-decoration: none;
+  font: 600 0.78rem/1 var(--face-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 9px 12px;
+  min-height: 36px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bui-dock button:hover,
+.bui-dock a:hover {
+  background: var(--bui-ink);
+  color: var(--bui-bg);
+}
+
+.bui-dock kbd {
+  font: 700 0.7rem/1 var(--face-mono);
+  padding: 2px 5px;
+  border: 1px solid var(--bui-rule);
+  color: inherit;
+}
+
+.bui-dock-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--bui-rule);
+}
+
+/* --- 7. Unified Command Palette (Ctrl+K / /) --- */
+dialog.bui-palette {
+  width: min(760px, calc(100vw - 24px));
+  max-height: min(82vh, 680px);
+  padding: 0;
+  margin: auto;
+  border: 1px solid var(--bui-ink);
+  background: var(--bui-bg);
+  color: var(--bui-ink);
+  overflow: hidden;
+  display: none;
+  flex-direction: column;
+}
+
+dialog.bui-palette[open] {
+  display: flex;
+}
+
+dialog.bui-palette::backdrop {
+  background: rgba(6, 8, 12, 0.74);
+  backdrop-filter: blur(4px);
+}
+
+.bui-pal-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--bui-rule);
+}
+
+.bui-pal-input {
+  flex: 1 1 auto;
+  background: transparent;
+  border: 0;
+  color: var(--bui-ink);
+  font: 500 1.05rem/1.4 var(--face-text);
+  outline: none;
+}
+
+.bui-pal-input::placeholder {
+  color: var(--bui-ink-muted);
+}
+
+.bui-pal-close {
+  appearance: none;
+  background: transparent;
+  color: var(--bui-ink);
+  border: 1px solid var(--bui-rule);
+  padding: 6px 10px;
+  font: 600 0.75rem/1 var(--face-mono);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.bui-pal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--bui-rule);
+  background: var(--bui-surface);
+}
+
+.bui-pal-tab {
+  appearance: none;
+  background: transparent;
+  color: var(--bui-ink);
+  border: 1px solid var(--bui-rule);
+  padding: 6px 11px;
+  font: 600 0.74rem/1.1 var(--face-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.bui-pal-tab[aria-pressed="true"] {
+  background: var(--bui-ink);
+  color: var(--bui-bg);
+  border-color: var(--bui-ink);
+}
+
+.bui-pal-status {
+  margin: 0;
+  padding: 8px 18px;
+  font: 500 0.76rem/1.3 var(--face-mono);
+  color: var(--bui-ink-muted);
+  border-bottom: 1px solid var(--bui-rule);
+}
+
+.bui-pal-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 10px 10px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+
+.bui-pal-item a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 14px;
+  padding: 10px 12px;
+  color: var(--bui-ink);
+  text-decoration: none;
+}
+
+.bui-pal-item.is-active a,
+.bui-pal-item a:hover,
+.bui-pal-item a:focus-visible {
+  background: var(--bui-surface);
+  outline: none;
+}
+
+.bui-pal-title {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--bui-ink);
+}
+
+.bui-pal-kind {
+  font: 600 0.72rem/1.2 var(--face-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bui-accent);
+  align-self: center;
+}
+
+.bui-pal-sub {
+  grid-column: 1 / -1;
+  font-size: 0.84rem;
+  color: var(--bui-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bui-pal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 18px;
+  font: 500 0.74rem/1.2 var(--face-mono);
+  color: var(--bui-ink-muted);
+  border-top: 1px solid var(--bui-rule);
+  background: var(--bui-surface);
+}
+
+/* --- 8. Accessibility, Plain Mode, Reduced Motion, Print --- */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  .bui-strata-margin,
+  .bui-strata-fill,
+  .bui-strata-bead,
+  .bui-const-edge,
+  .bui-const-hypha,
+  .bui-const-tendril,
+  .bui-const-node .bui-node-dot,
+  .bui-vmem-pulse,
+  .bui-dock {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html.plain .bui-strata-margin,
+html.plain .bui-vmem-pulse,
+html.plain .bui-vmem-halo,
+html.is-embedded .bui-dock,
+html.is-embedded .bui-strata-margin {
+  display: none !important;
+}
+
+@media print {
+  .bui-dock,
+  .bui-strata-margin,
+  dialog.bui-palette {
+    display: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .bui-dock kbd,
+  .bui-dock .bui-dock-hide-sm {
+    display: none;
+  }
+}

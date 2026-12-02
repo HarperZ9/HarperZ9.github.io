@@ -21,22 +21,29 @@
 <meta name="twitter:description" content="Complete catalog of signed essays, DOI-indexed preprints, empirical studies, talks, and technical records.">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
-<link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/studies/studies.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-20261202-v2">
 <style>
-:root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
-html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
-.bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}
-.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}
-.bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}
-.ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+:root{--bld-bone:#F6F5F0;--bld-ink:#111318;--bld-amber:#8A4405;--bld-rule:rgba(17,19,24,0.16);}
+html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F0E8;--bld-amber:#E5A93C;--bld-rule:rgba(244,240,232,0.16);}
+.bld-wasm-strip{margin:24px 0 0;padding:14px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.06em;text-transform:uppercase;margin-right:10px;}
+.bld-code{margin:14px 0;padding:14px 18px;border:1px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
+.ds-prov{margin-top:48px;padding-top:18px;border-top:1px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/ui/shell/shell.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-20261202-v2"></script>
+<link rel="stylesheet" href="/world/site/live-3d-worlds.css?v=world-20261202-v2">
+<script type="module" src="/world/site/live-3d-worlds.js?v=world-20261202-v2"></script>
 </head>
-<body class="reading ds-sheet" data-hue="rsrch" data-compiled-by="buildlang-2.0.0">
+<body class="reading ds-sheet" data-hue="rsrch" data-compiled-by="buildlang-2.1.0" data-v5-mount="sheet">
 <header class="o-hand o-said" aria-label="Site">
   <a class="skip" href="#main">Skip to the page</a>
   <a class="o-home" href="/">Zain Dana Harper</a>
@@ -73,17 +80,18 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 <header class="ds-sheet-head">
   <h1>Writing & Publications</h1>
   <p class="ds-lede">Complete catalog of signed essays, DOI-indexed preprints, empirical studies, talks, and technical records.</p>
-  <p class="ds-meta"><span>Canonical Page|Hosted Directly in BuildLang 2.0.0</span></p>
+  <p class="ds-meta"><span>Canonical Page|Hosted Directly in BuildLang v2.1.0</span></p>
   <nav class="ds-ways" aria-label="On this page">
     <a href="#overview">Overview</a>
+    <a href="#wires-and-the-sacred">Wires &amp; the Sacred</a>
+    <a href="#memory-optics">Memory, Optics &amp; Culture</a>
   </nav>
 </header>
 
 <section class="ds-sec" id="overview" aria-labelledby="h-overview">
-  <h2 id="h-overview">Writing · Essays, investigations, briefings and research by Zain Dana Harper</h2>
-  <p>No published item matches that search and section.</p>
-  <p>Findings · 9 November 2026 Updated 14 November 2026</p>
-  <p>What our experiments found, one finding per page: the result with its numbers and limits, the strongest objection, and the steps to repeat it. Thirty-six findings as of November 2026, twelve of them honest nulls: tests that failed, claims that did not hold, and errors of our own that we found and fixed.</p>
+  <h2 id="h-overview">Writing · 36 Signed Essays, Preprints, Empirical Studies &amp; Archives</h2>
+  <p>Signed first-person essays on verification, historical accountability, lived memory, optics, and music, published alongside DOI-indexed systems papers and preregistered laboratory findings.</p>
+  <p>What our experiments found, one finding per page: the result with its numbers and limits, the strongest objection, and the steps to repeat it. Thirty-six findings as of December 2026, twelve of them honest nulls: tests that failed, claims that did not hold, and errors of our own that we found and fixed.</p>
   <p>Series piece · 8 October 2026 Updated 15 October 2026</p>
   <p>From Hispaniola in 1514 to the Iran-Contra inquiry, the party that controlled the money wrote the first account of it. The record moved when an inquiry, a court, an archive or a reporter outside that party obtained it.</p>
   <p>Series piece · 8 October 2026 Updated 15 October 2026</p>
@@ -114,11 +122,27 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
     <li><span class="ds-term">EMET<span class="ds-sub">canonical record</span></span><span class="ds-gloss">An Authority-Incapable Byte-Level Integrity Witness Systems paper · PDF · DOI · build receipt · LaTeX source</span></li>
     <li><span class="ds-term">BuildLang<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Accountable Compute via Typed Capability Effects Systems paper · PDF · DOI · build receipt · LaTeX source</span></li>
   </ul>
+</section>
+
+<section class="ds-sec" id="wires-and-the-sacred" aria-labelledby="h-wires-and-the-sacred">
+  <h2 id="h-wires-and-the-sacred">Wires and the Sacred: Catenary Dusk Grids, Threshold Space &amp; Visible Infrastructure</h2>
+  <p>A copper cable hung between two neighborhood timber poles settles under gravity into the catenary curve <code>y = a cosh(x / a)</code>, solved in 1691 by Huygens, Leibniz, and Bernoulli. Against an apricot-to-indigo dusk sky, accompanied by the 60Hz magnetostrictive hum of pole-mounted silicon-steel transformer cores, those sagging lines act like Ozu's pillow shots (<em>ma</em>) or a <em>torii</em> lintel: framing open sky while keeping the working grid out in the open where a line crew can trace and mend a fault before dark. Read the full cultural and physical study on <a href="/essays-history.html#wires-and-the-sacred">Provenance, History &amp; Craft</a>.</p>
+</section>
+
+<section class="ds-sec" id="memory-optics" aria-labelledby="h-memory-optics">
+  <h2 id="h-memory-optics">Lived Memory, Physical Optics, 3CCD Prisms &amp; Archival Keepsakes</h2>
+  <p>Nobody remembers in clinical 4K. Human memory holds how light bent through a room, how warm air felt at dusk, and what endured across years. These essays and rendering studies pair physical optics (380nm to 780nm dispersion through glass lenses and variable apertures) with Sony VX2100 three-CCD dichroic prism color (0.932 soft highlight rolloff, clean dark contours), Chladni standing-wave sand nodal lines on cotton rag, and 1988-1991 VHS home-movie sunlight, explaining why we build archival and rendering tools that preserve real optical texture honestly.</p>
+  <ul class="ds-ledger">
+    <li><span class="ds-term"><a href="/person.html#src-current-story">Current Story</a><span class="ds-sub">Visual Chronology</span></span><span class="ds-gloss">Seventeen images in the order they were made: lived sequence without synthetic framing.</span></li>
+    <li><span class="ds-term"><a href="/essays-history.html#wires-and-the-sacred">Wires and the Sacred</a><span class="ds-sub">Infrastructure, Optics &amp; Ma</span></span><span class="ds-gloss">How catenary overhead grids (<code>y = a cosh(x / a)</code>), 60Hz transformer hum, and Tadao Ando light-cuts turn visible repairable infrastructure into contemporary thresholds.</span></li>
+    <li><span class="ds-term"><a href="/essays-history.html">The Second Hearing &amp; LTJ Bukem</a><span class="ds-sub">Acoustics, Memory &amp; Space</span></span><span class="ds-gloss">Why spacious 1990s atmospheric drum and bass, analog tape floors (-44 to -49 dBFS), and unhurried cinema endure when hyper-compressed digital feeds evaporate.</span></li>
+    <li><span class="ds-term"><a href="/essays-verification.html">Borrowed Ground &amp; Low Water</a><span class="ds-sub">Stewardship &amp; Moral Fiction</span></span><span class="ds-gloss">What our tools and archives owe other people across generations, enacted across five eras in <a href="/low-water.html">Low Water</a>.</span></li>
+  </ul>
   <p class="verified"><b>Verified</b> 1 December 2026: every listing, DOI record, and feed entry in this hub is checked against publications/data/index.json and publications/data/sections.json by the site's publication contract suite.</p>
   <span id="research" aria-hidden="true"></span>
 </section>
 
-<footer class="ds-prov"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
+<footer class="ds-prov"><span>Compiled natively by BuildLang 2.1.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture, <a href="/site-index.html">All 40 pages</a>, <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </article>
 </main>
 </body>

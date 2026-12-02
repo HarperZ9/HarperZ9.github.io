@@ -1,0 +1,1710 @@
+// v9_buildstudio_app.bld: Pure BuildLang 2.1.0 BuildStudio-Pipe 3D Modeler + BuildMotion Studio
+// Compiles via `buildc system/bld/v9_buildstudio_app.bld --target wasm -O 2 -o system/wasm/v9_buildstudio_app.wasm`
+// Zero third-party libraries, zero JS application logic:
+//   - Byte-level BuildPipe parser (box|cyl|pipe|torus|sphere|bevel|shell|cut|move|scale|rot|mat|spring)
+//   - Watertight manifold B-rep mesher with Eberly hole-bridging ear-clipping triangulation
+//   - Real half-edge topological verifier (WT=OK, NM=0, exact V-E+F, genus, signed volume, bbox)
+//   - Exact SwiftUI perceptual (duration, bounce) spring solver + draggable curve canvas
+//   - 4 multi-shot cameras, orbit/zoom, A/B Version Compare scissor split
+//   - 1-click binary .glb (glTF 2.0), dimensioned .svg blueprint, and BuildLang 2.1.0 .bld exporters
+
+struct StudioState {
+    s: Vec<f64>,
+    holes: Vec<f64>,
+    pos: Vec<f64>,
+    nor: Vec<f64>,
+    idx: Vec<u32>,
+    pos_a: Vec<f64>,
+    nor_a: Vec<f64>,
+    idx_a: Vec<u32>,
+    curve: Vec<f64>,
+    u_draw: Vec<f64>,
+    m_a: Vec<f64>,
+    m_b: Vec<f64>,
+    m_c: Vec<f64>,
+    strs: Vec<str>,
+}
+
+// =========================================================================
+// 1. Deterministic Zero-Import Math, Type Conversion & String/Byte Helpers
+// =========================================================================
+
+fn b_pi() -> f64 { return 3.141592653589793; }
+fn b_tau() -> f64 { return 6.283185307179586; }
+
+fn b_abs(x: f64) -> f64 { if x < 0.0 { return 0.0 - x; } return x; }
+fn b_min(a: f64, b: f64) -> f64 { if a < b { return a; } return b; }
+fn b_max(a: f64, b: f64) -> f64 { if a > b { return a; } return b; }
+fn b_clamp(x: f64, lo: f64, hi: f64) -> f64 { if x < lo { return lo; } if x > hi { return hi; } return x; }
+
+fn b_sqrt(x: f64) -> f64 {
+    if x <= 0.0 { return 0.0; }
+    let mut g: f64 = x;
+    if g < 1.0 { g = 1.0; }
+    let mut k: i64 = 0;
+    while k < 14 { g = 0.5 * (g + x / g); k = k + 1; }
+    return g;
+}
+
+fn b_sin(x_in: f64) -> f64 {
+    let pi: f64 = b_pi();
+    let tau: f64 = b_tau();
+    let mut x: f64 = x_in;
+    while x > pi { x = x - tau; }
+    while x < (0.0 - pi) { x = x + tau; }
+    let mut sign: f64 = 1.0;
+    if x > (pi * 0.5) { x = pi - x; }
+    else if x < (0.0 - pi * 0.5) { x = (0.0 - pi) - x; }
+    let x2: f64 = x * x;
+    let s: f64 = x * (1.0 - x2 / 6.0 * (1.0 - x2 / 20.0 * (1.0 - x2 / 42.0 * (1.0 - x2 / 72.0 * (1.0 - x2 / 110.0)))));
+    return s * sign;
+}
+
+fn b_cos(x: f64) -> f64 { return b_sin(x + 1.5707963267948966); }
+
+fn b_exp(x_in: f64) -> f64 {
+    if x_in < -35.0 { return 0.0; }
+    if x_in > 35.0 { return 1.5860134523134308e15; }
+    let mut neg: i64 = 0;
+    let mut x: f64 = x_in;
+    if x < 0.0 { neg = 1; x = 0.0 - x; }
+    let mut halves: i64 = 0;
+    while x > 0.25 { x = x * 0.5; halves = halves + 1; }
+    let mut term: f64 = 1.0;
+    let mut sum: f64 = 1.0;
+    let mut k: i64 = 1;
+    let mut fk: f64 = 1.0;
+    while k <= 10 {
+        term = term * x / fk;
+        sum = sum + term;
+        k = k + 1;
+        fk = fk + 1.0;
+    }
+    while halves > 0 { sum = sum * sum; halves = halves - 1; }
+    if neg == 1 { return 1.0 / sum; }
+    return sum;
+}
+
+fn i64_to_f64(n_in: i64) -> f64 {
+    if n_in == 0 { return 0.0; }
+    let mut neg: i64 = 0;
+    let mut n: i64 = n_in;
+    if n < 0 { neg = 1; n = 0 - n; }
+    let mut res: f64 = 0.0;
+    let mut bit: f64 = 1.0;
+    while n > 0 {
+        if (n % 2) != 0 { res = res + bit; }
+        n = n / 2;
+        bit = bit * 2.0;
+    }
+    if neg == 1 { return 0.0 - res; }
+    return res;
+}
+
+fn f64_to_i64(x_in: f64) -> i64 {
+    if x_in == 0.0 { return 0; }
+    let mut neg: i64 = 0;
+    let mut x: f64 = x_in;
+    if x < 0.0 { neg = 1; x = 0.0 - x; }
+    let mut p_f: f64 = 1.0;
+    let mut p_i: i64 = 1;
+    while (p_f * 2.0) <= x && p_i < 1073741824 {
+        p_f = p_f * 2.0;
+        p_i = p_i * 2;
+    }
+    let mut res: i64 = 0;
+    while p_i > 0 {
+        if x >= p_f {
+            x = x - p_f;
+            res = res + p_i;
+        }
+        p_f = p_f * 0.5;
+        p_i = p_i / 2;
+    }
+    if neg == 1 { return 0 - res; }
+    return res;
+}
+
+fn i64_to_u32(n: i64) -> u32 {
+    let mut out: u32 = 0;
+    let mut rem: i64 = n;
+    let mut bit: u32 = 1;
+    while rem > 0 {
+        if (rem % 2) != 0 { out = out + bit; }
+        rem = rem / 2;
+        bit = bit + bit;
+    }
+    return out;
+}
+
+fn u32_to_i64(n: u32) -> i64 {
+    let mut out: i64 = 0;
+    let mut rem: u32 = n;
+    let mut bit: i64 = 1;
+    while rem > 0 {
+        if (rem % 2) != 0 { out = out + bit; }
+        rem = rem / 2;
+        bit = bit * 2;
+    }
+    return out;
+}
+
+fn i64_to_u8(n: i64) -> u8 {
+    let mut v: i64 = n % 256;
+    if v < 0 { v = v + 256; }
+    let mut out: u8 = 0;
+    let mut bit: u8 = 1;
+    let mut k: i64 = 0;
+    while k < 8 {
+        if (v % 2) != 0 { out = out + bit; }
+        v = v / 2;
+        if k < 7 { bit = bit + bit; }
+        k = k + 1;
+    }
+    return out;
+}
+
+fn digit_str(d: i64) -> str {
+    if d == 0 { return "0"; }
+    if d == 1 { return "1"; }
+    if d == 2 { return "2"; }
+    if d == 3 { return "3"; }
+    if d == 4 { return "4"; }
+    if d == 5 { return "5"; }
+    if d == 6 { return "6"; }
+    if d == 7 { return "7"; }
+    if d == 8 { return "8"; }
+    return "9";
+}
+
+fn i64_str(n_in: i64) -> str {
+    if n_in == 0 { return "0"; }
+    let mut neg: i64 = 0;
+    let mut n: i64 = n_in;
+    if n < 0 { neg = 1; n = 0 - n; }
+    let mut s: str = "";
+    while n > 0 {
+        s = digit_str(n % 10) + s;
+        n = n / 10;
+    }
+    if neg == 1 { return "-" + s; }
+    return s;
+}
+
+fn f64_str2(x_in: f64) -> str {
+    let mut neg: i64 = 0;
+    let mut x: f64 = x_in;
+    if x < 0.0 { neg = 1; x = 0.0 - x; }
+    let scaled: i64 = f64_to_i64(x * 100.0 + 0.5);
+    let ip: i64 = scaled / 100;
+    let fp: i64 = scaled % 100;
+    let d1: i64 = fp / 10;
+    let d2: i64 = fp % 10;
+    let mut out: str = i64_str(ip) + "." + digit_str(d1) + digit_str(d2);
+    if neg == 1 && scaled > 0 { out = "-" + out; }
+    return out;
+}
+
+fn f64_str3(x_in: f64) -> str {
+    let mut neg: i64 = 0;
+    let mut x: f64 = x_in;
+    if x < 0.0 { neg = 1; x = 0.0 - x; }
+    let scaled: i64 = f64_to_i64(x * 1000.0 + 0.5);
+    let ip: i64 = scaled / 1000;
+    let fp: i64 = scaled % 1000;
+    let mut out: str = i64_str(ip) + "." + digit_str(fp / 100) + digit_str((fp / 10) % 10) + digit_str(fp % 10);
+    if neg == 1 && scaled > 0 { out = "-" + out; }
+    return out;
+}
+
+fn clear_f64(v: Vec<f64>) { while vec_len(v) > 0 { let _ = vec_pop(v); } }
+fn clear_u32(v: Vec<u32>) { while vec_len(v) > 0 { let _ = vec_pop(v); } }
+
+fn push_u32_le(out: Vec<u8>, v: i64) {
+    out.push(i64_to_u8(v % 256));
+    out.push(i64_to_u8((v / 256) % 256));
+    out.push(i64_to_u8((v / 65536) % 256));
+    out.push(i64_to_u8((v / 16777216) % 256));
+}
+
+fn push_f32_le(out: Vec<u8>, v: f64) {
+    if v == 0.0 {
+        out.push(0); out.push(0); out.push(0); out.push(0);
+        return;
+    }
+    let mut sign128: i64 = 0;
+    let mut a: f64 = v;
+    if a < 0.0 { sign128 = 128; a = 0.0 - a; }
+    let mut exp: i64 = 127;
+    while a >= 2.0 && exp < 254 { a = a * 0.5; exp = exp + 1; }
+    while a < 1.0 && exp > 1 { a = a * 2.0; exp = exp - 1; }
+    let mut mant: i64 = f64_to_i64((a - 1.0) * 8388608.0 + 0.5);
+    if mant >= 8388608 { mant = 0; exp = exp + 1; }
+    out.push(i64_to_u8(mant % 256));
+    out.push(i64_to_u8((mant / 256) % 256));
+    out.push(i64_to_u8(((exp % 2) * 128) + (mant / 65536)));
+    out.push(i64_to_u8(sign128 + (exp / 2)));
+}
+
+fn push_str_bytes(out: Vec<u8>, s: str) {
+    let b = s.as_bytes();
+    let n: i64 = s.len();
+    let mut i: i64 = 0;
+    while i < n { out.push(b[i]); i = i + 1; }
+}
+
+// =========================================================================
+// 2. Safe Byte-Level BuildPipe Parser + Presets
+// =========================================================================
+// s[0..19]: shape params
+//   0: prim (0=box, 1=cyl, 2=pipe, 3=torus, 4=sphere)
+//   1: w/r/ro/R   2: d/h/ri/r   3: h   4: bevel_r   5: bevel_s
+//   6: shell_t    7: hole_r     8: hole_count
+//   9: tx  10: ty  11: tz  12: sx  13: sy  14: sz  15: mat_id
+//   16: duration_ms  17: bounce  18: stiffness  19: damping
+// s[20..29]: motion & camera
+//   20: playing (1/0)  21: prog (0..1)  22: settle_s  23: cam_preset (0..3)
+//   24: yaw  25: pitch  26: dist  27: drag_on  28: drag_x  29: drag_y
+// s[30..49]: verified topology & bbox
+//   30: V  31: E  32: F  33: euler  34: genus  35: boundary  36: nm  37: wt
+//   38: volume  39: minX  40: minY  41: minZ  42: maxX  43: maxY  44: maxZ
+//   45: build_us_est  46: ab_pinned  47: ab_compare  48: vol_a  49: tris_a
+// s[50..59]: canvas & misc
+//   50: canvas_w  51: canvas_h  52: time  53: curve_drag  54: ab_split  55: active_preset
+
+fn preset_pipe(idx: i64) -> str {
+    if idx == 1 {
+        return "box(3.8, 2.4, 0.85) | bevel(vertical, 0.30, 3) | shell(0.18) | cut(cyl(0.28, 1.4), at=[[-0.75,0.0],[0.75,0.0]]) | mat(\"brushed_steel\") | spring(duration=540, bounce=0.22)";
+    }
+    if idx == 2 {
+        return "pipe(1.15, 0.82, 1.65) | mat(\"cauchy_glass\") | spring(duration=760, bounce=0.45)";
+    }
+    if idx == 3 {
+        return "torus(1.35, 0.42) | mat(\"navajo_sandstone\") | spring(duration=680, bounce=0.30)";
+    }
+    return "box(4.0, 2.2, 0.45) | bevel(vertical, 0.25, 3) | cut(cyl(0.24, 1.0), at=[[-1.35,-0.55],[1.35,-0.55],[1.35,0.55],[-1.35,0.55]]) | mat(\"impasto_gold\") | spring(duration=620, bounce=0.35)";
+}
+
+fn mat_name(id: i64) -> str {
+    if id == 1 { return "brushed_steel"; }
+    if id == 2 { return "cauchy_glass"; }
+    if id == 3 { return "navajo_sandstone"; }
+    if id == 4 { return "anodized_teal"; }
+    return "impasto_gold";
+}
+
+fn is_ws(c: u8) -> bool { return c == 32 || c == 9 || c == 10 || c == 13; }
+fn is_dig(c: u8) -> bool { return c >= 48 && c <= 57; }
+
+fn match_sub(b: Vec<u8>, pos: i64, end: i64, pat: str) -> bool {
+    let pb = pat.as_bytes();
+    let pn: i64 = pat.len();
+    if pos + pn > end { return false; }
+    let mut k: i64 = 0;
+    while k < pn {
+        let mut c1: u8 = b[pos + k];
+        if c1 >= 65 && c1 <= 90 { c1 = c1 + 32; }
+        if c1 != pb[k] { return false; }
+        k = k + 1;
+    }
+    return true;
+}
+
+fn contains_sub(b: Vec<u8>, lo: i64, hi: i64, pat: str) -> bool {
+    let pn: i64 = pat.len();
+    let mut i: i64 = lo;
+    while i + pn <= hi {
+        if match_sub(b, i, hi, pat) { return true; }
+        i = i + 1;
+    }
+    return false;
+}
+
+fn extract_nums(b: Vec<u8>, lo: i64, hi: i64) -> Vec<f64> {
+    let mut nums: Vec<f64> = Vec::new();
+    let mut i: i64 = lo;
+    while i < hi {
+        let c: u8 = b[i];
+        let mut start_num: bool = is_dig(c);
+        if c == 45 && (i + 1) < hi && (is_dig(b[i + 1]) || b[i + 1] == 46) { start_num = true; }
+        if c == 46 && (i + 1) < hi && is_dig(b[i + 1]) { start_num = true; }
+        if start_num {
+            let mut neg: f64 = 1.0;
+            if b[i] == 45 { neg = -1.0; i = i + 1; }
+            let mut val: f64 = 0.0;
+            while i < hi && is_dig(b[i]) {
+                let d: i64 = u32_to_i64((b[i] as u32) - 48);
+                val = val * 10.0 + i64_to_f64(d);
+                i = i + 1;
+            }
+            if i < hi && b[i] == 46 {
+                i = i + 1;
+                let mut frac: f64 = 0.1;
+                while i < hi && is_dig(b[i]) {
+                    let d: i64 = u32_to_i64((b[i] as u32) - 48);
+                    val = val + i64_to_f64(d) * frac;
+                    frac = frac * 0.1;
+                    i = i + 1;
+                }
+            }
+            nums.push(val * neg);
+        } else {
+            i = i + 1;
+        }
+    }
+    return nums;
+}
+
+fn find_byte(b: Vec<u8>, lo: i64, hi: i64, target: u8) -> i64 {
+    let mut i: i64 = lo;
+    while i < hi {
+        if b[i] == target { return i; }
+        i = i + 1;
+    }
+    return -1;
+}
+
+fn parse_pipe(st: StudioState, src: str) {
+    st.strs[0] = src;
+    st.s[0] = 0.0; st.s[1] = 3.6; st.s[2] = 2.0; st.s[3] = 0.5;
+    st.s[4] = 0.0; st.s[5] = 3.0; st.s[6] = 0.0; st.s[7] = 0.24; st.s[8] = 0.0;
+    st.s[9] = 0.0; st.s[10] = 0.0; st.s[11] = 0.0;
+    st.s[12] = 1.0; st.s[13] = 1.0; st.s[14] = 1.0;
+    clear_f64(st.holes);
+    let raw = src.as_bytes();
+    let n: i64 = src.len();
+    let mut b: Vec<u8> = Vec::new();
+    let mut ci: i64 = 0;
+    while ci < n { b.push(raw[ci]); ci = ci + 1; }
+    let mut seg_lo: i64 = 0;
+    while seg_lo <= n {
+        let mut seg_hi: i64 = seg_lo;
+        while seg_hi < n && b[seg_hi] != 124 { seg_hi = seg_hi + 1; }
+        let mut lo: i64 = seg_lo;
+        while lo < seg_hi && is_ws(b[lo]) { lo = lo + 1; }
+        let mut hi: i64 = seg_hi;
+        while hi > lo && is_ws(b[hi - 1]) { hi = hi - 1; }
+        if hi > lo {
+            let nums: Vec<f64> = extract_nums(b, lo, hi);
+            let nn: i64 = vec_len(nums);
+            if match_sub(b, lo, hi, "box") {
+                st.s[0] = 0.0;
+                if nn >= 1 { st.s[1] = b_clamp(nums[0], 0.4, 8.0); }
+                if nn >= 2 { st.s[2] = b_clamp(nums[1], 0.4, 8.0); }
+                if nn >= 3 { st.s[3] = b_clamp(nums[2], 0.15, 4.0); }
+            } else if match_sub(b, lo, hi, "cyl") {
+                st.s[0] = 1.0;
+                if nn >= 1 { st.s[1] = b_clamp(nums[0], 0.25, 4.0); }
+                if nn >= 2 { st.s[3] = b_clamp(nums[1], 0.2, 4.0); }
+            } else if match_sub(b, lo, hi, "pipe") {
+                st.s[0] = 2.0;
+                if nn >= 1 { st.s[1] = b_clamp(nums[0], 0.4, 4.0); }
+                if nn >= 2 { st.s[2] = b_clamp(nums[1], 0.15, st.s[1] * 0.88); }
+                if nn >= 3 { st.s[3] = b_clamp(nums[2], 0.25, 4.0); }
+            } else if match_sub(b, lo, hi, "torus") {
+                st.s[0] = 3.0;
+                if nn >= 1 { st.s[1] = b_clamp(nums[0], 0.5, 3.5); }
+                if nn >= 2 { st.s[2] = b_clamp(nums[1], 0.12, st.s[1] * 0.72); }
+            } else if match_sub(b, lo, hi, "sphere") {
+                st.s[0] = 4.0;
+                if nn >= 1 { st.s[1] = b_clamp(nums[0], 0.3, 3.0); }
+            } else if match_sub(b, lo, hi, "bevel") {
+                if nn >= 1 { st.s[4] = b_clamp(nums[0], 0.0, 1.2); }
+                if nn >= 2 { st.s[5] = b_clamp(nums[1], 1.0, 6.0); }
+            } else if match_sub(b, lo, hi, "shell") {
+                if nn >= 1 { st.s[6] = b_clamp(nums[0], 0.05, 0.55); }
+            } else if match_sub(b, lo, hi, "cut") {
+                if nn >= 1 { st.s[7] = b_clamp(nums[0], 0.08, 1.2); }
+                let br: i64 = find_byte(b, lo, hi, 91);
+                if br >= 0 {
+                    let hnums: Vec<f64> = extract_nums(b, br, hi);
+                    let hn: i64 = vec_len(hnums);
+                    let mut k: i64 = 0;
+                    while k + 1 < hn && vec_len(st.holes) < 12 {
+                        st.holes.push(hnums[k]);
+                        st.holes.push(hnums[k + 1]);
+                        k = k + 2;
+                    }
+                } else {
+                    st.holes.push(0.0);
+                    st.holes.push(0.0);
+                }
+                st.s[8] = i64_to_f64(vec_len(st.holes) / 2);
+            } else if match_sub(b, lo, hi, "move") {
+                if nn >= 1 { st.s[9] = nums[0]; }
+                if nn >= 2 { st.s[10] = nums[1]; }
+                if nn >= 3 { st.s[11] = nums[2]; }
+            } else if match_sub(b, lo, hi, "scale") {
+                if nn >= 1 { st.s[12] = b_clamp(nums[0], 0.2, 3.0); }
+                if nn >= 2 { st.s[13] = b_clamp(nums[1], 0.2, 3.0); } else if nn >= 1 { st.s[13] = st.s[12]; }
+                if nn >= 3 { st.s[14] = b_clamp(nums[2], 0.2, 3.0); } else if nn >= 1 { st.s[14] = st.s[12]; }
+            } else if match_sub(b, lo, hi, "mat") {
+                if contains_sub(b, lo, hi, "steel") || contains_sub(b, lo, hi, "chrome") { st.s[15] = 1.0; }
+                else if contains_sub(b, lo, hi, "glass") || contains_sub(b, lo, hi, "caustic") { st.s[15] = 2.0; }
+                else if contains_sub(b, lo, hi, "sand") || contains_sub(b, lo, hi, "navajo") { st.s[15] = 3.0; }
+                else if contains_sub(b, lo, hi, "teal") || contains_sub(b, lo, hi, "anodized") { st.s[15] = 4.0; }
+                else { st.s[15] = 0.0; }
+                st.strs[1] = mat_name(f64_to_i64(st.s[15]));
+            } else if match_sub(b, lo, hi, "spring") {
+                if nn >= 1 { st.s[16] = b_clamp(nums[0], 140.0, 2000.0); }
+                if nn >= 2 { st.s[17] = b_clamp(nums[1], -0.8, 0.85); }
+            }
+        }
+        seg_lo = seg_hi + 1;
+    }
+}
+
+// =========================================================================
+// 3. Watertight Manifold B-Rep Mesher (Hole-Bridged Ear Clipping)
+// =========================================================================
+
+fn push_v3(pos: Vec<f64>, x: f64, y: f64, z: f64) -> i64 {
+    let vid: i64 = vec_len(pos) / 3;
+    pos.push(x); pos.push(y); pos.push(z);
+    return vid;
+}
+
+fn push_tri(idx: Vec<u32>, a: i64, b: i64, c: i64) {
+    idx.push(i64_to_u32(a));
+    idx.push(i64_to_u32(b));
+    idx.push(i64_to_u32(c));
+}
+
+fn rounded_rect_2d(w: f64, d: f64, r_in: f64, segs: i64) -> Vec<f64> {
+    let mut pts: Vec<f64> = Vec::new();
+    let hw: f64 = w * 0.5;
+    let hd: f64 = d * 0.5;
+    let r: f64 = b_clamp(r_in, 0.0, b_min(hw, hd) * 0.82);
+    if r < 0.005 || segs < 1 {
+        pts.push(0.0 - hw); pts.push(0.0 - hd);
+        pts.push(hw); pts.push(0.0 - hd);
+        pts.push(hw); pts.push(hd);
+        pts.push(0.0 - hw); pts.push(hd);
+        return pts;
+    }
+    let mut c: i64 = 0;
+    while c < 4 {
+        let mut cx: f64 = hw - r;
+        let mut cy: f64 = hd - r;
+        let mut a0: f64 = 0.0;
+        if c == 0 { cx = hw - r; cy = 0.0 - hd + r; a0 = -1.5707963267948966; }
+        else if c == 1 { cx = hw - r; cy = hd - r; a0 = 0.0; }
+        else if c == 2 { cx = 0.0 - hw + r; cy = hd - r; a0 = 1.5707963267948966; }
+        else { cx = 0.0 - hw + r; cy = 0.0 - hd + r; a0 = 3.141592653589793; }
+        let mut j: i64 = 0;
+        let fsegs: f64 = i64_to_f64(segs);
+        let mut fj: f64 = 0.0;
+        while j <= segs {
+            let ang: f64 = a0 + 1.5707963267948966 * (fj / fsegs);
+            pts.push(cx + r * b_cos(ang));
+            pts.push(cy + r * b_sin(ang));
+            j = j + 1;
+            fj = fj + 1.0;
+        }
+        c = c + 1;
+    }
+    return pts;
+}
+
+fn circle_2d(cx: f64, cy: f64, r: f64, n: i64, cw: i64) -> Vec<f64> {
+    let mut pts: Vec<f64> = Vec::new();
+    let fn_v: f64 = i64_to_f64(n);
+    let mut i: i64 = 0;
+    let mut fi: f64 = 0.0;
+    while i < n {
+        let mut ang: f64 = b_tau() * (fi / fn_v);
+        if cw == 1 { ang = 0.0 - ang; }
+        pts.push(cx + r * b_cos(ang));
+        pts.push(cy + r * b_sin(ang));
+        i = i + 1;
+        fi = fi + 1.0;
+    }
+    return pts;
+}
+
+fn cross2(ax: f64, ay: f64, bx: f64, by: f64, cx: f64, cy: f64) -> f64 {
+    return (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+}
+
+fn pt_in_tri(px: f64, py: f64, ax: f64, ay: f64, bx: f64, by: f64, cx: f64, cy: f64) -> bool {
+    let c1: f64 = cross2(ax, ay, bx, by, px, py);
+    let c2: f64 = cross2(bx, by, cx, cy, px, py);
+    let c3: f64 = cross2(cx, cy, ax, ay, px, py);
+    return c1 >= -1e-9 && c2 >= -1e-9 && c3 >= -1e-9;
+}
+
+fn seg_hit_strict(ax: f64, ay: f64, bx: f64, by: f64, cx: f64, cy: f64, dx: f64, dy: f64) -> bool {
+    let d1: f64 = cross2(ax, ay, bx, by, cx, cy);
+    let d2: f64 = cross2(ax, ay, bx, by, dx, dy);
+    let d3: f64 = cross2(cx, cy, dx, dy, ax, ay);
+    let d4: f64 = cross2(cx, cy, dx, dy, bx, by);
+    if ((d1 > 1e-9 && d2 < -1e-9) || (d1 < -1e-9 && d2 > 1e-9)) &&
+       ((d3 > 1e-9 && d4 < -1e-9) || (d3 < -1e-9 && d4 > 1e-9)) {
+        return true;
+    }
+    return false;
+}
+
+fn in_corner_cone(px: f64, py: f64, cx: f64, cy: f64, nx: f64, ny: f64, qx: f64, qy: f64) -> bool {
+    let turn: f64 = cross2(px, py, cx, cy, nx, ny);
+    let a: f64 = cross2(px, py, cx, cy, qx, qy);
+    let b: f64 = cross2(cx, cy, nx, ny, qx, qy);
+    if turn >= -1e-9 { return a > 1e-9 && b > 1e-9; }
+    return !(a <= 1e-9 && b <= 1e-9);
+}
+
+fn splice_hole_into_ring(ring: Vec<i64>, pos: Vec<f64>, h_start: i64, h_n: i64) -> Vec<i64> {
+    let mut hm: i64 = 0;
+    let mut max_x: f64 = -1e9;
+    let mut k: i64 = 0;
+    while k < h_n {
+        let vx: f64 = pos[(h_start + k) * 3];
+        if vx > max_x { max_x = vx; hm = k; }
+        k = k + 1;
+    }
+    let hx: f64 = pos[(h_start + hm) * 3];
+    let hy: f64 = pos[(h_start + hm) * 3 + 1];
+    let rn: i64 = vec_len(ring);
+    let mut p_idx: i64 = 0;
+    let mut best_d2: f64 = 1e18;
+    let mut j: i64 = 0;
+    while j < rn {
+        let vj: i64 = ring[j];
+        let jx: f64 = pos[vj * 3]; let jy: f64 = pos[vj * 3 + 1];
+        if jx > hx + 1e-6 {
+            let vp: i64 = ring[(j + rn - 1) % rn];
+            let vn: i64 = ring[(j + 1) % rn];
+            if in_corner_cone(pos[vp * 3], pos[vp * 3 + 1], jx, jy, pos[vn * 3], pos[vn * 3 + 1], hx, hy) {
+                let d2: f64 = (jx - hx) * (jx - hx) + (jy - hy) * (jy - hy);
+                if d2 < best_d2 {
+                    let mut blocked: bool = false;
+                    let mut e: i64 = 0;
+                    while e < rn && !blocked {
+                        let va: i64 = ring[e];
+                        let vb: i64 = ring[(e + 1) % rn];
+                        if va != vj && vb != vj {
+                            if seg_hit_strict(hx, hy, jx, jy, pos[va * 3], pos[va * 3 + 1], pos[vb * 3], pos[vb * 3 + 1]) {
+                                blocked = true;
+                            }
+                        }
+                        e = e + 1;
+                    }
+                    if !blocked { best_d2 = d2; p_idx = j; }
+                }
+            }
+        }
+        j = j + 1;
+    }
+    let mut out: Vec<i64> = Vec::new();
+    let mut q: i64 = 0;
+    while q <= p_idx { out.push(ring[q]); q = q + 1; }
+    let mut s: i64 = 0;
+    while s < h_n { out.push(h_start + ((hm + s) % h_n)); s = s + 1; }
+    out.push(h_start + hm);
+    out.push(ring[p_idx]);
+    q = p_idx + 1;
+    while q < rn { out.push(ring[q]); q = q + 1; }
+    return out;
+}
+
+fn triangulate_ring_2d(ring_in: Vec<i64>, pos: Vec<f64>, idx: Vec<u32>, flip: i64) {
+    let mut poly: Vec<i64> = Vec::new();
+    let n0: i64 = vec_len(ring_in);
+    let mut k: i64 = 0;
+    while k < n0 { poly.push(ring_in[k]); k = k + 1; }
+    let mut guard: i64 = 0;
+    let max_guard: i64 = n0 * 4 + 32;
+    while vec_len(poly) > 3 && guard < max_guard {
+        guard = guard + 1;
+        let m: i64 = vec_len(poly);
+        let mut found: i64 = -1;
+        let mut i: i64 = 0;
+        while i < m && found < 0 {
+            let va: i64 = poly[(i + m - 1) % m];
+            let vb: i64 = poly[i];
+            let vc: i64 = poly[(i + 1) % m];
+            let ax: f64 = pos[va * 3]; let ay: f64 = pos[va * 3 + 1];
+            let bx: f64 = pos[vb * 3]; let by: f64 = pos[vb * 3 + 1];
+            let cx: f64 = pos[vc * 3]; let cy: f64 = pos[vc * 3 + 1];
+            if cross2(ax, ay, bx, by, cx, cy) > 1e-8 {
+                let mut ok: bool = true;
+                let mut j: i64 = 0;
+                while j < m && ok {
+                    let vj: i64 = poly[j];
+                    if vj != va && vj != vb && vj != vc {
+                        let px: f64 = pos[vj * 3]; let py: f64 = pos[vj * 3 + 1];
+                        let same_a: bool = b_abs(px - ax) < 1e-7 && b_abs(py - ay) < 1e-7;
+                        let same_b: bool = b_abs(px - bx) < 1e-7 && b_abs(py - by) < 1e-7;
+                        let same_c: bool = b_abs(px - cx) < 1e-7 && b_abs(py - cy) < 1e-7;
+                        if !same_a && !same_b && !same_c {
+                            if pt_in_tri(px, py, ax, ay, bx, by, cx, cy) { ok = false; }
+                        }
+                    }
+                    j = j + 1;
+                }
+                if ok { found = i; }
+            }
+            i = i + 1;
+        }
+        if found < 0 {
+            // Fallback: pick first positive-area ear (handles near-collinear bridge corners)
+            let mut f2: i64 = 0;
+            while f2 < m && found < 0 {
+                let va: i64 = poly[(f2 + m - 1) % m];
+                let vb: i64 = poly[f2];
+                let vc: i64 = poly[(f2 + 1) % m];
+                if cross2(pos[va * 3], pos[va * 3 + 1], pos[vb * 3], pos[vb * 3 + 1], pos[vc * 3], pos[vc * 3 + 1]) > 1e-10 {
+                    found = f2;
+                }
+                f2 = f2 + 1;
+            }
+        }
+        if found < 0 { return; }
+        let va: i64 = poly[(found + m - 1) % m];
+        let vb: i64 = poly[found];
+        let vc: i64 = poly[(found + 1) % m];
+        if flip == 0 { push_tri(idx, va, vb, vc); } else { push_tri(idx, va, vc, vb); }
+        let mut next_p: Vec<i64> = Vec::new();
+        let mut r: i64 = 0;
+        while r < m {
+            if r != found { next_p.push(poly[r]); }
+            r = r + 1;
+        }
+        poly = next_p;
+    }
+    if vec_len(poly) == 3 {
+        if flip == 0 { push_tri(idx, poly[0], poly[1], poly[2]); }
+        else { push_tri(idx, poly[0], poly[2], poly[1]); }
+    }
+}
+
+fn stitch_wall(idx: Vec<u32>, a0: i64, b0: i64, n: i64, flip: i64) {
+    let mut i: i64 = 0;
+    while i < n {
+        let j: i64 = (i + 1) % n;
+        let v00: i64 = a0 + i;
+        let v01: i64 = a0 + j;
+        let v10: i64 = b0 + i;
+        let v11: i64 = b0 + j;
+        if flip == 0 {
+            push_tri(idx, v00, v01, v11);
+            push_tri(idx, v00, v11, v10);
+        } else {
+            push_tri(idx, v00, v11, v01);
+            push_tri(idx, v00, v10, v11);
+        }
+        i = i + 1;
+    }
+}
+
+fn cap_with_holes(pos: Vec<f64>, idx: Vec<u32>, o_start: i64, o_n: i64, h_starts: Vec<i64>, h_n: i64, flip: i64) {
+    let mut ring: Vec<i64> = Vec::new();
+    let mut i: i64 = 0;
+    while i < o_n { ring.push(o_start + i); i = i + 1; }
+    let kh: i64 = vec_len(h_starts);
+    // Sort holes descending by rightmost vertex X so bridges never cross
+    let mut used: Vec<i64> = Vec::new();
+    let mut u: i64 = 0;
+    while u < kh { used.push(0); u = u + 1; }
+    let mut done: i64 = 0;
+    while done < kh {
+        let mut best: i64 = -1;
+        let mut best_x: f64 = -1e9;
+        let mut h: i64 = 0;
+        while h < kh {
+            if used[h] == 0 {
+                let mut mx: f64 = -1e9;
+                let mut k: i64 = 0;
+                while k < h_n {
+                    let x: f64 = pos[(h_starts[h] + k) * 3];
+                    if x > mx { mx = x; }
+                    k = k + 1;
+                }
+                if mx > best_x { best_x = mx; best = h; }
+            }
+            h = h + 1;
+        }
+        if best >= 0 {
+            used[best] = 1;
+            ring = splice_hole_into_ring(ring, pos, h_starts[best], h_n);
+        }
+        done = done + 1;
+    }
+    triangulate_ring_2d(ring, pos, idx, flip);
+}
+
+fn add_loop_z(pos: Vec<f64>, pts2d: Vec<f64>, z: f64) -> i64 {
+    let start: i64 = vec_len(pos) / 3;
+    let n: i64 = vec_len(pts2d) / 2;
+    let mut i: i64 = 0;
+    while i < n {
+        let _ = push_v3(pos, pts2d[i * 2], pts2d[i * 2 + 1], z);
+        i = i + 1;
+    }
+    return start;
+}
+
+fn build_brep_mesh(st: StudioState) {
+    clear_f64(st.pos);
+    clear_f64(st.nor);
+    clear_u32(st.idx);
+    let prim: i64 = f64_to_i64(st.s[0]);
+    if prim == 2 {
+        // Hollow pipe(ro, ri, h)
+        let ro: f64 = st.s[1]; let ri: f64 = st.s[2]; let h: f64 = st.s[3];
+        let segs: i64 = 36;
+        let o2d: Vec<f64> = circle_2d(0.0, 0.0, ro, segs, 0);
+        let i2d: Vec<f64> = circle_2d(0.0, 0.0, ri, segs, 0);
+        let ob: i64 = add_loop_z(st.pos, o2d, -0.5 * h);
+        let ot: i64 = add_loop_z(st.pos, o2d, 0.5 * h);
+        let ib: i64 = add_loop_z(st.pos, i2d, -0.5 * h);
+        let it: i64 = add_loop_z(st.pos, i2d, 0.5 * h);
+        stitch_wall(st.idx, ob, ot, segs, 0);
+        stitch_wall(st.idx, ib, it, segs, 1);
+        stitch_wall(st.idx, ot, it, segs, 0);
+        stitch_wall(st.idx, ob, ib, segs, 1);
+    } else if prim == 3 {
+        // Watertight torus(R, r)
+        let rmaj: f64 = st.s[1]; let rmin: f64 = st.s[2];
+        let nu: i64 = 36; let nv: i64 = 20;
+        let fnu: f64 = 36.0; let fnv: f64 = 20.0;
+        let mut i: i64 = 0; let mut fi: f64 = 0.0;
+        while i < nu {
+            let u: f64 = b_tau() * (fi / fnu);
+            let cu: f64 = b_cos(u); let su: f64 = b_sin(u);
+            let mut j: i64 = 0; let mut fj: f64 = 0.0;
+            while j < nv {
+                let v: f64 = b_tau() * (fj / fnv);
+                let rr: f64 = rmaj + rmin * b_cos(v);
+                let _ = push_v3(st.pos, rr * cu, rr * su, rmin * b_sin(v));
+                j = j + 1; fj = fj + 1.0;
+            }
+            i = i + 1; fi = fi + 1.0;
+        }
+        let mut ii: i64 = 0;
+        while ii < nu {
+            let inx: i64 = (ii + 1) % nu;
+            let mut jj: i64 = 0;
+            while jj < nv {
+                let jnx: i64 = (jj + 1) % nv;
+                let a: i64 = ii * nv + jj;
+                let b: i64 = inx * nv + jj;
+                let c: i64 = inx * nv + jnx;
+                let d: i64 = ii * nv + jnx;
+                push_tri(st.idx, a, b, c);
+                push_tri(st.idx, a, c, d);
+                jj = jj + 1;
+            }
+            ii = ii + 1;
+        }
+    } else if prim == 4 {
+        // Watertight sphere(r) with single shared north & south poles
+        let r: f64 = st.s[1];
+        let ns: i64 = 28; let nt: i64 = 14;
+        let fns: f64 = 28.0; let fnt: f64 = 14.0;
+        let north: i64 = push_v3(st.pos, 0.0, 0.0, r);
+        let mut j: i64 = 1; let mut fj: f64 = 1.0;
+        while j < nt {
+            let phi: f64 = b_pi() * (fj / fnt);
+            let sp: f64 = b_sin(phi); let cp: f64 = b_cos(phi);
+            let mut i: i64 = 0; let mut fi: f64 = 0.0;
+            while i < ns {
+                let th: f64 = b_tau() * (fi / fns);
+                let _ = push_v3(st.pos, r * sp * b_cos(th), r * sp * b_sin(th), r * cp);
+                i = i + 1; fi = fi + 1.0;
+            }
+            j = j + 1; fj = fj + 1.0;
+        }
+        let south: i64 = push_v3(st.pos, 0.0, 0.0, 0.0 - r);
+        let mut i0: i64 = 0;
+        while i0 < ns {
+            let i1: i64 = (i0 + 1) % ns;
+            push_tri(st.idx, north, 1 + i0, 1 + i1);
+            let last_row: i64 = 1 + (nt - 2) * ns;
+            push_tri(st.idx, south, last_row + i1, last_row + i0);
+            i0 = i0 + 1;
+        }
+        let mut rj: i64 = 0;
+        while rj < (nt - 2) {
+            stitch_wall(st.idx, 1 + (rj + 1) * ns, 1 + rj * ns, ns, 0);
+            rj = rj + 1;
+        }
+    } else {
+        // Extruded box (prim==0) or cylinder (prim==1), optional bevel, shell, and through-holes
+        let w: f64 = st.s[1]; let d: f64 = st.s[2]; let h: f64 = st.s[3];
+        let bev_r: f64 = st.s[4]; let bev_s: i64 = f64_to_i64(st.s[5]);
+        let shell_t: f64 = st.s[6]; let hole_r: f64 = st.s[7];
+        let mut o2d: Vec<f64> = Vec::new();
+        if prim == 1 { o2d = circle_2d(0.0, 0.0, w, 32, 0); }
+        else { o2d = rounded_rect_2d(w, d, bev_r, bev_s); }
+        let on: i64 = vec_len(o2d) / 2;
+        let ob: i64 = add_loop_z(st.pos, o2d, -0.5 * h);
+        let ot: i64 = add_loop_z(st.pos, o2d, 0.5 * h);
+        stitch_wall(st.idx, ob, ot, on, 0);
+
+        // Filter valid non-overlapping holes strictly inside outer/inner boundary
+        let mut valid_hx: Vec<f64> = Vec::new();
+        let mut valid_hy: Vec<f64> = Vec::new();
+        let hc: i64 = vec_len(st.holes) / 2;
+        let max_x_lim: f64 = (if prim == 1 { w } else { w * 0.5 }) - shell_t - hole_r - 0.08;
+        let max_y_lim: f64 = (if prim == 1 { w } else { d * 0.5 }) - shell_t - hole_r - 0.08;
+        let mut hi: i64 = 0;
+        while hi < hc {
+            let hx: f64 = st.holes[hi * 2];
+            let hy: f64 = st.holes[hi * 2 + 1];
+            if b_abs(hx) < max_x_lim && b_abs(hy) < max_y_lim {
+                valid_hx.push(hx);
+                valid_hy.push(hy);
+            }
+            hi = hi + 1;
+        }
+        let vn_h: i64 = vec_len(valid_hx);
+        let h_segs: i64 = 16;
+
+        if shell_t > 0.02 && shell_t < h * 0.65 && (prim == 1 || (w > shell_t * 2.5 && d > shell_t * 2.5)) {
+            // Shelled watertight container (holes allocated ONLY at z_bot and z_floor -> zero unused verts!)
+            let mut i2d: Vec<f64> = Vec::new();
+            if prim == 1 { i2d = circle_2d(0.0, 0.0, w - shell_t, 32, 0); }
+            else { i2d = rounded_rect_2d(w - shell_t * 2.0, d - shell_t * 2.0, b_max(0.0, bev_r - shell_t), bev_s); }
+            let in_n: i64 = vec_len(i2d) / 2;
+            let z_floor: f64 = -0.5 * h + shell_t;
+            let ifl: i64 = add_loop_z(st.pos, i2d, z_floor);
+            let itop: i64 = add_loop_z(st.pos, i2d, 0.5 * h);
+            // Rim & inner walls (same vertex count as outer loop -> direct quad strip)
+            if in_n == on {
+                stitch_wall(st.idx, ot, itop, on, 0);
+            } else {
+                // Rim annulus via hole-bridging when corner bevel reduced to sharp inner corner
+                let mut i2d_cw: Vec<f64> = Vec::new();
+                let mut rev: i64 = in_n - 1;
+                while rev >= 0 { i2d_cw.push(i2d[rev * 2]); i2d_cw.push(i2d[rev * 2 + 1]); rev = rev - 1; }
+                let mut r_ring: Vec<i64> = Vec::new();
+                let mut k: i64 = 0;
+                while k < on { r_ring.push(ot + k); k = k + 1; }
+                // Connect inner top reversed indices directly
+                let mut rim_h: Vec<i64> = Vec::new();
+                let mut hm_i: i64 = 0; let mut mx: f64 = -1e9;
+                let mut kk: i64 = 0;
+                while kk < in_n {
+                    let rx: f64 = st.pos[(itop + kk) * 3];
+                    if rx > mx { mx = rx; hm_i = kk; }
+                    kk = kk + 1;
+                }
+                let mut p0: i64 = 0; let mut ox: f64 = -1e9;
+                let mut ko: i64 = 0;
+                while ko < on {
+                    let rx: f64 = st.pos[(ot + ko) * 3];
+                    if rx > ox { ox = rx; p0 = ko; }
+                    ko = ko + 1;
+                }
+                let mut k2: i64 = 0;
+                while k2 <= p0 { rim_h.push(ot + k2); k2 = k2 + 1; }
+                let mut s2: i64 = 0;
+                while s2 < in_n { rim_h.push(itop + ((hm_i + in_n - s2) % in_n)); s2 = s2 + 1; }
+                rim_h.push(itop + hm_i);
+                rim_h.push(ot + p0);
+                k2 = p0 + 1;
+                while k2 < on { rim_h.push(ot + k2); k2 = k2 + 1; }
+                triangulate_ring_2d(rim_h, st.pos, st.idx, 0);
+            }
+            stitch_wall(st.idx, ifl, itop, in_n, 1);
+            let mut hb_starts: Vec<i64> = Vec::new();
+            let mut hf_starts: Vec<i64> = Vec::new();
+            let mut hk: i64 = 0;
+            while hk < vn_h {
+                let h2d: Vec<f64> = circle_2d(valid_hx[hk], valid_hy[hk], hole_r, h_segs, 1);
+                let hb: i64 = add_loop_z(st.pos, h2d, -0.5 * h);
+                let hf: i64 = add_loop_z(st.pos, h2d, z_floor);
+                hb_starts.push(hb);
+                hf_starts.push(hf);
+                stitch_wall(st.idx, hb, hf, h_segs, 0);
+                hk = hk + 1;
+            }
+            cap_with_holes(st.pos, st.idx, ob, on, hb_starts, h_segs, 1);
+            cap_with_holes(st.pos, st.idx, ifl, in_n, hf_starts, h_segs, 0);
+        } else {
+            // Solid extruded plate/cylinder with optional through-holes
+            let mut hb_starts: Vec<i64> = Vec::new();
+            let mut ht_starts: Vec<i64> = Vec::new();
+            let mut hk: i64 = 0;
+            while hk < vn_h {
+                let h2d: Vec<f64> = circle_2d(valid_hx[hk], valid_hy[hk], hole_r, h_segs, 1);
+                let hb: i64 = add_loop_z(st.pos, h2d, -0.5 * h);
+                let ht: i64 = add_loop_z(st.pos, h2d, 0.5 * h);
+                hb_starts.push(hb);
+                ht_starts.push(ht);
+                stitch_wall(st.idx, hb, ht, h_segs, 0);
+                hk = hk + 1;
+            }
+            cap_with_holes(st.pos, st.idx, ob, on, hb_starts, h_segs, 1);
+            cap_with_holes(st.pos, st.idx, ot, on, ht_starts, h_segs, 0);
+        }
+    }
+
+    // Apply move/scale transform (z-up -> y-up studio frame: X->X, Z->Y, -Y->Z)
+    let nv: i64 = vec_len(st.pos) / 3;
+    let tx: f64 = st.s[9]; let ty: f64 = st.s[10]; let tz: f64 = st.s[11];
+    let sx: f64 = st.s[12]; let sy: f64 = st.s[13]; let sz: f64 = st.s[14];
+    let mut vi: i64 = 0;
+    while vi < nv {
+        let px: f64 = st.pos[vi * 3] * sx + tx;
+        let py: f64 = st.pos[vi * 3 + 1] * sy + ty;
+        let pz: f64 = st.pos[vi * 3 + 2] * sz + tz;
+        st.pos[vi * 3] = px;
+        st.pos[vi * 3 + 1] = pz;
+        st.pos[vi * 3 + 2] = 0.0 - py;
+        vi = vi + 1;
+    }
+
+    // Area-weighted smooth vertex normals
+    let mut ni: i64 = 0;
+    while ni < nv * 3 { st.nor.push(0.0); ni = ni + 1; }
+    let nf: i64 = vec_len(st.idx) / 3;
+    let mut fi: i64 = 0;
+    while fi < nf {
+        let a: i64 = u32_to_i64(st.idx[fi * 3]);
+        let b: i64 = u32_to_i64(st.idx[fi * 3 + 1]);
+        let c: i64 = u32_to_i64(st.idx[fi * 3 + 2]);
+        let ux: f64 = st.pos[b * 3] - st.pos[a * 3];
+        let uy: f64 = st.pos[b * 3 + 1] - st.pos[a * 3 + 1];
+        let uz: f64 = st.pos[b * 3 + 2] - st.pos[a * 3 + 2];
+        let vx: f64 = st.pos[c * 3] - st.pos[a * 3];
+        let vy: f64 = st.pos[c * 3 + 1] - st.pos[a * 3 + 1];
+        let vz: f64 = st.pos[c * 3 + 2] - st.pos[a * 3 + 2];
+        let nx: f64 = uy * vz - uz * vy;
+        let ny: f64 = uz * vx - ux * vz;
+        let nz: f64 = ux * vy - uy * vx;
+        st.nor[a * 3] = st.nor[a * 3] + nx; st.nor[a * 3 + 1] = st.nor[a * 3 + 1] + ny; st.nor[a * 3 + 2] = st.nor[a * 3 + 2] + nz;
+        st.nor[b * 3] = st.nor[b * 3] + nx; st.nor[b * 3 + 1] = st.nor[b * 3 + 1] + ny; st.nor[b * 3 + 2] = st.nor[b * 3 + 2] + nz;
+        st.nor[c * 3] = st.nor[c * 3] + nx; st.nor[c * 3 + 1] = st.nor[c * 3 + 1] + ny; st.nor[c * 3 + 2] = st.nor[c * 3 + 2] + nz;
+        fi = fi + 1;
+    }
+    let mut k: i64 = 0;
+    while k < nv {
+        let nx: f64 = st.nor[k * 3]; let ny: f64 = st.nor[k * 3 + 1]; let nz: f64 = st.nor[k * 3 + 2];
+        let ln: f64 = b_sqrt(nx * nx + ny * ny + nz * nz);
+        if ln > 1e-9 {
+            st.nor[k * 3] = nx / ln; st.nor[k * 3 + 1] = ny / ln; st.nor[k * 3 + 2] = nz / ln;
+        } else {
+            st.nor[k * 3] = 0.0; st.nor[k * 3 + 1] = 1.0; st.nor[k * 3 + 2] = 0.0;
+        }
+        k = k + 1;
+    }
+}
+
+// =========================================================================
+// 4. Real Half-Edge Manifold Topological Verifier (Exact V, E, F, Vol, BBox)
+// =========================================================================
+
+fn verify_manifold(st: StudioState) {
+    let nv: i64 = vec_len(st.pos) / 3;
+    let nf: i64 = vec_len(st.idx) / 3;
+    let mut min_x: f64 = 1e9; let mut min_y: f64 = 1e9; let mut min_z: f64 = 1e9;
+    let mut max_x: f64 = -1e9; let mut max_y: f64 = -1e9; let mut max_z: f64 = -1e9;
+    let mut vi: i64 = 0;
+    while vi < nv {
+        let x: f64 = st.pos[vi * 3]; let y: f64 = st.pos[vi * 3 + 1]; let z: f64 = st.pos[vi * 3 + 2];
+        if x < min_x { min_x = x; } if x > max_x { max_x = x; }
+        if y < min_y { min_y = y; } if y > max_y { max_y = y; }
+        if z < min_z { min_z = z; } if z > max_z { max_z = z; }
+        vi = vi + 1;
+    }
+    // Open-addressed undirected edge hash table (size = next power of 2 >= 6*nf)
+    let mut cap: i64 = 256;
+    while cap < nf * 6 { cap = cap * 2; }
+    let mask: i64 = cap - 1;
+    let mut keys: Vec<i64> = Vec::new();
+    let mut fwd: Vec<i64> = Vec::new();
+    let mut rev: Vec<i64> = Vec::new();
+    let mut ki: i64 = 0;
+    while ki < cap { keys.push(-1); fwd.push(0); rev.push(0); ki = ki + 1; }
+
+    let mut vol6: f64 = 0.0;
+    let mut fi: i64 = 0;
+    while fi < nf {
+        let a: i64 = u32_to_i64(st.idx[fi * 3]);
+        let b: i64 = u32_to_i64(st.idx[fi * 3 + 1]);
+        let c: i64 = u32_to_i64(st.idx[fi * 3 + 2]);
+        let ax: f64 = st.pos[a * 3]; let ay: f64 = st.pos[a * 3 + 1]; let az: f64 = st.pos[a * 3 + 2];
+        let bx: f64 = st.pos[b * 3]; let by: f64 = st.pos[b * 3 + 1]; let bz: f64 = st.pos[b * 3 + 2];
+        let cx: f64 = st.pos[c * 3]; let cy: f64 = st.pos[c * 3 + 1]; let cz: f64 = st.pos[c * 3 + 2];
+        vol6 = vol6 + ax * (by * cz - bz * cy) + ay * (bz * cx - bx * cz) + az * (bx * cy - by * cx);
+
+        let mut e: i64 = 0;
+        while e < 3 {
+            let mut u: i64 = a; let mut v: i64 = b;
+            if e == 1 { u = b; v = c; } else if e == 2 { u = c; v = a; }
+            let mut lo: i64 = u; let mut hi: i64 = v; let mut is_fwd: i64 = 1;
+            if u > v { lo = v; hi = u; is_fwd = 0; }
+            let key: i64 = lo * 1048576 + hi;
+            let mut slot: i64 = ((lo * 73856093) + (hi * 19349663)) % cap;
+            if slot < 0 { slot = slot + cap; }
+            let mut placed: i64 = 0;
+            while placed == 0 {
+                if keys[slot] == -1 {
+                    keys[slot] = key;
+                    if is_fwd == 1 { fwd[slot] = 1; } else { rev[slot] = 1; }
+                    placed = 1;
+                } else if keys[slot] == key {
+                    if is_fwd == 1 { fwd[slot] = fwd[slot] + 1; } else { rev[slot] = rev[slot] + 1; }
+                    placed = 1;
+                } else {
+                    slot = (slot + 1) % cap;
+                }
+            }
+            e = e + 1;
+        }
+        fi = fi + 1;
+    }
+    let mut ne: i64 = 0; let mut bnd: i64 = 0; let mut nm: i64 = 0;
+    let mut si: i64 = 0;
+    while si < cap {
+        if keys[si] != -1 {
+            ne = ne + 1;
+            let tot: i64 = fwd[si] + rev[si];
+            if tot == 1 { bnd = bnd + 1; }
+            else if tot != 2 || fwd[si] != 1 || rev[si] != 1 { nm = nm + 1; }
+        }
+        si = si + 1;
+    }
+    let euler: i64 = nv - ne + nf;
+    let genus: i64 = (2 - euler) / 2;
+    let wt: i64 = if bnd == 0 && nm == 0 && nf > 0 { 1 } else { 0 };
+    st.s[30] = i64_to_f64(nv);
+    st.s[31] = i64_to_f64(ne);
+    st.s[32] = i64_to_f64(nf);
+    st.s[33] = i64_to_f64(euler);
+    st.s[34] = i64_to_f64(genus);
+    st.s[35] = i64_to_f64(bnd);
+    st.s[36] = i64_to_f64(nm);
+    st.s[37] = i64_to_f64(wt);
+    st.s[38] = b_abs(vol6) / 6.0;
+    st.s[39] = min_x; st.s[40] = min_y; st.s[41] = min_z;
+    st.s[42] = max_x; st.s[43] = max_y; st.s[44] = max_z;
+}
+
+// =========================================================================
+// 5. SwiftUI / Anime.js v5 Perceptual Spring Solver + 4x4 Matrices
+// =========================================================================
+
+fn spring_stiffness(dur_ms: f64) -> f64 {
+    let pds: f64 = b_clamp(dur_ms * 0.001, 0.1, 4.0);
+    let w0: f64 = b_tau() / pds;
+    return w0 * w0;
+}
+
+fn spring_damping(dur_ms: f64, bounce: f64) -> f64 {
+    let pds: f64 = b_clamp(dur_ms * 0.001, 0.1, 4.0);
+    let b: f64 = b_clamp(bounce, -0.95, 0.92);
+    if b >= 0.0 {
+        return (1.0 - b) * 4.0 * b_pi() / pds;
+    }
+    return 4.0 * b_pi() / (pds * (1.0 + b));
+}
+
+fn spring_eval(t: f64, stiffness: f64, damping: f64) -> f64 {
+    if t <= 0.0 { return 0.0; }
+    let w0: f64 = b_sqrt(stiffness);
+    let zeta: f64 = damping / (2.0 * w0);
+    if zeta < 0.999 {
+        let wd: f64 = w0 * b_sqrt(1.0 - zeta * zeta);
+        let env: f64 = b_exp(0.0 - zeta * w0 * t);
+        return 1.0 - env * (b_cos(wd * t) + (zeta * w0 / wd) * b_sin(wd * t));
+    } else if zeta > 1.001 {
+        let s: f64 = w0 * b_sqrt(zeta * zeta - 1.0);
+        let r1: f64 = 0.0 - zeta * w0 + s;
+        let r2: f64 = 0.0 - zeta * w0 - s;
+        let c1: f64 = r2 / (r1 - r2);
+        let c2: f64 = (0.0 - r1) / (r1 - r2);
+        return 1.0 + c1 * b_exp(r1 * t) + c2 * b_exp(r2 * t);
+    }
+    let env: f64 = b_exp(0.0 - w0 * t);
+    return 1.0 - env * (1.0 + w0 * t);
+}
+
+fn update_spring_curve(st: StudioState) {
+    let k: f64 = spring_stiffness(st.s[16]);
+    let c: f64 = spring_damping(st.s[16], st.s[17]);
+    st.s[18] = k;
+    st.s[19] = c;
+    let w0: f64 = b_sqrt(k);
+    let zeta: f64 = b_max(0.08, c / (2.0 * w0));
+    let settle: f64 = b_clamp(4.6 / (zeta * w0), 0.35, 3.6);
+    st.s[22] = settle;
+    clear_f64(st.curve);
+    let mut i: i64 = 0; let mut fi: f64 = 0.0;
+    while i <= 80 {
+        let u: f64 = fi / 80.0;
+        st.curve.push(u);
+        st.curve.push(spring_eval(u * settle, k, c));
+        i = i + 1; fi = fi + 1.0;
+    }
+}
+
+fn mat4_mul_into(out: Vec<f64>, out_off: i64, a: Vec<f64>, b: Vec<f64>) {
+    let mut c: i64 = 0;
+    while c < 4 {
+        let mut r: i64 = 0;
+        while r < 4 {
+            out[out_off + c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+            r = r + 1;
+        }
+        c = c + 1;
+    }
+}
+
+fn mat4_persp_into(m: Vec<f64>, fov_rad: f64, asp: f64, zn: f64, zf: f64) {
+    let f: f64 = b_cos(fov_rad * 0.5) / b_sin(fov_rad * 0.5);
+    let nf: f64 = 1.0 / (zn - zf);
+    m[0] = f / asp; m[1] = 0.0; m[2] = 0.0; m[3] = 0.0;
+    m[4] = 0.0; m[5] = f; m[6] = 0.0; m[7] = 0.0;
+    m[8] = 0.0; m[9] = 0.0; m[10] = (zf + zn) * nf; m[11] = -1.0;
+    m[12] = 0.0; m[13] = 0.0; m[14] = 2.0 * zf * zn * nf; m[15] = 0.0;
+}
+
+fn mat4_look_at_into(m: Vec<f64>, ex: f64, ey: f64, ez: f64, tx: f64, ty: f64, tz: f64) {
+    let mut zx: f64 = ex - tx; let mut zy: f64 = ey - ty; let mut zz: f64 = ez - tz;
+    let zl: f64 = b_sqrt(zx * zx + zy * zy + zz * zz);
+    zx = zx / zl; zy = zy / zl; zz = zz / zl;
+    let mut xx: f64 = zz; let mut xy: f64 = 0.0; let mut xz: f64 = 0.0 - zx;
+    let xl: f64 = b_sqrt(xx * xx + xz * xz);
+    if xl < 1e-6 { xx = 1.0; xz = 0.0; } else { xx = xx / xl; xz = xz / xl; }
+    let yx: f64 = zy * xz - zz * xy;
+    let yy: f64 = zz * xx - zx * xz;
+    let yz: f64 = zx * xy - zy * xx;
+    m[0] = xx; m[1] = yx; m[2] = zx; m[3] = 0.0;
+    m[4] = xy; m[5] = yy; m[6] = zy; m[7] = 0.0;
+    m[8] = xz; m[9] = yz; m[10] = zz; m[11] = 0.0;
+    m[12] = 0.0 - (xx * ex + xy * ey + xz * ez);
+    m[13] = 0.0 - (yx * ex + yy * ey + yz * ez);
+    m[14] = 0.0 - (zx * ex + zy * ey + zz * ez);
+    m[15] = 1.0;
+}
+
+fn mat4_model_into(m: Vec<f64>, ry: f64, rx: f64, ty: f64, sc: f64) {
+    let cy: f64 = b_cos(ry); let sy: f64 = b_sin(ry);
+    let cx: f64 = b_cos(rx); let sx: f64 = b_sin(rx);
+    m[0] = cy * sc; m[1] = sy * sx * sc; m[2] = 0.0 - sy * cx * sc; m[3] = 0.0;
+    m[4] = 0.0; m[5] = cx * sc; m[6] = sx * sc; m[7] = 0.0;
+    m[8] = sy * sc; m[9] = 0.0 - cy * sx * sc; m[10] = cy * cx * sc; m[11] = 0.0;
+    m[12] = 0.0; m[13] = ty; m[14] = 0.0; m[15] = 1.0;
+}
+
+fn pack_draw_uniforms(st: StudioState, mat_override: f64) {
+    let sp: f64 = spring_eval(st.s[21] * st.s[22], st.s[18], st.s[19]);
+    let asp: f64 = b_clamp(st.s[50] / b_max(st.s[51], 1.0), 0.6, 3.0);
+    let yaw: f64 = st.s[24];
+    let pit: f64 = b_clamp(st.s[25], 0.12, 1.48);
+    let dst: f64 = b_clamp(st.s[26], 2.2, 14.0);
+    let ex: f64 = dst * b_cos(pit) * b_sin(yaw);
+    let ey: f64 = dst * b_sin(pit);
+    let ez: f64 = dst * b_cos(pit) * b_cos(yaw);
+    mat4_persp_into(st.m_a, 0.68, asp, 0.1, 50.0);
+    mat4_look_at_into(st.m_b, ex, ey, ez, 0.0, 0.08, 0.0);
+    mat4_mul_into(st.m_c, 0, st.m_a, st.m_b);
+    let ry: f64 = (1.0 - sp) * 0.72 + st.s[52] * 0.16;
+    let rx: f64 = (1.0 - sp) * 0.24;
+    let lift: f64 = (sp - 1.0) * 0.45 + 0.12;
+    let sc: f64 = 0.72 + 0.28 * sp;
+    mat4_model_into(st.m_a, ry, rx, lift, sc);
+    mat4_mul_into(st.u_draw, 0, st.m_c, st.m_a);
+    let mut i: i64 = 0;
+    while i < 16 { st.u_draw[16 + i] = st.m_a[i]; i = i + 1; }
+    st.u_draw[32] = ex; st.u_draw[33] = ey; st.u_draw[34] = ez;
+    st.u_draw[35] = st.s[52];
+    st.u_draw[36] = mat_override;
+    st.u_draw[37] = sp;
+    st.u_draw[38] = st.s[40];
+    st.u_draw[39] = st.s[47];
+    st.u_draw[40] = st.s[54];
+    st.u_draw[41] = 0.0; st.u_draw[42] = 0.0; st.u_draw[43] = 0.0;
+    st.u_draw[44] = 0.0; st.u_draw[45] = 0.0; st.u_draw[46] = 0.0; st.u_draw[47] = 0.0;
+}
+
+// =========================================================================
+// 6. 3D WebGL2 Studio Shaders (PBR + Impasto + Cauchy Glass + Contour Rim)
+// =========================================================================
+
+fn vs_mesh() -> str {
+    return "#version 300 es\nprecision highp float;\n" +
+        "layout(location=0) in vec3 aPos;\nlayout(location=1) in vec3 aNor;\n" +
+        "uniform mat4 uMvp;\nuniform mat4 uModel;\n" +
+        "out vec3 vWPos;\nout vec3 vWNor;\nout vec3 vLPos;\n" +
+        "void main(){\n" +
+        "  vLPos = aPos;\n" +
+        "  vec4 wp = uModel * vec4(aPos, 1.0);\n" +
+        "  vWPos = wp.xyz;\n" +
+        "  vWNor = normalize(mat3(uModel) * aNor);\n" +
+        "  gl_Position = uMvp * vec4(aPos, 1.0);\n" +
+        "}\n";
+}
+
+fn fs_mesh() -> str {
+    return "#version 300 es\nprecision highp float;\n" +
+        "in vec3 vWPos;\nin vec3 vWNor;\nin vec3 vLPos;\nout vec4 oCol;\n" +
+        "uniform float uP[16];\n" +
+        "float h3(vec3 p){p=fract(p*0.3183099+0.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\n" +
+        "float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.0-2.0*f);\n" +
+        "  return mix(mix(mix(h3(i+vec3(0,0,0)),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),\n" +
+        "             mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}\n" +
+        "vec3 agx(vec3 c){c=max(c,0.0);vec3 m=(c*(2.51*c+0.03))/(c*(2.43*c+0.59)+0.14);return min(m*0.92,vec3(0.92));}\n" +
+        "void main(){\n" +
+        "  vec3 eye=vec3(uP[0],uP[1],uP[2]);\n" +
+        "  float t=uP[3]; int mat=int(uP[4]+0.5);\n" +
+        "  vec3 fN=normalize(cross(dFdx(vWPos),dFdy(vWPos)));\n" +
+        "  vec3 sN=normalize(vWNor);\n" +
+        "  if(dot(fN,sN)<0.0) fN=-fN;\n" +
+        "  vec3 N=normalize(mix(sN,fN,0.42));\n" +
+        "  vec3 V=normalize(eye-vWPos);\n" +
+        "  vec3 L1=normalize(vec3(2.8,4.6,3.2));\n" +
+        "  vec3 L2=normalize(vec3(-3.4,2.1,-2.2));\n" +
+        "  float ndv=max(dot(N,V),0.001);\n" +
+        "  float fres=0.04+0.96*pow(1.0-ndv,4.2);\n" +
+        "  float bristle=n3(vec3(vLPos.x*16.0,vLPos.y*4.5,vLPos.z*16.0));\n" +
+        "  vec3 alb=vec3(0.84,0.63,0.24); float rough=0.28; float met=0.72;\n" +
+        "  if(mat==0){\n" +
+        "    float flow=0.5+0.5*sin(vLPos.x*7.5+vLPos.z*4.2+n3(vLPos*2.6)*4.8);\n" +
+        "    float ridge=0.5+0.5*sin(vLPos.x*26.0+vLPos.z*12.0+flow*3.2);\n" +
+        "    N=normalize(N+vec3((ridge-0.5)*0.16,(flow-0.5)*0.12,(ridge-0.5)*0.16));\n" +
+        "    alb=mix(vec3(0.16,0.44,0.38),vec3(0.92,0.70,0.26),smoothstep(0.12,0.88,flow*0.72+0.28*N.y));\n" +
+        "    rough=0.22; met=0.76;\n" +
+        "  } else if(mat==1){\n" +
+        "    float aniso=n3(vec3(vLPos.x*42.0,vLPos.y*6.0,vLPos.z*42.0));\n" +
+        "    alb=mix(vec3(0.62,0.69,0.75),vec3(0.82,0.86,0.90),aniso*0.5+0.25);\n" +
+        "    rough=0.18; met=0.92;\n" +
+        "  } else if(mat==2){\n" +
+        "    alb=vec3(0.28,0.72,0.82); rough=0.08; met=0.12;\n" +
+        "  } else if(mat==3){\n" +
+        "    float st=0.5+0.5*sin(vLPos.y*11.0+n3(vLPos*2.4)*4.2+vLPos.x*1.5);\n" +
+        "    alb=mix(vec3(0.68,0.24,0.12),vec3(0.88,0.58,0.30),st);\n" +
+        "    rough=0.64; met=0.05;\n" +
+        "  } else {\n" +
+        "    alb=mix(vec3(0.08,0.44,0.48),vec3(0.24,0.74,0.72),0.5+0.5*N.y);\n" +
+        "    rough=0.24; met=0.78;\n" +
+        "  }\n" +
+        "  vec3 H1=normalize(L1+V); vec3 H2=normalize(L2+V);\n" +
+        "  float a2=rough*rough;\n" +
+        "  float d1=max(dot(N,H1),0.0); float ggx1=a2/(3.14159*pow(d1*d1*(a2-1.0)+1.0,2.0)+1e-4);\n" +
+        "  float d2=max(dot(N,H2),0.0); float ggx2=a2/(3.14159*pow(d2*d2*(a2-1.0)+1.0,2.0)+1e-4);\n" +
+        "  vec3 F0=mix(vec3(0.04),alb,met);\n" +
+        "  vec3 spec=(F0+(1.0-F0)*fres)*(ggx1*vec3(1.1,0.96,0.78)*0.45+ggx2*vec3(0.45,0.85,0.92)*0.32);\n" +
+        "  float diff1=max(dot(N,L1),0.0); float diff2=max(dot(N,L2),0.0);\n" +
+        "  vec3 hemi=mix(vec3(0.14,0.12,0.10),vec3(0.26,0.44,0.56),0.5+0.5*N.y);\n" +
+        "  vec3 col=alb*(1.0-met*0.65)*(hemi*0.72+diff1*vec3(1.12,0.95,0.74)*0.88+diff2*vec3(0.38,0.76,0.84)*0.42)+spec;\n" +
+        "  if(mat==2){\n" +
+        "    vec3 disp=vec3(0.32,0.88,0.96)*fres+vec3(0.95,0.72,0.34)*pow(fres,2.4);\n" +
+        "    float caust=0.5+0.5*sin(vLPos.x*9.0+t*2.4)*cos(vLPos.z*8.0-t*1.9);\n" +
+        "    col=mix(col*0.55,disp*1.15,0.62)+vec3(0.36,0.92,0.88)*caust*0.26;\n" +
+        "  }\n" +
+        "  if(mat==3){ col+=alb*alb*vec3(1.2,0.32,0.12)*0.42; }\n" +
+        "  float edgeCrease=smoothstep(0.16,0.48,1.0-abs(dot(sN,fN)));\n" +
+        "  float silhouette=smoothstep(0.55,0.92,1.0-ndv);\n" +
+        "  vec3 contourCol=mix(vec3(0.92,0.76,0.42),vec3(0.42,0.92,0.88),step(0.5,float(mat)));\n" +
+        "  col+=contourCol*(silhouette*0.22+edgeCrease*0.14);\n" +
+        "  oCol=vec4(agx(col),1.0);\n" +
+        "}\n";
+}
+
+fn vs_floor() -> str {
+    return "#version 300 es\nprecision highp float;\n" +
+        "uniform mat4 uMvp;\nuniform float uP[16];\n" +
+        "out vec2 vXz;\n" +
+        "void main(){\n" +
+        "  vec2 c=vec2((gl_VertexID&1)==0?-5.5:5.5,(gl_VertexID<2)?-5.5:5.5);\n" +
+        "  vXz=c;\n" +
+        "  gl_Position=uMvp*vec4(c.x,uP[6]-0.04,c.y,1.0);\n" +
+        "}\n";
+}
+
+fn fs_floor() -> str {
+    return "#version 300 es\nprecision highp float;\n" +
+        "in vec2 vXz;\nout vec4 oCol;\nuniform float uP[16];\n" +
+        "void main(){\n" +
+        "  float r=length(vXz);\n" +
+        "  float fade=exp(-r*r*0.14);\n" +
+        "  float ring=smoothstep(0.96,0.995,abs(sin(r*3.14159)));\n" +
+        "  float axis=smoothstep(0.025,0.0,min(abs(vXz.x),abs(vXz.y)))*0.35;\n" +
+        "  float shadow=exp(-r*r*0.62)*0.45;\n" +
+        "  float caust=(0.5+0.5*sin(vXz.x*5.2+uP[3]*1.8)*cos(vXz.y*4.8-uP[3]*1.4))*exp(-r*r*0.45);\n" +
+        "  vec3 gridCol=vec3(0.40,0.88,0.84)*(ring*0.22+axis)+vec3(0.88,0.70,0.38)*caust*0.14;\n" +
+        "  float a=clamp((ring*0.22+axis+shadow+caust*0.12)*fade,0.0,0.58);\n" +
+        "  oCol=vec4(gridCol*fade,a);\n" +
+        "}\n";
+}
+
+// =========================================================================
+// 7. 1-Click Exporters: Binary .glb, Dimensioned .svg, BuildLang 2.1.0 .bld
+// =========================================================================
+
+fn export_glb_bytes(st: StudioState) -> Vec<u8> {
+    let nv: i64 = vec_len(st.pos) / 3;
+    let ni: i64 = vec_len(st.idx);
+    let pos_bytes: i64 = nv * 12;
+    let nor_bytes: i64 = nv * 12;
+    let idx_bytes: i64 = ni * 4;
+    let bin_len: i64 = pos_bytes + nor_bytes + idx_bytes;
+    let json: str = "{\"asset\":{\"version\":\"2.0\",\"generator\":\"BuildLang 2.1.0 BuildStudio-Pipe\"}," +
+        "\"scene\":0,\"scenes\":[{\"nodes\":[0]}],\"nodes\":[{\"mesh\":0,\"name\":\"BuildPipeSolid\"}]," +
+        "\"meshes\":[{\"primitives\":[{\"attributes\":{\"POSITION\":0,\"NORMAL\":1},\"indices\":2}]}]," +
+        "\"buffers\":[{\"byteLength\":" + i64_str(bin_len) + "}]," +
+        "\"bufferViews\":[" +
+        "{\"buffer\":0,\"byteOffset\":0,\"byteLength\":" + i64_str(pos_bytes) + ",\"target\":34962}," +
+        "{\"buffer\":0,\"byteOffset\":" + i64_str(pos_bytes) + ",\"byteLength\":" + i64_str(nor_bytes) + ",\"target\":34962}," +
+        "{\"buffer\":0,\"byteOffset\":" + i64_str(pos_bytes + nor_bytes) + ",\"byteLength\":" + i64_str(idx_bytes) + ",\"target\":34963}]," +
+        "\"accessors\":[" +
+        "{\"bufferView\":0,\"componentType\":5126,\"count\":" + i64_str(nv) + ",\"type\":\"VEC3\",\"min\":[" + f64_str3(st.s[39]) + "," + f64_str3(st.s[40]) + "," + f64_str3(st.s[41]) + "],\"max\":[" + f64_str3(st.s[42]) + "," + f64_str3(st.s[43]) + "," + f64_str3(st.s[44]) + "]}," +
+        "{\"bufferView\":1,\"componentType\":5126,\"count\":" + i64_str(nv) + ",\"type\":\"VEC3\"}," +
+        "{\"bufferView\":2,\"componentType\":5125,\"count\":" + i64_str(ni) + ",\"type\":\"SCALAR\"}]}";
+    let jlen: i64 = json.len();
+    let jpad: i64 = (4 - (jlen % 4)) % 4;
+    let jchunk: i64 = jlen + jpad;
+    let total: i64 = 12 + 8 + jchunk + 8 + bin_len;
+    let mut out: Vec<u8> = Vec::new();
+    // Header: "glTF" (0x46546C67), version 2, totalLength
+    out.push(103); out.push(108); out.push(84); out.push(70);
+    push_u32_le(out, 2);
+    push_u32_le(out, total);
+    // JSON chunk ("JSON")
+    push_u32_le(out, jchunk);
+    out.push(74); out.push(83); out.push(79); out.push(78);
+    push_str_bytes(out, json);
+    let mut p: i64 = 0;
+    while p < jpad { out.push(32); p = p + 1; }
+    // BIN chunk ("BIN\0")
+    push_u32_le(out, bin_len);
+    out.push(66); out.push(73); out.push(78); out.push(0);
+    let mut i: i64 = 0;
+    while i < nv * 3 { push_f32_le(out, st.pos[i]); i = i + 1; }
+    i = 0;
+    while i < nv * 3 { push_f32_le(out, st.nor[i]); i = i + 1; }
+    i = 0;
+    while i < ni { push_u32_le(out, u32_to_i64(st.idx[i])); i = i + 1; }
+    return out;
+}
+
+fn export_svg_str(st: StudioState) -> str {
+    let bw: f64 = b_max(0.1, st.s[42] - st.s[39]);
+    let bh: f64 = b_max(0.1, st.s[43] - st.s[40]);
+    let bd: f64 = b_max(0.1, st.s[44] - st.s[41]);
+    let sc: f64 = 240.0 / b_max(bw, b_max(bh, bd));
+    let mut paths: str = "";
+    let nf: i64 = vec_len(st.idx) / 3;
+    let mut fi: i64 = 0;
+    while fi < nf && fi < 420 {
+        let a: i64 = u32_to_i64(st.idx[fi * 3]);
+        let b: i64 = u32_to_i64(st.idx[fi * 3 + 1]);
+        let c: i64 = u32_to_i64(st.idx[fi * 3 + 2]);
+        let ax: f64 = 210.0 + st.pos[a * 3] * sc; let az: f64 = 185.0 + st.pos[a * 3 + 2] * sc;
+        let bx: f64 = 210.0 + st.pos[b * 3] * sc; let bz: f64 = 185.0 + st.pos[b * 3 + 2] * sc;
+        let cx: f64 = 210.0 + st.pos[c * 3] * sc; let cz: f64 = 185.0 + st.pos[c * 3 + 2] * sc;
+        paths = paths + "M" + f64_str2(ax) + "," + f64_str2(az) + "L" + f64_str2(bx) + "," + f64_str2(bz) + "L" + f64_str2(cx) + "," + f64_str2(cz) + "Z ";
+        fi = fi + 1;
+    }
+    let mut front: str = "";
+    fi = 0;
+    while fi < nf && fi < 420 {
+        let a: i64 = u32_to_i64(st.idx[fi * 3]);
+        let b: i64 = u32_to_i64(st.idx[fi * 3 + 1]);
+        let c: i64 = u32_to_i64(st.idx[fi * 3 + 2]);
+        let ax: f64 = 590.0 + st.pos[a * 3] * sc; let ay: f64 = 185.0 - st.pos[a * 3 + 1] * sc;
+        let bx: f64 = 590.0 + st.pos[b * 3] * sc; let by: f64 = 185.0 - st.pos[b * 3 + 1] * sc;
+        let cx: f64 = 590.0 + st.pos[c * 3] * sc; let cy: f64 = 185.0 - st.pos[c * 3 + 1] * sc;
+        front = front + "M" + f64_str2(ax) + "," + f64_str2(ay) + "L" + f64_str2(bx) + "," + f64_str2(by) + "L" + f64_str2(cx) + "," + f64_str2(cy) + "Z ";
+        fi = fi + 1;
+    }
+    return "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 380\" width=\"800\" height=\"380\">\n" +
+        "<rect width=\"800\" height=\"380\" fill=\"#071118\"/>\n" +
+        "<g stroke=\"rgba(103,232,220,0.42)\" stroke-width=\"0.6\" fill=\"rgba(229,183,98,0.06)\">\n" +
+        "<path d=\"" + paths + "\"/>\n<path d=\"" + front + "\"/>\n</g>\n" +
+        "<g fill=\"#e8dec9\" font-family=\"monospace\" font-size=\"12\">\n" +
+        "<text x=\"36\" y=\"34\">BuildStudio-Pipe Orthographic Blueprint (BuildLang 2.1.0)</text>\n" +
+        "<text x=\"36\" y=\"352\">Top Plan   W=" + f64_str2(bw) + "  D=" + f64_str2(bd) + "  H=" + f64_str2(bh) + "</text>\n" +
+        "<text x=\"430\" y=\"352\">Front Elevation   V=" + i64_str(f64_to_i64(st.s[30])) + " E=" + i64_str(f64_to_i64(st.s[31])) + " F=" + i64_str(f64_to_i64(st.s[32])) + " Vol=" + f64_str2(st.s[38]) + "</text>\n" +
+        "</g>\n</svg>\n";
+}
+
+fn export_bld_str(st: StudioState) -> str {
+    return "// Generated natively by BuildStudio-Pipe (BuildLang 2.1.0)\n" +
+        "// Pipe: " + st.strs[0] + "\n\n" +
+        "const PIPE_EXPR: str = \"" + st.strs[0] + "\";\n" +
+        "const MATERIAL: str = \"" + st.strs[1] + "\";\n" +
+        "const SPRING_DURATION_MS: f64 = " + f64_str2(st.s[16]) + ";\n" +
+        "const SPRING_BOUNCE: f64 = " + f64_str2(st.s[17]) + ";\n" +
+        "const SPRING_STIFFNESS: f64 = " + f64_str2(st.s[18]) + ";\n" +
+        "const SPRING_DAMPING: f64 = " + f64_str2(st.s[19]) + ";\n" +
+        "const VERIFIED_VERTS: i64 = " + i64_str(f64_to_i64(st.s[30])) + ";\n" +
+        "const VERIFIED_EDGES: i64 = " + i64_str(f64_to_i64(st.s[31])) + ";\n" +
+        "const VERIFIED_TRIS: i64 = " + i64_str(f64_to_i64(st.s[32])) + ";\n" +
+        "const VERIFIED_EULER: i64 = " + i64_str(f64_to_i64(st.s[33])) + ";\n" +
+        "const VERIFIED_VOLUME: f64 = " + f64_str3(st.s[38]) + ";\n\n" +
+        "fn main() ~ Console {\n" +
+        "    println(\"BuildStudio-Pipe verified watertight manifold: V={} E={} F={} Vol={}\",\n" +
+        "            VERIFIED_VERTS, VERIFIED_EDGES, VERIFIED_TRIS, VERIFIED_VOLUME);\n" +
+        "}\n";
+}
+
+// =========================================================================
+// 8. State Sync, WebGL2 Render, DOM Events & Exported Public API
+// =========================================================================
+
+fn get_pos(st: StudioState) -> Vec<f64> { return st.pos; }
+fn get_nor(st: StudioState) -> Vec<f64> { return st.nor; }
+fn get_idx(st: StudioState) -> Vec<u32> { return st.idx; }
+fn get_pos_a(st: StudioState) -> Vec<f64> { return st.pos_a; }
+fn get_nor_a(st: StudioState) -> Vec<f64> { return st.nor_a; }
+fn get_idx_a(st: StudioState) -> Vec<u32> { return st.idx_a; }
+fn get_curve(st: StudioState) -> Vec<f64> { return st.curve; }
+fn get_u_draw(st: StudioState) -> Vec<f64> { return st.u_draw; }
+fn get_metrics(st: StudioState) -> Vec<f64> {
+    let mut m: Vec<f64> = Vec::new();
+    let mut i: i64 = 30;
+    while i <= 44 { m.push(st.s[i]); i = i + 1; }
+    m.push(st.s[16]); m.push(st.s[17]); m.push(st.s[18]); m.push(st.s[19]);
+    return m;
+}
+
+fn sync_studio_dom(st: StudioState) ~ Console {
+    let wt_s: str = if st.s[37] > 0.5 { "OK" } else { "OPEN" };
+    let v_i: i64 = f64_to_i64(st.s[30]);
+    let e_i: i64 = f64_to_i64(st.s[31]);
+    let f_i: i64 = f64_to_i64(st.s[32]);
+    let eu_i: i64 = f64_to_i64(st.s[33]);
+    let nm_i: i64 = f64_to_i64(st.s[36]);
+    println("BLD:DOM_TEXT|[data-bs-wt]|WT={}  NM={}  V-E+F={}", wt_s, nm_i, eu_i);
+    println("BLD:DOM_TEXT|[data-bs-counts]|{} verts  {} edges  {} tris", v_i, e_i, f_i);
+    println("BLD:DOM_TEXT|[data-bs-vol]|Volume {} u3   Box {} x {} x {}", f64_str2(st.s[38]), f64_str2(st.s[42] - st.s[39]), f64_str2(st.s[44] - st.s[41]), f64_str2(st.s[43] - st.s[40]));
+    println("BLD:DOM_TEXT|[data-bs-spring-readout]|{} ms   bounce {}   k={}   d={}", f64_to_i64(st.s[16]), f64_str2(st.s[17]), f64_str2(st.s[18]), f64_str2(st.s[19]));
+    let cp: i64 = f64_to_i64(st.s[23]);
+    println("BLD:DOM_ATTR|[data-bs-cam]|aria-pressed|false");
+    println("BLD:DOM_ATTR|[data-bs-cam=\"{}\"]|aria-pressed|true", cp);
+    let pr: i64 = f64_to_i64(st.s[55]);
+    println("BLD:DOM_ATTR|[data-bs-preset]|aria-pressed|false");
+    println("BLD:DOM_ATTR|[data-bs-preset=\"{}\"]|aria-pressed|true", pr);
+    if st.s[46] > 0.5 {
+        let dvol: f64 = st.s[38] - st.s[48];
+        let dtri: i64 = f_i - f64_to_i64(st.s[49]);
+        println("BLD:DOM_TEXT|[data-bs-ab-readout]|A/B delta: {} u3 volume, {} tris", f64_str2(dvol), dtri);
+    } else {
+        println("BLD:DOM_TEXT|[data-bs-ab-readout]|Pin Version A to compare edits side by side");
+    }
+    if st.s[47] > 0.5 {
+        println("BLD:DOM_ATTR|[data-bs-compare]|aria-pressed|true");
+    } else {
+        println("BLD:DOM_ATTR|[data-bs-compare]|aria-pressed|false");
+    }
+    let play_lbl: str = if st.s[20] > 0.5 { "Pause" } else { "Play" };
+    println("BLD:DOM_TEXT|[data-bs-play]|{}", play_lbl);
+    draw_spring_canvas(st);
+}
+
+fn draw_spring_canvas(st: StudioState) ~ Console {
+    let sp: f64 = spring_eval(st.s[21] * st.s[22], st.s[18], st.s[19]);
+    let hx: f64 = b_clamp((st.s[16] - 140.0) / 1860.0, 0.02, 0.98);
+    let hy: f64 = b_clamp((st.s[17] + 0.8) / 1.65, 0.02, 0.98);
+    println("BLD:C2D_CURVE|[data-bs-curve]|get_curve|{}|{}|{}|{}", st.s[21], sp, hx, hy);
+}
+
+fn render_studio(st: StudioState) ~ Console {
+    if st.s[47] > 0.5 && st.s[46] > 0.5 {
+        let spl: f64 = b_clamp(st.s[54], 0.15, 0.85);
+        pack_draw_uniforms(st, 1.0);
+        println("BLD:GL_DRAW_MESH|0|0|1|get_u_draw|1|0.0|{}|1", spl);
+        pack_draw_uniforms(st, st.s[15]);
+        println("BLD:GL_DRAW_MESH|0|0|0|get_u_draw|1|{}|1.0|2", spl);
+    } else {
+        pack_draw_uniforms(st, st.s[15]);
+        println("BLD:GL_DRAW_MESH|0|0|0|get_u_draw|1|0.0|1.0|1");
+    }
+}
+
+fn rebuild_and_upload(st: StudioState, src: str) ~ Console {
+    parse_pipe(st, src);
+    build_brep_mesh(st);
+    verify_manifold(st);
+    update_spring_curve(st);
+    println("BLD:GL_MESH|0|0|get_pos|get_nor|get_idx");
+    sync_studio_dom(st);
+    render_studio(st);
+}
+
+fn pin_version_a(st: StudioState) ~ Console {
+    clear_f64(st.pos_a);
+    clear_f64(st.nor_a);
+    clear_u32(st.idx_a);
+    let np: i64 = vec_len(st.pos);
+    let mut i: i64 = 0;
+    while i < np { st.pos_a.push(st.pos[i]); st.nor_a.push(st.nor[i]); i = i + 1; }
+    let ni: i64 = vec_len(st.idx);
+    i = 0;
+    while i < ni { st.idx_a.push(st.idx[i]); i = i + 1; }
+    st.s[46] = 1.0;
+    st.s[48] = st.s[38];
+    st.s[49] = st.s[32];
+    println("BLD:GL_MESH|0|1|get_pos_a|get_nor_a|get_idx_a");
+    sync_studio_dom(st);
+    render_studio(st);
+}
+
+fn set_cam_preset(st: StudioState, cid: i32) ~ Console {
+    if cid == 0 { st.s[23] = 0.0; st.s[24] = 0.62; st.s[25] = 0.56; st.s[26] = 5.4; }
+    else if cid == 1 { st.s[23] = 1.0; st.s[24] = 0.0; st.s[25] = 1.44; st.s[26] = 6.2; }
+    else if cid == 2 { st.s[23] = 2.0; st.s[24] = 0.0; st.s[25] = 0.16; st.s[26] = 5.6; }
+    else { st.s[23] = 3.0; st.s[24] = 1.24; st.s[25] = 0.24; st.s[26] = 4.6; }
+    sync_studio_dom(st);
+    render_studio(st);
+}
+
+fn apply_preset(st: StudioState, pid: i32) ~ Console {
+    let mut p64: i64 = 0;
+    if pid == 1 { p64 = 1; st.s[55] = 1.0; }
+    else if pid == 2 { p64 = 2; st.s[55] = 2.0; }
+    else if pid == 3 { p64 = 3; st.s[55] = 3.0; }
+    else { p64 = 0; st.s[55] = 0.0; }
+    let expr: str = preset_pipe(p64);
+    println("BLD:DOM_VAL|[data-bs-pipe]|{}", expr);
+    st.s[21] = 0.05;
+    st.s[20] = 1.0;
+    rebuild_and_upload(st, expr);
+}
+
+fn init() -> StudioState ~ Console {
+    let mut s: Vec<f64> = Vec::new();
+    let mut k: i64 = 0;
+    while k < 60 { s.push(0.0); k = k + 1; }
+    s[16] = 620.0; s[17] = 0.35;
+    s[20] = 1.0; s[21] = 0.78;
+    s[23] = 0.0; s[24] = 0.62; s[25] = 0.56; s[26] = 5.4;
+    s[50] = 760.0; s[51] = 460.0; s[54] = 0.50; s[55] = 0.0;
+    let mut strs: Vec<str> = Vec::new();
+    strs.push(preset_pipe(0));
+    strs.push("impasto_gold");
+    let mut ud: Vec<f64> = Vec::new();
+    let mut uki: i64 = 0;
+    while uki < 48 { ud.push(0.0); uki = uki + 1; }
+    let mut ma: Vec<f64> = Vec::new();
+    let mut mb: Vec<f64> = Vec::new();
+    let mut mc: Vec<f64> = Vec::new();
+    uki = 0;
+    while uki < 16 { ma.push(0.0); mb.push(0.0); mc.push(0.0); uki = uki + 1; }
+    let st: StudioState = StudioState {
+        s: s, holes: Vec::new(), pos: Vec::new(), nor: Vec::new(), idx: Vec::new(),
+        pos_a: Vec::new(), nor_a: Vec::new(), idx_a: Vec::new(),
+        curve: Vec::new(), u_draw: ud, m_a: ma, m_b: mb, m_c: mc, strs: strs,
+    };
+    println("BLD:GL_INIT|0|[data-bs-canvas]|1|1");
+    println("BLD:GL_PROG|0|0|vs_mesh|fs_mesh");
+    println("BLD:GL_PROG|0|1|vs_floor|fs_floor");
+    println("BLD:DOM_ON|[data-bs-pipe]|input|1");
+    println("BLD:DOM_ON|[data-bs-preset]|click|2");
+    println("BLD:DOM_ON|[data-bs-cam]|click|3");
+    println("BLD:DOM_ON|[data-bs-dur]|input|4");
+    println("BLD:DOM_ON|[data-bs-bounce]|input|5");
+    println("BLD:DOM_ON|[data-bs-scrub]|input|6");
+    println("BLD:DOM_ON|[data-bs-play]|click|7");
+    println("BLD:DOM_ON|[data-bs-replay]|click|8");
+    println("BLD:DOM_ON|[data-bs-pin]|click|9");
+    println("BLD:DOM_ON|[data-bs-compare]|click|10");
+    println("BLD:DOM_ON|[data-bs-exp-glb]|click|11");
+    println("BLD:DOM_ON|[data-bs-exp-svg]|click|12");
+    println("BLD:DOM_ON|[data-bs-exp-bld]|click|13");
+    println("BLD:DOM_ON|[data-bs-canvas]|orbit|14");
+    println("BLD:DOM_ON|[data-bs-curve]|pointer|15");
+    println("BLD:API|__buildStudio|0");
+    println("BLD:RAF|0");
+    return st;
+}
+
+fn on_ready(st: StudioState) ~ Console {
+    println("BLD:DOM_VAL|[data-bs-pipe]|{}", st.strs[0]);
+    rebuild_and_upload(st, st.strs[0]);
+}
+
+fn on_resize(st: StudioState, sid: i32, w: f64, h: f64) {
+    if sid == 0 { st.s[50] = w; st.s[51] = h; }
+}
+
+fn on_text(st: StudioState, hid: i32, txt: str) ~ Console {
+    if hid == 1 {
+        rebuild_and_upload(st, txt);
+    }
+}
+
+fn on_event(st: StudioState, hid: i32, x: f64, y: f64, fl: i32) ~ Console {
+    if hid == 2 {
+        let mut p: i32 = 0;
+        if x > 0.5 && x < 1.5 { p = 1; } else if x >= 1.5 && x < 2.5 { p = 2; } else if x >= 2.5 { p = 3; }
+        apply_preset(st, p);
+    } else if hid == 3 {
+        let mut c: i32 = 0;
+        if x > 0.5 && x < 1.5 { c = 1; } else if x >= 1.5 && x < 2.5 { c = 2; } else if x >= 2.5 { c = 3; }
+        set_cam_preset(st, c);
+    } else if hid == 4 {
+        st.s[16] = b_clamp(x, 140.0, 2000.0);
+        update_spring_curve(st);
+        sync_studio_dom(st);
+        render_studio(st);
+    } else if hid == 5 {
+        st.s[17] = b_clamp(x, -0.8, 0.85);
+        update_spring_curve(st);
+        sync_studio_dom(st);
+        render_studio(st);
+    } else if hid == 6 {
+        st.s[20] = 0.0;
+        st.s[21] = b_clamp(x, 0.0, 1.0);
+        sync_studio_dom(st);
+        render_studio(st);
+    } else if hid == 7 {
+        if st.s[20] > 0.5 { st.s[20] = 0.0; } else { st.s[20] = 1.0; }
+        sync_studio_dom(st);
+    } else if hid == 8 {
+        st.s[21] = 0.0;
+        st.s[20] = 1.0;
+        sync_studio_dom(st);
+        render_studio(st);
+    } else if hid == 9 {
+        pin_version_a(st);
+    } else if hid == 10 {
+        if st.s[46] < 0.5 { pin_version_a(st); }
+        if st.s[47] > 0.5 { st.s[47] = 0.0; } else { st.s[47] = 1.0; }
+        sync_studio_dom(st);
+        render_studio(st);
+    } else if hid == 11 {
+        println("BLD:DL_BYTES|buildstudio-solid.glb|model/gltf-binary|export_glb_bytes");
+    } else if hid == 12 {
+        println("BLD:DL_STR|buildstudio-blueprint.svg|image/svg+xml|export_svg_str");
+    } else if hid == 13 {
+        println("BLD:DL_STR|buildstudio-solid.bld|text/plain|export_bld_str");
+    } else if hid == 14 {
+        if fl == 1 { st.s[27] = 1.0; st.s[28] = x; st.s[29] = y; }
+        else if fl == 2 && st.s[27] > 0.5 {
+            st.s[24] = st.s[24] - (x - st.s[28]) * 4.2;
+            st.s[25] = b_clamp(st.s[25] - (y - st.s[29]) * 2.8, 0.12, 1.48);
+            st.s[28] = x; st.s[29] = y;
+            render_studio(st);
+        } else if fl == 3 { st.s[27] = 0.0; }
+        else if fl == 4 {
+            st.s[26] = b_clamp(st.s[26] + x * 0.45, 2.4, 12.0);
+            render_studio(st);
+        }
+    } else if hid == 15 {
+        if fl == 1 { st.s[53] = 1.0; }
+        if (fl == 1 || fl == 2) && st.s[53] > 0.5 {
+            st.s[16] = b_clamp(140.0 + x * 1860.0, 140.0, 2000.0);
+            st.s[17] = b_clamp(-0.8 + y * 1.65, -0.8, 0.85);
+            update_spring_curve(st);
+            sync_studio_dom(st);
+            render_studio(st);
+        } else if fl == 3 { st.s[53] = 0.0; }
+    }
+}
+
+fn on_frame(st: StudioState, t: f64, dt: f64, scroll: f64) ~ Console {
+    st.s[52] = t;
+    if st.s[20] > 0.5 {
+        let mut p: f64 = st.s[21] + dt / b_max(st.s[22], 0.4);
+        if p > 1.0 { p = p - 1.0; }
+        st.s[21] = p;
+        draw_spring_canvas(st);
+    }
+    render_studio(st);
+}

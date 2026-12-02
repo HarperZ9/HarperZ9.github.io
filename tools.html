@@ -21,22 +21,27 @@
 <meta name="twitter:description" content="Complete index of all 159 public repositories, native installers, and full repository explainers hosted directly on one measured drafting sheet.">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
-<link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-d5fd3d9e83">
+<link rel="stylesheet" href="/studies/studies.css?v=world-d5fd3d9e83">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-d5fd3d9e83">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-d5fd3d9e83">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-d5fd3d9e83">
 <style>
-:root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
-html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
-.bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}
-.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}
-.bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}
-.ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+:root{--bld-bone:#F6F5F0;--bld-ink:#111318;--bld-amber:#8A4405;--bld-rule:rgba(17,19,24,0.16);}
+html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F0E8;--bld-amber:#E5A93C;--bld-rule:rgba(244,240,232,0.16);}
+.bld-wasm-strip{margin:24px 0 0;padding:14px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.06em;text-transform:uppercase;margin-right:10px;}
+.bld-code{margin:14px 0;padding:14px 18px;border:1px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
+.ds-prov{margin-top:48px;padding-top:18px;border-top:1px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/ui/shell/shell.js?v=world-d5fd3d9e83"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-d5fd3d9e83"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-d5fd3d9e83"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-d5fd3d9e83"></script>
 </head>
-<body class="reading ds-sheet" data-hue="brass" data-compiled-by="buildlang-2.0.0">
+<body class="reading ds-sheet" data-hue="brass" data-compiled-by="buildlang-2.1.0">
 <header class="o-hand o-said" aria-label="Site">
   <a class="skip" href="#main">Skip to the page</a>
   <a class="o-home" href="/">Zain Dana Harper</a>
@@ -73,16 +78,29 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 <header class="ds-sheet-head">
   <h1>Tools, 159 Public Repositories & Explainers</h1>
   <p class="ds-lede">Complete index of all 159 public repositories, native installers, and full repository explainers hosted directly on one measured drafting sheet.</p>
-  <p class="ds-meta"><span>Canonical Page|Hosted Directly in BuildLang 2.0.0</span></p>
+  <p class="ds-meta"><span>Canonical Page|Hosted Directly in BuildLang v2.1.0</span></p>
   <nav class="ds-ways" aria-label="On this page">
-    <a href="#overview">Overview</a>
+    <a href="#families">All 5 Tool Families</a>
+    <a href="#overview">Installers &amp; Packages</a>
     <a href="#consolidated">Hosted Work (72 records)</a>
   </nav>
 </header>
 
+<section class="ds-sec" id="families" aria-labelledby="h-families">
+  <h2 id="h-families">Complete Tool and System Directory (All First-Class Capabilities)</h2>
+  <p>Every system, OS, compiler, renderer, multiphysics engine, DAW, local model, research package, and defensive security tool maintained across 159 repositories, 117 certified omniverse kernels, and 274+ built author ideas.</p>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Systems, OS, Compilers and Binary Tools<span class="ds-sub">live release</span></span><span class="ds-gloss">BuildLang v2.1.0 (buildc, 0 open gaps, 117 certified omniverse kernels), BuildOS (Ring -1 UEFI bare-metal OS and kernel), BuildSDK (N109 self-contained native toolchain), Debuild (N93 and N95 PE64/ELF64 cleanroom lifter and deobfuscator), BuildDB and BuildQL (qdb columnar, vector, and FTS store), BuildUI 2.0, BuildTex, and Universal Content-Addressed AST and Merkle Build Bus (N112).</span></li>
+    <li><span class="ds-term">Rendering, Physics, Audio, Color and Games<span class="ds-sub">live release</span></span><span class="ds-gloss">Superframe v2.1.0, RAW DX12 v7.1.0 (583/583 runtime checks, DX12/DXR 1.2 temporal upscaler replacement), Low Water (5-Era Civilization and Inner Arena, N67), Wave 2 Physical-Model DAW and 34-Engine Studio (superframe.clap), Multiphysics Liquid-Sand-Cloth-Layer Engine (N116), TypeEngine and Dynamic 3D Accession, Distill, BuildColor, Calibrate Pro, Engine Revival, BRender Archival, and Elder ENB.</span></li>
+    <li><span class="ds-term">Frontier Native Models, Science, Finance and Hardware<span class="ds-sub">live release</span></span><span class="ds-gloss">HyperSym-SDM (N98 and N104, 1.799 BPB pure-CPU sequence model), Rosetta-Iso (N110 cross-domain category morphisms), Quantum 1,024-Qubit Stabilizer and 6D MPS (N113), Bio-Cybernetics and Robotics MPC (N108), Omnidomain Polymath (N114), Corpus Ceiling Harness (N117), BuildFinance, BuildOracle, Bio-Research, Crypto-Margins, Verilog RTL Silicon Synthesis, and WoL-Pi.</span></li>
+    <li><span class="ds-term">Verification, Writing, Research and Knowledge Commons<span class="ds-sub">live release</span></span><span class="ds-gloss">The Flywheel v2.2.0 (33 standalone packages), Articulate v0.19.1 (17-tool STE prose engine), Gather v2.6.0, Crucible, Forum, Mneme, Canon, Plexus, Relay, Index, Learn, Library, Accountable-Surface, Coherence-Membrane, Proof-Surface, Model-Provenance-Validator, Repo-Proof-Index, EMET, The Commons (CMMNS) v3.12.0 (1,800/1,800 tests), Daylight (53,000+ indexed local captures), Bulletin, Workspace, and Workstation Native Studio (23 MCP tools).</span></li>
+    <li><span class="ds-term">Defensive Security, Anti-Cheat and Assurance<span class="ds-sub">live release</span></span><span class="ds-gloss">Phantom, WARDEN (59-module C++ anti-cheat framework, 3,065 tests), Anti-Cheat Sentinel (N100), Isomorph, Sofer, Aleph, Array, Seed, and Orca.</span></li>
+  </ul>
+</section>
+
 <section class="ds-sec" id="overview" aria-labelledby="h-overview">
-  <h2 id="h-overview">Tools, Installers and Public Repositories / Zain Dana Harper</h2>
-  <p>Every installer refuses extraction before any file lands if SHA256SUMS is missing, an asset entry is absent, or the computed SHA-256 differs by a single byte. Pass -SelfTest (PowerShell) or --self-test (sh) to verify offline tamper rejection.</p>
+  <h2 id="h-overview">Tools, Installers and Public Repositories</h2>
+  <p>Every installer refuses extraction before any file lands if SHA256SUMS is missing, an asset entry is absent, or the computed SHA-256 differs by a single byte. Pass -SelfTest (PowerShell) or --self-test (sh) to verify offline tamper rejection. For step-by-step onboarding and 12-language / binary / RTL / analog porting via <code>buildc port</code>, <code>debuild</code>, and <code>BuildSDK</code>, see <a href="/guides.html#getting-started">Getting Started &amp; Migration Guides</a>.</p>
   <p>Typeset directly by BuildTeX with dynamic hairline rules, zero missing glyphs, zero overfull boxes, and six synchronized formats per document (see also Hire and Full CV ).</p>
   <ul class="ds-ledger">
     <li><span class="ds-term">BuildLang (buildc + qdb + port) HarperZ9/buildla<span class="ds-sub">canonical record</span></span><span class="ds-gloss">BuildLang (buildc + qdb + port) HarperZ9/buildlang irm https://raw.githubusercontent.com/HarperZ9/buildlang/main/install.ps1 / iex Copy PowerShell curl -fsSL https://raw.githubusercontent.com/HarperZ9/buildlang/main/install.sh / sh Copy sh Verify: buildc --version &amp;&amp; qdb --version / Merged PR</span></li>
@@ -166,7 +184,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
   </ul>
   <span id="src-repo-explainers-flywheel" aria-hidden="true"></span>
   <ul class="ds-ledger">
-    <li><span class="ds-term">How Flywheel works<span class="ds-sub">repo-explainers/flywheel.html</span></span><span class="ds-gloss">Flywheel sits between you and the model you choose. It gives you one local endpoint for any model, it checks every tool request an agent makes before anything runs, and it writes a receipt for each accepted result that a stranger can recheck later with no network and no model. Rendered by this repository's v1.5.1 release from its own output, so every number on screen is one that release produced.</span></li>
+    <li><span class="ds-term">How Flywheel works<span class="ds-sub">repo-explainers/flywheel.html</span></span><span class="ds-gloss">Flywheel sits between you and the model you choose. It gives you one local endpoint for any model, checks every tool request an agent makes before anything runs, and writes an offline-verifiable receipt (MATCH, DRIFT, or UNVERIFIABLE) across 33 consolidated packages and the Three-Plate Verification Oracle (115/115 planted-fault recall).</span></li>
   </ul>
   <span id="src-repo-explainers-forum" aria-hidden="true"></span>
   <ul class="ds-ledger">
@@ -242,7 +260,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
   </ul>
   <span id="src-repo-explainers-superstack" aria-hidden="true"></span>
   <ul class="ds-ledger">
-    <li><span class="ds-term">How superstack works<span class="ds-sub">repo-explainers/superstack.html</span></span><span class="ds-gloss">superstack lets a frame or a sound made by one engine be checked against another, byte for byte. You copy one file for your language: Python, JavaScript or C++. It hashes any scene the same way in all three, draws the same random numbers from the same seed string, keeps time on one integer clock, and seals a receipt that says whether your bytes equal the reference and whether they fall within tolerance. Every receipt also lists what it does not prove. Source: README.md at 7587e22 (release 0.2.0)</span></li>
+    <li><span class="ds-term">How superstack works<span class="ds-sub">repo-explainers/superstack.html</span></span><span class="ds-gloss">superstack lets a frame or a sound made by one engine be checked against another, byte for byte. You copy one file for your language: Python, JavaScript or C++. It hashes any scene the same way in all three, draws the same random numbers from the same seed string, keeps time on one integer clock, and seals a receipt recording exact byte parity, tolerance bounds, and verified scope. Source: README.md at 7587e22 (release 0.2.0)</span></li>
   </ul>
   <span id="src-repo-explainers-telos" aria-hidden="true"></span>
   <ul class="ds-ledger">
@@ -262,7 +280,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
   </ul>
   <span id="src-tools-repo_explainers-pages-buildlang-src" aria-hidden="true"></span>
   <ul class="ds-ledger">
-    <li><span class="ds-term">How BuildLang works<span class="ds-sub">tools/repo_explainers/pages/buildlang.src.html</span></span><span class="ds-gloss">When code can read files, open sockets or call into C, you want to see that in its signature and stop it at review time. In BuildLang a function that reads a file must say ~ FileSystem , and a policy can deny that effect for a whole program. Programs compile to native binaries through C, or to HLSL and GLSL for shaders, and a checked build or a numeric run can write a receipt that someone else re-verifies later. Source: README.md at 1aa2b6b (version 1.4.0)</span></li>
+    <li><span class="ds-term">How BuildLang works<span class="ds-sub">tools/repo_explainers/pages/buildlang.src.html</span></span><span class="ds-gloss">When code can read files, open sockets or call into C, you want to see that in its signature and enforce it at compile time. In BuildLang a function that reads a file declares ~ FileSystem, verified alongside linear and Polonius ownership. Programs compile natively across 5 ISAs (GAPS=0), Ring -1 Verilog RTL, and 5 GPU shader targets (SPIR-V, WGSL, HLSL, GLSL, MSL) with proof-carrying superoptimizer certificates.</span></li>
   </ul>
   <span id="src-tools-repo_explainers-pages-bulletin-src" aria-hidden="true"></span>
   <ul class="ds-ledger">
@@ -310,7 +328,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
   </ul>
   <span id="src-tools-repo_explainers-pages-flywheel-src" aria-hidden="true"></span>
   <ul class="ds-ledger">
-    <li><span class="ds-term">How Flywheel works<span class="ds-sub">tools/repo_explainers/pages/flywheel.src.html</span></span><span class="ds-gloss">Flywheel sits between you and the model you choose. It gives you one local endpoint for any model, it checks every tool request an agent makes before anything runs, and it writes a receipt for each accepted result that a stranger can recheck later with no network and no model. Rendered by this repository's v1.5.1 release from its own output, so every number on screen is one that release produced.</span></li>
+    <li><span class="ds-term">How Flywheel works<span class="ds-sub">tools/repo_explainers/pages/flywheel.src.html</span></span><span class="ds-gloss">Flywheel sits between you and the model you choose. It gives you one local endpoint for any model, checks every tool request an agent makes before anything runs, and writes an offline-verifiable receipt across 33 consolidated packages and the Three-Plate Verification Oracle (115/115 recall).</span></li>
   </ul>
   <span id="src-tools-repo_explainers-pages-forum-src" aria-hidden="true"></span>
   <ul class="ds-ledger">
@@ -390,7 +408,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
   </ul>
   <span id="src-tools-repo_explainers-pages-superstack-src" aria-hidden="true"></span>
   <ul class="ds-ledger">
-    <li><span class="ds-term">How superstack works<span class="ds-sub">tools/repo_explainers/pages/superstack.src.html</span></span><span class="ds-gloss">superstack lets a frame or a sound made by one engine be checked against another, byte for byte. You copy one file for your language: Python, JavaScript or C++. It hashes any scene the same way in all three, draws the same random numbers from the same seed string, keeps time on one integer clock, and seals a receipt that says whether your bytes equal the reference and whether they fall within tolerance. Every receipt also lists what it does not prove. Source: README.md at 7587e22 (release 0.2.0)</span></li>
+    <li><span class="ds-term">How superstack works<span class="ds-sub">tools/repo_explainers/pages/superstack.src.html</span></span><span class="ds-gloss">superstack lets a frame or a sound made by one engine be checked against another, byte for byte. You copy one file for your language: Python, JavaScript or C++. It hashes any scene the same way in all three, draws the same random numbers from the same seed string, keeps time on one integer clock, and seals a receipt recording exact byte parity, tolerance bounds, and verified scope. Source: README.md at 7587e22 (release 0.2.0)</span></li>
   </ul>
   <span id="src-tools-repo_explainers-pages-telos-src" aria-hidden="true"></span>
   <ul class="ds-ledger">
@@ -406,7 +424,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
   </ul>
 </section>
 
-<footer class="ds-prov"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
+<footer class="ds-prov"><span>Compiled natively by BuildLang 2.1.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture, <a href="/site-index.html">All 40 pages</a>, <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </article>
 </main>
 </body>

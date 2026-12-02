@@ -7,17 +7,18 @@ GROUND|sheet
 HUE|brass
 H1|Engineering Portfolio
 LEDE|41 merged upstream pull requests across 34 repositories (DeepEval, Pydantic AI, Datasette, TOMLKit, Biome), release receipts, income ledger, and private practice.
-META|Canonical Page|Hosted Directly in BuildLang 2.0.0
+META|Canonical Page|Hosted Directly in BuildLang v2.1.0
 WAY|#projects|Live Projects
 WAY|#overview|Upstream PRs
 WAY|#consolidated|Hosted Work (5 records)
 SEC|projects|Flagship Platforms &amp; Live Project Navigation
+P|<img class="xh-hero-plate" src="/media/showcase-2026-12/hero-playground-2026-12.png" width="1600" height="480" decoding="async" alt="The Playground and Superframe Pacific Northwest basalt fjord rendered at 16x-SSAA on RTX 4090.">
 P|Click any platform below to open its interactive surface, live demos, or verification ledger.
-ITEM|<a href="/buildlang.html">BuildLang 2.0.0</a>|Self-hosted 5-ISA compiler|Stage-2 zero-C compiler, V5 superoptimizer, <code>buildc port</code>, <code>Debuild</code>, <code>BuildDB</code> (9,447x lossless), and 112/112 live MIT WASM modules.
-ITEM|<a href="/flywheel.html">The Flywheel 2.0.0</a>|31 packages &middot; durable_log_rag|Self-hosted AI workstation, Three-Plate Verification Oracle (115/115 recall, 0 false accepts), RLVR v14, and EMET witnessing.
+ITEM|<a href="/buildlang.html">BuildLang v2.1.0</a>|Self-hosted (GAPS=0) &middot; N88-N99|Stage-2 zero-C 5-ISA compiler, N88 Daybreak MCP, N89/N98 HyperSym-SDM (2.658 BPB CPU-only), N90 Ring -1/0, N91 Math-Physics (398x/346x), N92/N97 Ozaki-II (8.29x FP64, 120x accuracy), N93/N95 Debuild (192,797 funcs/s), N96 TopK SAE (116x), and 112/112 live MIT WASM modules.
+ITEM|<a href="/flywheel.html">The Flywheel v2.2.0</a>|33 packages &middot; 287,847 atlas docs|Self-hosted AI workstation, <code>ecosystem_atlas.sqlite</code> (287,847 lossless docs), <code>durable_log_rag</code>, Three-Plate Verification Oracle (115/115 recall, 0 false accepts), RLVR v14, and playable lane demos.
 ITEM|<a href="/cmmns.html">The Commons (CMMNS)</a>|178K+ corpus &middot; 32 MIT WASM|Local-first browser extension surfacing source provenance and C2PA Content Credentials across nine platforms.
 ITEM|<a href="/playground/">The Playground</a> &amp; <a href="/studio.html">Multimedia Studio</a>|Unified creative field &middot; 34 WASM engines|Estuary continuous property bus, Native DX12/Vulkan/WebGPU rendering, Type Forge, Shaders, Sound, and browser-native Studio.
-ITEM|<a href="/superframe.html">Superframe 40/40 &amp; RAW v7.0</a>|40/40 BLD &middot; 96/96 live DX12|Deterministic multi-medium rendering, interactive optical comparisons, and Elder ENB (1,004,693 Nexus Mods downloads).
+ITEM|<a href="/superframe.html">Superframe 40/40 &amp; RAW DX12</a>|Wave 2 DAW (254/254) &middot; raw-rt9 (583/583)|Deterministic multi-medium rendering, N99 8-Strip Octahedral Impostors (70.17% overdraw cut), 5 playable 1080p engine films, interactive optical split, and Elder ENB (1,004,693 Nexus Mods downloads).
 ITEM|<a href="/low-water.html">Low Water</a>|3D narrative civ &amp; moral-settlement|Deterministic BuildLang simulation rules under spectral atmospheric lighting.
 ITEM|<a href="/security.html">Security &amp; Defensive Assurance</a>|N86 PQC &middot; MIR verifiers|ML-KEM NTT, LLL/Babai, <code>--no-ub-arith</code>, <code>phantom</code>, <code>emet</code>, and <code>Accountable Surface</code> RFC 9421.
 ITEM|<a href="/findings/">Empirical Findings</a> &amp; <a href="/explainers.html">Explainer Films</a>|30 studies &middot; 13 DOIs &middot; 31 lessons|Interactive charts, 12 explicit null results, motion films, and <a href="/night-school.html">Night School</a>.
@@ -58,7 +59,7 @@ P|All 5 records previously served as standalone pages are hosted directly below 
 ANCHOR|src-catalog
 ITEM|Product catalog · Zain Dana Harper|catalog.html|This registry is the detailed evidence view. The product map is the compact route with one entry per product; this page can repeat a product under secondary domains so its evidence and boundaries stay visible in context. Model routing, agent execution, and durable workflow state.
 ANCHOR|src-dossier
-ITEM|Zain Dana Harper: Dossier|dossier.html|Start with Who I am for personal background, convictions, and craft, Platform Architecture for how all five platforms and eight pipelines connect, Hire and Resume for one-page resumes and cover letters in HTML, PDF, Designed PDF, DOCX, plain text, and Markdown, and Portfolio or Full CV for full supporting evidence. Third-party accepted work comes first (41 merged pull requests across 34 external repositories): Python Grimp (#303, #304, #305), DeepEval (#2822), Pydantic AI (#6205), Datasette (#2815, #2861),...
+ITEM|Zain Dana Harper: Dossier|dossier.html|Start with Who I am for personal background, convictions, and craft, Platform Architecture for how the full open ecosystem and eight pipelines connect, Hire and Resume for one-page resumes and cover letters in HTML, PDF, Designed PDF, DOCX, plain text, and Markdown, and Portfolio or Full CV for full supporting evidence. Third-party accepted work comes first (41 merged pull requests across 34 external repositories): Python Grimp (#303, #304, #305), DeepEval (#2822), Pydantic AI (#6205), Datasette (#2815, #2861),...
 ANCHOR|src-income-ledger
 ITEM|Zain Dana Harper / Income ledger|income-ledger.html|No income from this work has been received yet. The table stays empty until the first payment, grant or credit arrives. An application is not income. The independence policy lists every open application, with its request and status. An entry appears here only when money or credits arrive.
 ANCHOR|src-overview

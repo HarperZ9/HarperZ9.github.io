@@ -1,0 +1,371 @@
+/* live-3d-worlds.css: v5 Live WebGL2 Multi-Philosophy 3D Stage & Estuary Transition Layer
+   Author: Zain Dana Harper (SPDX-License-Identifier: MIT)
+   - Seven distinct 3D visual philosophies rendered at 60fps in WebGL2 with graceful static fallback
+   - Automatic AAA >= 7:1 foreground ink adaptation across nocturnal/twilight worlds and #f3efe6 cotton-rag plate
+   - Zero pill walls, zero ghost-card shadows, zero uppercase eyebrows, full reduced-motion and html.plain support */
+
+:root {
+  --v5-stage-ink: #fcf6ea;
+  --v5-stage-muted: rgba(250, 245, 236, 0.90);
+  --v5-stage-rule: rgba(248, 242, 230, 0.18);
+  --v5-scrim-top: rgba(7, 9, 14, 0.04);
+  --v5-scrim-mid: rgba(7, 9, 14, 0.02);
+  --v5-scrim-low: rgba(7, 9, 14, 0.56);
+  --v5-scrim-foot: rgba(7, 9, 14, 0.88);
+}
+
+/* Global fixed WebGL2 multi-world backdrop on index.html so scroll transitions stay live across sections */
+.v5-global-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.v5-webgl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-v5-webgl="ready"] .v5-webgl-canvas {
+  opacity: 1;
+}
+
+/* When live WebGL2 3D engine is active, retire pre-baked static single-look backdrops & 2D iris overlay */
+html[data-v5-webgl="ready"] .v3-opening:not(.is-world-plate-forced) .v3-stage-video,
+html[data-v5-webgl="ready"] .v3-opening:not(.is-world-plate-forced) .v3-stage-plate,
+html[data-v5-webgl="ready"] .v3-flagship:not(.is-world-plate-forced) .v3-stage-video,
+html[data-v5-webgl="ready"] .v3-flagship:not(.is-world-plate-forced) .v3-stage-plate,
+html[data-v5-webgl="ready"] .v3-field {
+  opacity: 0 !important;
+  display: none !important;
+  animation: none !important;
+}
+
+html[data-v5-webgl="ready"] body.world-home .gw-backdrop,
+html[data-v5-webgl="ready"] body.world-home .gw-backdrop picture,
+html[data-v5-webgl="ready"] body.world-home .gw-backdrop canvas.gw-live {
+  display: none !important;
+  opacity: 0 !important;
+}
+
+html[data-v5-webgl="ready"] body.world-home .v3-opening {
+  background: transparent;
+}
+
+html[data-v5-webgl="ready"] body.world-home main#main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Transparent spatial scroll-chambers floating freely over the live multi-philosophy viewport (zero opaque SaaS cards) */
+html[data-v5-webgl="ready"] body.world-home .bui-constellation,
+html[data-v5-webgl="ready"] body.world-home .xh-hall,
+html[data-v5-webgl="ready"] body.world-home .landmarks .lm,
+html[data-v5-webgl="ready"] body.world-home .lm-site {
+  position: relative;
+  background: transparent;
+}
+
+html[data-v5-webgl="ready"][data-v5-scheme="rag-light"] body.world-home .landmarks .lm,
+html[data-v5-webgl="ready"][data-v5-scheme="rag-light"] body.world-home .lm-site {
+  background: transparent;
+  color: #141210;
+}
+
+html[data-v5-webgl="ready"][data-v5-scheme="rag-light"] body.world-home .lm-site .lm-word,
+html[data-v5-webgl="ready"][data-v5-scheme="rag-light"] body.world-home .lm-site h3,
+html[data-v5-webgl="ready"][data-v5-scheme="rag-light"] body.world-home .lm-site .laws,
+html[data-v5-webgl="ready"][data-v5-scheme="rag-light"] body.world-home .lm-site .lead-cap,
+html[data-v5-webgl="ready"][data-v5-scheme="rag-light"] body.world-home .lm-site .ways a {
+  color: #141210 !important;
+  text-shadow: none !important;
+}
+
+/* Calibrated scrim preserving 3D mesh clarity in the upper 68% and >= 9:1 AAA contrast in text band */
+html[data-v5-webgl="ready"] .v3-opening .v3-stage-scrim,
+html[data-v5-webgl="ready"] .v3-flagship .v3-stage-scrim,
+.v5-sheet-stage .v3-stage-scrim {
+  background:
+    linear-gradient(
+      180deg,
+      var(--v5-scrim-top) 0%,
+      var(--v5-scrim-mid) 44%,
+      var(--v5-scrim-low) 76%,
+      var(--v5-scrim-foot) 100%
+    );
+  transition: background 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Criterion / Studio Dumbar 0.5px architectural hairline frame ticks on live stages */
+html[data-v5-webgl="ready"] .v3-opening-inner::before,
+html[data-v5-webgl="ready"] .v3-flagship-inner::before,
+html[data-v5-webgl="ready"] .v5-sheet-stage-inner::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: color-mix(in srgb, var(--v3-pigment, #e5a93c) 72%, var(--v5-stage-ink));
+  opacity: 0.78;
+  margin-bottom: 4px;
+}
+
+/* Theme 6 (#f3efe6 Engraved Cotton-Rag & Chladni Sand): Iron-gall ink foreground (>= 14.5:1 AAA contrast) */
+html[data-v5-scheme="rag-light"] .v3-opening,
+html[data-v5-scheme="rag-light"] .v3-flagship,
+[data-v5-stage-scheme="rag-light"] {
+  --v5-stage-ink: #141210;
+  --v5-stage-muted: #241f1a;
+  --v5-stage-rule: rgba(20, 18, 16, 0.22);
+  --v5-scrim-top: rgba(243, 239, 230, 0.04);
+  --v5-scrim-mid: rgba(243, 239, 230, 0.02);
+  --v5-scrim-low: rgba(243, 239, 230, 0.70);
+  --v5-scrim-foot: rgba(243, 239, 230, 0.90);
+  color: #141210 !important;
+}
+
+html[data-v5-scheme="rag-light"] .v3-opening h1.v3-title,
+html[data-v5-scheme="rag-light"] .v3-flagship h1.v3-title,
+[data-v5-stage-scheme="rag-light"] h1.v3-title,
+.lp [data-v5-stage-scheme="rag-light"] h1.v3-title {
+  color: #141210 !important;
+  text-shadow: 0 1px 0 rgba(255, 252, 245, 0.85) !important;
+}
+
+html[data-v5-scheme="rag-light"] .v3-opening .v3-voice,
+html[data-v5-scheme="rag-light"] .v3-opening .v3-quiet-nav a,
+html[data-v5-scheme="rag-light"] .v3-opening .v3-world-link,
+html[data-v5-scheme="rag-light"] .v3-opening .v3-world-name,
+html[data-v5-scheme="rag-light"] .v3-opening .v5-dial-btn,
+html[data-v5-scheme="rag-light"] .v3-opening .v5-dial-caption,
+html[data-v5-scheme="rag-light"] .v3-horizon .v3-world-link,
+html[data-v5-scheme="rag-light"] .v3-horizon .v3-world-name,
+html[data-v5-scheme="rag-light"] .v5-world-dial .v5-dial-btn,
+html[data-v5-scheme="rag-light"] .v5-world-dial .v5-dial-caption,
+[data-v5-stage-scheme="rag-light"] .v3-voice,
+[data-v5-stage-scheme="rag-light"] .v3-quiet-nav a,
+[data-v5-stage-scheme="rag-light"] .v3-flagship-nav a,
+[data-v5-stage-scheme="rag-light"] .v3-world-link,
+[data-v5-stage-scheme="rag-light"] .v3-world-name,
+[data-v5-stage-scheme="rag-light"] .v5-dial-btn,
+[data-v5-stage-scheme="rag-light"] .v5-dial-caption {
+  color: #141210 !important;
+  text-shadow: none !important;
+  transition: none !important;
+}
+
+html[data-v5-scheme="rag-light"] .v3-horizon,
+[data-v5-stage-scheme="rag-light"] .v3-horizon,
+[data-v5-stage-scheme="rag-light"] .v3-flagship-nav,
+[data-v5-stage-scheme="rag-light"] .v5-world-dial {
+  border-color: rgba(20, 18, 16, 0.24) !important;
+}
+
+html[data-v5-scheme="rag-light"] .v3-world-mark {
+  filter: brightness(0.55) contrast(1.25);
+}
+
+[data-v5-stage-scheme="rag-light"] .v3-run-inline code {
+  color: #6b3408 !important;
+  background: rgba(20, 18, 16, 0.08) !important;
+}
+
+/* Dedicated live 3D header stage for Drafting-Sheet & Essay pages (publications, explainers, security, studies) */
+.v5-sheet-stage {
+  position: relative;
+  width: 100%;
+  margin: 0 0 clamp(32px, 5vh, 56px) 0;
+  min-height: clamp(440px, 60vh, 660px);
+  min-height: clamp(440px, 60svh, 660px);
+  border: 1px solid var(--v5-stage-rule);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f3efe6;
+  color: #141210;
+}
+
+.v5-sheet-stage[data-v5-stage-scheme="nocturne"] {
+  background: #090c13;
+  color: #fcf6ea !important;
+}
+
+.v5-sheet-stage[data-v5-stage-scheme="nocturne"] a,
+.v5-sheet-stage[data-v5-stage-scheme="nocturne"] .ds-kicker,
+.v5-sheet-stage[data-v5-stage-scheme="nocturne"] .ds-meta,
+.v5-sheet-stage[data-v5-stage-scheme="nocturne"] .bld-wasm-strip {
+  color: #fcf6ea !important;
+}
+
+.v5-sheet-stage[data-v5-stage-scheme="rag-light"] a,
+.v5-sheet-stage[data-v5-stage-scheme="rag-light"] .ds-kicker,
+.v5-sheet-stage[data-v5-stage-scheme="rag-light"] .ds-meta,
+.v5-sheet-stage[data-v5-stage-scheme="rag-light"] .bld-wasm-strip {
+  color: #141210 !important;
+}
+
+.v5-sheet-stage .ds-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 6px;
+}
+
+.v5-sheet-stage-inner {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(96px, 14vh, 152px) clamp(20px, 4vw, 48px) clamp(28px, 4vh, 44px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.v5-sheet-stage h1 {
+  margin: 0;
+  max-width: 18ch;
+  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif;
+  font-size: clamp(2.5rem, 6.2vw, 5.2rem);
+  font-weight: 740;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.v5-sheet-stage .ds-lede {
+  margin: 0;
+  max-width: 60ch;
+  font-size: clamp(1.06rem, 1.55vw, 1.32rem);
+  line-height: 1.48;
+  color: inherit;
+  opacity: 0.94;
+}
+
+/* Quiet typographic philosophy switcher (no card chrome, no pills, no uppercase tracking) */
+.v5-world-dial {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 10px clamp(24px, 5vw, 72px) 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  border-top: 1px solid var(--v5-stage-rule);
+}
+
+.v3-flagship .v5-world-dial,
+.v5-sheet-stage .v5-world-dial {
+  max-width: 1280px;
+  padding-left: clamp(20px, 4vw, 56px);
+  padding-right: clamp(20px, 4vw, 56px);
+}
+
+.v5-dial-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+}
+
+.v5-dial-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  padding: 4px 0;
+  margin: 0;
+  cursor: pointer;
+  font-family: var(--face-text, "Accession Text Var", system-ui, sans-serif);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--v5-stage-muted);
+  opacity: 0.88;
+  transition: opacity 150ms ease, border-color 180ms ease;
+}
+
+.v5-dial-btn:hover,
+.v5-dial-btn:focus-visible {
+  opacity: 1;
+  border-bottom-color: currentColor;
+}
+
+.v5-dial-btn[aria-pressed="true"] {
+  opacity: 1;
+  font-weight: 650;
+  border-bottom-color: var(--v3-pigment, #e5a93c);
+}
+
+.v5-dial-caption {
+  margin: 0;
+  font-family: var(--face-text, "Accession Text Var", system-ui, sans-serif);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--v5-stage-muted);
+  opacity: 0.88;
+}
+
+body:has(.v5-sheet-stage) {
+  overflow-x: clip;
+}
+
+@media (max-width: 860px) {
+  .v5-sheet-stage {
+    margin-top: -32px;
+  }
+}
+
+@media (max-width: 720px) {
+  .v5-world-dial {
+    padding: 10px 20px 14px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .v5-dial-caption {
+    display: none;
+  }
+}
+
+/* Reduced motion & Plain mode: halt continuous GPU animation cleanly or yield to static ground */
+html.plain .v5-global-viewport,
+html.plain .v5-webgl-canvas,
+html.plain .v5-world-dial {
+  display: none !important;
+}
+
+html.plain .v5-sheet-stage {
+  min-height: auto;
+  background: transparent;
+  color: var(--bui-ink, #13161b);
+  border-bottom: 1px solid rgba(19, 22, 27, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v5-webgl-canvas,
+  .v3-opening .v3-stage-scrim,
+  .v3-flagship .v3-stage-scrim {
+    transition: none !important;
+  }
+}

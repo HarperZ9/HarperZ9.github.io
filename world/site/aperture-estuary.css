@@ -1,0 +1,2827 @@
+/* aperture-estuary.css: v8 Borderless Marbled Spatial Universe ("The Aperture & The Estuary")
+   Author: Zain Dana Harper (SPDX-License-Identifier: MIT)
+   - Zero hard-edged rectangular canvas/image boxes, zero straight horizontal divider rules,
+     zero underline tab strips, zero spreadsheet-row tables
+   - Full-bleed 100% viewport marbled WebGL2 multiphysics estuary composited seamlessly with alpha
+   - Diegetic organic orbital arc material controls with bespoke tactile SVG glyphs + accessible <button>
+   - Interactive Curved Bezier Ecosystem River Stream & staggered organic depth currents
+   - Docked Apianus Brass & Dichroic Volvelle Compass + pluckable y = a cosh(x/a) catenary score
+   - AAA >= 7:1 contrast, 0px horizontal overflow (1920px to 390px), full html.plain & reduced-motion support */
+
+:root {
+  --ae-ink: #fcf6ea;
+  --ae-muted: rgba(249, 243, 232, 0.90);
+  --ae-soft: rgba(248, 242, 230, 0.72);
+  --ae-brass: #e5b762;
+  --ae-rag-bg: #f3efe6;
+  --ae-rag-ink: #141210;
+  --ae-rag-muted: #2e2923;
+  --ae-z-world: 0;
+  --ae-z-chamber: 2;
+  --ae-z-instrument: 35;
+  --ae-z-shell: 40;
+  --ae-pad-l: clamp(24px, 5vw, 72px);
+  --ae-pad-r: clamp(24px, 14vw, 224px);
+}
+
+/* Retire legacy homepage chrome cleanly on the spatial home */
+body.world-home {
+  padding-top: 0 !important;
+  overflow-x: clip;
+}
+
+body.world-home .bui-strata-margin,
+body.world-home .v5-world-dial,
+body.world-home .bui-dock {
+  display: none !important;
+}
+
+/* Harmonize floating .o-hand shell ink smoothly across bright-sky Horizon, Storm Swell, nocturnes & cotton rag */
+html:not(.plain)[data-v5-webgl="ready"] body.world-home .o-hand {
+  --ink: #f8f2e6;
+  --wall: rgba(8, 10, 16, 0.86);
+}
+
+html:not(.plain)[data-v5-webgl="ready"][data-v5-active-theme="bryce-dichroic"] body.world-home .o-hand,
+html:not(.plain)[data-v5-webgl="ready"][data-v5-active-theme="turner-cedar-storm"] body.world-home .o-hand,
+html:not(.plain)[data-v5-webgl="ready"][data-v5-scheme="rag-light"] body.world-home .o-hand {
+  --ink: #141210;
+  --wall: rgba(243, 239, 230, 0.92);
+}
+
+html:not(.plain)[data-v5-webgl="ready"][data-v5-active-theme="bryce-dichroic"] body.world-home .o-hand .o-home,
+html:not(.plain)[data-v5-webgl="ready"][data-v5-active-theme="bryce-dichroic"] body.world-home .o-hand .o-under,
+html:not(.plain)[data-v5-webgl="ready"][data-v5-active-theme="turner-cedar-storm"] body.world-home .o-hand .o-home,
+html:not(.plain)[data-v5-webgl="ready"][data-v5-active-theme="turner-cedar-storm"] body.world-home .o-hand .o-under,
+html:not(.plain)[data-v5-webgl="ready"][data-v5-scheme="rag-light"] body.world-home .o-hand .o-home,
+html:not(.plain)[data-v5-webgl="ready"][data-v5-scheme="rag-light"] body.world-home .o-hand .o-under {
+  color: #141210 !important;
+  text-shadow: 0 1px 6px rgba(248, 244, 236, 0.9) !important;
+}
+
+/* ============================================================================
+   SCULPTURAL .d-3d ACCESSION TYPOGRAPHY (Light-Coupled Chromatic Extrusion)
+   ============================================================================ */
+
+body.world-home .ae-sculpt.d-3d {
+  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif !important;
+  font-variation-settings: "wght" var(--v3-wght, 750);
+  letter-spacing: -0.025em;
+  line-height: 0.94;
+  text-wrap: balance;
+  color: #fcf7ee !important;
+  -webkit-text-fill-color: #fcf7ee !important;
+  text-shadow:
+    calc(1px * var(--v3-dx, 1)) calc(1px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-pigment, #e5a93c) 44%, var(--ae-shade, #4a2308)),
+    calc(2px * var(--v3-dx, 1)) calc(2px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-pigment, #e5a93c) 28%, #100c09),
+    calc(3.5px * var(--v3-dx, 1)) calc(3.5px * var(--v3-dy, 1)) 0 rgba(8, 10, 16, 0.86),
+    calc(5px * var(--v3-dx, 1)) calc(5px * var(--v3-dy, 1)) 0 rgba(5, 7, 12, 0.62),
+    calc(-0.6px * var(--v3-dx, 1)) 0 0 rgba(103, 232, 220, 0.24),
+    calc(0.6px * var(--v3-dx, 1)) 0 0 rgba(251, 146, 60, 0.22) !important;
+}
+
+.ae-display {
+  margin: 0;
+  font-size: clamp(2.4rem, 5.2vw, 4.6rem);
+  font-weight: 760;
+}
+
+.ae-display-sm {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.2vw, 2.9rem);
+  font-weight: 760;
+}
+
+.ae-display-rag {
+  margin: 0;
+  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif;
+  font-size: clamp(2.2rem, 4.6vw, 4.1rem);
+  font-weight: 780;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: var(--ae-rag-ink);
+  text-wrap: balance;
+}
+
+.ae-lede {
+  margin: 14px 0 0;
+  max-width: 52ch;
+  font-family: var(--face-text);
+  font-size: clamp(1.04rem, 1.38vw, 1.24rem);
+  line-height: 1.56;
+  color: var(--ae-muted);
+  text-wrap: pretty;
+  text-shadow: 0 1px 12px rgba(4, 7, 12, 0.68);
+}
+
+.ae-anchor {
+  position: relative;
+  display: block;
+  height: 0;
+  scroll-margin-top: 24px;
+}
+
+/* Luminous unboxed navigation doors */
+.ae-doors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+  margin-top: 20px;
+}
+
+.ae-doors a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ae-ink);
+  font-family: var(--face-text);
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-shadow: 0 1px 10px rgba(4, 7, 12, 0.72);
+  transition: color 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ae-doors a::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--v3-pigment, #e5b762);
+  opacity: 0.68;
+  transition: transform 220ms ease, opacity 220ms ease, box-shadow 220ms ease;
+}
+
+.ae-doors a:hover,
+.ae-doors a:focus-visible {
+  color: var(--v3-pigment, #e5b762);
+  transform: translate3d(2px, -1px, 0);
+}
+
+.ae-doors a:hover::before,
+.ae-doors a:focus-visible::before {
+  opacity: 1;
+  transform: scale(1.45);
+  box-shadow: 0 0 10px var(--v3-pigment, #e5b762);
+}
+
+.ae-doors-rag a {
+  color: var(--ae-rag-ink);
+  text-shadow: none;
+}
+
+.ae-doors-rag a::before {
+  background: #8a4405;
+}
+
+.ae-doors-rag a:hover,
+.ae-doors-rag a:focus-visible {
+  color: #7c3a0d;
+}
+
+/* ============================================================================
+   DIEGETIC ORGANIC ORBITAL ARC CONTROLS (Replacing Rigid Horizontal Tab Strips)
+   ============================================================================ */
+
+.ae-orbit-arc {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  padding: 6px 0;
+}
+
+.ae-orbit-filament {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 36px;
+  color: color-mix(in srgb, var(--v3-pigment, #67e8dc) 34%, transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ae-orbit-node {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 6px 10px 6px 4px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: rgba(250, 245, 236, 0.80);
+  font-family: var(--face-text);
+  font-size: 0.92rem;
+  font-weight: 520;
+  text-shadow: 0 1px 10px rgba(4, 7, 12, 0.88);
+  transform: translate3d(0, var(--arc-y, 0px), 0);
+  transition: color 180ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ae-orbit-node::after {
+  content: "";
+  position: absolute;
+  inset: -4px -8px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse 68% 72% at 24% 50%, color-mix(in srgb, var(--node-hue, var(--v3-pigment, #67e8dc)) 28%, transparent) 0%, transparent 74%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 220ms ease;
+}
+
+.ae-orbit-node:hover,
+.ae-orbit-node:focus-visible {
+  color: #ffffff;
+  transform: translate3d(0, calc(var(--arc-y, 0px) - 2px), 0);
+}
+
+.ae-orbit-node:hover::after,
+.ae-orbit-node:focus-visible::after {
+  opacity: 0.82;
+}
+
+.ae-orbit-node[aria-pressed="true"] {
+  color: #ffffff;
+  font-weight: 680;
+}
+
+.ae-orbit-node[aria-pressed="true"]::after {
+  opacity: 1;
+}
+
+.ae-orbit-glyph {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: color-mix(in srgb, var(--node-hue, var(--v3-pigment, #67e8dc)) 84%, #fcf6ea);
+  background: radial-gradient(circle at 38% 34%, color-mix(in srgb, var(--node-hue, var(--v3-pigment, #67e8dc)) 22%, rgba(8, 12, 18, 0.65)), rgba(6, 10, 16, 0.42) 78%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--node-hue, var(--v3-pigment, #67e8dc)) 44%, transparent);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+
+.ae-orbit-glyph svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.ae-orbit-node[aria-pressed="true"] .ae-orbit-glyph {
+  transform: scale(1.12);
+  color: #ffffff;
+  background: radial-gradient(circle at 38% 34%, color-mix(in srgb, var(--node-hue, var(--v3-pigment, #67e8dc)) 56%, rgba(12, 18, 26, 0.8)), rgba(8, 12, 20, 0.68) 82%);
+  box-shadow:
+    inset 0 0 0 1.4px color-mix(in srgb, var(--node-hue, var(--v3-pigment, #67e8dc)) 95%, #ffffff),
+    0 0 16px color-mix(in srgb, var(--node-hue, var(--v3-pigment, #67e8dc)) 52%, transparent);
+}
+
+.ae-orbit-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--node-hue, var(--v3-pigment, #67e8dc)) 76%, #fcf6ea);
+  transition: background-color 180ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.ae-orbit-node[aria-pressed="true"] .ae-orbit-dot {
+  background: var(--node-hue, var(--v3-pigment, #67e8dc));
+  transform: scale(1.22);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--node-hue, var(--v3-pigment, #67e8dc)) 32%, transparent),
+    0 0 14px color-mix(in srgb, var(--node-hue, var(--v3-pigment, #67e8dc)) 82%, transparent);
+}
+
+.ae-orbit-node.is-compact {
+  min-height: 36px;
+  font-size: 0.88rem;
+  gap: 8px;
+  padding: 4px 8px 4px 2px;
+}
+
+/* Custom organic depth-arc range filament (no ugly default square browser slider!) */
+.ae-depth-arc-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ae-depth-arc-range::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, rgba(103, 232, 220, 0.56) 14%, rgba(229, 183, 98, 0.72) 55%, rgba(103, 232, 220, 0.56) 88%, transparent 100%);
+}
+
+.ae-depth-arc-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #fff6e0, #e5b762 70%);
+  box-shadow: 0 0 0 3px rgba(229, 183, 98, 0.24), 0 0 14px rgba(229, 183, 98, 0.75);
+  border: 0;
+  transition: transform 180ms ease;
+}
+
+.ae-depth-arc-range:hover::-webkit-slider-thumb,
+.ae-depth-arc-range:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+.ae-depth-arc-range::-moz-range-track {
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, rgba(103, 232, 220, 0.56) 14%, rgba(229, 183, 98, 0.72) 55%, rgba(103, 232, 220, 0.56) 88%, transparent 100%);
+}
+
+.ae-depth-arc-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #fff6e0, #e5b762 70%);
+  box-shadow: 0 0 0 3px rgba(229, 183, 98, 0.24), 0 0 14px rgba(229, 183, 98, 0.75);
+  border: 0;
+}
+
+/* Base spatial chamber wrapper (ZERO full-width dark slabs, ZERO straight borders!) */
+.ae-aperture-root {
+  position: relative;
+  z-index: var(--ae-z-chamber);
+}
+
+.ae-chamber {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: transparent;
+  color: var(--ae-ink);
+  overflow-x: clip;
+}
+
+/* ============================================================================
+   CHAMBER I: ARRIVAL (BRYCE HORIZON - UPPER 72% UNTOUCHED, ZERO HORIZONTAL BAR)
+   ============================================================================ */
+
+body.world-home .ae-chamber-horizon.v3-opening {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  padding-right: 0;
+  background: transparent;
+}
+
+body.world-home .ae-chamber-horizon .v3-stage-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 8, 14, 0.0) 0%,
+    rgba(6, 8, 14, 0.0) 56%,
+    rgba(6, 8, 14, 0.42) 78%,
+    rgba(6, 8, 14, 0.80) 100%
+  );
+}
+
+.ae-horizon-anchor {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(220px, 60svh, 680px) var(--ae-pad-r) clamp(16px, 2.4vh, 28px) var(--ae-pad-l);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+body.world-home .ae-chamber-horizon h1.v3-title {
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
+  letter-spacing: -0.025em;
+  max-width: 15ch;
+}
+
+body.world-home .ae-chamber-horizon .v3-voice {
+  max-width: 44ch;
+  font-size: clamp(1.06rem, 1.55vw, 1.36rem);
+  color: rgba(252, 246, 234, 0.94);
+  text-shadow: 0 2px 18px rgba(5, 7, 12, 0.72);
+}
+
+/* Zero straight border-top hairline: landmarks float directly on mirrored canal sheen */
+body.world-home .ae-landmark-horizon.v3-horizon {
+  max-width: 1440px;
+  padding: 14px var(--ae-pad-r) clamp(22px, 3.2vh, 36px) var(--ae-pad-l);
+  box-sizing: border-box;
+  border-top: 0 !important;
+  background: radial-gradient(ellipse 68% 90% at 32% 100%, rgba(229, 183, 98, 0.10), transparent 72%);
+}
+
+/* ============================================================================
+   CHAMBER II: SILICON TO SHADER (OLIVETTI CAUCHY PRISM - ZERO STRAIGHT RULES)
+   ============================================================================ */
+
+.ae-chamber-prism {
+  display: flex;
+  align-items: center;
+  padding: clamp(72px, 11vh, 128px) var(--ae-pad-r) clamp(72px, 11vh, 128px) var(--ae-pad-l);
+  background:
+    radial-gradient(ellipse 46% 42% at 64% 66%, rgba(6, 8, 14, 0.72) 0%, transparent 100%),
+    radial-gradient(75% 78% at 24% 62%, rgba(7, 9, 14, 0.62) 0%, rgba(7, 9, 14, 0.14) 66%, transparent 100%);
+}
+
+.ae-prism-stage {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  gap: clamp(32px, 5vh, 56px);
+}
+
+.ae-prism-head {
+  max-width: 48ch;
+}
+
+.ae-prism-bench {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 72px);
+  align-items: end;
+}
+
+.ae-prism-rays-svg {
+  position: absolute;
+  inset: -16px 0;
+  width: 100%;
+  height: calc(100% + 32px);
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 48%, transparent 66%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 48%, transparent 66%);
+}
+
+.ae-ray-line {
+  stroke-width: 1.25;
+  opacity: 0.30;
+  transition: opacity 240ms ease, stroke-width 240ms ease;
+}
+
+.ae-ray-line.is-lit {
+  stroke-width: 2.6;
+  opacity: 0.94;
+  filter: drop-shadow(0 0 6px currentColor);
+}
+
+.ae-ray-fan {
+  position: relative;
+  z-index: 2;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ae-ray-node {
+  position: relative;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 10px 14px 10px 4px;
+  margin-left: var(--ray-offset, 0%);
+  width: calc(100% - var(--ray-offset, 0%));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+  color: rgba(250, 244, 232, 0.78);
+  transition: color 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ae-ray-node::after {
+  content: "";
+  position: absolute;
+  inset: -4px -12px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse 46% 48% at 24% 50%, color-mix(in srgb, var(--ray-color, #f97316) 24%, transparent), transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 220ms ease;
+}
+
+.ae-ray-orb {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  background: color-mix(in srgb, var(--ray-color, #f97316) 40%, transparent);
+  box-shadow: inset 0 0 0 1.4px var(--ray-color, #f97316);
+  transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.ae-ray-node:hover,
+.ae-ray-node:focus-visible,
+.ae-ray-node[aria-selected="true"] {
+  color: #ffffff;
+  transform: translate3d(10px, 0, 0);
+}
+
+.ae-ray-node:hover::after,
+.ae-ray-node:focus-visible::after,
+.ae-ray-node[aria-selected="true"]::after {
+  opacity: 1;
+}
+
+.ae-ray-node[aria-selected="true"] .ae-ray-orb {
+  background: var(--ray-color, #f97316);
+  transform: scale(1.3);
+  box-shadow: 0 0 14px var(--ray-color, #f97316);
+}
+
+.ae-ray-nm {
+  font-family: var(--face-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ray-color, #f97316);
+  min-width: 56px;
+}
+
+.ae-ray-title {
+  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif;
+  font-size: clamp(1.18rem, 1.9vw, 1.62rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.ae-ray-inspector {
+  position: relative;
+  z-index: 2;
+  padding: 20px 0;
+  border: 0;
+  background: transparent;
+  text-shadow: 0 1px 12px rgba(4, 6, 12, 0.96), 0 0 22px rgba(4, 6, 12, 0.72);
+  display: grid;
+  gap: 14px;
+}
+
+.ae-ray-meta {
+  margin: 0;
+  font-family: var(--face-mono);
+  font-size: 0.84rem;
+  color: var(--active-ray, #a78bfa);
+}
+
+.ae-ray-code {
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  overflow-x: auto;
+  font-family: var(--face-mono);
+  font-size: clamp(0.84rem, 1.05vw, 0.94rem);
+  line-height: 1.58;
+  color: #fcf7ee;
+}
+
+.ae-ray-proof {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--ae-muted);
+}
+
+/* ============================================================================
+   CHAMBER III: BORDERLESS MARBLED ESTUARY & FULL-BLEED MULTIPHYSICS
+   ZERO sharp 90-degree rectangular canvas boxes, ZERO <hr> dividers!
+   ============================================================================ */
+
+.ae-chamber-swell {
+  display: block;
+  padding: clamp(56px, 8vh, 96px) 0 clamp(68px, 9vh, 112px);
+  background: linear-gradient(180deg, rgba(6, 12, 16, 0.34) 0%, rgba(6, 14, 18, 0.16) 44%, rgba(6, 12, 16, 0.58) 100%);
+}
+
+.ae-swell-estuary {
+  width: 100%;
+  display: grid;
+  gap: clamp(32px, 5vh, 56px);
+}
+
+.ae-swell-head {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--ae-pad-r) 0 var(--ae-pad-l);
+  box-sizing: border-box;
+}
+
+.ae-swell-head .ae-lede {
+  max-width: 58ch;
+}
+
+/* Asymmetric optically-feathered optical portals floating in storm swell (ZERO square sticker boxes!) */
+.ae-swell-portals {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--ae-pad-r) 0 var(--ae-pad-l);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1.52fr) minmax(0, 0.92fr);
+  gap: clamp(24px, 3.6vw, 52px);
+  align-items: center;
+}
+
+.ae-loupe-stage {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Elliptical radial optical feather mask (49%x48% radii reach 0% alpha INSIDE bounds -> ZERO 90-degree corners!) */
+.ae-loupe-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: clamp(230px, 30vw, 470px);
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  background: transparent;
+  outline-offset: 4px;
+  -webkit-mask-image: radial-gradient(ellipse 49% 48% at 50% 50%, #000 54%, rgba(0, 0, 0, 0.82) 76%, transparent 100%);
+  mask-image: radial-gradient(ellipse 49% 48% at 50% 50%, #000 54%, rgba(0, 0, 0, 0.82) 76%, transparent 100%);
+}
+
+.ae-loupe-frame.is-dragging {
+  cursor: grabbing;
+}
+
+.ae-loupe-base {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.ae-loupe-lens-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.ae-loupe-reveal {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: circle(132px at 54% 46%);
+  will-change: clip-path;
+}
+
+.ae-loupe-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 264px;
+  height: 264px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ae-loupe-ring svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.ae-loupe-brass-out {
+  fill: none;
+  stroke: rgba(235, 194, 114, 0.94);
+  stroke-width: 2.4;
+}
+
+.ae-loupe-brass-in {
+  fill: none;
+  stroke: rgba(255, 246, 224, 0.42);
+  stroke-width: 0.9;
+  stroke-dasharray: 4 6;
+}
+
+.ae-loupe-cross,
+.ae-loupe-tick {
+  stroke: rgba(235, 194, 114, 0.86);
+  stroke-width: 1.2;
+}
+
+.ae-loupe-readout {
+  position: absolute;
+  left: 50%;
+  bottom: -24px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--face-mono);
+  font-size: 0.76rem;
+  color: #fcf6ea;
+  text-shadow: 0 1px 10px rgba(4, 6, 10, 0.92);
+}
+
+html[data-ae-lens="vx2100"] .ae-loupe-lens-img {
+  filter: sepia(0.14) saturate(1.12) contrast(1.06);
+}
+html[data-ae-lens="intaglio"] .ae-loupe-lens-img {
+  filter: grayscale(0.86) contrast(1.34);
+}
+html[data-ae-lens="impasto"] .ae-loupe-lens-img {
+  filter: saturate(1.24) contrast(1.1);
+}
+
+.ae-loupe-foot {
+  display: grid;
+  gap: 8px;
+}
+
+.ae-loupe-pairs {
+  gap: 6px 14px;
+}
+
+.ae-loupe-pairs .ae-orbit-node {
+  font-size: 0.86rem;
+  white-space: nowrap;
+  padding: 5px 6px 5px 2px;
+}
+
+.ae-loupe-hint {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ae-muted);
+  text-shadow: 0 1px 10px rgba(4, 7, 12, 0.8);
+}
+
+/* Borderless optically-feathered cinema aperture drifting asymmetrically */
+.ae-swell-cinema {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: clamp(14px, 3vh, 40px);
+}
+
+.ae-cinema-aperture {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ae-cinema-mask {
+  position: relative;
+  width: 100%;
+  -webkit-mask-image: radial-gradient(ellipse 49% 48% at 50% 50%, #000 52%, rgba(0, 0, 0, 0.82) 75%, transparent 100%);
+  mask-image: radial-gradient(ellipse 49% 48% at 50% 50%, #000 52%, rgba(0, 0, 0, 0.82) 75%, transparent 100%);
+}
+
+.ae-reel-video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 320px;
+  object-fit: cover;
+  display: block;
+  background: transparent;
+}
+
+.ae-shutter-btn {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  appearance: none;
+  background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(6, 10, 14, 0.76), rgba(6, 10, 14, 0.44));
+  color: #fcf6ea;
+  border: 1.2px solid rgba(235, 194, 114, 0.78);
+  border-radius: 999px;
+  padding: 12px 22px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--face-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+.ae-shutter-btn:hover,
+.ae-shutter-btn:focus-visible {
+  background: rgba(6, 10, 14, 0.86);
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.ae-cinema-aperture.is-playing .ae-shutter-btn {
+  top: 16px;
+  left: 16px;
+  transform: none;
+  padding: 6px 14px;
+  min-height: 36px;
+  opacity: 0.86;
+}
+
+.ae-shutter-ring {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #e5b762;
+  background: transparent;
+}
+
+.ae-cinema-aperture.is-playing .ae-shutter-ring {
+  background: #e5b762;
+}
+
+.ae-cinema-cap {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ae-muted);
+  text-shadow: 0 1px 8px rgba(4, 7, 12, 0.8);
+}
+
+/* FULL-BLEED 100% BORDERLESS MARBLED MULTIPHYSICS ESTUARY (ZERO RECTANGULAR CANVAS BOX!) */
+.mp-bench.mp-estuary {
+  position: relative;
+  width: 100%;
+  margin-top: clamp(28px, 5vh, 64px);
+  padding: clamp(24px, 4vh, 48px) 0 0;
+  border-top: 0;
+  display: grid;
+  gap: clamp(10px, 2vh, 22px);
+}
+
+.mp-head {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--ae-pad-r) 0 var(--ae-pad-l);
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.mp-head-copy {
+  max-width: 54ch;
+  display: grid;
+  gap: 8px;
+}
+
+.mp-modes {
+  margin-bottom: 2px;
+}
+
+.mp-stage-shell {
+  position: relative;
+  width: 100%;
+  min-height: clamp(460px, 64svh, 700px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+/* Full-bleed viewport-spanning WebGL2 canvas with true premultiplied-alpha estuary marbling! */
+.mp-gl-canvas {
+  width: 100%;
+  height: clamp(460px, 64svh, 700px);
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+  background: transparent !important;
+}
+
+.mp-gl-canvas[hidden],
+.mp-cloth-layers[hidden] {
+  display: none !important;
+}
+
+/* Borderless Mode 2: Floating 2D Drafting Vellum, Open-Air 3D Couture Drape & Feathered Parallax Strata */
+.mp-cloth-layers {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--ae-pad-r) 0 var(--ae-pad-l);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(24px, 3.6vw, 52px);
+  align-items: center;
+}
+
+.mp-cloth-pane,
+.mp-layer-pane {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  background: transparent;
+}
+
+.mp-cloth-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.mp-pattern-canvas,
+.mp-cloth-canvas {
+  width: 100%;
+  height: clamp(320px, 44vh, 450px);
+  display: block;
+  touch-action: none;
+  background: transparent !important;
+}
+
+.mp-pattern-canvas {
+  cursor: ew-resize;
+}
+
+.mp-cloth-canvas {
+  cursor: grab;
+}
+
+.mp-pane-note {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ae-muted);
+  text-shadow: 0 1px 8px rgba(4, 7, 12, 0.85);
+}
+
+.mp-layer-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 44vh, 450px);
+  perspective: 1200px;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  background: radial-gradient(ellipse 68% 66% at 50% 50%, rgba(103, 232, 220, 0.10), transparent 76%);
+}
+
+.mp-layer-stack {
+  position: relative;
+  width: 72%;
+  aspect-ratio: 16 / 9;
+  transform-style: preserve-3d;
+  transition: transform 180ms ease-out;
+}
+
+.mp-layer-plate {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  transform-style: preserve-3d;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+}
+
+.mp-layer-plate[hidden] {
+  display: none !important;
+}
+
+/* Soft radial optical feathering on exploded artwork strata so layers float without sharp sticker seams */
+.mp-layer-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  -webkit-mask-image: radial-gradient(ellipse 49% 48% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.80) 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 49% 48% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.80) 78%, transparent 100%);
+}
+
+.mp-layer-plate.is-exploded img {
+  filter: drop-shadow(0 16px 28px rgba(4, 7, 14, 0.56));
+}
+
+.mp-layer-tag {
+  position: absolute;
+  left: 12px;
+  bottom: 8px;
+  font-family: var(--face-mono);
+  font-size: 0.74rem;
+  color: #fcf7ee;
+  text-shadow: 0 1px 4px rgba(4, 6, 12, 0.98), 0 0 12px rgba(4, 6, 12, 0.92);
+  opacity: 0;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+}
+
+.mp-layer-plate.is-exploded .mp-layer-tag {
+  opacity: 0.96;
+}
+
+.mp-layer-controls {
+  display: grid;
+  gap: 10px;
+}
+
+.mp-explode-lbl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  font-family: var(--face-mono);
+  font-size: 0.8rem;
+  color: var(--ae-ink);
+  text-shadow: 0 1px 8px rgba(4, 7, 12, 0.88);
+}
+
+.mp-stack-switch,
+.mp-layer-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.mp-subcontrols {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 4px var(--ae-pad-r) 0 var(--ae-pad-l);
+  box-sizing: border-box;
+  justify-content: flex-start;
+  gap: 10px 24px;
+}
+
+/* ============================================================================
+   CHAMBER IV: WITNESSING IN RAIN (2100K SODIUM RAIN & ANDO LIGHT-CUT)
+   Zero hard horizontal rules; rain-puddle feathered optical specimen!
+   ============================================================================ */
+
+.ae-chamber-rain {
+  --verified: #63d4ce;
+  --drift: #f59e6c;
+  --unverifiable: #c4c2f4;
+  display: flex;
+  align-items: center;
+  padding: clamp(52px, 7vh, 96px) var(--ae-pad-r) clamp(56px, 7.5vh, 100px) var(--ae-pad-l);
+  background: linear-gradient(90deg, rgba(6, 8, 12, 0.82) 0%, rgba(6, 8, 12, 0.58) 36%, rgba(6, 8, 12, 0.06) 60%, transparent 100%);
+}
+
+.ae-rain-layout {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 46ch) minmax(0, 1fr);
+  gap: 28px clamp(32px, 5vw, 84px);
+  align-items: end;
+}
+
+.ae-rain-folio {
+  width: 100%;
+  max-width: 46ch;
+  display: grid;
+  gap: 16px;
+}
+
+.ae-rain-specimen {
+  margin: 0 0 18px;
+  justify-self: end;
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  gap: 10px;
+}
+
+/* Organic rain-puddle optical vignette melts engraved plate straight into glistening cobbles (ZERO sharp beige box!) */
+.ae-rain-puddle-mask {
+  position: relative;
+  width: 100%;
+  -webkit-mask-image: radial-gradient(ellipse 48% 47% at 50% 50%, #000 44%, rgba(0, 0, 0, 0.72) 68%, transparent 100%);
+  mask-image: radial-gradient(ellipse 48% 47% at 50% 50%, #000 44%, rgba(0, 0, 0, 0.72) 68%, transparent 100%);
+}
+
+.ae-rain-specimen img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  filter: sepia(0.16) brightness(0.92) contrast(1.06);
+}
+
+.ae-rain-specimen figcaption {
+  display: grid;
+  gap: 4px;
+  text-shadow: 0 1px 8px rgba(4, 6, 12, 0.96);
+}
+
+.ae-spec-cap {
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--ae-muted);
+}
+
+/* Pure vertical Tadao Ando 2100K light-cut with tapered ends (ZERO horizontal border-top/bottom lines!) */
+.ae-lightcut {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr);
+  gap: 0 24px;
+  padding: 16px 0;
+  border: 0;
+}
+
+.ae-cut-slit {
+  width: 2px;
+  background: linear-gradient(180deg, transparent 0%, rgba(245, 185, 91, 0.92) 32%, #ffd88a 52%, rgba(245, 185, 91, 0.86) 72%, transparent 100%);
+  box-shadow: 0 0 14px rgba(245, 185, 91, 0.65);
+}
+
+.ae-cut-role {
+  display: block;
+  font-family: var(--face-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #f5b95b;
+  margin-bottom: 8px;
+}
+
+.ae-cut-text {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.56;
+  color: var(--ae-ink);
+}
+
+.ae-verdict-row {
+  gap: 8px 20px;
+}
+
+.ae-verdict-btn {
+  font-family: var(--face-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+.ae-oracle-readout {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--ae-muted);
+}
+
+.ae-security-wing {
+  margin-top: 18px;
+  padding-top: 16px;
+  border: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.ae-subhead {
+  margin: 0;
+  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif;
+  font-size: clamp(1.38rem, 2.3vw, 1.95rem);
+  font-weight: 740;
+  letter-spacing: -0.02em;
+  color: #fcf7ee;
+}
+
+.ae-body-quiet {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.58;
+  color: var(--ae-muted);
+  text-shadow: 0 1px 10px rgba(4, 7, 12, 0.78);
+}
+
+/* ============================================================================
+   CHAMBER V: A LANTERN IN COLD DARK (LOW WATER - FEATHERED MIST & CURVED TIDE ARC)
+   Zero hard black cinema letterbox cut lines!
+   ============================================================================ */
+
+.ae-chamber-lantern {
+  display: grid;
+  grid-template-rows: auto minmax(46svh, 1fr) auto;
+  min-height: 100svh;
+  min-height: 100vh;
+}
+
+.ae-matte-top {
+  background: linear-gradient(180deg, rgba(5, 7, 12, 0.82) 0%, rgba(5, 7, 12, 0.42) 60%, transparent 100%);
+  padding: clamp(28px, 4vh, 48px) var(--ae-pad-r) clamp(26px, 3.6vh, 42px) var(--ae-pad-l);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 24px;
+  border: 0;
+}
+
+.ae-era-datum {
+  margin: 0;
+  font-family: var(--face-mono);
+  font-size: 0.88rem;
+  color: #5eead4;
+  text-shadow: 0 1px 10px rgba(4, 7, 12, 0.92);
+}
+
+.ae-letterbox-window {
+  min-height: clamp(320px, 46svh, 540px);
+  pointer-events: none;
+}
+
+.ae-matte-bottom {
+  background: linear-gradient(180deg, transparent 0%, rgba(5, 7, 12, 0.62) 28%, rgba(5, 7, 12, 0.90) 76%, rgba(5, 7, 12, 0.95) 100%);
+  padding: clamp(36px, 5vh, 56px) var(--ae-pad-r) clamp(32px, 4.5vh, 48px) var(--ae-pad-l);
+  border: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: 20px 52px;
+  align-items: end;
+}
+
+.ae-tideline-copy {
+  display: grid;
+  gap: 6px;
+}
+
+.ae-era-title {
+  margin: 0;
+  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif;
+  font-size: clamp(1.3rem, 2.1vw, 1.75rem);
+  font-weight: 740;
+  color: #fcf6ea;
+}
+
+.ae-era-body {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 0.96rem;
+  line-height: 1.56;
+  color: var(--ae-muted);
+}
+
+.ae-tide-gauge {
+  display: grid;
+  gap: 6px;
+}
+
+.ae-tide-wave-track {
+  position: relative;
+  width: 100%;
+  height: 58px;
+}
+
+.ae-tide-wave-track:focus-within .ae-tide-waterline {
+  stroke: #5eead4;
+  stroke-width: 2.3;
+}
+
+.ae-tide-wave-svg {
+  width: 100%;
+  height: 58px;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ae-tide-overlay-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ae-tide-waterline {
+  stroke: rgba(94, 234, 212, 0.64);
+  stroke-width: 1.8;
+  filter: drop-shadow(0 0 8px rgba(94, 234, 212, 0.42));
+}
+
+.ae-tide-marker {
+  fill: #e5b762;
+  stroke: #fcf6ea;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 10px rgba(229, 183, 98, 0.85));
+  transition: cx 260ms cubic-bezier(0.22, 1, 0.36, 1), cy 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ae-tide-stops {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ae-tide-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 6px 8px;
+  min-height: 36px;
+  border-radius: 999px;
+  font-family: var(--face-mono);
+  font-size: 0.84rem;
+  color: rgba(249, 243, 232, 0.76);
+  cursor: pointer;
+  transform: translate3d(0, var(--tide-y, 0px), 0);
+  transition: color 180ms ease, background-color 180ms ease, transform 220ms ease;
+}
+
+.ae-tide-btn[aria-pressed="true"],
+.ae-tide-btn:hover,
+.ae-tide-btn:focus-visible {
+  color: #5eead4;
+  background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(94, 234, 212, 0.22), transparent 76%);
+}
+
+.ae-matte-bottom .ae-doors {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+}
+
+/* ============================================================================
+   CHAMBER VI: FULL-BLEED #F3EFE6 COTTON RAG & LIVE CHLADNI EIGENMODES
+   Zero boxes, zero straight rules; 14.5:1 iron-gall AAA contrast!
+   ============================================================================ */
+
+.ae-chamber-chladni {
+  display: flex;
+  align-items: center;
+  color: var(--ae-rag-ink);
+  padding: clamp(76px, 11vh, 132px) var(--ae-pad-r) clamp(76px, 11vh, 132px) var(--ae-pad-l);
+  background: radial-gradient(78% 82% at 24% 50%, rgba(243, 239, 230, 0.84) 0%, rgba(243, 239, 230, 0.34) 68%, rgba(243, 239, 230, 0.14) 100%);
+}
+
+.ae-chladni-grid {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.ae-chladni-marginalia {
+  display: grid;
+  gap: 20px;
+}
+
+.ae-rag-intro {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ae-rag-muted);
+}
+
+.ae-rag-intro code {
+  font-family: var(--face-mono);
+  color: #7c3a0d;
+  font-weight: 600;
+}
+
+.ae-etym-rule {
+  padding-top: 8px;
+  border: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.ae-etym-root {
+  margin: 0;
+  font-family: var(--face-mono);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #8a4405;
+}
+
+.ae-etym-title {
+  margin: 0;
+  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif;
+  font-size: clamp(1.38rem, 2.2vw, 1.95rem);
+  font-weight: 760;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ae-rag-ink);
+  text-wrap: balance;
+}
+
+.ae-etym-thesis {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--ae-rag-ink);
+}
+
+.ae-etym-bridges,
+.ae-etym-works {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: var(--ae-rag-muted);
+}
+
+.ae-etym-works {
+  padding-top: 4px;
+  border: 0;
+  font-style: italic;
+}
+
+.ae-chladni-field {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.ae-chladni-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.ae-chladni-nodes {
+  position: absolute;
+  inset: 0;
+}
+
+.ae-ch-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  appearance: none;
+  background: radial-gradient(ellipse 48% 48% at 50% 50%, rgba(243, 239, 230, 0.92) 48%, rgba(243, 239, 230, 0) 100%);
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 14px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--ae-rag-ink);
+  white-space: nowrap;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease;
+}
+
+.ae-ch-node:hover,
+.ae-ch-node:focus-visible {
+  transform: translate(-50%, -54%);
+}
+
+.ae-ch-node[aria-pressed="true"] {
+  background: radial-gradient(ellipse 48% 48% at 50% 50%, rgba(138, 68, 5, 0.14) 38%, rgba(243, 239, 230, 0) 100%);
+}
+
+.ae-ch-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ae-rag-ink);
+  background: transparent;
+  flex: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.ae-ch-node[aria-pressed="true"] .ae-ch-dot {
+  background: #8a4405;
+  border-color: #8a4405;
+  transform: scale(1.25);
+  box-shadow: 0 0 0 4px rgba(138, 68, 5, 0.18);
+}
+
+.ae-ch-lbl {
+  font-family: var(--face-text);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ae-rag-ink);
+}
+
+.ae-ch-nm {
+  font-family: var(--face-mono);
+  font-size: 0.74rem;
+  color: #6b3408;
+}
+
+/* ============================================================================
+   CHAMBER VII: WIRES AND THE SACRED, FEATHERED MUSEUM FOLIO & ECOSYSTEM RIVER
+   ============================================================================ */
+
+.ae-chamber-wires {
+  padding: 0 0 24px;
+  background: linear-gradient(180deg, rgba(8, 10, 20, 0.06) 0%, rgba(8, 10, 20, 0.32) 32%, rgba(7, 9, 16, 0.82) 72%, rgba(6, 8, 14, 0.94) 100%);
+}
+
+.ae-sky-harp {
+  position: relative;
+  width: 100%;
+  height: clamp(190px, 28svh, 300px);
+}
+
+.ae-harp-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+
+.ae-harp-note {
+  position: absolute;
+  left: var(--ae-pad-l);
+  bottom: 12px;
+  margin: 0;
+  font-family: var(--face-mono);
+  font-size: 0.8rem;
+  color: rgba(252, 246, 234, 0.76);
+  pointer-events: none;
+}
+
+.ae-folio-wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(20px, 3vh, 36px) var(--ae-pad-r) 0 var(--ae-pad-l);
+  box-sizing: border-box;
+  display: grid;
+  gap: clamp(48px, 8vh, 92px);
+}
+
+.ae-wires-head {
+  max-width: 58ch;
+}
+
+/* Staggered optically-feathered museum plates drifting in twilight sky (ZERO pasted 90-degree stickers!) */
+.ae-asymmetric-folio {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 32px clamp(20px, 3vw, 44px);
+  align-items: start;
+}
+
+.ae-plate {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.ae-plate-feather {
+  position: relative;
+  width: 100%;
+  -webkit-mask-image: radial-gradient(ellipse 49% 48% at 50% 50%, #000 50%, rgba(0, 0, 0, 0.78) 74%, transparent 100%);
+  mask-image: radial-gradient(ellipse 49% 48% at 50% 50%, #000 50%, rgba(0, 0, 0, 0.78) 74%, transparent 100%);
+}
+
+.ae-plate img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: transparent;
+}
+
+.ae-plate-glass {
+  grid-column: 1 / span 7;
+}
+
+.ae-plate-glass img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.ae-plate-strata {
+  grid-column: 8 / span 5;
+  margin-top: clamp(32px, 5.5vh, 72px);
+}
+
+.ae-plate-strata img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.ae-plate-astrolabe {
+  grid-column: 2 / span 4;
+  margin-top: clamp(-24px, -3vh, 0px);
+}
+
+.ae-plate-astrolabe img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.ae-plate-volvelle {
+  grid-column: 7 / span 5;
+  margin-top: clamp(14px, 2.4vh, 32px);
+}
+
+.ae-plate-volvelle img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.ae-plate-corona {
+  grid-column: 3 / span 8;
+  margin-top: clamp(20px, 3.5vh, 48px);
+}
+
+.ae-plate-corona img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.ae-plate figcaption {
+  font-size: 0.92rem;
+  line-height: 1.54;
+  color: var(--ae-muted);
+}
+
+.ae-plate figcaption strong {
+  display: block;
+  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 720;
+  color: #fcf7ee;
+  margin-bottom: 3px;
+}
+
+.ae-plate figcaption a {
+  color: var(--v3-pigment, #f29b4b);
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+
+/* ============================================================================
+   FLUID ECOSYSTEM CONSTELLATION & RIVER STREAM (#ecosystem-directory)
+   Replaces the rigid 5-row 2-column spreadsheet table with glowing Bezier
+   filaments + staggered organic depth tributaries!
+   ============================================================================ */
+
+.ae-ecosystem-constellation {
+  padding-top: clamp(24px, 4vh, 48px);
+  border: 0;
+  display: grid;
+  gap: clamp(24px, 4vh, 42px);
+}
+
+.ae-eco-head {
+  display: grid;
+  gap: 20px;
+}
+
+.ae-eco-title-block {
+  max-width: 64ch;
+  display: grid;
+  gap: 10px;
+}
+
+.ae-eco-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.ae-eco-filters {
+  gap: 6px 14px;
+}
+
+.ae-eco-filters .ae-orbit-node.is-compact {
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+/* Borderless luminous optical search lens (ZERO rectangular or hard capsule border!) */
+.ae-eco-search-lens {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 280px;
+  width: min(100%, 348px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse 49% 48% at 50% 50%, rgba(242, 155, 75, 0.16), transparent 100%);
+  transition: background 220ms ease;
+}
+
+.ae-eco-search-lens:focus-within {
+  background: radial-gradient(ellipse 49% 48% at 50% 50%, rgba(242, 155, 75, 0.30), transparent 100%);
+}
+
+.ae-search-lens-ico {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: #e5b762;
+  opacity: 0.86;
+}
+
+.ae-eco-search {
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #fcf7ee;
+  font-family: var(--face-mono);
+  font-size: 0.85rem;
+}
+
+.ae-eco-search::placeholder {
+  color: rgba(248, 242, 230, 0.64);
+}
+
+.ae-eco-search:focus-visible {
+  outline: none;
+}
+
+/* Curved Bezier Relational Filament River (inspired by Superframe fiber plate) */
+.ae-eco-river {
+  position: relative;
+  width: 100%;
+  padding: 12px 0 6px;
+  display: grid;
+  gap: 14px;
+}
+
+.ae-river-svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1160 / 320;
+  min-height: 220px;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ae-river-filament {
+  stroke-width: 1.8;
+  opacity: 0.34;
+  transition: opacity 240ms ease, stroke-width 240ms ease;
+}
+
+.ae-river-filament.is-lit {
+  stroke-width: 3.1;
+  opacity: 0.96;
+  filter: drop-shadow(0 0 8px rgba(245, 185, 91, 0.55));
+}
+
+.ae-river-filament.is-dim {
+  opacity: 0.09;
+}
+
+.ae-river-nodes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px;
+  aspect-ratio: 1160 / 320;
+  min-height: 220px;
+  pointer-events: none;
+}
+
+.ae-river-star {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 6px 10px;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: #fcf7ee;
+  white-space: nowrap;
+  transition: opacity 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ae-river-star:hover,
+.ae-river-star:focus-visible,
+.ae-river-star.is-active {
+  transform: translate(-50%, -56%) scale(1.06);
+  z-index: 4;
+}
+
+.ae-river-star.is-dim {
+  opacity: 0.32;
+}
+
+.ae-star-orb {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--star-hue, #e5b762);
+  box-shadow: 0 0 10px var(--star-hue, #e5b762);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.ae-river-star.is-active .ae-star-orb,
+.ae-river-star:hover .ae-star-orb {
+  transform: scale(1.4);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--star-hue, #e5b762) 28%, transparent), 0 0 18px var(--star-hue, #e5b762);
+}
+
+.ae-star-lbl {
+  font-family: var(--face-text);
+  font-size: 0.84rem;
+  font-weight: 680;
+  letter-spacing: -0.005em;
+  color: #fcf7ee;
+  text-shadow: 0 0 12px rgba(4, 6, 14, 0.98), 0 1px 4px rgba(4, 6, 14, 0.98);
+}
+
+.ae-river-readout {
+  margin: 0;
+  max-width: 72ch;
+  font-size: 0.92rem;
+  line-height: 1.54;
+  color: var(--ae-muted);
+  text-shadow: 0 1px 8px rgba(4, 6, 12, 0.9);
+}
+
+/* Staggered Organic Depth Currents (ZERO 2-column spreadsheet rows, ZERO boxes, ZERO horizontal dividers!) */
+.ae-eco-currents {
+  display: grid;
+  gap: clamp(28px, 4.5vh, 52px);
+}
+
+.ae-eco-stream {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  max-width: 94%;
+}
+
+.ae-eco-stream[hidden] {
+  display: none !important;
+}
+
+/* Winding river tributary stagger across depth (never a uniform stacked column!) */
+.ae-stream-systems  { margin-left: 0%; }
+.ae-stream-graphics { margin-left: 5%; }
+.ae-stream-models   { margin-left: 1.5%; }
+.ae-stream-commons  { margin-left: 6%; }
+.ae-stream-security { margin-left: 3%; }
+
+.ae-stream-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ae-stream-orb {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--stream-hue, #e5b762);
+  box-shadow: 0 0 14px var(--stream-hue, #e5b762);
+}
+
+.ae-stream-head h4 {
+  margin: 0;
+  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif;
+  font-size: clamp(1.16rem, 1.7vw, 1.44rem);
+  font-weight: 720;
+  color: color-mix(in srgb, var(--stream-hue, #e5b762) 86%, #fcf7ee);
+  letter-spacing: -0.015em;
+}
+
+/* Free-flowing organic star nodes along each current */
+.ae-stream-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 26px;
+}
+
+.ae-eco-node {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 0 4px 14px;
+  text-decoration: none;
+  color: var(--ae-muted);
+  transition: color 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ae-eco-node::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--stream-hue, #e5b762);
+  opacity: 0.64;
+  transition: transform 200ms ease, opacity 200ms ease, box-shadow 200ms ease;
+}
+
+.ae-eco-node strong {
+  font-family: var(--face-text);
+  font-size: 0.94rem;
+  font-weight: 680;
+  color: #fcf7ee;
+}
+
+.ae-eco-node span {
+  font-size: 0.85rem;
+  color: rgba(248, 242, 230, 0.72);
+}
+
+.ae-eco-node:hover,
+.ae-eco-node:focus-visible {
+  transform: translate3d(3px, -1px, 0);
+}
+
+.ae-eco-node:hover strong,
+.ae-eco-node:focus-visible strong {
+  color: var(--stream-hue, #f29b4b);
+}
+
+.ae-eco-node:hover::before,
+.ae-eco-node:focus-visible::before {
+  opacity: 1;
+  transform: scale(1.6);
+  box-shadow: 0 0 10px var(--stream-hue, #e5b762);
+}
+
+.ae-eco-live-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+}
+
+.ae-eco-live-results[hidden] {
+  display: none !important;
+}
+
+.ae-eco-live-results li {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+  font-size: 0.9rem;
+  color: var(--ae-muted);
+}
+
+.ae-eco-live-results a {
+  color: #fcf7ee;
+  font-weight: 680;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.ae-eco-foot {
+  margin: 6px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+}
+
+.ae-eco-foot a {
+  color: var(--v3-pigment, #f29b4b);
+  font-weight: 640;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.ae-eco-foot a::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Borderless twilight colophon + integrated 1-line live WASM witness mark (ZERO straight border-top!) */
+.ae-colophon {
+  padding: 20px 0 14px;
+  border: 0;
+}
+
+.ae-colophon nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.ae-colophon a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--ae-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.ae-colophon a:hover,
+.ae-colophon a:focus-visible {
+  color: #ffffff;
+}
+
+/* Unbox compiler-appended WASM verifier & provenance line on homepage without straight rule bars */
+body.world-home main#main > div:has(.bld-wasm-strip),
+body.world-home main#main > footer.ds-prov {
+  position: relative;
+  z-index: var(--ae-z-chamber);
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding-left: max(var(--ae-pad-l), calc((100vw - 1440px) / 2 + 72px)) !important;
+  padding-right: max(var(--ae-pad-r), calc((100vw - 1440px) / 2 + 224px)) !important;
+  box-sizing: border-box;
+  background: rgba(6, 8, 14, 0.94);
+}
+
+body.world-home .bld-wasm-strip {
+  margin: 0 !important;
+  padding: 10px 0 6px !important;
+  border: 0 !important;
+  font-family: var(--face-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: rgba(248, 242, 230, 0.74) !important;
+}
+
+body.world-home .bld-wasm-strip strong {
+  color: #e5b762 !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none !important;
+  margin-right: 10px;
+}
+
+body.world-home main#main > footer.ds-prov {
+  padding-top: 6px !important;
+  padding-bottom: 36px !important;
+  border: 0 !important;
+  font-size: 0.8rem;
+  color: rgba(248, 242, 230, 0.68);
+}
+
+body.world-home main#main > footer.ds-prov a {
+  color: rgba(248, 242, 230, 0.88);
+}
+
+/* ============================================================================
+   DIEGETIC INSTRUMENT 1: APIANUS BRASS & DICHROIC VOLVELLE COMPASS
+   ============================================================================ */
+
+.av-compass {
+  position: fixed;
+  right: clamp(14px, 2vw, 30px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--ae-z-instrument);
+  width: 176px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #f6efe2;
+  user-select: none;
+  pointer-events: auto;
+  transition: color 320ms ease;
+}
+
+html[data-v5-scheme="rag-light"] .av-compass {
+  color: #141210;
+}
+
+.av-dial-shell {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, rgba(28, 24, 18, 0.74), rgba(8, 10, 16, 0.84) 78%);
+  cursor: grab;
+  touch-action: none;
+}
+
+.av-dial-shell.is-dragging {
+  cursor: grabbing;
+}
+
+html[data-v5-scheme="rag-light"] .av-dial-shell {
+  background: radial-gradient(circle at 36% 32%, rgba(243, 239, 230, 0.90), rgba(226, 219, 204, 0.92) 78%);
+}
+
+.av-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.av-static-outer {
+  fill: none;
+  stroke: rgba(229, 183, 98, 0.44);
+  stroke-width: 1.1;
+}
+
+html[data-v5-scheme="rag-light"] .av-static-outer {
+  stroke: rgba(20, 18, 16, 0.42);
+}
+
+.av-index-needle {
+  fill: #e5b762;
+}
+
+.av-index-hair {
+  stroke: rgba(229, 183, 98, 0.65);
+  stroke-width: 0.85;
+}
+
+html[data-v5-scheme="rag-light"] .av-index-needle {
+  fill: #8a4405;
+}
+
+html[data-v5-scheme="rag-light"] .av-index-hair {
+  stroke: rgba(138, 68, 5, 0.72);
+}
+
+.av-ring-track {
+  fill: none;
+  stroke: rgba(229, 183, 98, 0.62);
+  stroke-width: 0.9;
+}
+
+.av-ring-inner {
+  fill: none;
+  stroke: rgba(229, 183, 98, 0.36);
+  stroke-width: 0.85;
+}
+
+.av-ring-dichroic {
+  fill: none;
+  stroke-width: 1.4;
+  opacity: 0.82;
+}
+
+.av-rete-arc {
+  fill: none;
+  stroke: rgba(229, 183, 98, 0.22);
+  stroke-width: 0.75;
+  stroke-dasharray: 3 4;
+}
+
+.av-tick {
+  stroke: rgba(248, 240, 224, 0.32);
+  stroke-width: 0.65;
+}
+
+.av-tick.is-major {
+  stroke: rgba(229, 183, 98, 0.85);
+  stroke-width: 1.1;
+}
+
+html[data-v5-scheme="rag-light"] .av-ring-track,
+html[data-v5-scheme="rag-light"] .av-ring-inner {
+  stroke: rgba(20, 18, 16, 0.52);
+}
+
+html[data-v5-scheme="rag-light"] .av-tick {
+  stroke: rgba(20, 18, 16, 0.30);
+}
+
+html[data-v5-scheme="rag-light"] .av-tick.is-major {
+  stroke: rgba(20, 18, 16, 0.85);
+}
+
+.av-stop {
+  cursor: pointer;
+}
+
+.av-stop-hit {
+  fill: transparent;
+}
+
+.av-stop-pip {
+  fill: rgba(248, 240, 224, 0.45);
+  transition: fill 180ms ease;
+}
+
+.av-stop-num {
+  font-family: var(--face-mono);
+  font-size: 9.2px;
+  font-weight: 600;
+  fill: rgba(248, 240, 224, 0.78);
+  transition: fill 180ms ease;
+}
+
+.av-stop.is-active .av-stop-pip,
+.av-stop:hover .av-stop-pip {
+  fill: #e5b762;
+}
+
+.av-stop.is-active .av-stop-num,
+.av-stop:hover .av-stop-num {
+  fill: #ffffff;
+  font-weight: 800;
+}
+
+html[data-v5-scheme="rag-light"] .av-stop-num {
+  fill: rgba(20, 18, 16, 0.78);
+}
+
+html[data-v5-scheme="rag-light"] .av-stop.is-active .av-stop-num {
+  fill: #8a4405;
+}
+
+.av-iris-well {
+  fill: rgba(6, 8, 14, 0.78);
+  stroke: rgba(229, 183, 98, 0.52);
+  stroke-width: 1;
+}
+
+html[data-v5-scheme="rag-light"] .av-iris-well {
+  fill: rgba(243, 239, 230, 0.92);
+  stroke: rgba(20, 18, 16, 0.48);
+}
+
+.av-iris-blade {
+  fill: rgba(229, 183, 98, 0.14);
+  stroke: rgba(229, 183, 98, 0.56);
+  stroke-width: 0.85;
+}
+
+html[data-v5-scheme="rag-light"] .av-iris-blade {
+  fill: rgba(20, 18, 16, 0.08);
+  stroke: rgba(20, 18, 16, 0.48);
+}
+
+.av-iris-aperture {
+  fill: none;
+  stroke: rgba(229, 183, 98, 0.74);
+  stroke-width: 0.9;
+}
+
+.av-iris-center-dot {
+  fill: #e5b762;
+  opacity: 0.75;
+}
+
+.av-iris-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.av-iris-code {
+  font-family: var(--face-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+
+.av-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 10px;
+  font-family: var(--face-mono);
+  font-size: 0.78rem;
+  background: transparent;
+  text-shadow: 0 1px 3px rgba(4, 6, 12, 0.96), 0 0 12px rgba(4, 6, 12, 0.88);
+}
+
+html[data-v5-scheme="rag-light"] .av-readout {
+  background: transparent;
+  text-shadow: 0 1px 8px rgba(243, 239, 230, 0.92);
+}
+
+.av-ch-num {
+  color: #e5b762;
+  font-weight: 700;
+}
+
+html[data-v5-scheme="rag-light"] .av-ch-num {
+  color: #8a4405;
+}
+
+.av-catenary-btn {
+  appearance: none;
+  width: 164px;
+  padding: 4px 8px 6px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+}
+
+html[data-v5-scheme="rag-light"] .av-catenary-btn {
+  background: transparent;
+}
+
+.av-catenary-canvas {
+  width: 164px;
+  height: 34px;
+  display: block;
+  filter: drop-shadow(0 1px 4px rgba(5, 7, 12, 0.94));
+}
+
+html[data-v5-scheme="rag-light"] .av-catenary-canvas {
+  filter: none;
+}
+
+.av-catenary-label {
+  font-family: var(--face-mono);
+  font-size: 0.72rem;
+  opacity: 0.92;
+  text-shadow: 0 1px 3px rgba(4, 6, 12, 0.96), 0 0 10px rgba(4, 6, 12, 0.88);
+}
+
+html[data-v5-scheme="rag-light"] .av-catenary-label {
+  text-shadow: 0 1px 6px rgba(243, 239, 230, 0.92);
+}
+
+.av-mobile-arc {
+  display: none;
+}
+
+/* ============================================================================
+   RESPONSIVE BREAKPOINTS (TABLET & 390px MOBILE BOTTOM ARC)
+   ============================================================================ */
+
+@media (max-width: 960px) {
+  .ae-horizon-anchor,
+  body.world-home .ae-landmark-horizon.v3-horizon,
+  .ae-chamber-prism,
+  .ae-swell-head,
+  .ae-swell-portals,
+  .mp-head,
+  .mp-cloth-layers,
+  .mp-subcontrols,
+  .ae-chamber-rain,
+  .ae-matte-top,
+  .ae-matte-bottom,
+  .ae-chamber-chladni,
+  .ae-folio-wrap,
+  body.world-home main#main > div:has(.bld-wasm-strip),
+  body.world-home main#main > footer.ds-prov {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  body.world-home .ae-landmark-horizon.v3-horizon {
+    padding-bottom: 84px !important;
+  }
+
+  .ae-horizon-anchor {
+    padding-top: clamp(140px, 34svh, 290px);
+  }
+
+  .ae-chamber-wires {
+    padding-bottom: 92px;
+  }
+
+  body.world-home main#main > footer.ds-prov {
+    padding-bottom: 96px !important;
+  }
+
+  .ae-prism-bench,
+  .ae-swell-portals,
+  .ae-rain-layout,
+  .mp-cloth-layers,
+  .mp-cloth-pair,
+  .ae-matte-bottom,
+  .ae-chladni-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ae-swell-cinema {
+    margin-top: 0;
+  }
+
+  .ae-orbit-filament {
+    display: none;
+  }
+
+  .ae-orbit-node {
+    transform: none !important;
+  }
+
+  .ae-eco-stream {
+    margin-left: 0 !important;
+    max-width: 100%;
+    padding-left: 0;
+  }
+
+  .ae-eco-river {
+    display: none;
+  }
+
+  .ae-rain-specimen {
+    justify-self: start;
+    max-width: 100%;
+  }
+
+  .ae-ray-node {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  .ae-prism-rays-svg {
+    display: none;
+  }
+
+  .ae-chamber-rain {
+    background: linear-gradient(180deg, rgba(6, 8, 12, 0.42) 0%, rgba(6, 8, 12, 0.82) 38%, rgba(6, 8, 12, 0.86) 100%);
+  }
+
+  .ae-lightcut {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .ae-cut-slit {
+    width: 100%;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #f5b95b 50%, transparent);
+  }
+
+  .ae-asymmetric-folio {
+    grid-template-columns: 1fr;
+  }
+
+  .ae-plate-glass,
+  .ae-plate-strata,
+  .ae-plate-astrolabe,
+  .ae-plate-volvelle,
+  .ae-plate-corona {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .ae-plate-corona img {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Mobile bottom arc replacing circular right-docked compass */
+  .av-compass {
+    right: 0;
+    left: 0;
+    top: auto;
+    bottom: 0;
+    transform: none;
+    width: 100%;
+    padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+    background: rgba(7, 9, 15, 0.92);
+    border-top: 1px solid rgba(229, 183, 98, 0.28);
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+  }
+
+  html[data-v5-scheme="rag-light"] .av-compass {
+    background: rgba(243, 239, 230, 0.96);
+    border-top-color: rgba(20, 18, 16, 0.20);
+  }
+
+  .av-dial-shell,
+  .av-readout {
+    display: none;
+  }
+
+  .av-mobile-arc {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: 1 1 auto;
+    justify-content: space-between;
+  }
+
+  .av-m-btn {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    color: inherit;
+    font-family: var(--face-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    min-width: 30px;
+    min-height: 36px;
+    padding: 4px 6px;
+    cursor: pointer;
+    opacity: 0.74;
+  }
+
+  .av-m-btn[aria-pressed="true"] {
+    opacity: 1;
+    color: #e5b762;
+    background: radial-gradient(circle, rgba(229, 183, 98, 0.24), transparent 76%);
+  }
+
+  html[data-v5-scheme="rag-light"] .av-m-btn[aria-pressed="true"] {
+    color: #8a4405;
+    background: radial-gradient(circle, rgba(138, 68, 5, 0.16), transparent 76%);
+  }
+
+  .av-catenary-btn {
+    width: 82px;
+    flex: none;
+    padding: 0;
+  }
+
+  .av-catenary-canvas {
+    width: 82px;
+    height: 22px;
+  }
+
+  .av-catenary-label {
+    font-size: 0.64rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .ae-horizon-anchor {
+    padding-top: clamp(88px, 20svh, 190px);
+    padding-bottom: 12px;
+    gap: 8px;
+  }
+
+  body.world-home .ae-chamber-horizon h1.v3-title {
+    font-size: clamp(2.15rem, 9.2vw, 3rem);
+  }
+
+  body.world-home .ae-chamber-horizon .v3-voice {
+    font-size: 0.98rem;
+    line-height: 1.44;
+  }
+
+  body.world-home .ae-landmark-horizon.v3-horizon {
+    gap: 4px 12px;
+    padding-top: 10px !important;
+    padding-bottom: 68px !important;
+  }
+
+  body.world-home .ae-landmark-horizon.v3-horizon a {
+    min-height: 36px;
+    padding: 4px 0;
+  }
+
+  .ae-chladni-field {
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+
+  .ae-chladni-canvas {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 320px;
+    margin: 0 auto 14px;
+  }
+
+  .ae-chladni-nodes {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+
+  .ae-ch-node {
+    position: static;
+    transform: none !important;
+    padding: 4px 8px;
+  }
+
+  .mp-stage-shell,
+  .mp-gl-canvas {
+    min-height: 340px;
+    height: 360px;
+  }
+
+  .mp-subcontrols {
+    padding-bottom: 24px;
+  }
+}
+
+/* ============================================================================
+   PLAIN VIEW & PREFERS-REDUCED-MOTION (CRISP, INSTANT, ZERO DECORATIVE OVERLAYS)
+   ============================================================================ */
+
+html.plain .av-compass,
+html.plain .ae-sky-harp,
+html.plain .ae-loupe-ring,
+html.plain .ae-prism-rays-svg,
+html.plain .ae-chladni-canvas,
+html.plain .ae-letterbox-window,
+html.plain .ae-orbit-filament,
+html.plain .ae-tide-wave-svg,
+html.plain .ae-eco-river,
+html.plain .mp-gl-canvas,
+html.plain .mp-cloth-layers,
+html.plain .mp-subcontrols {
+  display: none !important;
+}
+
+html.plain .ae-chamber {
+  min-height: auto !important;
+  background: var(--bui-bg, #f6f5f0) !important;
+  color: var(--bui-ink, #111318) !important;
+  padding: 36px 20px !important;
+  border-bottom: 1px solid var(--bui-rule, rgba(17, 19, 24, 0.16));
+}
+
+html.plain .ae-loupe-frame,
+html.plain .ae-cinema-mask,
+html.plain .ae-rain-puddle-mask,
+html.plain .ae-plate-feather {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+html.plain .ae-horizon-anchor,
+html.plain .ae-swell-head,
+html.plain .ae-swell-portals,
+html.plain .mp-head,
+html.plain .ae-folio-wrap {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+html.plain .ae-horizon-anchor {
+  padding: 24px 0 12px !important;
+}
+
+html.plain .ae-eco-stream {
+  margin-left: 0 !important;
+  max-width: 100% !important;
+  padding: 12px 0 !important;
+  background: transparent !important;
+}
+
+html.plain .ae-orbit-node {
+  transform: none !important;
+}
+
+html.plain .ae-sculpt.d-3d,
+html.plain .ae-display,
+html.plain .ae-display-sm,
+html.plain .ae-display-rag,
+html.plain .ae-subhead,
+html.plain .ae-era-title,
+html.plain .ae-lede,
+html.plain .ae-ray-node,
+html.plain .ae-ray-code,
+html.plain .ae-ray-proof,
+html.plain .ae-doors a,
+html.plain .ae-cut-text,
+html.plain .ae-oracle-readout,
+html.plain .ae-body-quiet,
+html.plain .ae-era-body,
+html.plain .ae-loupe-hint,
+html.plain .ae-cinema-cap,
+html.plain .ae-plate figcaption,
+html.plain .ae-plate figcaption strong,
+html.plain .ae-orbit-node,
+html.plain .ae-stream-head h4,
+html.plain .ae-eco-node,
+html.plain .ae-eco-node strong,
+html.plain .ae-eco-node span,
+html.plain .ae-eco-search,
+html.plain .ae-colophon a,
+html.plain .bld-wasm-strip,
+html.plain footer.ds-prov {
+  color: var(--bui-ink, #111318) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+}
+
+html.plain .ae-matte-top,
+html.plain .ae-matte-bottom,
+html.plain .ae-eco-search-lens,
+html.plain main#main > div:has(.bld-wasm-strip),
+html.plain main#main > footer.ds-prov {
+  background: transparent !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+html.plain .ae-loupe-reveal {
+  clip-path: inset(0 50% 0 0) !important;
+}
+
+html.plain .ae-chladni-nodes {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+html.plain .ae-ch-node {
+  position: static;
+  transform: none !important;
+  background: transparent !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ae-ray-node,
+  .ae-ray-line,
+  .ae-orbit-node,
+  .ae-orbit-glyph,
+  .ae-orbit-dot,
+  .ae-tide-marker,
+  .ae-river-filament,
+  .ae-river-star,
+  .ae-eco-node,
+  .ae-shutter-btn,
+  .ae-ch-node,
+  .av-compass,
+  .ae-doors a {
+    transition: none !important;
+  }
+}

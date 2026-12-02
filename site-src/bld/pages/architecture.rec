@@ -1,34 +1,43 @@
 OUT|architecture.html
 ID|architecture
 TITLE|Platform Architecture / Zain Dana Harper
-DESC|How BuildLang 2.0.0, The Flywheel, The Playground, The Commons, Articulate, and Research interlock into one deterministic, receipt-backed stack.
+DESC|How BuildLang, Flywheel, The Playground, The Commons, and Articulate fit together: six engineering generations and eight verification pipelines.
 CANON|https://harperz9.github.io/architecture.html
 GROUND|ocean
 HUE|brass
 H1|Platform Architecture
-LEDE|How BuildLang 2.0.0, The Flywheel, The Playground, The Commons, Articulate, and Research interlock into one deterministic, receipt-backed stack.
-META|Canonical Page|Hosted Directly in BuildLang 2.0.0
+LEDE|How 159 open repositories and native systems fit together: making checking cheaper than lying across BuildLang, Flywheel, The Playground, The Commons, and Articulate.
+META|Canonical Page|Hosted Directly in BuildLang v2.1.0
 WAY|#overview|Overview
-SEC|overview|Platform Architecture / Zain Dana Harper
-P|Select any platform in the diagram or button row to trace what it consumes, what it produces, and how its receipts cross into the other platforms. With scripts off, all five platforms and every cross-platform flow remain listed in full below.
+WAY|#lineage-rings|Six-Generation Lineage
+SEC|overview|Tools Are Philosophy: From Human Judgment to Verified Silicon
+P|<img class="xh-hero-plate" src="/media/showcase-2026-12/hero-ecosystem-2026-12.png" width="1600" height="480" decoding="async" alt="Unified five-platform architectural panorama rendered at 16x-SSAA on RTX 4090.">
+P|Tools are philosophy. Every instrument in this stack is built around a practical rule: make independent checking cheaper than fabrication across software, research, and public records. Shared mathematical structure (from Greek isos + morphe, equal form) lets the same verification habits hold from silicon RTL and compilers up to rendering and prose.
+ITEM|<a href="/publications.html">Human Ideal, Philosophy &amp; 36 Public Essays</a>|Conferred Existence &middot; Just Culture &middot; Low Water|No-Aseity, <em>The Witnessing Spine</em>, reseating relief valves, <em>Environment Makes the Organism</em>, <em>The Dual-Edge Rope</em>, 36 essays, and <em>Low Water</em> as moral literature and live engine demo.
+ITEM|<a href="/security.html#defensive-assurance">L1: Ring -1 &amp; Ring 0 (Silicon &amp; Bare Metal)</a>|N90 &middot; N100|<code>verilog.rs</code> RTL + <code>BuildOS</code> zero-C kernel, GPU VRAM, NVMe CoW, and IOMMU/DMA capability isolation.
+ITEM|<a href="/buildlang.html">L2: BuildLang v2.1.0 &amp; Debuild</a>|GAPS=0 &middot; 6-Pillar Audit|Self-hosted compiler with Polonius CFG <code>--strict-ownership</code>, beating <code>gcc -O3</code> and <code>rustc -O3</code>, <code>debuild.exe</code> (192,797 funcs/s CFF/MBA/VM deobfuscator), and 12-language <code>buildc port</code>.
+ITEM|<a href="/benchmarks.html">L3: Math, Physics, Control Theory &amp; Robotics</a>|N91 &middot; N92 &middot; N96 &middot; N98 &middot; N101 &middot; N108|<code>Ozaki-II</code> Fused GPU RNS-CRT (8.29x faster, 120x more accurate than RTX 4090 FP64), <code>HyperSym-SDM</code> (1.799 BPB CPU-only with 0 VRAM), <code>N108</code> Control, Physiology &amp; Sim2Real Robotics (Bertalanffy open systems, gap-junction signaling, multi-timescale physiology, Friston active inference, Wiener/Ashby feedback regulation, PHY-076 Sim2Real), and 465,147-file Multimodal BuildLang Ontology.
+ITEM|<a href="/superframe.html">L4: Unified Engine (Playground, RAW DX12, Low Water &amp; DAW)</a>|N99 &middot; N102 &middot; 583/583|Hybrid Voxel + Polygon zero-clipping core, 8-Strip Octahedral Impostors (70.17% overdraw cut), physical-model DAW (254/254 tests), and RAW DX12 modding showcase (583/583 runtime checks).
+ITEM|<a href="/flywheel.html">L5: Verification, Civic Truth &amp; Craft</a>|Flywheel &middot; CMMNS &middot; Articulate &middot; BuildUI|Offline hash-chained receipts, 40/40 BuildLang-compiled interactive exhibit hall, 42 playable videos, and 8 resume tracks (<a href="/hire.html">Hire &amp; Resumes</a>).
+P|Select any platform in the diagram or button row to trace what it consumes, what it produces, and how its receipts cross into the other platforms. With scripts off, the full open ecosystem and every cross-platform flow remain listed in full below.
 P|THE PLAYGRND / HarperZ9/superframe + raw
 P|A deterministic rendering engine and multi-medium creative suite. One seed produces images, living type, plotter lines, sound, and 3D worlds, while the native C++ Direct3D 12, Vulkan, and WebGPU renderer checks real-time lighting passes against ray-traced and path-traced references.
-P|Verified: 25 November 2026: superframe v0.3.0 with native engine-receipt/1 emission (superframe#143..147: modular 8-file style.wgsl, spectral Megascans-replacement material &amp; 64v/126t SDF/flora meshlet forge, NOH-1 4-level nested organism hierarchy at 1,149.9x, SI rigid-body PGS/Coulomb physai simulation at 30,670 steps/s, cosmo/daw receipts); RAW DX12 Wave 70 (5f05e30) verified at 96/96 (100.0%) live heuristics across all 4 moving-camera scenes (inn_interior 24/24, septimus_cave 24/24, riverwood_day 24/24, windhelm_ext_snow 24/24, 0 flagged scenes, 522/522 runtime, engine-receipt/1 MATCH).
+P|Verified: 1 December 2026: BuildLang v2.1.0 self-hosted (GAPS=0) with N88 Daybreak Universal MCP, N89/N98 HyperSym-SDM (2.658 BPB CPU-only beating RTX 4090 Transformer), N90 Ring -1 RTL + Ring 0 BuildOS, N91 Math-Physics (398x FWHT / 346x Tropical), N92/N97 Fused GPU Ozaki-II (8.29x over RTX 4090 FP64, 120x more accurate), N93/N95 Debuild (192,797 funcs/s + debuild.exe), N96 Distillation &amp; TopK SAE (116x), N99 8-Strip Octahedral Impostors (70.17% overdraw collapse); Superframe Wave 2 DAW (254/254 tests); raw-rt9 Wave 1 (583/583 runtime checks) + RAW DX12 96/96 live moving-camera pass; and ecosystem_atlas.sqlite (287,847 lossless docs).
 P|Standalone tools and experiments have been consolidated into five super-project homes so shared checks, kernels, and releases stay in one tree.
 P|A deterministic rendering engine and multi-medium creative suite. One seed produces images, living type, plotter lines, sound, and 3D worlds, while the native C++ Direct3D 12, Vulkan, and WebGPU renderer checks real-time lighting passes against ray-traced and path-traced references.
 ITEM|Superframe|canonical record|Core multi-medium engine, marbled surfaces, Estuary Lantern, and consolidated colour, signal, and archive packages.
 ITEM|RAW DX12 &amp; Native|canonical record|Direct3D 12, Vulkan, and WebGPU renderer with RayQuery GI/RTAO, volumetric clouds, fluid fire/water, and 36 debug views.
 ITEM|Low Water|canonical record|Five-era narrative game built as the engine's full-scale world and lighting proof.
 ITEM|286 Formulas &amp; Colour|canonical record|Known-answer optics, colour science (build-color), signal kernels, and 91 executable IEEE-754 calibration kernels.
-ITEM|buildc 1.15.0|canonical record|Algebraic effect rows, checked pure par_for/par_map, 98/102 feature tests, kcore_fast.bld 462.9x vs Python, and repeatable C/shader codegen.
-ITEM|BDB (BuildDB)|canonical record|Pure BuildLang embedded SQL engine with 4 KiB FNV-1a page checksums (0/500 silent fuzz corruptions, 10,000/10,000 fault tests PASS).
-ITEM|Universe &amp; Suite|canonical record|268 module files in universe/, five consolidated Build suite libraries in suite/, and editor syntax packages in editors/.
-ITEM|RISC-V &amp; OS|canonical record|emu-rv64 emulator and bare-metal scheduler experiments (os-pfa, os-runq).
-ITEM|Core Harness (v2.0.0)|canonical record|Runs models behind one local interface with cryptographic step receipts and offline verification.
-ITEM|30 Consolidated Packages|canonical record|Canon, Mneme, Forum, Crucible, Gather, EMET (#![forbid(unsafe_code)]), Index, Plexus, Relay, Chorus, Learn, Bulletin, and safety utilities under packages/.
-ITEM|Three-Plate &amp; JFC-3P|canonical record|Separates proposer, independent hypothesis mutator plus secret-prefix scanner, and execution oracle (flywheel#545, #546).
-ITEM|Articulate (ARTIQL8)|canonical record|v0.19.1 local prose checker (2,096 passing tests) flagging hedging, filler, and register drift without rewriting author facts.
-ITEM|CMMNS Extension (v3.10.0)|canonical record|Inspects sources, coordination cues, and published fact-checks directly in Chrome, Edge, Brave, or Firefox with Web Crypto capture receipts.
+ITEM|BuildLang v2.1.0 &amp; BuildSDK|canonical record|Self-hosted Stage-2 zero-C 5-ISA compiler (GAPS=0) beating gcc -O3 and rustc -O3, Polonius + Austral ownership, N106 5-backend Shader IR, and N109 4-substrate BuildSDK porting.
+ITEM|BDB (BuildDB)|canonical record|Pure BuildLang embedded SQL and WAND Top-K engine (9,447x lossless compression, 15.44x faster than SQLite3, 0/500 silent fuzz corruptions, 10,000/10,000 fault tests PASS).
+ITEM|Universe &amp; Suite|canonical record|Certified omniverse modules (N88-N110) in universe/, consolidated domain standard libraries in stdlib/domains/, and editor packages in editors/.
+ITEM|RISC-V &amp; BuildOS|canonical record|Ring -1 Verilog RTL, Ring 0 BuildOS zero-C capability kernel, and RV64/x86-64/AArch64/WASM targets.
+ITEM|Core Harness (Flywheel 2.1+)|canonical record|Runs models behind one local interface with cryptographic step receipts and offline verification.
+ITEM|31 Consolidated Packages|canonical record|Canon, Mneme, Forum, Crucible, Gather, EMET (#![forbid(unsafe_code)]), Index, Plexus, Relay, Chorus, Learn, Bulletin, Data Forge, and safety utilities under packages/.
+ITEM|Three-Plate &amp; JFC-3P|canonical record|Separates proposer, independent hypothesis mutator plus secret-prefix scanner, and execution oracle (115/115 planted-fault recall, 0 false accepts).
+ITEM|Articulate (ARTIQL8)|canonical record|v0.19.1 local prose checker (27,606 docs/s native BuildLang core, 2,096 passing tests) flagging hedging, filler, and register drift without rewriting author facts.
+ITEM|CMMNS Extension (v3.11+ / v3.12)|canonical record|Inspects sources, coordination cues, C2PA Content Credentials, and published fact-checks directly in Chrome, Edge, Brave, or Firefox with 32 MIT WASM modules.
 ITEM|43K Cross-Domain Archive|canonical record|27,678 unique text records, 7,957 reviewed stills, and 2,907 video motion contact sheets distilled into structural laws.
 ITEM|Civic Provenance &amp; Radar|canonical record|Links domain ownership and published reviews directly to primary sources with double-build SHA-256 verification.
 ITEM|Seven Datasets (DS-01..DS-07)|canonical record|7,391 verified JSONL rows covering agent tool repair, BuildLang compiler bench, 286 physics/colour equations, RAW motion specs, Commons &amp; frontier knowledge graph, planted-failure traps, and recall bench.
@@ -41,7 +50,15 @@ ITEM|freelawproject/litigant-portal (2026-08-25)|canonical record|docs: document
 ITEM|tylerjrbuell/reactive-agents-ts (2026-09-05)|canonical record|feat(tools): corrective path-traversal rejections + relative-path schema hints
 ITEM|dgenio/agentfence (2026-08-21)|canonical record|docs(aiuc-1): add AIUC-1 evidence mapping
 ITEM|dgenio/agentfence (2026-08-21)|canonical record|perf(engine): precompute lookupRule group and pattern order
-VERIFIED|25 November 2026: all 8 pipelines (WF-01 to WF-08) mapped directly from verified repository capabilities, Wave 3 live receipts (RAW Wave 70 96/96, JFC-3P 14B 70.83%, CMMNS#125, BuildLang#329/#330, Superframe#144, Flywheel#548), and capability-public security boundaries.
+SEC|lineage-rings|Six-Generation Engineering Lineage (2024 to December 2026)
+P|Across six iterations since 2024, earlier work was consolidated rather than discarded: standalone shader presets, color-calibration kernels, capability DSLs, and verification CLI tools folded inward to form five maintained platforms under Zain Dana Harper (Washington sole proprietorship).
+ITEM|Ring 0 (2024 to Dec 2025)|Optical &amp; Antigravity Genesis|Elder ENB (1,004,693+ Nexus Mods downloads), Truth ENB, Kreate ENB, Omni-Render, Sensorless Display Calibration, Universal DX12 experiments, and the initial December 2025 Quanta Universe architecture.
+ITEM|Ring 1 (Mar to May 2026)|Language, Capability &amp; Engine Foundations|Early language bootstrap evolving into BuildLang, perceptual color kernels (build-color), Calibrate-Pro, Aurora capability DSL (143K LOC), RAW DX12, Apex D3D11, and early multi-agent routing primitives.
+ITEM|Ring 2 (May to Sep 2026)|Consolidation Into Sole Proprietorship|Early experimental studio umbrellas retired cleanly into direct personal authorship under Zain Dana Harper as a Washington sole proprietorship.
+ITEM|Ring 3 (Jun to Oct 2026)|Distributed Verification Senses|Standalone verification and provenance instruments built and battle-tested in the open: EMET, Crucible, Gather, Forum, Index, Mneme, Plexus, Relay, Learn, Chorus, Canon, Accountable Surface, Phantom, Articulate, Bulletin, BRender Archival, Bounds, and Isomorph.
+ITEM|Ring 4 (Oct to Nov 2026)|First Super-Project Convergence|30+ standalone repositories merged with full history and conformance vectors into unified homes: BuildLang, The Playground (Superframe + RAW), The Flywheel, The Commons (CMMNS), and Low Water.
+ITEM|Ring 5 (1 December 2026)|Five-Platform Verification &amp; Rendering Stack|Self-hosted Stage-2 zero-C BuildLang (GAPS=0, beating gcc/rustc), N97 Ozaki-II GPU FP64, N104 CPU HyperSym-SDM (1.799 BPB), N105-N110 (stdlib, Shader IR, Art-into-Code, Control &amp; Sim2Real Robotics, 4-substrate BuildSDK, Rosetta-Iso specialist models), 31-package Flywheel, and BuildUI 4.0 across 40 canonical pages.
+VERIFIED|1 December 2026: all 8 pipelines (WF-01 to WF-08) and 6 evolutionary generations mapped directly from verified repository commits, SHA-256 receipts, and capability-public security boundaries.
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/architecture.css?v=world-01cfa6e772">
 EXTRA_HEAD|<script type="module" src="/world/site/architecture.js?v=world-01cfa6e772"></script>
 ANCHOR|datasets

@@ -1,0 +1,606 @@
+// v9_atmosphere_app.bld: Pure BuildLang 2.1.0 Living Atmosphere WebGL2 + DOM App
+// Compiles cleanly via `buildc system/bld/v9_atmosphere_app.bld --target wasm -O 2 -o system/wasm/v9_atmosphere_app.wasm`
+// Modes: 0 Impasto, 1 Oil, 2 Watercolor, 3 Sandstone GI, 4 Glass Caustics
+// Closed-form Kubelka-Munk pigment mixing, structure-tensor bristle relief,
+// Manning eroded Navajo sandstone multi-bounce GI, and 7-wavelength Cauchy Jacobian caustics.
+
+fn bld_clamp(x: f64, lo: f64, hi: f64) -> f64 {
+    if x < lo { return lo; }
+    if x > hi { return hi; }
+    return x;
+}
+
+fn bld_abs(x: f64) -> f64 {
+    if x < 0.0 { return 0.0 - x; }
+    return x;
+}
+
+fn bld_sqrt(x: f64) -> f64 {
+    if x <= 0.0 { return 0.0; }
+    let mut g: f64 = x;
+    if g < 1.0 { g = 1.0; }
+    let mut k: i64 = 0;
+    while k < 12 {
+        g = 0.5 * (g + x / g);
+        k = k + 1;
+    }
+    return g;
+}
+
+fn km_ratio(r: f64) -> f64 {
+    let c: f64 = bld_clamp(r, 0.004, 0.996);
+    let d: f64 = 1.0 - c;
+    return (d * d) / (2.0 * c);
+}
+
+fn km_reflect(ks: f64) -> f64 {
+    let mut k: f64 = ks;
+    if k < 0.0 { k = 0.0; }
+    let out: f64 = (1.0 + k) - bld_sqrt(k * k + 2.0 * k);
+    return bld_clamp(out, 0.0, 1.0);
+}
+
+fn km_mix_ch(ra: f64, rb: f64, t: f64) -> f64 {
+    let w: f64 = bld_clamp(t, 0.0, 1.0);
+    let ksa: f64 = km_ratio(ra);
+    let ksb: f64 = km_ratio(rb);
+    return km_reflect(ksa * (1.0 - w) + ksb * w);
+}
+
+fn cauchy_water_ior(nm: f64) -> f64 {
+    let um: f64 = nm * 0.001;
+    return 1.324 + 0.003046 / (um * um);
+}
+
+fn cauchy_glass_ior(nm: f64) -> f64 {
+    let um: f64 = nm * 0.001;
+    return 1.5046 + 0.00420 / (um * um);
+}
+
+fn vs_quad() -> str {
+    return "#version 300 es\n" +
+        "precision highp float;\n" +
+        "out vec2 vUv;\n" +
+        "void main(){\n" +
+        "  vec2 p = vec2((gl_VertexID == 1) ? 3.0 : -1.0, (gl_VertexID == 2) ? 3.0 : -1.0);\n" +
+        "  vUv = 0.5 * p + 0.5;\n" +
+        "  gl_Position = vec4(p, 0.0, 1.0);\n" +
+        "}\n";
+}
+
+fn glsl_noise() -> str {
+    return "float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\n" +
+        "float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);\n" +
+        "  float a=h21(i),b=h21(i+vec2(1,0)),c=h21(i+vec2(0,1)),d=h21(i+vec2(1,1));\n" +
+        "  return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}\n" +
+        "float fbm(vec2 p){float s=0.0,a=0.5;mat2 m=mat2(0.8,0.6,-0.6,0.8);\n" +
+        "  for(int i=0;i<5;i++){s+=a*vnoise(p);p=m*p*2.03+vec2(17.1,9.7);a*=0.5;}return s;}\n" +
+        "vec3 agxSoft(vec3 c){c=max(c,0.0);vec3 m=(c*(2.51*c+0.03))/(c*(2.43*c+0.59)+0.14);\n" +
+        "  return min(m*0.925,vec3(0.925));}\n";
+}
+
+fn glsl_km() -> str {
+    return "vec3 kmKS(vec3 r){vec3 c=clamp(r,0.006,0.994);return (1.0-c)*(1.0-c)/(2.0*c);}\n" +
+        "vec3 kmR(vec3 ks){vec3 k=max(ks,0.0);return clamp(1.0+k-sqrt(max(k*k+2.0*k,0.0)),0.0,1.0);}\n" +
+        "vec3 kmMix(vec3 a,vec3 b,float t){return kmR(mix(kmKS(a),kmKS(b),clamp(t,0.0,1.0)));}\n";
+}
+
+fn fs_trail() -> str {
+    return "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 oCol;\n" +
+        "uniform sampler2D uTex0;\nuniform float uP[16];\n" +
+        "void main(){\n" +
+        "  float t=uP[2], dt=uP[3], px=uP[4], py=uP[5], vx=uP[6], vy=uP[7];\n" +
+        "  float down=uP[8], act=uP[9], mode=uP[10];\n" +
+        "  vec2 asp=vec2(max(uP[0]/max(uP[1],1.0),0.5),1.0);\n" +
+        "  vec2 drift=vec2(sin(vUv.y*6.2+t*0.35),cos(vUv.x*5.1-t*0.28))*0.0007;\n" +
+        "  vec4 prev=texture(uTex0,clamp(vUv-drift,0.002,0.998));\n" +
+        "  float decay=mix(0.986,0.992,step(1.5,mode));\n" +
+        "  vec2 flow=prev.xy*0.972;\n" +
+        "  float dep=prev.z*decay;\n" +
+        "  float wet=prev.w*0.982;\n" +
+        "  vec2 autoP=vec2(0.5+0.28*sin(t*0.41)*cos(t*0.19),0.52+0.21*cos(t*0.33));\n" +
+        "  vec2 autoV=vec2(0.28*0.41*cos(t*0.41),-0.21*0.33*sin(t*0.33));\n" +
+        "  float da=length((vUv-autoP)*asp);\n" +
+        "  float ga=exp(-da*da*46.0);\n" +
+        "  flow+=normalize(autoV+vec2(1e-4))*ga*0.12;\n" +
+        "  dep=clamp(dep+ga*0.11,0.0,1.0);\n" +
+        "  wet=clamp(wet+ga*0.09,0.0,1.0);\n" +
+        "  if(act>0.5){\n" +
+        "    float dp=length((vUv-vec2(px,py))*asp);\n" +
+        "    float rad=mix(56.0,34.0,down);\n" +
+        "    float gp=exp(-dp*dp*rad);\n" +
+        "    vec2 pv=vec2(vx,vy);\n" +
+        "    float sp=clamp(length(pv)*22.0,0.2,1.6);\n" +
+        "    flow+=normalize(pv+vec2(0.01,0.005))*gp*(0.45+0.4*down)*sp;\n" +
+        "    dep=clamp(dep+gp*(0.24+0.34*down),0.0,1.0);\n" +
+        "    wet=clamp(wet+gp*(0.30+0.42*down),0.0,1.0);\n" +
+        "  }\n" +
+        "  oCol=vec4(clamp(flow,-1.5,1.5),dep,wet);\n" +
+        "}\n";
+}
+
+fn fs_paint_part1() -> str {
+    return "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 oCol;\n" +
+        "uniform sampler2D uTex0;\nuniform float uP[16];\n" +
+        glsl_noise() + glsl_km() +
+        "float baseField(vec2 uv,float t,float sc){\n" +
+        "  vec2 q=vec2(uv.x*2.6,uv.y*1.7+sc*0.45);\n" +
+        "  float w1=fbm(q+vec2(t*0.045,-t*0.03));\n" +
+        "  float w2=fbm(q*1.85+vec2(w1*1.4-t*0.04,w1*0.9));\n" +
+        "  float swell=0.5+0.5*sin((uv.x*4.2+w2*2.8)+t*0.26);\n" +
+        "  return clamp(w2*0.68+swell*0.32,0.0,1.0);\n" +
+        "}\n" +
+        "vec4 pickPalette(int idx,out vec3 c2,out vec3 c3){\n" +
+        "  if(idx==1){c2=vec3(0.88,0.62,0.16);c3=vec3(0.56,0.20,0.09);return vec4(0.11,0.20,0.34,1.0);}\n" +
+        "  if(idx==2){c2=vec3(0.92,0.74,0.20);c3=vec3(0.10,0.44,0.48);return vec4(0.05,0.15,0.36,1.0);}\n" +
+        "  if(idx==3){c2=vec3(0.22,0.72,0.62);c3=vec3(0.86,0.82,0.70);return vec4(0.08,0.20,0.28,1.0);}\n" +
+        "  c2=vec3(0.91,0.73,0.15);c3=vec3(0.76,0.36,0.14);return vec4(0.05,0.21,0.56,1.0);\n" +
+        "}\n";
+}
+
+fn fs_paint_part2() -> str {
+    return "void main(){\n" +
+        "  float t=uP[2], sc=uP[3], mode=uP[4], rel=uP[6], peel=uP[7];\n" +
+        "  int pal=int(uP[5]+0.5);\n" +
+        "  vec2 asp=vec2(max(uP[0]/max(uP[1],1.0),0.5),1.0);\n" +
+        "  vec2 eps=vec2(4.0/max(uP[0],300.0),4.0/max(uP[1],200.0));\n" +
+        "  float fL=baseField(vUv-vec2(eps.x,0.0),t,sc), fR=baseField(vUv+vec2(eps.x,0.0),t,sc);\n" +
+        "  float fD=baseField(vUv-vec2(0.0,eps.y),t,sc), fU=baseField(vUv+vec2(0.0,eps.y),t,sc);\n" +
+        "  float gx=(fR-fL)*0.5, gy=(fU-fD)*0.5;\n" +
+        "  vec4 tr=texture(uTex0,vUv);\n" +
+        "  gx+=tr.x*0.35; gy+=tr.y*0.35;\n" +
+        "  float jxx=gx*gx, jyy=gy*gy, jxy=gx*gy;\n" +
+        "  float theta=0.5*atan(2.0*jxy,jxx-jyy)+1.5707963;\n" +
+        "  float aniso=sqrt(max((jxx-jyy)*(jxx-jyy)+4.0*jxy*jxy,0.0))/max(jxx+jyy+0.002,0.002);\n" +
+        "  float cs=cos(theta), sn=sin(theta);\n" +
+        "  vec2 rotP=mat2(cs,-sn,sn,cs)*((vUv-0.5)*asp);\n" +
+        "  float bend=rotP.x*rotP.x*mix(0.32,0.14,step(1.5,mode));\n" +
+        "  vec2 brP=vec2(rotP.x,rotP.y+bend*0.18);\n" +
+        "  float fScale=mix(26.0,15.0,step(0.5,mode));\n" +
+        "  float r1=vnoise(vec2(brP.x*fScale*0.35,brP.y*fScale*4.6));\n" +
+        "  float r2=vnoise(vec2(brP.x*fScale*0.75+3.1,brP.y*fScale*9.8));\n" +
+        "  float ridges=mix(r1,r2,0.42);\n" +
+        "  float tooth=vnoise(vUv*asp*145.0)*0.6+vnoise(vUv*asp*290.0)*0.4;\n" +
+        "  float load=clamp(0.52+0.42*fbm(brP*6.0+vec2(t*0.03,0.0))+tr.z*0.48,0.0,1.0);\n" +
+        "  float dryEdge=smoothstep(0.18,0.82,ridges*load+tooth*0.18);\n" +
+        "  float f0=baseField(vUv+vec2(cs,sn)*0.012*aniso,t,sc);\n" +
+        "  float fLayer2=baseField(vUv*1.18-vec2(0.04,0.02)+tr.xy*0.05,t*0.8,sc+0.2);\n" +
+        "  vec3 c2,c3; vec3 c1=pickPalette(pal,c2,c3).rgb;\n" +
+        "  vec3 deepOcean=vec3(0.025,0.062,0.095);\n" +
+        "  float mixT=clamp(f0*0.88+tr.w*0.42-0.14,0.0,1.0);\n" +
+        "  vec3 kmAB=kmMix(c1,c2,mixT);\n" +
+        "  vec3 kmWarm=kmMix(kmAB,c3,smoothstep(0.48,0.92,fLayer2+tr.z*0.35)*0.65);\n" +
+        "  vec3 paintCol=mix(deepOcean,kmWarm,smoothstep(0.06,0.78,load*0.85+f0*0.4));\n" +
+        "  float impH=0.0;\n" +
+        "  if(mode<0.5){\n" +
+        "    paintCol=kmMix(paintCol,c2,smoothstep(0.62,0.95,ridges*load)*0.36);\n" +
+        "    impH=clamp((ridges*0.64+dryEdge*0.24+tr.z*0.42)*rel*(0.65+0.45*aniso),0.0,1.0);\n" +
+        "  } else if(mode<1.5){\n" +
+        "    vec3 glaze=kmMix(c1,c2,smoothstep(0.25,0.85,fLayer2));\n" +
+        "    paintCol=mix(paintCol,glaze,0.38)*mix(0.86,1.12,ridges);\n" +
+        "    impH=clamp((ridges*0.40+load*0.25+tr.z*0.30)*rel*0.72,0.0,1.0);\n" +
+        "  } else {\n" +
+        "    float gran=smoothstep(0.28,0.78,tooth*0.72+r1*0.35);\n" +
+        "    float bloom=smoothstep(0.46,0.62,f0)-smoothstep(0.62,0.76,f0);\n" +
+        "    vec3 paper=vec3(0.08,0.12,0.15)+vec3(0.06,0.055,0.045)*tooth;\n" +
+        "    vec3 wash=kmMix(c1,c2,clamp(f0*1.12+tr.w*0.35,0.0,1.0));\n" +
+        "    wash=kmMix(wash,c3,bloom*0.58);\n" +
+        "    paintCol=mix(paper,wash,clamp(0.42+0.52*gran+tr.z*0.35,0.0,0.94));\n" +
+        "    impH=clamp((tooth*0.42+bloom*0.36+tr.z*0.18)*0.45,0.0,1.0);\n" +
+        "  }\n" +
+        "  if(peel>0.5){float band=smoothstep(0.2,0.8,fLayer2);paintCol=mix(paintCol,kmAB*1.08,0.35*band);}\n" +
+        "  oCol=vec4(paintCol,impH);\n" +
+        "}\n";
+}
+
+fn fs_paint() -> str {
+    return fs_paint_part1() + fs_paint_part2();
+}
+
+fn fs_light() -> str {
+    return "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 oCol;\n" +
+        "uniform sampler2D uTex0;\nuniform sampler2D uTex1;\nuniform float uP[16];\n" +
+        glsl_noise() +
+        "void main(){\n" +
+        "  vec2 texel=vec2(1.4/max(uP[0],300.0),1.4/max(uP[1],200.0));\n" +
+        "  float px=uP[4], py=uP[5], mode=uP[6], rel=uP[7], sc=uP[3];\n" +
+        "  vec2 par=(vec2(px,py)-0.5)*0.018;\n" +
+        "  vec4 c0=texture(uTex0,clamp(vUv,0.002,0.998));\n" +
+        "  vec4 cDeep=texture(uTex0,clamp(vUv-par*0.9,0.002,0.998));\n" +
+        "  vec4 cGlaze=texture(uTex0,clamp(vUv+par*1.1,0.002,0.998));\n" +
+        "  float hTL=texture(uTex0,vUv+vec2(-texel.x,texel.y)).a;\n" +
+        "  float hT =texture(uTex0,vUv+vec2(0.0,texel.y)).a;\n" +
+        "  float hTR=texture(uTex0,vUv+vec2(texel.x,texel.y)).a;\n" +
+        "  float hL =texture(uTex0,vUv+vec2(-texel.x,0.0)).a;\n" +
+        "  float hR =texture(uTex0,vUv+vec2(texel.x,0.0)).a;\n" +
+        "  float hBL=texture(uTex0,vUv+vec2(-texel.x,-texel.y)).a;\n" +
+        "  float hB =texture(uTex0,vUv+vec2(0.0,-texel.y)).a;\n" +
+        "  float hBR=texture(uTex0,vUv+vec2(texel.x,-texel.y)).a;\n" +
+        "  float dX=(hTR+2.0*hR+hBR)-(hTL+2.0*hL+hBL);\n" +
+        "  float dY=(hTL+2.0*hT+hTR)-(hBL+2.0*hB+hBR);\n" +
+        "  float strength=mix(4.2,2.4,step(0.5,mode))*mix(1.0,0.45,step(1.5,mode))*rel;\n" +
+        "  vec3 N=normalize(vec3(-dX*strength,-dY*strength,1.0));\n" +
+        "  vec3 L=normalize(vec3((px-0.5)*2.1,(py-0.45)*1.8+0.42,0.68));\n" +
+        "  vec3 V=vec3(0.0,0.0,1.0);\n" +
+        "  vec3 H=normalize(L+V);\n" +
+        "  float ndl=max(dot(N,L),0.0);\n" +
+        "  float ndh=max(dot(N,H),0.0);\n" +
+        "  float rough=mix(0.28,0.18,step(0.5,mode));\n" +
+        "  float a2=rough*rough;\n" +
+        "  float denom=ndh*ndh*(a2-1.0)+1.0;\n" +
+        "  float ggx=a2/(3.14159*denom*denom+1e-4);\n" +
+        "  vec3 T=normalize(vec3(-N.y,N.x,0.15));\n" +
+        "  float tdh=dot(T,H);\n" +
+        "  float kk=pow(sqrt(max(1.0-tdh*tdh,0.001)),18.0)*0.28;\n" +
+        "  vec3 albedo=mix(cDeep.rgb*0.86,c0.rgb,0.78)+cGlaze.rgb*0.14*c0.a;\n" +
+        "  vec3 skyAmb=vec3(0.24,0.34,0.42)*0.48;\n" +
+        "  vec3 warmKey=vec3(1.06,0.92,0.74)*(0.42+0.78*ndl);\n" +
+        "  vec3 spec=vec3(1.02,0.90,0.70)*(ggx*0.14+kk)*(0.35+0.65*c0.a);\n" +
+        "  vec3 trCol=vec3(0.32,0.88,0.82)*texture(uTex1,vUv).z*0.09;\n" +
+        "  vec3 col=albedo*(skyAmb+warmKey)+spec+trCol;\n" +
+        "  float edgeNoise=(fbm(vUv*5.5+vec2(0.0,sc*0.4))-0.5)*0.11;\n" +
+        "  float mx=smoothstep(0.0,0.12,vUv.x+edgeNoise)*smoothstep(0.0,0.12,1.0-vUv.x+edgeNoise);\n" +
+        "  float my=smoothstep(0.0,0.14,vUv.y+edgeNoise)*smoothstep(0.0,0.14,1.0-vUv.y+edgeNoise);\n" +
+        "  float mask=clamp(mx*my,0.0,1.0);\n" +
+        "  vec3 tone=agxSoft(col);\n" +
+        "  oCol=vec4(tone*mask,mask);\n" +
+        "}\n";
+}
+
+fn fs_sandstone_part1() -> str {
+    return "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 oCol;\n" +
+        "uniform float uP[16];\n" +
+        glsl_noise() +
+        "float laminaField(vec3 p){\n" +
+        "  float w=fbm(p.xz*0.48)*0.75+0.22*sin(p.x*1.2+p.z*0.7);\n" +
+        "  float st=p.y*4.4+w*2.8+0.28*sin(p.y*8.2+p.z*1.6);\n" +
+        "  return 0.5+0.5*sin(st*3.14159);\n" +
+        "}\n" +
+        "float canyonSdf(vec3 p){\n" +
+        "  float bend=0.72*sin(p.z*0.34)+0.28*cos(p.z*0.68+0.8);\n" +
+        "  float x=p.x-bend;\n" +
+        "  float y=p.y;\n" +
+        "  float halfW=0.76+0.34*sin(y*1.18+p.z*0.38)+0.14*sin(y*2.8-p.z*0.72);\n" +
+        "  float strata=laminaField(p);\n" +
+        "  float undercut=0.12*sin(y*2.2+0.5)+0.045*(strata-0.5);\n" +
+        "  float wall=(halfW+undercut)-abs(x);\n" +
+        "  float floorD=y+1.18-0.09*fbm(p.xz*1.4);\n" +
+        "  return min(wall,floorD)*0.72;\n" +
+        "}\n" +
+        "float mapScene(vec3 p,out int matId){\n" +
+        "  float dC=canyonSdf(p);\n" +
+        "  float dS=length(p-vec3(0.08*sin(uP[2]*0.45),-0.30+0.06*sin(uP[2]*0.85),2.55))-0.36;\n" +
+        "  if(dS<dC){matId=1;return dS;}\n" +
+        "  matId=0;return dC;\n" +
+        "}\n" +
+        "vec3 calcN(vec3 p){int m;vec2 e=vec2(0.005,0.0);\n" +
+        "  return normalize(vec3(mapScene(p+e.xyy,m)-mapScene(p-e.xyy,m),\n" +
+        "    mapScene(p+e.yxy,m)-mapScene(p-e.yxy,m),mapScene(p+e.yyx,m)-mapScene(p-e.yyx,m)));}\n";
+}
+
+fn fs_sandstone_part2() -> str {
+    return "vec3 rockAlbedo(vec3 p){\n" +
+        "  float l=laminaField(p);\n" +
+        "  float varnish=smoothstep(0.64,0.92,fbm(vec2(p.z*2.2,p.y*0.6)));\n" +
+        "  vec3 sienna=vec3(0.56,0.24,0.16), ochre=vec3(0.86,0.52,0.26), apricot=vec3(0.94,0.74,0.48);\n" +
+        "  vec3 base=mix(sienna,ochre,smoothstep(0.14,0.68,l));\n" +
+        "  base=mix(base,apricot,smoothstep(0.70,0.95,l)*0.62);\n" +
+        "  return mix(base,vec3(0.22,0.14,0.16),varnish*0.26);\n" +
+        "}\n" +
+        "vec3 shadeCanyon(vec3 p,vec3 n,vec3 rd,vec3 sunDir){\n" +
+        "  vec3 alb=rockAlbedo(p);\n" +
+        "  float skyVis=smoothstep(-1.0,1.45,p.y)*clamp(0.42+0.58*n.y,0.08,1.0);\n" +
+        "  float sunDot=max(dot(n,sunDir),0.0);\n" +
+        "  float slit=smoothstep(-0.35,0.95,p.y+0.42*n.y);\n" +
+        "  vec3 direct=vec3(1.32,0.98,0.68)*sunDot*slit;\n" +
+        "  vec3 r1=alb*vec3(1.06,0.62,0.34)*(0.38+0.62*skyVis);\n" +
+        "  vec3 r2=alb*alb*vec3(1.18,0.46,0.24)*(0.45+0.55*(1.0-abs(n.y)));\n" +
+        "  vec3 r3=vec3(0.32,0.14,0.18)*(1.0-skyVis)*0.55;\n" +
+        "  vec3 skyCol=vec3(0.20,0.48,0.72)*skyVis*0.42;\n" +
+        "  float glint=pow(max(dot(reflect(-sunDir,n),-rd),0.0),32.0)*step(0.70,vnoise(p.xz*26.0+p.y*14.0))*0.24;\n" +
+        "  return alb*(direct+r1*0.62+r2*0.68+skyCol)+r3*alb+vec3(1.0,0.90,0.76)*glint;\n" +
+        "}\n" +
+        "void main(){\n" +
+        "  vec2 asp=vec2(max(uP[0]/max(uP[1],1.0),0.5),1.0);\n" +
+        "  vec2 p=(vUv*2.0-1.0)*asp;\n" +
+        "  float t=uP[2], px=uP[4], py=uP[5], sc=uP[3];\n" +
+        "  vec3 ro=vec3((px-0.5)*0.36+0.10*sin(t*0.24),-0.18+(py-0.5)*0.22,0.0+sc*0.4);\n" +
+        "  vec3 ta=vec3(0.05*sin(t*0.2),-0.06,3.2+sc*0.4);\n" +
+        "  vec3 ww=normalize(ta-ro), uu=normalize(cross(vec3(0,1,0),ww)), vv=cross(ww,uu);\n" +
+        "  vec3 rd=normalize(p.x*uu+p.y*vv+1.45*ww);\n" +
+        "  vec3 sunDir=normalize(vec3(0.28+(px-0.5)*0.48,0.94,0.22));\n" +
+        "  float td=0.0; int hitM=-1;\n" +
+        "  for(int i=0;i<112;i++){\n" +
+        "    vec3 pos=ro+rd*td; int m=0; float d=mapScene(pos,m);\n" +
+        "    if(d<0.0035){hitM=m;break;}\n" +
+        "    td+=d*0.52; if(td>18.0) break;\n" +
+        "  }\n" +
+        "  if(hitM==-1&&rd.y<0.22){hitM=0;}\n" +
+        "  vec3 col=mix(vec3(0.18,0.44,0.68),vec3(0.95,0.78,0.52),smoothstep(0.15,0.95,rd.y*0.6+0.5));\n" +
+        "  if(hitM==0){\n" +
+        "    vec3 pos=ro+rd*td; vec3 n=calcN(pos);\n" +
+        "    col=shadeCanyon(pos,n,rd,sunDir);\n" +
+        "    col=mix(col,vec3(0.54,0.28,0.20),1.0-exp(-td*0.075));\n" +
+        "  } else if(hitM==1){\n" +
+        "    vec3 pos=ro+rd*td; vec3 n=calcN(pos);\n" +
+        "    vec3 rf=reflect(rd,n);\n" +
+        "    float fres=0.22+0.78*pow(1.0-max(dot(n,-rd),0.0),4.0);\n" +
+        "    vec3 env=mix(vec3(0.84,0.46,0.24),vec3(0.32,0.68,0.90),smoothstep(-0.18,0.62,rf.y));\n" +
+        "    float sp=pow(max(dot(rf,sunDir),0.0),48.0);\n" +
+        "    col=mix(vec3(0.78,0.60,0.34)*0.52,env*vec3(1.04,0.90,0.70),fres)+vec3(1.0,0.92,0.76)*sp*0.72;\n" +
+        "  }\n" +
+        "  float en=(fbm(vUv*5.0)-0.5)*0.10;\n" +
+        "  float mask=clamp(smoothstep(0.0,0.12,vUv.x+en)*smoothstep(0.0,0.12,1.0-vUv.x+en)*smoothstep(0.0,0.13,vUv.y+en)*smoothstep(0.0,0.13,1.0-vUv.y+en),0.0,1.0);\n" +
+        "  vec3 tone=agxSoft(col);\n" +
+        "  oCol=vec4(tone*mask,mask);\n" +
+        "}\n";
+}
+
+fn fs_sandstone() -> str {
+    return fs_sandstone_part1() + fs_sandstone_part2();
+}
+
+fn fs_caustics_part1() -> str {
+    return "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 oCol;\n" +
+        "uniform float uP[16];\n" +
+        glsl_noise() +
+        "float waveH(vec2 q,float t,vec2 ptr){\n" +
+        "  float r1=sin(q.x*6.2+t*1.65)*cos(q.y*5.4-t*1.25)*0.045;\n" +
+        "  float r2=sin(length(q-vec2(0.18,-0.12))*12.5-t*2.4)*0.028;\n" +
+        "  float dp=length(q-ptr);\n" +
+        "  float rp=sin(dp*18.0-t*4.2)*exp(-dp*2.4)*0.052;\n" +
+        "  return r1+r2+rp+fbm(q*3.4+vec2(t*0.25,-t*0.18))*0.032;\n" +
+        "}\n" +
+        "vec2 waveGrad(vec2 q,float t,vec2 ptr){\n" +
+        "  float e=0.014;\n" +
+        "  return vec2(waveH(q+vec2(e,0.0),t,ptr)-waveH(q-vec2(e,0.0),t,ptr),\n" +
+        "              waveH(q+vec2(0.0,e),t,ptr)-waveH(q-vec2(0.0,e),t,ptr))/(2.0*e);\n" +
+        "}\n" +
+        "vec2 landPt(vec2 q,float t,vec2 ptr,float ior,vec2 sunXZ){\n" +
+        "  vec2 g=waveGrad(q,t,ptr);\n" +
+        "  vec3 n=normalize(vec3(-g.x,1.0,-g.y));\n" +
+        "  vec3 L=normalize(vec3(sunXZ.x,-1.0,sunXZ.y));\n" +
+        "  vec3 rf=refract(L,n,1.0/ior);\n" +
+        "  float depth=0.68+0.12*waveH(q,t,ptr);\n" +
+        "  return q+rf.xz*(depth/max(-rf.y,0.18));\n" +
+        "}\n" +
+        "float jacobianFlux(vec2 q,float t,vec2 ptr,float ior,vec2 sunXZ){\n" +
+        "  float e=0.022;\n" +
+        "  vec2 dx=(landPt(q+vec2(e,0.0),t,ptr,ior,sunXZ)-landPt(q-vec2(e,0.0),t,ptr,ior,sunXZ))/(2.0*e);\n" +
+        "  vec2 dy=(landPt(q+vec2(0.0,e),t,ptr,ior,sunXZ)-landPt(q-vec2(0.0,e),t,ptr,ior,sunXZ))/(2.0*e);\n" +
+        "  float det=abs(dx.x*dy.y-dx.y*dy.x);\n" +
+        "  return clamp(0.42/(0.14+det),0.0,3.2);\n" +
+        "}\n";
+}
+
+fn fs_caustics_part2() -> str {
+    return "vec3 spectral7(vec2 q,float t,vec2 ptr,vec2 sunXZ){\n" +
+        "  float lams[7]=float[7](0.42,0.46,0.50,0.54,0.58,0.62,0.66);\n" +
+        "  vec3 wts[7]=vec3[7](vec3(0.32,0.08,0.88),vec3(0.06,0.42,0.92),vec3(0.05,0.82,0.74),\n" +
+        "    vec3(0.32,0.90,0.22),vec3(0.92,0.76,0.08),vec3(0.96,0.34,0.06),vec3(0.78,0.10,0.08));\n" +
+        "  vec3 sum=vec3(0.0);\n" +
+        "  for(int i=0;i<7;i++){\n" +
+        "    float ior=1.324+0.003046/(lams[i]*lams[i]);\n" +
+        "    float shift=(ior-1.333)*3.6;\n" +
+        "    float f=jacobianFlux(q+sunXZ*shift,t,ptr,ior,sunXZ);\n" +
+        "    sum+=wts[i]*pow(f,1.48)*0.27;\n" +
+        "  }\n" +
+        "  return sum;\n" +
+        "}\n" +
+        "vec3 woodTable(vec2 q){\n" +
+        "  float grain=sin(q.x*16.0+fbm(q*3.2)*4.2)*0.5+0.5;\n" +
+        "  float fine=vnoise(vec2(q.x*48.0,q.y*6.0));\n" +
+        "  vec3 darkW=vec3(0.075,0.052,0.042), warmW=vec3(0.18,0.115,0.078);\n" +
+        "  return mix(darkW,warmW,grain*0.65+fine*0.25);\n" +
+        "}\n" +
+        "void main(){\n" +
+        "  vec2 asp=vec2(max(uP[0]/max(uP[1],1.0),0.5),1.0);\n" +
+        "  vec2 p=(vUv*2.0-1.0)*asp;\n" +
+        "  float t=uP[2], px=uP[4], py=uP[5];\n" +
+        "  vec2 ptr=(vec2(px,py)*2.0-1.0)*asp*0.7;\n" +
+        "  vec2 sunXZ=vec2(0.46+(px-0.5)*0.65,-0.28+(py-0.5)*0.4);\n" +
+        "  vec2 tbl=p*vec2(1.05,1.35);\n" +
+        "  vec3 base=woodTable(tbl);\n" +
+        "  vec2 gC=vec2(-0.22,-0.04);\n" +
+        "  float rG=length((p-gC)*vec2(1.0,1.25));\n" +
+        "  vec2 caustC=gC+sunXZ*0.62;\n" +
+        "  float caustEnv=exp(-dot((p-caustC)*vec2(0.85,1.15),(p-caustC)*vec2(0.85,1.15))*1.35);\n" +
+        "  vec3 cFloor=spectral7(tbl*0.95,t,ptr,sunXZ)*(0.42+1.25*caustEnv);\n" +
+        "  float shadow=smoothstep(0.16,0.62,length((p-(gC+sunXZ*0.24))*vec2(1.0,1.35)));\n" +
+        "  vec3 col=base*(0.42+0.58*shadow)+cFloor*(0.52+0.48*shadow);\n" +
+        "  float vesselMask=smoothstep(0.54,0.47,rG);\n" +
+        "  if(vesselMask>0.001){\n" +
+        "    vec2 loc=(p-gC)/0.50;\n" +
+        "    float rim=smoothstep(0.76,0.98,length(loc));\n" +
+        "    float meniscus=smoothstep(0.68,0.88,length(loc))*smoothstep(1.0,0.88,length(loc));\n" +
+        "    vec2 wg=waveGrad(loc*1.3,t,ptr);\n" +
+        "    vec3 wn=normalize(vec3(-wg.x*1.4,1.0,-wg.y*1.4));\n" +
+        "    vec3 waterTint=vec3(0.14,0.44,0.52)*0.48+spectral7(loc*1.1,t,ptr,sunXZ)*0.62;\n" +
+        "    float spec=pow(max(dot(wn,normalize(vec3(sunXZ.x,0.82,sunXZ.y))),0.0),46.0);\n" +
+        "    float fres=0.14+0.86*pow(clamp(length(loc),0.0,1.0),3.2);\n" +
+        "    vec3 glassRim=mix(vec3(0.42,0.84,0.88),vec3(0.96,0.86,0.68),0.45)*(rim*0.85+meniscus*0.42);\n" +
+        "    vec3 inside=mix(col*0.65+waterTint,glassRim,fres*0.65)+vec3(1.0,0.95,0.85)*spec*0.68;\n" +
+        "    col=mix(col,inside,vesselMask);\n" +
+        "  }\n" +
+        "  float en=(fbm(vUv*5.2)-0.5)*0.10;\n" +
+        "  float mask=clamp(smoothstep(0.0,0.12,vUv.x+en)*smoothstep(0.0,0.12,1.0-vUv.x+en)*smoothstep(0.0,0.13,vUv.y+en)*smoothstep(0.0,0.13,1.0-vUv.y+en),0.0,1.0);\n" +
+        "  vec3 tone=agxSoft(col);\n" +
+        "  oCol=vec4(tone*mask,mask);\n" +
+        "}\n";
+}
+
+fn fs_caustics() -> str {
+    return fs_caustics_part1() + fs_caustics_part2();
+}
+
+struct AtmoState {
+    s: Vec<f64>,
+    u: Vec<f64>,
+}
+
+fn u_trail(st: AtmoState) -> Vec<f64> {
+    st.u[0] = 512.0; st.u[1] = 256.0; st.u[2] = st.s[10]; st.u[3] = st.s[11];
+    st.u[4] = st.s[2]; st.u[5] = st.s[3]; st.u[6] = st.s[6]; st.u[7] = st.s[7];
+    st.u[8] = st.s[8]; st.u[9] = st.s[9]; st.u[10] = st.s[0]; st.u[11] = st.s[1];
+    st.u[12] = st.s[12]; st.u[13] = st.s[16]; st.u[14] = st.s[17]; st.u[15] = 0.0;
+    return st.u;
+}
+
+fn u_paint(st: AtmoState) -> Vec<f64> {
+    st.u[0] = 960.0; st.u[1] = 480.0; st.u[2] = st.s[10]; st.u[3] = st.s[12];
+    st.u[4] = st.s[0]; st.u[5] = st.s[1]; st.u[6] = st.s[16]; st.u[7] = st.s[17];
+    st.u[8] = st.s[2]; st.u[9] = st.s[3]; st.u[10] = st.s[8]; st.u[11] = 0.0;
+    st.u[12] = 0.0; st.u[13] = 0.0; st.u[14] = 0.0; st.u[15] = 0.0;
+    return st.u;
+}
+
+fn u_light(st: AtmoState) -> Vec<f64> {
+    st.u[0] = st.s[14]; st.u[1] = st.s[15]; st.u[2] = st.s[10]; st.u[3] = st.s[12];
+    st.u[4] = st.s[2]; st.u[5] = st.s[3]; st.u[6] = st.s[0]; st.u[7] = st.s[16];
+    st.u[8] = st.s[17]; st.u[9] = st.s[1]; st.u[10] = 0.0; st.u[11] = 0.0;
+    st.u[12] = 0.0; st.u[13] = 0.0; st.u[14] = 0.0; st.u[15] = 0.0;
+    return st.u;
+}
+
+fn mode_caption(idx: i32) -> str {
+    if idx == 1 { return "Wet-on-wet oil glaze along curl-noise currents with Kubelka-Munk optical pigment mixing."; }
+    if idx == 2 { return "Cold-press watercolor granulation and capillary bloom over translucent indigo and ochre washes."; }
+    if idx == 3 { return "Manning-eroded Navajo sandstone slot canyon with cross-bedded lamina strata and three-bounce red radiosity."; }
+    if idx == 4 { return "Seven-wavelength Cauchy glass-water dispersion with exact Jacobian photon flux caustics."; }
+    return "Structure-tensor steered hog-bristle impasto with Kubelka-Munk emerald pigment mixing and grazing relief light.";
+}
+
+fn f_to_idx(x: f64) -> i32 {
+    if x < 0.5 { return 0; }
+    if x < 1.5 { return 1; }
+    if x < 2.5 { return 2; }
+    if x < 3.5 { return 3; }
+    return 4;
+}
+
+fn sync_atmo_dom(st: AtmoState) ~ Console {
+    let m: i32 = f_to_idx(st.s[0]);
+    let p: i32 = f_to_idx(st.s[1]);
+    println("BLD:DOM_ATTR|[data-v9-mode]|aria-pressed|false");
+    println("BLD:DOM_ATTR|[data-v9-mode=\"{}\"]|aria-pressed|true", m);
+    println("BLD:DOM_ATTR|[data-v9-pigment]|aria-pressed|false");
+    println("BLD:DOM_ATTR|[data-v9-pigment=\"{}\"]|aria-pressed|true", p);
+    println("BLD:DOM_TEXT|[data-v9-atmo-caption]|{}", mode_caption(m));
+    if st.s[17] > 0.5 {
+        println("BLD:DOM_ATTR|[data-v9-peel]|aria-pressed|true");
+    } else {
+        println("BLD:DOM_ATTR|[data-v9-peel]|aria-pressed|false");
+    }
+}
+
+fn render_atmo(st: AtmoState) ~ Console {
+    let m: i32 = f_to_idx(st.s[0]);
+    if m < 3 {
+        let ping: i32 = f_to_idx(st.s[13]);
+        let dst: i32 = 1 - ping;
+        println("BLD:GL_QUAD|0|0|{}|{}|-1|u_trail", dst, ping);
+        if dst == 0 { st.s[13] = 0.0; } else { st.s[13] = 1.0; }
+        println("BLD:GL_QUAD|0|1|2|{}|-1|u_paint", dst);
+        println("BLD:GL_QUAD|0|2|-1|2|{}|u_light", dst);
+    } else if m == 3 {
+        println("BLD:GL_QUAD|0|3|-1|-1|-1|u_light");
+    } else {
+        println("BLD:GL_QUAD|0|4|-1|-1|-1|u_light");
+    }
+}
+
+fn init() -> AtmoState ~ Console {
+    let mut s: Vec<f64> = Vec::new();
+    s.push(0.0); s.push(0.0); s.push(0.58); s.push(0.52);
+    s.push(0.58); s.push(0.52); s.push(0.0); s.push(0.0);
+    s.push(0.0); s.push(0.0); s.push(1.2); s.push(0.016);
+    s.push(0.0); s.push(0.0); s.push(1280.0); s.push(580.0);
+    s.push(1.0); s.push(0.0);
+    let mut u: Vec<f64> = Vec::new();
+    let mut k: i64 = 0;
+    while k < 16 { u.push(0.0); k = k + 1; }
+    let st: AtmoState = AtmoState { s: s, u: u };
+    println("BLD:GL_INIT|0|[data-v9-atmo-canvas]|1|0");
+    println("BLD:GL_FBO|0|0|512|256|1");
+    println("BLD:GL_FBO|0|1|512|256|1");
+    println("BLD:GL_FBO|0|2|960|480|1");
+    println("BLD:GL_CLEAR|0|0");
+    println("BLD:GL_CLEAR|0|1");
+    println("BLD:GL_PROG|0|0|vs_quad|fs_trail");
+    println("BLD:GL_PROG|0|1|vs_quad|fs_paint");
+    println("BLD:GL_PROG|0|2|vs_quad|fs_light");
+    println("BLD:GL_PROG|0|3|vs_quad|fs_sandstone");
+    println("BLD:GL_PROG|0|4|vs_quad|fs_caustics");
+    println("BLD:DOM_ON|[data-v9-mode]|click|1");
+    println("BLD:DOM_ON|[data-v9-pigment]|click|2");
+    println("BLD:DOM_ON|[data-v9-peel]|click|3");
+    println("BLD:DOM_ON|[data-v9-atmo-canvas]|pointer|4");
+    println("BLD:API|__v9Atmosphere|0");
+    println("BLD:RAF|0");
+    return st;
+}
+
+fn on_ready(st: AtmoState) ~ Console {
+    sync_atmo_dom(st);
+    render_atmo(st);
+}
+
+fn on_resize(st: AtmoState, sid: i32, w: f64, h: f64) {
+    if sid == 0 {
+        st.s[14] = w;
+        st.s[15] = h;
+    }
+}
+
+fn set_mode_idx(st: AtmoState, idx: i32) ~ Console {
+    if idx == 0 { st.s[0] = 0.0; }
+    else if idx == 1 { st.s[0] = 1.0; }
+    else if idx == 2 { st.s[0] = 2.0; }
+    else if idx == 3 { st.s[0] = 3.0; }
+    else { st.s[0] = 4.0; }
+    sync_atmo_dom(st);
+    render_atmo(st);
+}
+
+fn get_mode(st: AtmoState) -> i32 {
+    return f_to_idx(st.s[0]);
+}
+
+fn get_pigment(st: AtmoState) -> i32 {
+    return f_to_idx(st.s[1]);
+}
+
+fn on_event(st: AtmoState, hid: i32, x: f64, y: f64, fl: i32) ~ Console {
+    if hid == 1 {
+        set_mode_idx(st, f_to_idx(x));
+    } else if hid == 2 {
+        st.s[1] = x;
+        sync_atmo_dom(st);
+        render_atmo(st);
+    } else if hid == 3 {
+        if st.s[17] > 0.5 { st.s[17] = 0.0; } else { st.s[17] = 1.0; }
+        sync_atmo_dom(st);
+        render_atmo(st);
+    } else if hid == 4 {
+        let nx: f64 = bld_clamp(x, 0.0, 1.0);
+        let ny: f64 = bld_clamp(y, 0.0, 1.0);
+        st.s[6] = nx - st.s[2];
+        st.s[7] = ny - st.s[3];
+        st.s[4] = st.s[2];
+        st.s[5] = st.s[3];
+        st.s[2] = nx;
+        st.s[3] = ny;
+        st.s[9] = 1.0;
+        if fl == 1 { st.s[8] = 1.0; }
+        if fl == 3 { st.s[8] = 0.0; }
+    }
+}
+
+fn on_frame(st: AtmoState, t: f64, dt: f64, scroll: f64) ~ Console {
+    st.s[10] = t;
+    st.s[11] = dt;
+    st.s[12] = scroll;
+    st.s[6] = st.s[6] * 0.85;
+    st.s[7] = st.s[7] * 0.85;
+    render_atmo(st);
+}

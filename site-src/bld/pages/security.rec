@@ -5,18 +5,24 @@ DESC|Capability-public security posture, purple-team verification hierarchy, sec
 CANON|https://harperz9.github.io/security.html
 GROUND|sheet
 HUE|theflywheel
+BODY_ATTR|data-v5-mount="sheet"
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/live-3d-worlds.css?v=world-20261202-v2">
+EXTRA_HEAD|<script type="module" src="/world/site/live-3d-worlds.js?v=world-20261202-v2"></script>
 H1|Security & Purple-Team Hierarchy
 LEDE|Capability-public security posture, purple-team verification hierarchy, security toolkit, frontier safety incident analysis, and disclosure policy.
-META|Canonical Page|Hosted Directly in BuildLang 2.0.0
+META|Canonical Page|Hosted Directly in BuildLang v2.1.0
 WAY|#overview|Overview
 WAY|#defensive-assurance|Defensive Assurance Tools
 WAY|#advisories|Security Advisories
 WAY|#consolidated|Hosted Work (12 records)
 SEC|overview|Security engineering and authorized adversarial work / Zain Dana Harper
+P|<span class="bui-story-bar"><span class="bui-story-kicker">One Stack &middot; Full Story</span><span class="bui-story-links"><a href="/">Front Door</a><a href="/architecture.html">Architecture</a><a href="/buildlang.html">BuildLang 2.0</a><a href="/flywheel.html">Flywheel 2.1</a><a href="/superframe.html">Superframe &amp; RAW</a><a href="/cmmns.html">CMMNS</a><a href="/security.html" aria-current="page">Security</a><a href="/portfolio.html">Portfolio</a></span></span>
 P|Across 18 repositories totaling 2.62M+ measured lines of code, 2,347 test files, and 869 commits, this security and purple-team hierarchy evolved in parallel with the compiler and rendering work and directly shaped Flywheel's verification architecture. Every tool below is documented at the capability level; live operational payloads, private methods, target details, and raw credentials stay strictly embargoed.
 P|Inspect the complete 16-system breakdown with maturity tags and authorization boundaries below, or trace how this lineage feeds into the unified stack on <a href="/architecture.html">Platform Architecture</a>.
 SEC|defensive-assurance|Verified Defensive &amp; Purple-Team Assurance Tools
 P|Defensive and purple-team assurance only: classifier-evasion and inference-boundary concepts are analyzed at the measurement and control-stability level without shipping evasion tooling or live bypass payloads.
+ITEM|N90 Ring -1 RTL &amp; Ring 0 BuildOS|hardware + microkernel isolation|Formal Ring -1 Verilog-2001 RTL emission paired with Ring 0 BuildOS capability-row microkernel containment.
+ITEM|N93 / N95 Debuild Binary Auditor|192,797 funcs/s &middot; debuild.exe|High-throughput deterministic binary decompilation and CoW checkpoint/rewind auditing at 0-ULP differential equivalence.
 ITEM|N86 Defensive Post-Quantum Kernels|ML-KEM NTT &middot; LLL/Babai|Open mathematical benchmarks for 0-ULP <code>ML-KEM</code> Number Theoretic Transform (NTT) and <code>LLL/Babai</code> lattice reduction kernels evaluated against practical galactic-algorithm crossover thresholds.
 ITEM|BuildLang Pillars 1-5 MIR Verifiers|--no-ub-arith &middot; constant-time|Compile-time MIR verification passes enforcing <code>--no-ub-arith</code> overflow and undefined-behavior rejection, constant-time cryptographic branch/memory checks, and static capability-row sandboxing.
 ITEM|phantom Hardware ID Auditor|deterministic host attestation|Read-only hardware identifier and environment-boundary auditor surfacing platform identity drift without altering host firmware or OS state.

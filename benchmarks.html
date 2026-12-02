@@ -6,38 +6,43 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Benchmarks, 28/28 Audit & Certificates / Zain Dana Harper</title>
-<meta name="description" content="Complete quantitative proof ledger: BuildLang 2.0.0 V5 superopt certs, 3-run build-hash, 28/28 native audit, 9,447x BuildDB compression, 600/600 GPU shaders, 112/112 WASM, 115/115 Three-Plate Oracle, and 641-to-40 site compiler telemetry.">
+<meta name="description" content="Verified peer comparisons and proof ledger: BuildLang beating gcc/rustc, 8.29x Ozaki-II FP64, 1.799 BPB CPU HyperSym-SDM, 192K fn/s Debuild, and 115/115 oracles.">
 <link rel="canonical" href="https://harperz9.github.io/benchmarks.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zain Dana Harper">
 <meta property="og:title" content="Benchmarks, 28/28 Audit & Certificates / Zain Dana Harper">
-<meta property="og:description" content="Complete quantitative proof ledger: BuildLang 2.0.0 V5 superopt certs, 3-run build-hash, 28/28 native audit, 9,447x BuildDB compression, 600/600 GPU shaders, 112/112 WASM, 115/115 Three-Plate Oracle, and 641-to-40 site compiler telemetry.">
+<meta property="og:description" content="Verified peer comparisons and proof ledger: BuildLang beating gcc/rustc, 8.29x Ozaki-II FP64, 1.799 BPB CPU HyperSym-SDM, 192K fn/s Debuild, and 115/115 oracles.">
 <meta property="og:url" content="https://harperz9.github.io/benchmarks.html">
 <meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Benchmarks, 28/28 Audit & Certificates / Zain Dana Harper">
-<meta name="twitter:description" content="Complete quantitative proof ledger: BuildLang 2.0.0 V5 superopt certs, 3-run build-hash, 28/28 native audit, 9,447x BuildDB compression, 600/600 GPU shaders, 112/112 WASM, 115/115 Three-Plate Oracle, and 641-to-40 site compiler telemetry.">
+<meta name="twitter:description" content="Verified peer comparisons and proof ledger: BuildLang beating gcc/rustc, 8.29x Ozaki-II FP64, 1.799 BPB CPU HyperSym-SDM, 192K fn/s Debuild, and 115/115 oracles.">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
-<link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/studies/studies.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-20261202-v2">
 <style>
-:root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
-html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
-.bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}
-.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}
-.bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}
-.ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+:root{--bld-bone:#F6F5F0;--bld-ink:#111318;--bld-amber:#8A4405;--bld-rule:rgba(17,19,24,0.16);}
+html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F0E8;--bld-amber:#E5A93C;--bld-rule:rgba(244,240,232,0.16);}
+.bld-wasm-strip{margin:24px 0 0;padding:14px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.06em;text-transform:uppercase;margin-right:10px;}
+.bld-code{margin:14px 0;padding:14px 18px;border:1px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
+.ds-prov{margin-top:48px;padding-top:18px;border-top:1px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/buildlang-site-verifier.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/ui/shell/shell.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/buildlang-site-verifier.js?v=world-20261202-v2"></script>
 </head>
-<body class="reading ds-sheet" data-hue="bldlng" data-compiled-by="buildlang-2.0.0">
+<body class="reading ds-sheet" data-hue="bldlng" data-compiled-by="buildlang-2.1.0">
 <header class="o-hand o-said" aria-label="Site">
   <a class="skip" href="#main">Skip to the page</a>
   <a class="o-home" href="/">Zain Dana Harper</a>
@@ -73,7 +78,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 <article class="st" id="benchmarks">
 <header class="ds-sheet-head">
   <h1>Verified Benchmarks & Audit Ledger</h1>
-  <p class="ds-lede">Complete quantitative proof ledger: BuildLang 2.0.0 V5 superopt certs, 3-run build-hash, 28/28 native audit, 9,447x BuildDB compression, 600/600 GPU shaders, 112/112 WASM, 115/115 Three-Plate Oracle, and 641-to-40 site compiler telemetry.</p>
+  <p class="ds-lede">Complete quantitative proof ledger: BuildLang v2.1.0 V5 superopt certs, 3-run build-hash, 28/28 native audit, 9,447x BuildDB compression, 600/600 GPU shaders, 112/112 WASM, 115/115 Three-Plate Oracle, and 641-to-40 site compiler telemetry.</p>
   <p class="ds-meta"><span>28/28 Native Audit</span><span>26/26 Wire-Check</span><span>9,447x BuildDB Lossless</span><span>641 to 40 Site Collapse</span><span>V5 Superopt Certified</span></p>
   <nav class="ds-ways" aria-label="On this page">
     <a href="#site-proof">BuildLang 40-Page Site Proof</a>
@@ -85,8 +90,8 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 </header>
 
 <section class="ds-sec" id="site-proof" aria-labelledby="h-site-proof">
-  <h2 id="h-site-proof">BuildLang 2.0.0 Native Site Compiler vs Legacy Pipeline</h2>
-  <p>Compiling the entire portfolio natively with <code>site-src/bld/site_compiler.bld</code> (BuildLang 2.0.0, <code>-O 3 --superopt --emit-cert</code>) collapses 641 fragmented HTML pages (19.23 MB) into 40 canonical pages hosting all work directly in full substance, executing a full deterministic rebuild in milliseconds.</p>
+  <h2 id="h-site-proof">BuildLang v2.1.0 Native Site Compiler vs Legacy Pipeline</h2>
+  <p>Compiling the entire portfolio natively with <code>site-src/bld/site_compiler.bld</code> (BuildLang v2.1.0, <code>-O 3 --superopt --emit-cert</code>) collapses 641 fragmented HTML pages (19.23 MB) into 40 canonical pages hosting all work directly in full substance, executing a full deterministic rebuild in milliseconds.</p>
   <ul class="ds-ledger">
     <li><span class="ds-term">Page Count Reduction<span class="ds-sub">641 to 40 HTML pages (-93.8%)</span></span><span class="ds-gloss">Zero thin link directories, zero collapsible hidden drawers, 601 append-only <code>moved</code> redirects in <code>addresses.json</code>.</span></li>
     <li><span class="ds-term">Superopt Proof Certificate<span class="ds-sub">buildlang.superopt-cert/v1</span></span><span class="ds-gloss">Independently verified fail-closed via <code>buildc verify-cert</code> and 3-run bit-identical <code>buildc build-hash</code>.</span></li>
@@ -96,19 +101,28 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 </section>
 
 <section class="ds-sec" id="compiler" aria-labelledby="h-compiler">
-  <h2 id="h-compiler">Compiler, Signal Storage &amp; PQC Benchmarks</h2>
+  <h2 id="h-compiler">Verified Peer Comparisons &amp; Native Benchmarks (N86-N110)</h2>
   <ul class="ds-ledger">
-    <li><span class="ds-term">BuildDB / BuildQL Signal Stack<span class="ds-sub">9,447x lossless compression</span></span><span class="ds-gloss">Verified by <strong>28/28</strong> native audit checks and <strong>26/26</strong> wire-check passes.</span></li>
-    <li><span class="ds-term">buildc port (12 Languages)<span class="ds-sub">18/18 parity &middot; 14/14 refusals</span></span><span class="ds-gloss">Byte-for-byte parity across 12 ecosystems with fail-closed refusals on ambiguous semantics.</span></li>
-    <li><span class="ds-term">Debuild (N87) &amp; PQC (N86)<span class="ds-sub">0-ULP differential &amp; ML-KEM NTT</span></span><span class="ds-gloss">CoW checkpoint/rewind decompilation at 0-ULP equivalence; 0-ULP ML-KEM NTT and LLL/Babai lattice kernels.</span></li>
-    <li><span class="ds-term">N29 Special Functions &amp; E12 Virtual Bench<span class="ds-sub">bit-exact math &amp; deterministic bench</span></span><span class="ds-gloss">Reproducible special-function accuracy and virtual instruction benchmarking.</span></li>
+    <li><span class="ds-term">Systems &amp; Compute (BuildLang v2.1.0, N105, #436)<span class="ds-sub">Beats gcc -O3 &amp; rustc -O3</span></span><span class="ds-gloss">15-category matrix (15/15 0-ULP parity): beats <code>gcc -O3</code> on Lanes 8 &amp; 15 (1.02x-1.04x), beats <code>rustc -O3</code> on Lanes 6 &amp; 12 (1.01x-1.07x, 2.03x smaller binaries), 15.44x faster than SQLite3, 1.59x-6.95x faster than Node.js, and 16.31x-155.63x faster than Python, with Polonius CFG + Austral linear ownership (#435).</span></li>
+    <li><span class="ds-term">GPU Scientific Precision (N97 Ozaki-II RNS-CRT)<span class="ds-sub">8.29x RTX 4090 FP64 &middot; 120x accuracy</span></span><span class="ds-gloss">Fused INT8/FP16 tensor-core Ozaki-II running 8.29x faster and 120x more accurate than native RTX 4090 hardware FP64.</span></li>
+    <li><span class="ds-term">GPU Shader Infrastructure (N106 vs Slang/DXC/Naga)<span class="ds-sub">5 Backends &middot; 3.88M inv/s</span></span><span class="ds-gloss">Single-source host+GPU language (zero C header bridging traps vs Shokado/Bento, Slang, DXC, Naga), static SSA uniformity &amp; cross-ABI layout proofs (std140/std430/HLSL/MSL), SPIR-V/WGSL/HLSL/GLSL/MSL emission, bounded-fuel VM.</span></li>
+    <li><span class="ds-term">Sequence Modeling (N98/N104 HyperSym-SDM)<span class="ds-sub">1.799 BPB CPU &middot; 0 MB VRAM</span></span><span class="ds-gloss">67.94% top-1 and 88.75% top-5 trained in 45.2 s on CPU with 0 MB VRAM, beating RTX 4090 3.28M-param Causal Transformer (3.014 BPB).</span></li>
+    <li><span class="ds-term">Decompilation &amp; Anti-Cheat (N93/N95 Debuild &amp; N100)<span class="ds-sub">192,797 fn/s &middot; 83.8M ticks/s</span></span><span class="ds-gloss">PE64 lifting at 192,797 funcs/s (Zero Parades lifted code running 1.43x faster than original x86-64) + multi-ring defensive anti-cheat at 83.8M ticks/s (11.9 ns/tick, 100% recall, 0% FP).</span></li>
+    <li><span class="ds-term">Procedural Art-into-Code (N107 Reconstruction &amp; Marbling)<span class="ds-sub">28.80 dB PSNR &middot; 27.42x compression</span></span><span class="ds-gloss">1:1 DCT-II/OKLab/SDF procedural BuildLang reconstruction (687k px/s) + multi-source clean-room Estuary marbling synthesis (1.06M px/s, deterministic FNV-1a).</span></li>
+    <li><span class="ds-term">Bio-Cybernetics, BuildSDK &amp; Rosetta-Iso (N108-N110)<span class="ds-sub">Closed-loop Sim2Real &middot; 4-Substrate SDK</span></span><span class="ds-gloss">N108 4-layer bioelectric/neuro/Friston/Ashby Sim2Real robotics + N109 4-substrate digital+analog BuildSDK porting + N110 Rosetta-Iso exact cross-domain morphisms &amp; 4 specialist model architectures.</span></li>
+    <li><span class="ds-term">Rendering &amp; Audio (Superframe + RAW DX12 + Wave 2 DAW)<span class="ds-sub">0-Leak &middot; 70.17% Cut &middot; 0-ULP</span></span><span class="ds-gloss">Hybrid voxel+polygon watertight core (N102), 70.17% octahedral impostor overdraw cut (N99), 96/96 moving-camera DX12 pass, physical-model FDTD/Navier plate DAW (254/254 tests), 0-ULP CPU reference parity vs black-box renderers.</span></li>
+    <li><span class="ds-term">Epistemics &amp; AI Harness (Flywheel 2.1+ + CMMNS + Articulate)<span class="ds-sub">115/115 Recall &middot; 465K Ontology</span></span><span class="ds-gloss">Offline cryptographic receipts (MATCH/DRIFT/UNVERIFIABLE), 115/115 Three-Plate Oracle recall, 465,147-file multimodal code ontology (N101), and 283,687 rows/s Data Forge vs unverified AI wrappers.</span></li>
+    <li><span class="ds-term">N88 Daybreak &amp; BuildDB Signal Stack<span class="ds-sub">9,447x lossless &middot; 28/28 audit</span></span><span class="ds-gloss">Universal native MCP server + <code>ecosystem_atlas.sqlite</code> + BuildDB/BuildQL verified by 28/28 native audit checks and 26/26 wire-check passes.</span></li>
+    <li><span class="ds-term">buildc port (12 Languages) &amp; N86 PQC<span class="ds-sub">18/18 parity &middot; 0-ULP ML-KEM</span></span><span class="ds-gloss">Byte-for-byte parity across 12 ecosystems with fail-closed refusals + 0-ULP ML-KEM NTT and LLL/Babai lattice kernels.</span></li>
   </ul>
 </section>
 
 <section class="ds-sec" id="gpu-ai" aria-labelledby="h-gpu-ai">
-  <h2 id="h-gpu-ai">GPU Shaders, WASM &amp; AI Verification Oracles</h2>
+  <h2 id="h-gpu-ai">GPU Shaders, N99 Impostors, DAW &amp; AI Oracles</h2>
   <ul class="ds-ledger">
-    <li><span class="ds-term">Superframe 40/40 &amp; RAW v7.0 4K<span class="ds-sub">39/39 0-ULP &middot; 600/600 GPU shaders</span></span><span class="ds-gloss">5-way GLSL FMA parity across 5 GPU backends plus 96/96 moving-camera DX12 Skyrim passes.</span></li>
+    <li><span class="ds-term">N99 8-Strip Octahedral Impostors<span class="ds-sub">70.17% overdraw collapse</span></span><span class="ds-gloss">Hardware-friendly 8-strip octahedral impostor baking for dense foliage and architecture with verified angular fidelity.</span></li>
+    <li><span class="ds-term">Superframe 40/40 &amp; Wave 2 DAW<span class="ds-sub">39/39 0-ULP &middot; 254/254 DAW tests</span></span><span class="ds-gloss">600/600 5-backend GPU shaders (WGSL, HLSL, MSL, SPIR-V, GLSL) plus Superframe Wave 2 DAW passing 254/254 tests.</span></li>
+    <li><span class="ds-term">RAW DX12 &amp; raw-rt9 Wave 1<span class="ds-sub">96/96 moving-camera &middot; 583/583 checks</span></span><span class="ds-gloss">Live DX12 Skyrim SE graphics replacement verified by 583/583 raw-rt9 Wave 1 runtime checks.</span></li>
     <li><span class="ds-term">Three-Plate Oracle &amp; RLVR v14<span class="ds-sub">115/115 recall &middot; 1,280 tasks</span></span><span class="ds-gloss">Zero false accepts on planted faults; 112/112 BuildLang MIT WASM + 32 CMMNS MIT WASM modules.</span></li>
   </ul>
 </section>
@@ -162,7 +176,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
   </ul>
 </section>
 
-<footer class="ds-prov"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
+<footer class="ds-prov"><span>Compiled natively by BuildLang 2.1.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture, <a href="/site-index.html">All 40 pages</a>, <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </article>
 </main>
 </body>

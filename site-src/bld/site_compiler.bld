@@ -1,13 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Zain Dana Harper
 // SPDX-License-Identifier: MIT
 //
-// Native BuildLang 2.0.0 Static Site Compiler (site-src/bld/site_compiler.bld)
+// Native BuildLang 2.1.0 Static Site Compiler (site-src/bld/site_compiler.bld)
 // Deterministically compiles the 40-page canonical portfolio site under DESIGN-RULES.md:
 //   - Two harmonized grounds: Open Ocean (landmark.css + .gw-backdrop) and
 //     Measured Drafting Sheet (studies/studies.css + .ds-sheet, #F4F1EA / #13161B / #D97706).
 //   - Zero SaaS card grids, zero pill walls, zero collapsible <details> hiding work, zero em-dashes.
 //   - Canonical 6-landmark order: BuildLang, Flywheel, The Playground, Game, Site, Everything.
-//   - Typed effect rows (~ FileSystem + Console) verified at compile time by buildc 2.0.0.
+//   - Typed effect rows (~ FileSystem + Console) verified at compile time by buildc 2.1.0.
 
 fn find_char_from(s: str, target: str, start: i32) -> i32 {
     let n: i32 = s.len() as i32;
@@ -102,23 +102,23 @@ fn render_ocean_backdrop() -> str {
 
 fn render_inline_css() -> str {
     "<style>\n"
-        + ":root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}\n"
-        + "html[data-theme=\"dark\"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}\n"
-        + ".bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}\n"
-        + ".bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}\n"
-        + ".bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}\n"
-        + ".ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}\n"
+        + ":root{--bld-bone:#F6F5F0;--bld-ink:#111318;--bld-amber:#8A4405;--bld-rule:rgba(17,19,24,0.16);}\n"
+        + "html[data-theme=\"dark\"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F0E8;--bld-amber:#E5A93C;--bld-rule:rgba(244,240,232,0.16);}\n"
+        + ".bld-wasm-strip{margin:24px 0 0;padding:14px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);color:var(--bld-ink);}\n"
+        + ".bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.06em;text-transform:uppercase;margin-right:10px;}\n"
+        + ".bld-code{margin:14px 0;padding:14px 18px;border:1px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}\n"
+        + ".ds-prov{margin-top:48px;padding-top:18px;border-top:1px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}\n"
         + "</style>\n"
 }
 
 fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
     let raw: str = read_file(rec_path);
     let total: i32 = raw.len() as i32;
-    let rev: str = "world-01cfa6e772";
+    let rev: str = "world-20261202-v2";
 
     let mut out_path: str = "";
     let mut title: str = "Zain Dana Harper";
-    let mut desc: str = "Deterministic software checked against a reference, compiled natively in BuildLang 2.0.0.";
+    let mut desc: str = "Deterministic software checked against a reference, compiled natively in BuildLang 2.1.0.";
     let mut canon: str = "https://harperz9.github.io/";
     let mut ground: str = "sheet";
     let mut hue: str = "brass";
@@ -296,26 +296,26 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
         ""
     } else if is_ocean {
         "<link rel=\"stylesheet\" href=\"/world/site/landmark.css?v=" + rev + "\">\n"
-            + "<link rel=\"stylesheet\" href=\"/studies/studies.css?v=" + rev + "\">\n"
             + "<link rel=\"stylesheet\" href=\"/world/site/field.css?v=" + rev + "\">\n"
     } else {
         "<link rel=\"stylesheet\" href=\"/studies/studies.css?v=" + rev + "\">\n"
     };
-    let ocean_field_script: str = if is_ocean && !no_shell_nav && !no_ocean_field {
-        "<script type=\"module\" src=\"/world/site/home-field.js?v=" + rev + "\"></script>\n"
-    } else {
-        ""
-    };
+    let ocean_field_script: str = "";
     let shell_assets: str = if no_shell_nav {
         ""
     } else {
-        "<link rel=\"preload\" href=\"/world/ui/shell/fonts/hanken-grotesk.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n"
+        "<link rel=\"preload\" href=\"/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n"
+            + "<link rel=\"preload\" href=\"/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n"
             + "<link rel=\"stylesheet\" href=\"/world/ui/shell/shell.css?v=" + rev + "\">\n"
             + ground_css
             + "<link rel=\"stylesheet\" href=\"/world/site/depth.css?v=" + rev + "\">\n"
+            + "<link rel=\"stylesheet\" href=\"/world/site/exhibit-hall.css?v=" + rev + "\">\n"
+            + "<link rel=\"stylesheet\" href=\"/world/buildui/buildui.css?v=" + rev + "\">\n"
             + render_inline_css()
             + "<script type=\"module\" src=\"/world/ui/shell/shell.js?v=" + rev + "\"></script>\n"
             + "<script type=\"module\" src=\"/world/site/hand-scroll.js?v=" + rev + "\"></script>\n"
+            + "<script type=\"module\" src=\"/world/site/exhibit-hall.js?v=" + rev + "\"></script>\n"
+            + "<script type=\"module\" src=\"/world/buildui/buildui.js?v=" + rev + "\"></script>\n"
             + ocean_field_script
     };
 
@@ -352,7 +352,7 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
         + wasm_script
         + extra_head
         + "</head>\n"
-        + "<body class=\"" + body_class + "\" data-hue=\"" + hue + "\" data-compiled-by=\"buildlang-2.0.0\"" + body_attr + ">\n";
+        + "<body class=\"" + body_class + "\" data-hue=\"" + hue + "\" data-compiled-by=\"buildlang-2.1.0\"" + body_attr + ">\n";
 
     let cur_url: str = if out_path == "index.html" { "/" } else { "/" + out_path };
     let nav: str = if no_shell_nav { "" } else { render_header_nav(cur_url, is_ocean) };
@@ -373,7 +373,7 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
             raw_body + "\n" + foot_raw
         } else {
             let wasm_wrap: str = if wasm_panel {
-                "<div style=\"max-width:72rem;margin:24px auto 0;padding:0 24px;\">\n" + wasm_box + "</div>\n"
+                "<div style=\"max-width:1360px;margin:24px auto 0;padding:0 clamp(20px,4vw,56px);\">\n" + wasm_box + "</div>\n"
             } else {
                 ""
             };
@@ -381,7 +381,7 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
                 + raw_body + "\n"
                 + sections_html
                 + wasm_wrap
-                + "<footer class=\"ds-prov\" style=\"max-width:72rem;margin:32px auto;padding:16px 24px;\"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href=\"/site-index.html\">All 40 pages</a> &middot; <a href=\"/credits.html\">Credits &amp; Licenses</a></span></footer>\n"
+                + "<footer class=\"ds-prov\" style=\"max-width:1360px;margin:32px auto;padding:18px clamp(20px,4vw,56px);\"><span>Compiled natively by BuildLang 2.1.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture, <a href=\"/site-index.html\">All 40 pages</a>, <a href=\"/credits.html\">Credits &amp; Licenses</a></span></footer>\n"
                 + "</main>\n"
                 + foot_raw
         }
@@ -417,7 +417,7 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
             + wasm_box
             + "</header>\n\n"
             + sections_html + "\n"
-            + "<footer class=\"ds-prov\"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href=\"/site-index.html\">All 40 pages</a> &middot; <a href=\"/credits.html\">Credits &amp; Licenses</a></span></footer>\n"
+            + "<footer class=\"ds-prov\"><span>Compiled natively by BuildLang 2.1.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture, <a href=\"/site-index.html\">All 40 pages</a>, <a href=\"/credits.html\">Credits &amp; Licenses</a></span></footer>\n"
             + "</article>\n"
             + "</main>\n"
     };
@@ -435,7 +435,7 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
 }
 
 fn main() ~ FileSystem + Console {
-    println("BuildLang 2.0.0 Native Site Compiler (site-src/bld/site_compiler.bld)");
+    println("BuildLang 2.1.0 Native Site Compiler (site-src/bld/site_compiler.bld)");
     let manifest: str = read_file("site-src/bld/manifest.txt");
     let mlen: i32 = manifest.len() as i32;
     let mut pos: i32 = 0;
@@ -463,7 +463,7 @@ fn main() ~ FileSystem + Console {
     }
 
     let receipt: str = "{\n"
-        + "  \"compiler\": \"BuildLang 2.0.0 (site-src/bld/site_compiler.bld)\",\n"
+        + "  \"compiler\": \"BuildLang 2.1.0 (site-src/bld/site_compiler.bld)\",\n"
         + format!("  \"compiled_pages\": {},\n", count)
         + format!("  \"total_bytes\": {},\n", total_bytes)
         + "  \"pages\": [\n"

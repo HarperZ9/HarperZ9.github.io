@@ -1,13 +1,18 @@
 OUT|buildlang.html
 ID|buildlang
-TITLE|BuildLang 2.0.0 / Zain Dana Harper
+TITLE|BuildLang v2.1.0 / Zain Dana Harper
 DESC|Self-hosted Stage-2 zero-C 5-ISA compiler with typed effect rows, V5 certified e-graph superoptimizer, buildc port, Debuild, BuildDB, and live WASM compilation.
 CANON|https://harperz9.github.io/buildlang.html
 GROUND|ocean
 HUE|bldlng
-BODY_CLASS|reading landmark
+BODY_CLASS|reading landmark v3-flagship-page
 MAIN_CLASS|
 WASM_PANEL|1
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v3-stage.css?v=world-20261202-v3">
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/live-3d-worlds.css?v=world-20261202-v2">
+EXTRA_HEAD|<script type="module" src="/world/site/v3-stage.js?v=world-20261202-v3"></script>
+EXTRA_HEAD|<script type="module" src="/world/site/live-3d-worlds.js?v=world-20261202-v2"></script>
+EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"BuildLang v2.1.0: Ring -1 RTL to Native Benchmarks","description":"Self-hosted Stage-2 zero-C compiler with typed effect rows, silicon RTL, and verified GPU shader IR.","thumbnailUrl":"https://harperz9.github.io/media/showcase-2026-12/explainer-buildlang-2026-12-poster.webp","contentUrl":"https://harperz9.github.io/media/showcase-2026-12/explainer-buildlang-2026-12.mp4","uploadDate":"2026-12-01"}</script>
 EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://harperz9.github.io/buildlang.html#software","name":"BuildLang","url":"https://harperz9.github.io/buildlang.html","codeRepository":"https://github.com/HarperZ9/buildlang","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"}},{"@type":"SoftwareApplication","@id":"https://harperz9.github.io/buildlang.html#application","name":"BuildLang","url":"https://harperz9.github.io/buildlang.html","softwareVersion":"2.0.0","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","downloadUrl":"https://crates.io/crates/buildlang","license":"https://spdx.org/licenses/AGPL-3.0-only.html","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"isAccessibleForFree":true}]}</script>
 EXTRA_HEAD|<script type="module" src="/world/site/sound.js?v=world-01cfa6e772"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/explore/effects.js?v=world-01cfa6e772"></script>

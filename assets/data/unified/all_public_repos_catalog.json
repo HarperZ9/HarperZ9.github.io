@@ -641,7 +641,7 @@
       "flagship_home": "buildlang",
       "status": "active",
       "is_fork": false,
-      "description": "Deterministic systems and GPU language (buildc 1.15.0) emitting native binaries and HLSL/GLSL shaders, paired with BuildDB/BuildQL (qdb) and fast f64 ML and physics kernels.",
+      "description": "Self-hosted Stage-2 deterministic systems, RTL, and GPU language (BuildLang v2.1.0, buildc, 0 open gaps, 117 certified omniverse kernels) emitting native binaries, Verilog RTL, and 5 GPU shader backends alongside BuildDB/BuildQL (qdb), BuildOS, BuildSDK, and Debuild.",
       "topics": [
         "compiler",
         "glsl",

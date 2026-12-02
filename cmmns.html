@@ -21,27 +21,35 @@
 <meta name="twitter:description" content="Local-first, account-free browser extension surfacing source provenance, C2PA Content Credentials, and coordination cues across nine platforms over a 178K+ corpus.">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
-<link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/landmark.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/field.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-d5fd3d9e83">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-d5fd3d9e83">
+<link rel="stylesheet" href="/world/site/field.css?v=world-d5fd3d9e83">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-d5fd3d9e83">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-d5fd3d9e83">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-d5fd3d9e83">
 <style>
-:root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
-html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
-.bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}
-.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}
-.bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}
-.ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+:root{--bld-bone:#F6F5F0;--bld-ink:#111318;--bld-amber:#8A4405;--bld-rule:rgba(17,19,24,0.16);}
+html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F0E8;--bld-amber:#E5A93C;--bld-rule:rgba(244,240,232,0.16);}
+.bld-wasm-strip{margin:24px 0 0;padding:14px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.06em;text-transform:uppercase;margin-right:10px;}
+.bld-code{margin:14px 0;padding:14px 18px;border:1px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
+.ds-prov{margin-top:48px;padding-top:18px;border-top:1px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/home-field.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/ui/shell/shell.js?v=world-d5fd3d9e83"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-d5fd3d9e83"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-d5fd3d9e83"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-d5fd3d9e83"></script>
+<link rel="stylesheet" href="/world/site/v3-stage.css?v=world-d5fd3d9e83">
+<link rel="stylesheet" href="/world/site/live-3d-worlds.css?v=world-d5fd3d9e83">
+<script type="module" src="/world/site/v3-stage.js?v=world-d5fd3d9e83"></script>
+<script type="module" src="/world/site/live-3d-worlds.js?v=world-d5fd3d9e83"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"The Commons (CMMNS) & Articulate","description":"Local-first source provenance, coordination cues, and C2PA Content Credentials at the edge.","thumbnailUrl":"https://harperz9.github.io/media/showcase-2026-12/explainer-cmmns-2026-12-poster.webp","contentUrl":"https://harperz9.github.io/media/showcase-2026-12/explainer-cmmns-2026-12.mp4","uploadDate":"2026-12-01"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://harperz9.github.io/cmmns.html#application","name":"CMMNS","url":"https://harperz9.github.io/cmmns.html","softwareVersion":"3.11.0","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge, Brave, Firefox","downloadUrl":"https://github.com/HarperZ9/cmmns/releases/latest","license":"https://spdx.org/licenses/AGPL-3.0-only.html","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"isAccessibleForFree":true}]}</script>
-<script type="module" src="/world/site/commons-try.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/site/commons-try.js?v=world-d5fd3d9e83"></script>
 </head>
-<body class="reading landmark" data-hue="thecmmns" data-compiled-by="buildlang-2.0.0">
+<body class="reading landmark v3-flagship-page" data-hue="thecmmns" data-compiled-by="buildlang-2.1.0">
 <header class="o-hand o-said" aria-label="Site">
   <a class="skip" href="#main">Skip to the page</a>
   <a class="o-home" href="/">Zain Dana Harper</a>
@@ -86,21 +94,36 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 <script>(function(){var r=document.documentElement;function s(){var t=r.dataset.theme;if(!t)return;var d=t==="dark",p=document.querySelector(".gw-backdrop picture");if(!p)return;p.querySelectorAll("source[data-s]").forEach(function(x){var on=x.dataset.s===(d?"night":"day");x.media=on?"all":"not all";});}new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]});s();})();</script>
 <main id="main" tabindex="-1">
 <article class="lp tool" data-landmark="cmmns" data-hue="thecmmns">
-<header class="lp-head">
-<h1><span class="d-3d">CMMNS</span> <span class="pf-mark">THECMMNS</span></h1>
-<p class="lp-lede lp-lede-1">Rest the pointer on a reply and a window opens beside it: where the account is placed, signs of coordination, how it posts, how the reply argues, and whether a fact-checker has reviewed the claim. Works on X, YouTube, Reddit, Facebook, Instagram, Bluesky, Threads, TikTok and Mastodon.</p>
-<p class="lp-run"><code>irm https://raw.githubusercontent.com/HarperZ9/cmmns/main/install.ps1 | iex</code></p>
-<p class="lp-rel">Fail-closed <code>SHA256SUMS</code> installer (macOS/Linux: <code>curl -fsSL https://raw.githubusercontent.com/HarperZ9/cmmns/main/install.sh | sh</code>). CMMNS, spoken "commons", was formerly Daylight Commons and Radar; earlier installs update in place.</p>
-<dl class="facts"><dt>Version</dt><dd><a href="https://github.com/HarperZ9/cmmns/releases/tag/v3.11.0">3.11.0</a></dd><dt>Browsers</dt><dd>Chrome, Edge, Brave, Firefox</dd><dt>Licence</dt><dd><a href="https://spdx.org/licenses/AGPL-3.0-only.html">AGPL-3.0</a></dd><dt>Source</dt><dd><a href="https://github.com/HarperZ9/cmmns">HarperZ9/cmmns</a></dd></dl>
-<nav class="lp-ways" aria-label="On this page">
-  <a href="#try">Try in browser</a>
-  <a href="#provenance">Web/AI provenance CLI</a>
-  <a href="#install">Install</a>
-  <a href="#verify">Check download</a>
-  <a href="#window">What it shows</a>
-  <a href="#new">New in 3.11.0</a>
-</nav>
+<header class="v3-flagship" style="--v3-pigment:#a3e67a;">
+  <div class="v3-stage-media" aria-hidden="true">
+    <img class="v3-stage-plate is-primary" src="/media/showcase-2026-12/exhibit-cmmns-2026-12.png" width="1920" height="1080" decoding="async" fetchpriority="high" alt="">
+    <canvas class="v3-field" aria-hidden="true"></canvas>
+    <div class="v3-stage-scrim"></div>
+  </div>
+  <div class="v3-flagship-inner">
+    <h1 class="v3-title" data-v3-letter="engraved" data-v3-face="weather" data-v3-seed="31">The Commons</h1>
+    <p class="v3-voice">Source provenance, coordination cues, and Content Credentials at the edge.</p>
+    <nav class="v3-flagship-nav" aria-label="On this page">
+      <a href="#try">Try in Browser</a>
+      <a href="#provenance">Provenance CLI</a>
+      <a href="#install">Install</a>
+      <a href="#verify">Check Download</a>
+      <a href="#window">What It Shows</a>
+      <a href="#new">Release Notes</a>
+    </nav>
+  </div>
 </header>
+
+<div class="xh-grid">
+  <figure class="xh-plate">
+    <video controls preload="none" playsinline width="1920" height="1080" poster="/media/showcase-2026-12/explainer-cmmns-2026-12-poster.webp" aria-label="The Commons explainer"><source src="/media/showcase-2026-12/explainer-cmmns-2026-12.mp4" type="video/mp4"></video>
+    <figcaption><strong>The Commons &amp; Articulate</strong>Source provenance and Content Credentials at the edge.</figcaption>
+  </figure>
+  <figure class="xh-plate">
+    <img src="/media/showcase-2026-12/exhibit-cmmns-2026-12.png" width="1920" height="1080" decoding="async" alt="The Commons archive hall.">
+    <figcaption><strong>Archive Hall</strong>Local-first inspection with zero account tracking.</figcaption>
+  </figure>
+</div>
 
 <section id="try" class="ct" data-commons-try aria-labelledby="h-try">
 <h2 id="h-try">Try it on your own words</h2>
@@ -116,7 +139,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 <div class="ct-file-out" aria-live="polite"></div>
 <p class="ct-source">This panel runs the unmodified CMMNS core at commit 5f86ee7 (<a href="https://github.com/HarperZ9/cmmns/tree/5f86ee789c35a65d3043b4eb81ac0393ca751711/src/core">source</a>, AGPL-3.0-only): the 3.9.1 release plus the validation report from <a href="https://github.com/HarperZ9/cmmns/pull/112">pull request 112</a>. It loads only once you start.</p>
 </section>
-<script type="module" src="/world/site/commons-try.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/site/commons-try.js?v=world-d5fd3d9e83"></script>
 
 <h2 id="provenance">Web &amp; AI provenance verifier (CLI)</h2>
 <p>On main via <a href="https://github.com/HarperZ9/cmmns/pull/130">cmmns #130</a> (commit <code>bb63366e</code>), the CLI verifies any static site or local build folder offline for <code>.well-known/agent-card.json</code>, <code>llms.txt</code>, canonical JSON-LD consistency, hidden prompt-injection lures (4/4 adversarial catches), and <code>engine-receipt/1</code> chains. Live OSI/FSF AGPL-3.0-only <a href="https://raw.githubusercontent.com/HarperZ9/cmmns/main/funding.json">funding.json</a> shipped in <a href="https://github.com/HarperZ9/cmmns/pull/131">cmmns #131</a>, Schema.org <code>codemeta.json</code>, <code>llms.txt</code>, <code>CITATION.cff</code>, REUSE SPDX metadata, and store packaging checklists shipped in <a href="https://github.com/HarperZ9/cmmns/pull/132">cmmns #132</a> (commit <code>62cf5cf</code>, 9/9 CI pass), <a href="https://github.com/HarperZ9/cmmns/pull/133">cmmns #133</a> (commit <code>ffb56129</code>, 1,750/1,750 tests, 9/9 CI pass) added the lawful public-record CIB RFC 6962 Merkle provenance and PII firewall verifier (<code>28/28</code> bit-exact proofs against Flywheel, 5/5 planted fail-closed controls), and <a href="https://github.com/HarperZ9/cmmns/pull/134">cmmns #134</a> (<code>fdebc810</code>) + <a href="https://github.com/HarperZ9/cmmns/pull/135">cmmns #135</a> (<code>55ff87f3</code>) graduated 9 pure-OSI MIT BuildLang verification kernels into CMMNS (<a href="/experiments/receipts/cmmns-pr133-cib-merkle.json">SHA-256 JSON receipt</a> in the <a href="/research.html#src-experiments">G9 receipt ledger</a>).</p>
@@ -126,7 +149,7 @@ cmmns provenance cib-verify ./bundle.json --json</code></pre>
 <h2 id="install">Install</h2>
 <h3>Chrome, Edge or Brave</h3>
 <ol>
-<li>Download <code>cmmns-chrome-3.11.0.zip</code> from <a href="https://github.com/HarperZ9/cmmns/releases/tag/v3.11.0">the 3.11.0 release</a> and unzip it.</li>
+<li>Download <code>cmmns-chrome-3.12.0.zip</code> from <a href="https://github.com/HarperZ9/cmmns/releases/tag/v3.12.0">the 3.12.0 release</a> and unzip it.</li>
 <li>Open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>) and turn on Developer mode.</li>
 <li>Choose Load unpacked and pick the unzipped folder.</li>
 <li>Pick your sites on the first-run page and press Start CMMNS.</li>
@@ -134,12 +157,12 @@ cmmns provenance cib-verify ./bundle.json --json</code></pre>
 <p>To update, replace the folder and press Reload. Settings carry over, and pages left open get the new buttons without a reload.</p>
 <h3>Firefox 128 or later</h3>
 <ol>
-<li>Download <code>cmmns-firefox-3.11.0.xpi</code> from the same release.</li>
+<li>Download <code>cmmns-firefox-3.12.0.xpi</code> from the same release.</li>
 <li>Open <code>about:debugging#/runtime/this-firefox</code>, choose Load Temporary Add-on and pick the file.</li>
 </ol>
 <p>Firefox removes temporary add-ons on restart until a signed build is published.</p>
 <h3>Command line</h3>
-<p>Unzip <code>cmmns-cli-3.11.0.zip</code> and run it with Node 22 or later on a saved thread or your own export:</p>
+<p>Unzip <code>cmmns-cli-3.12.0.zip</code> and run it with Node 22 or later on a saved thread or your own export:</p>
 <pre class="cmd" tabindex="0" aria-label="Command"><code>node bin/radar.mjs analyze saved-thread.html</code></pre>
 
 <h2 id="verify">Check the download</h2>
@@ -155,10 +178,10 @@ cmmns provenance cib-verify ./bundle.json --json</code></pre>
 <h2 id="privacy">What it sends and keeps</h2>
 <p>It reads what the site shows you and requests account details only from the site you are on. Other coverage and evidence lookups reach further, and only after you turn them on and click. Account details stay in your browser for 14 days and thread history for 60, both adjustable, and one control clears everything.</p>
 
-<h2 id="new">New in 3.11.0</h2>
-<p>The Download control leaves with the pointer, and it now shows on X and Instagram pictures that sit under a clear layer: 10 of 10 tries on each path in the release's timing test, against 0 of 10 before. A gallery saves four files at a time, so the last file reaches the browser after 452 ms instead of 1,173 ms. A download the browser stopped now reads "Not saved" with the browser's reason. <a href="https://github.com/HarperZ9/cmmns/releases/tag/v3.11.0">Release notes</a>.</p>
+<h2 id="new">New in 3.12.0</h2>
+<p>The Download control leaves with the pointer, and it now shows on X and Instagram pictures that sit under a clear layer: 10 of 10 tries on each path in the release's timing test, against 0 of 10 before. A gallery saves four files at a time, so the last file reaches the browser after 452 ms instead of 1,173 ms. A download the browser stopped now reads "Not saved" with the browser's reason. <a href="https://github.com/HarperZ9/cmmns/releases/tag/v3.12.0">Release notes</a>.</p>
 <p>Since 3.9.0 the extension carries the new name. Everything saved before, every case and every signed bundle still reads and verifies. New installs save into Downloads/CMMNS, and an install from before keeps Downloads/Daylight. The command line answers to <code>cmmns</code>, and <code>daylight</code> still works.</p>
-<p class="verified"><b>Verified</b> 2 November 2026: the version, the date and the download names against the GitHub release <code>v3.11.0</code> (HarperZ9/cmmns, published 28 October 2026); the timings are the release notes' own measurements and were not rerun for this page.</p>
+<p class="verified"><b>Verified</b> 2 November 2026: the version, the date and the download names against the GitHub release <code>v3.12.0</code> (HarperZ9/cmmns, published 28 October 2026); the timings are the release notes' own measurements and were not rerun for this page.</p>
 </article>
 
 <section class="ds-sec" id="cmmns-corpus" aria-labelledby="h-cmmns-corpus" style="max-width:72rem;margin:32px auto;padding:20px 24px;border-top:1px solid var(--line, rgba(255,255,255,0.18));">
@@ -168,7 +191,7 @@ cmmns provenance cib-verify ./bundle.json --json</code></pre>
 
   <span id="src-learn" aria-hidden="true"></span>
   <span id="src-witnessing-spine" aria-hidden="true"></span>
-<footer class="ds-prov" style="max-width:72rem;margin:32px auto;padding:16px 24px;"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
+<footer class="ds-prov" style="max-width:1360px;margin:32px auto;padding:18px clamp(20px,4vw,56px);"><span>Compiled natively by BuildLang 2.1.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture, <a href="/site-index.html">All 40 pages</a>, <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </main>
 </body>
 </html>

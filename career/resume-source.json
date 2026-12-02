@@ -306,7 +306,7 @@
       },
       {
         "kind": "li",
-        "text": "Architected and released Flywheel 2.0.0, Articulate 0.19.1, EMET 1.3.1, and Accountable Surface 0.3.1 on PyPI, BuildLang 1.15.0 on crates.io, and raw-native 0.8.0 / Superframe 0.3.0; merged 41 upstream pull requests across 34 repositories.",
+        "text": "Architected and released Flywheel 2.0.0, Articulate 0.19.1, EMET 1.3.1, and Accountable Surface 0.3.1 on PyPI, BuildLang v2.1.0 on crates.io, and raw-native 0.8.0 / Superframe 0.3.0; merged 41 upstream pull requests across 34 repositories.",
         "evidence": [
           "census-20261114",
           "current-project-work"
@@ -381,7 +381,7 @@
         },
         {
           "kind": "li",
-          "text": "Shipped Flywheel 2.0.0 and Articulate 0.19.1 (2,096 tests) on PyPI, BuildLang 1.15.0 on crates.io (147/147 repeatable hashes, BDB v2 0/500 silent corruptions), Calibrate Pro 2.0.1 (884 tests), Phantom 1.1.1 (273 tests), and CMMNS 3.10.0.",
+          "text": "Shipped Flywheel 2.0.0 and Articulate 0.19.1 (2,096 tests) on PyPI, BuildLang v2.1.0 on crates.io (147/147 repeatable hashes, BDB v2 0/500 silent corruptions), Calibrate Pro 2.0.1 (884 tests), Phantom 1.1.1 (273 tests), and CMMNS 3.10.0.",
           "evidence": [
             "registries-20261114",
             "flywheel-190",
@@ -516,7 +516,7 @@
         },
         {
           "kind": "li",
-          "text": "Shipped Flywheel 2.0.0, Articulate 0.19.1, Accountable Surface 0.3.1 on PyPI; BuildLang 1.15.0 on crates.io; Phantom 1.1.1 and CMMNS 3.10.0 on GitHub.",
+          "text": "Shipped Flywheel 2.0.0, Articulate 0.19.1, Accountable Surface 0.3.1 on PyPI; BuildLang v2.1.0 on crates.io; Phantom 1.1.1 and CMMNS 3.10.0 on GitHub.",
           "evidence": [
             "registries-20261114",
             "flywheel-190",
@@ -667,7 +667,7 @@
         },
         {
           "kind": "li",
-          "text": "Shipped BuildLang 1.15.0 on crates.io, Calibrate Pro 2.0.1 and Build Color 1.0.2 on PyPI, and Superframe 0.3.0 and raw-native 0.8.0 as GitHub releases. Versions read November 14, 2026.",
+          "text": "Shipped BuildLang v2.1.0 on crates.io, Calibrate Pro 2.0.1 and Build Color 1.0.2 on PyPI, and Superframe 0.3.0 and raw-native 0.8.0 as GitHub releases. Versions read November 14, 2026.",
           "evidence": [
             "registries-20261114",
             "buildlang-1150",
@@ -711,7 +711,7 @@
         },
         {
           "kind": "li",
-          "text": "Developed BuildLang 1.15.0 / BuildOS-2.2 (zero-C 5-ISA compiler, 600/600 5-backend GPU shaders, 112/112 live MIT WASM, 4-pillar --sovereign-audit MIR verifiers, BuildDB V11 4,451 rows, 27/27 native auditors).",
+          "text": "Developed BuildLang v2.1.0 / BuildOS-2.2 (zero-C 5-ISA compiler, 600/600 5-backend GPU shaders, 112/112 live MIT WASM, 4-pillar --sovereign-audit MIR verifiers, BuildDB V11 4,451 rows, 27/27 native auditors).",
           "evidence": [
             "buildlang",
             "buildlang-1150"
@@ -957,7 +957,7 @@
         },
         {
           "kind": "li",
-          "text": "Shipped tools: Flywheel 2.0.0, Articulate 0.19.1, EMET 1.3.1, Accountable Surface 0.3.1, Calibrate Pro 2.0.1 and Build Color 1.0.2 on PyPI; BuildLang 1.15.0 on crates.io; CMMNS 3.10.0, Superframe 0.3.0 and Phantom 1.1.1 as GitHub releases. Versions read from the registries on November 20, 2026.",
+          "text": "Shipped tools: Flywheel 2.0.0, Articulate 0.19.1, EMET 1.3.1, Accountable Surface 0.3.1, Calibrate Pro 2.0.1 and Build Color 1.0.2 on PyPI; BuildLang v2.1.0 on crates.io; CMMNS 3.10.0, Superframe 0.3.0 and Phantom 1.1.1 as GitHub releases. Versions read from the registries on November 20, 2026.",
           "evidence": [
             "registries-20261114",
             "flywheel-190",
@@ -999,7 +999,7 @@
         },
         {
           "kind": "li",
-          "text": "Flywheel 2.0.0 runs any model across 31 packages (FlagshipAgentSDK, accountable-surface 563 tests, gather/deconstruct, unsafe-free Rust EMET 1.3.1, Three-Plate Oracle 115/115). github.com/HarperZ9/flywheel/releases/tag/v2.0.0",
+          "text": "Flywheel 2.0.0 runs any model across 33 packages (FlagshipAgentSDK, accountable-surface 563 tests, gather/deconstruct, unsafe-free Rust EMET 1.3.1, Three-Plate Oracle 115/115). github.com/HarperZ9/flywheel/releases/tag/v2.0.0",
           "evidence": [
             "flywheel-190"
           ]
@@ -1022,7 +1022,7 @@
         },
         {
           "kind": "li",
-          "text": "BuildLang 1.15.0 / BuildOS-2.2 (crates.io): zero-C 5-ISA compiler, 600/600 5-backend GPU shaders (5-way GLSL FMA parity), unified 4-pillar --sovereign-audit MIR verifiers, 112/112 live MIT WASM, BuildDB V11 (4,451 rows), RLVR v14 (1,280 tasks), 27/27 native auditors, 10-paper systems decet, 15/15 open-source gold standard. crates.io/crates/buildlang",
+          "text": "BuildLang v2.1.0 / BuildOS-2.2 (crates.io): zero-C 5-ISA compiler, 600/600 5-backend GPU shaders (5-way GLSL FMA parity), unified 4-pillar --sovereign-audit MIR verifiers, 112/112 live MIT WASM, BuildDB V11 (4,451 rows), RLVR v14 (1,280 tasks), 27/27 native auditors, 10-paper systems decet, 15/15 open-source gold standard. crates.io/crates/buildlang",
           "evidence": [
             "buildlang",
             "buildlang-1140",
@@ -1359,7 +1359,7 @@
         },
         {
           "kind": "p",
-          "text": "Developed a systems-language toolchain with typed capability effects, type inference, parser and intermediate-representation work, native C output, shader output, and language-server support; self-hosting in BuildLang (Stage-2 zero-C 5-ISA, Stage-0 Rust bootstrap). Version 1.15.0, released November 14, 2026, is on crates.io. The 1.14.0 test run passed 2,079 with 0 failed. crates.io/crates/buildlang",
+          "text": "Developed a systems-language toolchain with typed capability effects, type inference, parser and intermediate-representation work, native C output, shader output, and language-server support; self-hosting in BuildLang (Stage-2 zero-C 5-ISA, Stage-0 Rust bootstrap). Version 2.1.0, released November 14, 2026, is on crates.io. The 1.14.0 test run passed 2,079 with 0 failed. crates.io/crates/buildlang",
           "evidence": [
             "buildlang",
             "buildlang-1140",
@@ -1368,7 +1368,7 @@
         },
         {
           "kind": "p",
-          "text": "Released in 1.15.0 as experimental targets: a WebAssembly target that writes a binary module, with SHA-256 and Merkle programs running in Node, and x86-64 executables for Windows and Linux written with no C compiler, assembler or linker, limited to integers, control flow, calls and printing; nine test programs match the C backend output on Windows. Also in 1.15.0: a one-step C-subset to BuildLang translator whose five corpus programs match gcc output byte for byte. Merged and not named in a release: a RISC-V toolchain written in BuildLang, with an RV64 emulator (machine, supervisor and user modes, Sv39, a timer, interrupts and a replay check), a text assembler and a code generator that runs BuildLang programs on the emulator. github.com/HarperZ9/buildlang/releases/tag/v1.15.0",
+          "text": "Released in 2.1.0 as experimental targets: a WebAssembly target that writes a binary module, with SHA-256 and Merkle programs running in Node, and x86-64 executables for Windows and Linux written with no C compiler, assembler or linker, limited to integers, control flow, calls and printing; nine test programs match the C backend output on Windows. Also in 2.1.0: a one-step C-subset to BuildLang translator whose five corpus programs match gcc output byte for byte. Merged and not named in a release: a RISC-V toolchain written in BuildLang, with an RV64 emulator (machine, supervisor and user modes, Sv39, a timer, interrupts and a replay check), a text assembler and a code generator that runs BuildLang programs on the emulator. github.com/HarperZ9/buildlang/releases/tag/v2.1.0",
           "evidence": [
             "buildlang-1150",
             "buildlang-main-20261113"

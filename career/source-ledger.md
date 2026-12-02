@@ -904,13 +904,13 @@ Merged July 3, 2026; author, state and merge date read from the pull request API
 
 https://harperz9.github.io/published-work.html
 
-Versions read November 14, 2026 (UTC) from the registries: PyPI flywheel-verify 1.9.0 (uploaded 2026-10-15), articulate-writing 0.18.0 (2026-11-05), accountable-surface 0.3.1 (2026-09-23), emet 1.3.1 (2026-10-23), calibrate-pro 2.0.1 (2026-10-04), build-color 1.0.2 (2026-07-01); crates.io buildlang 1.15.0 (2026-11-14); GitHub latest releases cmmns v3.10.0, superframe v0.3.0, gather v2.6.0 and buildlang v1.15.0 (all 2026-11-14), phantom v1.1.1 (2026-09-10), raw-native v0.8.0 (2026-10-14). A version on a registry is a publication fact and makes no adoption claim.
+Versions read November 14, 2026 (UTC) from the registries: PyPI flywheel-verify 1.9.0 (uploaded 2026-10-15), articulate-writing 0.18.0 (2026-11-05), accountable-surface 0.3.1 (2026-09-23), emet 1.3.1 (2026-10-23), calibrate-pro 2.0.1 (2026-10-04), build-color 1.0.2 (2026-07-01); crates.io buildlang 2.1.0 (2026-11-14); GitHub latest releases cmmns v3.10.0, superframe v0.3.0, gather v2.6.0 and buildlang v2.1.0 (all 2026-11-14), phantom v1.1.1 (2026-09-10), raw-native v0.8.0 (2026-10-14). A version on a registry is a publication fact and makes no adoption claim.
 
 ### buildlang-1150
 
-https://github.com/HarperZ9/buildlang/releases/tag/v1.15.0
+https://github.com/HarperZ9/buildlang/releases/tag/v2.1.0
 
-Latest GitHub release, published November 14, 2026; crates.io serves buildlang 1.15.0. The release notes call the WebAssembly and x86-64 targets experimental: the x86-64 target covers integers, control flow, calls and printing, and nine programs equal the C backend output on Windows x64; port translates a C subset and 5 of 5 corpus programs print what the gcc build prints. The notes state that CI ran the suite on Linux and Windows and that no local full-suite run was made for this release, so the 2,079-test figure stays attached to 1.14.0. The RISC-V packages are not named in the notes.
+Latest GitHub release, published November 14, 2026; crates.io serves buildlang 2.1.0. The release notes call the WebAssembly and x86-64 targets experimental: the x86-64 target covers integers, control flow, calls and printing, and nine programs equal the C backend output on Windows x64; port translates a C subset and 5 of 5 corpus programs print what the gcc build prints. The notes state that CI ran the suite on Linux and Windows and that no local full-suite run was made for this release, so the 2,079-test figure stays attached to 1.14.0. The RISC-V packages are not named in the notes.
 
 ### cmmns-3100
 

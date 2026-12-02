@@ -21,27 +21,32 @@
 <meta name="twitter:description" content="Hands-on interactive technical guides and system walkthroughs.">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
-<link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/studies/studies.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-20261202-v2">
 <style>
-:root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
-html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
-.bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}
-.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}
-.bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}
-.ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+:root{--bld-bone:#F6F5F0;--bld-ink:#111318;--bld-amber:#8A4405;--bld-rule:rgba(17,19,24,0.16);}
+html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F0E8;--bld-amber:#E5A93C;--bld-rule:rgba(244,240,232,0.16);}
+.bld-wasm-strip{margin:24px 0 0;padding:14px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.06em;text-transform:uppercase;margin-right:10px;}
+.bld-code{margin:14px 0;padding:14px 18px;border:1px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
+.ds-prov{margin-top:48px;padding-top:18px;border-top:1px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/ui/shell/shell.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-20261202-v2"></script>
 <link rel="stylesheet" href="/system/system.css?v=20260927-copy-pass">
 <link rel="stylesheet" href="/system/hubs.css?v=20260925-void-plates">
 <link rel="stylesheet" href="/system/guides.css?v=20261012-guides-2">
 <script type="module" src="/system/guides.mjs?v=20261012-guides-2"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Interactive Guides","description":"Hands-on interactive technical guides and motion walkthroughs.","thumbnailUrl":"https://harperz9.github.io/img/og/p/home.jpg","contentUrl":"https://harperz9.github.io/guides.html","uploadDate":"2026-12-01"}</script>
 </head>
-<body class="reading ds-sheet" data-hue="brass" data-compiled-by="buildlang-2.0.0">
+<body class="reading ds-sheet" data-hue="brass" data-compiled-by="buildlang-2.1.0">
 <header class="o-hand o-said" aria-label="Site">
   <a class="skip" href="#main">Skip to the page</a>
   <a class="o-home" href="/">Zain Dana Harper</a>
@@ -102,6 +107,38 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
   <p class="body-text">They were drawn, rigged and animated with the <a class="inline" href="https://github.com/HarperZ9/raw-native">raw-native</a> engine. Each guide speaks its introduction in its own synthesized voice. A speech model trained on the author&#x27;s recordings reads the lines, and code written for the guides reshapes that reading into each guide&#x27;s voice. Captions are on, and the sound plays only when you press play.</p>
   <div class="gd-sheets"><figure class="gd-sheet"><img src="/media/guides/tallow/sheet.jpg" width="1280" height="720" alt="Tallow from every side, in the poses the films use." loading="lazy" decoding="async"></figure><figure class="gd-sheet"><img src="/media/guides/pylon/sheet.jpg" width="1280" height="720" alt="Pylon from every side, in the poses the films use." loading="lazy" decoding="async"></figure><figure class="gd-sheet"><img src="/media/guides/rerun/sheet.jpg" width="1280" height="720" alt="Rerun from every side, in the poses the films use." loading="lazy" decoding="async"></figure></div>
 </section>
+
+<section class="mv" id="getting-started" aria-labelledby="getting-started-h">
+  <h2 id="getting-started-h">Getting Started: User Onboarding &amp; Developer Setup</h2>
+  <p class="body-text">Tools are philosophy: onboarding should feel natural, transparent, and immediate whether you want to explore in your browser with zero installation or compile deterministic native code from bare metal to GPU shaders.</p>
+  <h3>1. Zero-Install Browser Onboarding (Immediate)</h3>
+  <p class="body-text">Every flagship runs locally in your browser with zero accounts and zero telemetry: open the <a class="inline" href="/studio.html">34-Engine Studio</a>, compare real-time passes on <a class="inline" href="/superframe.html">Superframe &amp; RAW</a>, test provenance on <a class="inline" href="/cmmns.html">The Commons</a>, or press <code>Ctrl+K</code> anywhere to jump across all 40 canonical pages.</p>
+  <h3>2. Developer Setup in Three Commands</h3>
+  <p class="body-text">Install the self-hosted Stage-2 zero-C <code>BuildLang</code> compiler, write an effect-typed function where side effects are declared in the type signature, prove its contract, and emit a certified native or GPU binary:</p>
+  <pre class="bld-code"><code># 1. Install BuildLang (verifies SHA256SUMS fail-closed, or via cargo install buildlang --locked)
+irm https://raw.githubusercontent.com/HarperZ9/buildlang/main/install.ps1 | iex
+
+# 2. Check capability effects, prove laws, and compile with certified e-graph superoptimization
+buildc check app.bld --strict-ownership
+buildc build app.bld -O 3 --native-cpu --superopt --emit-cert app.cert.json
+buildc verify-cert app.cert.json
+
+# 3. Install companion verification &amp; provenance tools
+pip install flywheel-verify articulate</code></pre>
+</section>
+
+<section class="mv" id="migration" aria-labelledby="migration-h">
+  <h2 id="migration-h">Language &amp; Domain Migration Guides (buildc port, debuild &amp; BuildSDK)</h2>
+  <p class="body-text">Move existing codebases, compiled binaries, digital RTL, or continuous-time analog circuits into verified, effect-typed BuildLang without rewriting from scratch.</p>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">12-Language Source Transpiler<span class="ds-sub">buildc port</span></span><span class="ds-gloss">Deterministic source-to-BuildLang migration from <strong>C, C++, Rust, Python, TypeScript/JavaScript, Go, Zig, Lua, SQL, HLSL/GLSL/WGSL, and Verilog</strong> with automatic capability-effect inference and byte-for-byte parity harnesses (18/18 reference suites).</span></li>
+    <li><span class="ds-term">Machine Binary Lifter<span class="ds-sub">debuild (N93/N95)</span></span><span class="ds-gloss">Lifts compiled PE64, ELF, Mach-O, and WASM binaries into readable SSA BuildLang at <strong>192,797 funcs/s</strong> (0.556 ms VM devirtualizer; lifted Zero Parades binaries execute <strong>1.43x faster</strong> than original x86-64).</span></li>
+    <li><span class="ds-term">4-Substrate Universal SDK<span class="ds-sub">BuildSDK (N109)</span></span><span class="ds-gloss">One-command adoption across digital source, machine binaries, synchronous Verilog RTL, and continuous-time analog transfer functions <code>H(s)</code> via prewarped Bilinear/Tustin &amp; symplectic discretization with plain-English edge-case diagnostics.</span></li>
+    <li><span class="ds-term">Python / NumPy / SQLite<span class="ds-sub">stdlib/domains &amp; BuildDB</span></span><span class="ds-gloss">Port numerical scripts into <code>stdlib/domains/</code> (<strong>16.3x-155.6x faster</strong> than Python, 0-ULP deterministic) and SQLite workloads into <code>BuildDB</code> (<strong>15.44x faster</strong>, 9,447x lossless compression).</span></li>
+    <li><span class="ds-term">CUDA FP64 &amp; GPU Shaders<span class="ds-sub">N97 Ozaki-II &amp; N106 Shader IR</span></span><span class="ds-gloss">Replace hardware FP64 bottlenecks with N97 Fused Ozaki-II RNS-CRT (<strong>8.29x faster, 120x more accurate</strong> than RTX 4090 FP64) and unify Slang/DXC/Naga/Shokado shaders into N106 single-source host+GPU BuildLang across SPIR-V, WGSL, HLSL, GLSL, and MSL.</span></li>
+    <li><span class="ds-term">PyTorch &amp; Domain Models<span class="ds-sub">N104 HyperSym-SDM &amp; N110 Rosetta-Iso</span></span><span class="ds-gloss">Train sequence models on CPU with 0 MB VRAM via HyperSym-SDM Pass 4 (<strong>1.799 BPB</strong> in 45.2 s, beating RTX 4090 Transformer 3.014 BPB) or deploy structure-preserving symplectic, tropical, homeostatic-SSM, and Redheffer-scattering models.</span></li>
+  </ul>
+</section>
   <span id="src-aleph" aria-hidden="true"></span>
   <span id="src-array" aria-hidden="true"></span>
   <span id="src-bounds" aria-hidden="true"></span>
@@ -156,7 +193,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
   <span id="src-world-typeengine-living" aria-hidden="true"></span>
   <span id="src-world-typeengine-room" aria-hidden="true"></span>
   <span id="src-world-typeengine-specimens" aria-hidden="true"></span>
-<footer class="ds-prov" style="max-width:72rem;margin:32px auto;padding:16px 24px;"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
+<footer class="ds-prov" style="max-width:1360px;margin:32px auto;padding:18px clamp(20px,4vw,56px);"><span>Compiled natively by BuildLang 2.1.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture, <a href="/site-index.html">All 40 pages</a>, <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </main>
 </body>
 </html>

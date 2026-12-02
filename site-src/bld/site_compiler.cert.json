@@ -1,13 +1,13 @@
 {
   "schema": "buildlang.superopt-cert/v1",
   "target": "c",
-  "mir_before_sha256": "90ebbd7f13d5d983fcb2ae4cbce1151c4eb0bc623fdea0841354c4453e31943e",
-  "mir_after_sha256": "90ebbd7f13d5d983fcb2ae4cbce1151c4eb0bc623fdea0841354c4453e31943e",
+  "mir_before_sha256": "f22e499741316867d93d3fbfed368cbe81193bf0e6adcbce7917d44859cda707",
+  "mir_after_sha256": "f22e499741316867d93d3fbfed368cbe81193bf0e6adcbce7917d44859cda707",
   "functions_visited": 15,
   "rewrites_applied": 0,
   "total_cost_before": 0,
   "total_cost_after": 0,
   "verified": true,
   "steps": [],
-  "cert_sha256": "5ad0a7b3befac3a6a365bf54219060cac37e6f6f473ef09418e768e071e6026c"
+  "cert_sha256": "c2751149b3e65e6393210d835e51420b7744bad8a7fbe7d7db7e94ac2a4a4061"
 }

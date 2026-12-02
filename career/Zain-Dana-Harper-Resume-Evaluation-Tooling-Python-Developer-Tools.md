@@ -14,7 +14,7 @@ I build tests that tell a working AI system from a broken one, and I fix other p
 
 - Merged 41 pull requests in 34 other people's projects, 3 of them list entries, counted November 14, 2026: DeepEval #2822, Pydantic AI #6205, Datasette #2815/#2861, Grimp #303/#304/#305. harperz9.github.io/portfolio.html
 
-- Shipped Flywheel 2.0.0, Articulate 0.19.1, Accountable Surface 0.3.1 on PyPI; BuildLang 1.15.0 on crates.io; Phantom 1.1.1 and CMMNS 3.10.0 on GitHub.
+- Shipped Flywheel 2.0.0, Articulate 0.19.1, Accountable Surface 0.3.1 on PyPI; BuildLang v2.1.0 on crates.io; Phantom 1.1.1 and CMMNS 3.10.0 on GitHub.
 
 - Released Elder ENB, a Skyrim lighting mod: 1,004,693 downloads (179,218 unique) and 2,418 endorsements as of November 13, 2026. nexusmods.com/skyrimspecialedition/mods/117327
 
@@ -26,7 +26,7 @@ I build tests that tell a working AI system from a broken one, and I fix other p
 
 Kent, Washington | September 2026 to Present
 
-- Architected and released Flywheel 2.0.0, Articulate 0.19.1, EMET 1.3.1, and Accountable Surface 0.3.1 on PyPI, BuildLang 1.15.0 on crates.io, and raw-native 0.8.0 / Superframe 0.3.0; merged 41 upstream pull requests across 34 repositories.
+- Architected and released Flywheel 2.0.0, Articulate 0.19.1, EMET 1.3.1, and Accountable Surface 0.3.1 on PyPI, BuildLang v2.1.0 on crates.io, and raw-native 0.8.0 / Superframe 0.3.0; merged 41 upstream pull requests across 34 repositories.
 
 ### Arboriculture and Field Operations | Legendary Tree
 

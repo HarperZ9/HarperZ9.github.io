@@ -5,14 +5,18 @@ DESC|Complete catalog of signed essays, DOI-indexed preprints, empirical studies
 CANON|https://harperz9.github.io/publications.html
 GROUND|sheet
 HUE|rsrch
+BODY_ATTR|data-v5-mount="sheet"
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/live-3d-worlds.css?v=world-20261202-v2">
+EXTRA_HEAD|<script type="module" src="/world/site/live-3d-worlds.js?v=world-20261202-v2"></script>
 H1|Writing & Publications
 LEDE|Complete catalog of signed essays, DOI-indexed preprints, empirical studies, talks, and technical records.
-META|Canonical Page|Hosted Directly in BuildLang 2.0.0
+META|Canonical Page|Hosted Directly in BuildLang v2.1.0
 WAY|#overview|Overview
-SEC|overview|Writing · Essays, investigations, briefings and research by Zain Dana Harper
-P|No published item matches that search and section.
-P|Findings · 9 November 2026 Updated 14 November 2026
-P|What our experiments found, one finding per page: the result with its numbers and limits, the strongest objection, and the steps to repeat it. Thirty-six findings as of November 2026, twelve of them honest nulls: tests that failed, claims that did not hold, and errors of our own that we found and fixed.
+WAY|#wires-and-the-sacred|Wires &amp; the Sacred
+WAY|#memory-optics|Memory, Optics &amp; Culture
+SEC|overview|Writing · 36 Signed Essays, Preprints, Empirical Studies &amp; Archives
+P|Signed first-person essays on verification, historical accountability, lived memory, optics, and music, published alongside DOI-indexed systems papers and preregistered laboratory findings.
+P|What our experiments found, one finding per page: the result with its numbers and limits, the strongest objection, and the steps to repeat it. Thirty-six findings as of December 2026, twelve of them honest nulls: tests that failed, claims that did not hold, and errors of our own that we found and fixed.
 P|Series piece · 8 October 2026 Updated 15 October 2026
 P|From Hispaniola in 1514 to the Iran-Contra inquiry, the party that controlled the money wrote the first account of it. The record moved when an inquiry, a court, an archive or a reporter outside that party obtained it.
 P|Series piece · 8 October 2026 Updated 15 October 2026
@@ -41,5 +45,13 @@ ITEM|TI Morse Field Scope Integration|canonical record|TI Morse Field Scope Inte
 ITEM|Witness and Verification Under Bounded Rationali|canonical record|Witness and Verification Under Bounded Rationality
 ITEM|EMET|canonical record|An Authority-Incapable Byte-Level Integrity Witness Systems paper · PDF · DOI · build receipt · LaTeX source
 ITEM|BuildLang|canonical record|Accountable Compute via Typed Capability Effects Systems paper · PDF · DOI · build receipt · LaTeX source
+SEC|wires-and-the-sacred|Wires and the Sacred: Catenary Dusk Grids, Threshold Space &amp; Visible Infrastructure
+P|A copper cable hung between two neighborhood timber poles settles under gravity into the catenary curve <code>y = a cosh(x / a)</code>, solved in 1691 by Huygens, Leibniz, and Bernoulli. Against an apricot-to-indigo dusk sky, accompanied by the 60Hz magnetostrictive hum of pole-mounted silicon-steel transformer cores, those sagging lines act like Ozu's pillow shots (<em>ma</em>) or a <em>torii</em> lintel: framing open sky while keeping the working grid out in the open where a line crew can trace and mend a fault before dark. Read the full cultural and physical study on <a href="/essays-history.html#wires-and-the-sacred">Provenance, History &amp; Craft</a>.
+SEC|memory-optics|Lived Memory, Physical Optics, 3CCD Prisms &amp; Archival Keepsakes
+P|Nobody remembers in clinical 4K. Human memory holds how light bent through a room, how warm air felt at dusk, and what endured across years. These essays and rendering studies pair physical optics (380nm to 780nm dispersion through glass lenses and variable apertures) with Sony VX2100 three-CCD dichroic prism color (0.932 soft highlight rolloff, clean dark contours), Chladni standing-wave sand nodal lines on cotton rag, and 1988-1991 VHS home-movie sunlight, explaining why we build archival and rendering tools that preserve real optical texture honestly.
+ITEM|<a href="/person.html#src-current-story">Current Story</a>|Visual Chronology|Seventeen images in the order they were made: lived sequence without synthetic framing.
+ITEM|<a href="/essays-history.html#wires-and-the-sacred">Wires and the Sacred</a>|Infrastructure, Optics &amp; Ma|How catenary overhead grids (<code>y = a cosh(x / a)</code>), 60Hz transformer hum, and Tadao Ando light-cuts turn visible repairable infrastructure into contemporary thresholds.
+ITEM|<a href="/essays-history.html">The Second Hearing &amp; LTJ Bukem</a>|Acoustics, Memory &amp; Space|Why spacious 1990s atmospheric drum and bass, analog tape floors (-44 to -49 dBFS), and unhurried cinema endure when hyper-compressed digital feeds evaporate.
+ITEM|<a href="/essays-verification.html">Borrowed Ground &amp; Low Water</a>|Stewardship &amp; Moral Fiction|What our tools and archives owe other people across generations, enacted across five eras in <a href="/low-water.html">Low Water</a>.
 VERIFIED|1 December 2026: every listing, DOI record, and feed entry in this hub is checked against publications/data/index.json and publications/data/sections.json by the site's publication contract suite.
 ANCHOR|research

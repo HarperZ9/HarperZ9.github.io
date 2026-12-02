@@ -1,205 +1,379 @@
-/* home.css: the world's entrance and its places. Layout and type come from the shell (shell.css: --ink, --wall,
-   the type scale and the faces); this file places the arrival, the bazaar and the colophon on the page's water. */
+/* home.css: Breathable museum-grade home layout for Zain Dana Harper.
+   Zero text-shadow ghosting, zero colliding supergraphic walls, clean architectural grid. */
 
-/* the arrival: the name drawn in glass, the real words over it */
-.arrival { position: relative; min-height: 100vh; display: grid; grid-template-rows: 1fr auto auto; align-items: end; padding: 96px clamp(16px, 4vw, 56px) 48px; gap: 18px; }
-.arrival h1 { position: relative; margin: 0; font: 800 clamp(48px, 9vw, 132px)/.95 var(--face-display); letter-spacing: calc(-.04em * var(--display-track, 1)); color: var(--ink); max-width: 12ch; }
-.arrival-ways, .ways, .colophon nav { position: relative; display: flex; flex-wrap: wrap; gap: 4px 22px; }
-.arrival-ways a, .ways a, .colophon a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; color: var(--ink); background: none; border: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; font: 600 var(--fs-2)/1 var(--face-text); text-shadow: 0 0 14px var(--halo), 0 0 4px var(--halo), 0 0 1px var(--halo), 0 0 22px var(--halo); }
-.arrival-ways a:hover, .ways a:hover, .colophon a:hover { text-decoration-thickness: 2px; }
-.arrival-ways a:focus-visible, .ways a:focus-visible, .colophon a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.world-home main {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
 
-/* the road steps back once the places begin */
-.road, .strata, .carry { transition: opacity .6s ease; }
-body.past-road .road, body.past-road .strata, body.past-road .carry { opacity: 0; }
-.place-in { position: relative; z-index: 2; }
-.place-words h3, .laws li, .place-words, .arrival h1, .lm-word, .lm-floor { text-shadow: 0 0 14px var(--halo), 0 0 4px var(--halo), 0 0 1px var(--halo), 0 0 22px var(--halo); }
+.world-home .o-hand [data-o="band"] {
+  display: none;
+}
 
-/* the places: motion first, then the place's name, its laws and the ways in */
-.bazaar { position: relative; padding: 12vh 0 6vh; }
-.place { position: relative; min-height: 92vh; display: grid; align-items: center; padding: 6vh clamp(16px, 4vw, 56px); }
-.place-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(20px, 4vw, 64px); align-items: center; max-width: 1360px; margin: 0 auto; width: 100%; }
-.place:nth-child(even) .place-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-.place:nth-child(even) .lead-box { order: 2; }
-.lead-box { position: relative; margin: 0; display: grid; gap: 10px; }
-/* the gate: a piece that is pulled or pressed into place moves inside its own opening and never over its caption */
-.lead-gate { overflow: clip; min-width: 0; }
-/* no frame: each piece keeps its whole picture and gives only its outer edge to the water (the site is fluid, no boxes).
-   The piece is what the walk moves: world/site/home.js binds a Motion transition to it by its place in the viewport. */
-.lead-piece { position: relative; -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
-#p-data .lead-piece, #p-engine .lead-piece { -webkit-mask-image: none; mask-image: none; border: 1px solid var(--line, rgba(244, 239, 230, .28)); }
-@media (max-width: 860px) { .lead-piece { -webkit-mask-image: none; mask-image: none; } .lm-site #p-exhibit .lead-gate { width: 100%; justify-self: stretch; } }
-html.plain .lead-piece { -webkit-mask-image: none; mask-image: none; }
-.lead-cap { margin: 0; padding: 0 2px 2px; max-width: 62ch; font: 400 var(--fs-2)/1.45 var(--face-text); color: var(--ink); text-shadow: 0 0 1px var(--halo), 0 0 3px var(--halo), 0 0 3px var(--halo), 0 0 8px var(--halo), 0 0 14px var(--halo), 0 0 22px var(--halo); }
-/* pieces drawn on black give their ground to the night water: screen keeps the light of the work and drops the black */ :root[data-theme="dark"] :is(#p-type, #p-water) .lead-piece { mix-blend-mode: screen; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(#p-type, #p-water) .lead-piece { mix-blend-mode: screen; } } html.plain .lead-piece { mix-blend-mode: normal; }
-.lead-box .lead, .lead-box .lead img { display: block; width: 100%; height: auto; max-height: 82vh; object-fit: contain; }
-.lead-box video.lead { aspect-ratio: 16 / 9; object-fit: cover; background: var(--wall); }
-.place-words { display: grid; gap: 18px; align-content: start; }
-.place-words h3 { margin: 0; font: 800 var(--fs-6)/1.02 var(--face-display); letter-spacing: calc(-.035em * var(--display-track, 1)); color: var(--ink); text-wrap: balance; }
-.laws { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; max-width: 52ch; }
-.laws li { font: 400 var(--fs-3)/1.5 var(--face-text); color: var(--ink); padding: 0; }
+/* Hide legacy colliding supergraphic if still present anywhere */
+.sg,
+.sg-wall,
+.sg-mirror {
+  display: none !important;
+}
 
-/* the sound place: the press is the theme, the line is its live waveform */
-.lead.hum { aspect-ratio: 16 / 9; display: grid; place-items: center; }
-.hum-wave { position: absolute; inset: 18% 6%; width: 88%; height: 64%; }
-.hum-press { position: relative; min-height: 64px; min-width: 64px; padding: 0 12px; border: 0; background: none; color: var(--ink); font: 700 var(--fs-4)/1 var(--face-display); cursor: pointer; text-decoration: underline transparent 2px; text-underline-offset: .3em; text-shadow: 0 0 14px var(--halo), 0 0 4px var(--halo), 0 0 1px var(--halo), 0 0 22px var(--halo); }
-.hum-press[aria-pressed="true"], .hum-press:hover { text-decoration-color: currentColor; }
-/* the press reads as a control without a box: a drawn triangle to play, two bars to stop */
-.hum-press::before { content: ""; display: inline-block; width: 0; height: 0; margin-right: .5em; border-left: .62em solid currentColor; border-top: .4em solid transparent; border-bottom: .4em solid transparent; vertical-align: -.02em; filter: drop-shadow(0 0 3px var(--halo)); }
-.hum-press[aria-pressed="true"]::before { width: .5em; height: .78em; border: 0; border-left: .18em solid currentColor; border-right: .18em solid currentColor; box-sizing: border-box; vertical-align: -.06em; }
-.hum-press:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+/* Landmarks: clean wide editorial sections */
+.landmarks {
+  position: relative;
+  z-index: 2;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 56px) clamp(32px, 5vh, 64px);
+}
 
-/* living type: the painting sits exactly over the heading; the heading's own words stay under it */
-.living-host { position: relative; }
-.living-paint { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .3s ease; }
-.living-on > .living-paint { opacity: 1; }
-.living-on { color: transparent !important; }
-.living-on::selection { color: var(--ink); }
+.lm {
+  position: relative;
+  z-index: 2;
+  scroll-margin-top: 72px;
+  border-top: 1px solid var(--line);
+  padding: clamp(48px, 8vh, 88px) 0;
+}
 
-.colophon { padding: 8vh clamp(16px, 4vw, 56px) 12vh; }
+.lm-in {
+  box-sizing: border-box;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.lm-site,
+.lm-everything {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(48px, 8vh, 88px) clamp(20px, 4vw, 56px);
+}
+
+.lm-word {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+  margin: 0 0 12px;
+  font: 800 clamp(2.1rem, 4.4vw, 3.8rem)/0.98 var(--face-display);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.lm-word .pf-mark {
+  font: 500 0.82rem/1 var(--face-mono, var(--face-utility));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bui-accent, var(--soft));
+}
+
+.lm-def {
+  margin: 0 0 24px;
+  max-width: 64ch;
+  font: 400 clamp(1.06rem, 1.3vw, 1.2rem)/1.58 var(--face-text);
+  color: var(--soft);
+  text-shadow: none;
+}
+
+.pf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  text-shadow: none;
+}
+
+.pf-words {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  max-width: 72ch;
+}
+
+.pf h3 {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+}
+
+.pf-name {
+  font: 800 clamp(1.35rem, 2.2vw, 1.9rem)/1.1 var(--face-display);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.pf-product {
+  font: 700 1.15rem/1.3 var(--face-display);
+  color: var(--ink);
+}
+
+.pf-ver {
+  font: 500 0.84rem/1 var(--face-mono, var(--face-utility));
+  margin-left: 8px;
+  color: var(--bui-accent, var(--soft));
+}
+
+.pf-mark {
+  font: 500 0.78rem/1 var(--face-mono, var(--face-utility));
+  letter-spacing: 0.08em;
+  color: var(--soft);
+}
+
+.pf-what {
+  margin: 0;
+  font: 400 1.02rem/1.62 var(--face-text);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.pf-run {
+  margin: 4px 0 0;
+  font: 400 0.94rem/1.55 var(--face-text);
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.pf-run code {
+  font: 500 0.9rem/1.4 var(--face-mono, var(--face-utility));
+  color: var(--ink);
+}
+
+.pf-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+
+.pf-ways a,
+.ways a,
+.colophon a,
+.lm-floor a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--bui-accent, var(--line));
+  text-underline-offset: 0.3em;
+  font: 600 0.95rem/1.2 var(--face-text);
+  text-shadow: none;
+}
+
+.pf-ways a.pf-go {
+  font-weight: 700;
+}
+
+.pf-ways a:hover,
+.ways a:hover,
+.colophon a:hover,
+.lm-floor a:hover {
+  color: var(--bui-accent, var(--ink));
+  text-decoration-thickness: 2px;
+}
+
+.pf-verified {
+  margin: 4px 0 0;
+  font: 400 0.88rem/1.55 var(--face-text);
+  color: var(--soft);
+}
+
+.pf-verified b {
+  color: var(--ink);
+  margin-right: 0.35em;
+}
+
+/* Ten Media Places (Clean Asymmetric Editorial Pairs) */
+.bazaar {
+  position: relative;
+  padding: 32px 0 16px;
+  display: grid;
+  gap: clamp(48px, 7vh, 84px);
+}
+
+.place {
+  position: relative;
+  padding: 32px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.place-in {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+
+.place .lead-box {
+  order: 2;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lead-gate {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #07090e;
+}
+
+.lead-piece {
+  position: relative;
+}
+
+.lead-box .lead,
+.lead-box .lead img,
+.lead-box video.lead {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #07090e;
+}
+
+.lead-cap {
+  margin: 0;
+  max-width: 62ch;
+  font: 400 0.9rem/1.5 var(--face-text);
+  color: var(--soft);
+  text-shadow: none;
+}
+
+.place-words {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+  text-shadow: none;
+}
+
+.place-words h3 {
+  margin: 0;
+  font: 800 clamp(1.65rem, 3vw, 2.5rem)/1.05 var(--face-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.laws {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  max-width: 52ch;
+}
+
+.laws li {
+  font: 400 1rem/1.58 var(--face-text);
+  color: var(--soft);
+}
+
+.ways,
+.colophon nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+
+/* Sound place */
+.lead.hum {
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.hum-wave {
+  position: absolute;
+  inset: 18% 6%;
+  width: 88%;
+  height: 64%;
+}
+
+.hum-press {
+  position: relative;
+  min-height: 56px;
+  padding: 0 20px;
+  border: 1px solid var(--ink);
+  background: var(--wall);
+  color: var(--ink);
+  font: 700 1.1rem/1 var(--face-display);
+  cursor: pointer;
+}
+
+.hum-press[aria-pressed="true"],
+.hum-press:hover {
+  background: var(--ink);
+  color: var(--wall);
+}
+
+.colophon {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 40px clamp(20px, 4vw, 56px) 56px;
+  border-top: 1px solid var(--line);
+}
+
+/* Sky dialog */
+[data-o="sky"] {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+[data-o="sky"]::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 27px;
+  height: 2px;
+  background: var(--ink);
+}
+
+[data-o="sky"]::after {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 13px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.sky-dialog {
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--wall);
+  color: var(--ink);
+}
+
+.sky-panel {
+  padding: 24px;
+  display: grid;
+  gap: 14px;
+}
 
 @media (max-width: 860px) {
-  .arrival { padding: 88px 16px 20px; min-height: 98vh; gap: 6px; }
-  .arrival-doors { gap: 0 14px; }
-  .arrival-doors a { font-size: .72rem; }
-  .place { min-height: auto; padding: 8vh 16px; }
-  .place-in, .place:nth-child(even) .place-in { grid-template-columns: 1fr; }
-  .place:nth-child(even) .lead-box { order: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .road, .strata, .carry, .living-paint { transition: none; } }
-@media (forced-colors: active) { .living-paint { display: none; } .living-on { color: CanvasText !important; } }
-/* the lit-sheet choice for living type in dark mode; hidden in light mode */
-.o-hand .o-sheet { min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--ink); font: 600 var(--fs-1)/1 var(--face-text); cursor: pointer; text-decoration: underline transparent 2px; text-underline-offset: .3em; }
-.o-hand .o-sheet[aria-pressed="true"] { text-decoration-color: currentColor; }
-.o-hand .o-sheet:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.o-hand .o-sheet[hidden] { display: none; }
-.caps { letter-spacing: .06em; }
-
-/* run-it-now commands under Tools; package names (span.ident) stay whole when the line has room */
-.try{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;gap:.45rem;font-size:.92rem}
-.try code{font-family:var(--mono,"Conso",ui-monospace,monospace);white-space:normal}
-.ident{display:inline-block;max-width:100%;overflow-wrap:anywhere;text-decoration:inherit}
-
-/* the arrival's introduction: who I am, what connects the five platforms, and the doors in */
-.arrival-lede { position: relative; margin: 0; max-width: 34ch; font: 500 var(--fs-4)/1.35 var(--face-text); color: var(--ink); padding: 0; justify-self: start; text-wrap: pretty; text-shadow: 0 0 14px var(--halo), 0 0 4px var(--halo), 0 0 1px var(--halo), 0 0 22px var(--halo); }
-.arrival-doors { position: relative; display: flex; flex-wrap: wrap; gap: 2px 18px; }
-.arrival-doors a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; color: var(--ink); background: none; border: 0; text-decoration: underline dotted 1px; text-underline-offset: .3em; font: 600 var(--fs-1)/1 var(--face-utility, var(--face-text)); letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 0 14px var(--halo), 0 0 4px var(--halo), 0 0 1px var(--halo), 0 0 22px var(--halo); }
-.arrival-doors a:hover { text-decoration-style: solid; text-decoration-thickness: 2px; }
-.arrival-doors a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.arrival { grid-template-rows: 1fr auto auto auto auto; gap: 12px; }
-
-/* the work: one row per platform, a plate beside its words; the row is the way in */
-.platforms { position: relative; z-index: 2; padding: clamp(56px, 10vh, 120px) clamp(16px, 4vw, 56px) clamp(48px, 8vh, 96px); }
-/* a landmark: its word in display type at one size and one place, every visit; the field around it changes, the
-   word does not (DESIGN-RULES: landmarks keep their place). Its edge is the space and the rule of the type, no box.
-   Every landmark, every place, the arrival and the dial share one left edge: the page's gutter. */
-.landmarks { position: relative; z-index: 2; padding-bottom: clamp(24px, 4vh, 48px); }
-.lm { position: relative; z-index: 2; scroll-margin-top: 72px; }
-.lm-in { box-sizing: border-box; max-width: none; margin: 0; padding: clamp(40px, 8vh, 96px) clamp(16px, 4vw, 56px) 0; }
-.lm-word { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin: 0 0 clamp(4px, 1vh, 12px); font: 800 var(--fs-7, var(--fs-6))/.95 var(--face-display); letter-spacing: calc(-.04em * var(--display-track, 1)); color: var(--ink); }
-.lm-word .pf-mark { font-size: var(--fs-1); letter-spacing: .08em; }
-.lm .pf { padding-block: clamp(14px, 2.5vh, 28px); }
-.lm-site > .bazaar { padding-top: 4vh; }
-.lm-everything { padding-bottom: clamp(24px, 4vh, 48px); }
-.lm-floor { margin: clamp(16px, 3vh, 32px) 0 0; font: 700 var(--fs-3)/1.4 var(--face-text); }
-.lm-floor a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; min-height: 44px; display: inline-flex; align-items: center; }
-.lm-floor a:hover { text-decoration-thickness: 2px; }
-.lm-floor a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-a.pf-ver { text-decoration: underline dotted 1px; text-underline-offset: .3em; }
-a.pf-ver:hover { text-decoration-style: solid; }
-a.pf-ver:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.pf-list { list-style: none; margin: 0 auto; padding: 0; max-width: 1360px; }
-.pf { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); padding: clamp(28px, 5vh, 56px) 0; align-items: start; text-shadow: 0 0 14px var(--halo), 0 0 4px var(--halo), 0 0 1px var(--halo), 0 0 22px var(--halo); }
-.pf-words { display: grid; gap: 12px; align-content: start; max-width: 68ch; }
-.pf h3 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
-.pf-name { font: 800 var(--fs-5)/1.05 var(--face-display); letter-spacing: calc(-.01em * var(--display-track, 1)); color: var(--ink); }
-.pf-product { font: 600 var(--fs-2)/1.3 var(--face-text); color: var(--ink); }
-.pf-ver { font: 400 var(--fs-1)/1 var(--face-utility); margin-left: 8px; color: var(--ink); }
-.pf-mark { font: 400 var(--fs-1)/1 var(--face-utility); letter-spacing: .08em; color: var(--ink); }
-.pf-what { margin: 0; font: 400 var(--fs-3)/1.55 var(--face-text); color: var(--ink); }
-.pf-run { margin: 0; font: 400 var(--fs-2)/1.6 var(--face-text); color: var(--ink); overflow-wrap: anywhere; }
-.pf-run code { font: 400 var(--fs-2)/1.4 var(--face-utility, var(--mono)); color: var(--ink); padding: 0; }
-.pf-note { white-space: nowrap; }
-.pf-ways { display: flex; flex-wrap: wrap; gap: 4px 22px; }
-.pf-ways a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; color: var(--ink); background: none; border: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; font: 600 var(--fs-2)/1 var(--face-text); text-shadow: 0 0 14px var(--halo), 0 0 4px var(--halo), 0 0 1px var(--halo), 0 0 22px var(--halo); }
-.pf-ways a.pf-go { font-weight: 800; }
-.pf-ways a:hover { text-decoration-thickness: 2px; }
-.pf-ways a:focus-visible, .arrival-ways a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.pf-verified { margin: 4px 0 0; padding-left: 0; font: 400 var(--fs-1)/1.5 var(--face-text); color: var(--ink); }
-.pf-verified b { color: var(--ink); margin-right: .3em; }
-@media (max-width: 600px) {
-  .pf-name { font-size: var(--fs-4); }
-  .lm-word { font-size: var(--fs-6); }
-  .arrival-lede { font-size: var(--fs-3); }
-}
-@media (prefers-reduced-motion: reduce) { .pf-ways a { transition: none; } }
-@media (forced-colors: active) { .pf-ways a.pf-go { forced-color-adjust: auto; } }
-@media (max-width: 860px) {
-  /* the glass name sits in the upper half of a phone's first screen, clear of the real heading under it */
+  .place-in {
+    grid-template-columns: 1fr;
   }
-
-/* motion for the work: each row's plate wakes as the row scrolls into view, tied to the scroll itself, so it
-   arrives where the reader is going and stops when they stop; nothing moves on its own */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-        @keyframes pf-wake { from { opacity: .3; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .place .lead-box {
+    order: 0;
   }
-}
-html.plain 
-/* the road's 34-tile survey band is clutter in the hand; the menu holds the map */
-.world-home .o-hand [data-o="band"] { display: none; }
-
-/* over the field the words of every place sit in the left column, where the field's wash holds them readable;
-   the place's own lead sits to their right */
-@media (min-width: 861px) {
-  .place-in, .place:nth-child(even) .place-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .place .lead-box, .place:nth-child(even) .lead-box { order: 2; }
-}
-
-/* Sky: the visitor's own Sun and Moon on the water (sky/sky.js). The control is a horizon with a body above it. */
-[data-o="sky"]{position:relative;width:44px;height:44px;padding:0;border:0;border-radius:50%;cursor:pointer;background:none;box-shadow:inset 0 0 0 2px var(--ink)}
-[data-o="sky"]::before{content:"";position:absolute;left:8px;right:8px;top:27px;height:2px;background:var(--ink)}
-[data-o="sky"]::after{content:"";position:absolute;left:19px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
-[data-o="sky"][aria-pressed="true"]{background:var(--ink)}
-[data-o="sky"][aria-pressed="true"]::before,[data-o="sky"][aria-pressed="true"]::after{background:var(--wall,#fff)}
-.sky-dialog{max-width:min(560px,calc(100vw - 32px));padding:0;border:2px solid var(--ink);background:var(--wall,#f4efe6);color:var(--ink)}
-.sky-dialog::backdrop{background:rgba(0,0,0,.35)}
-.sky-panel{padding:20px 22px;display:grid;gap:12px;font:400 var(--fs-2,15px)/1.45 var(--face-text,sans-serif)}
-.sky-panel h2{margin:0;font:700 var(--fs-5,26px)/1.1 var(--face-text,sans-serif)}
-.sky-panel p{margin:0}
-.sky-row{display:grid;gap:4px}
-.sky-row p,.sky-check span{opacity:.86}
-.sky-panel button{justify-self:start;min-height:44px;padding:8px 14px;font:600 var(--fs-2,15px) var(--face-text,sans-serif);color:var(--ink);background:none;border:2px solid var(--ink);cursor:pointer}
-.sky-panel button[aria-pressed="true"]{background:var(--ink);color:var(--wall,#fff)}
-.sky-check{grid-template-columns:auto 1fr;align-items:start;gap:10px}
-.sky-check input{width:20px;height:20px;margin:2px 0 0}
-.sky-status:empty{display:none}
-.sky-status{font-weight:600}
-.sky-end{display:flex;gap:10px;flex-wrap:wrap}
-.sky-row[hidden]{display:none}
-
-
-/* one left edge for the whole home: the places start at the page's gutter like the arrival, the dial and the
-   landmarks, and their lead media take the width that frees */
-.place-in, .place:nth-child(even) .place-in { max-width: none; margin: 0; }
-
-/* the dial sits in the field: no wall of its own, so the water runs from the arrival through the dial to the end of
-   the page; the words keep the field's halo */
-/* the dial's panel is the one run of words that reaches the right edge: it stays clear of the day field's Sun (field.css) */
-@media (min-width: 861px) { .world-home .work { padding-right: max(clamp(16px, 4vw, 56px), var(--sun-clear, 0px)); } }
-.world-home .work { background: none; text-shadow: 0 0 14px var(--halo), 0 0 4px var(--halo), 0 0 1px var(--halo), 0 0 22px var(--halo); }
-.world-home .work :is(button, .w-try, .w-out, pre, figure img) { text-shadow: none; }
-.lm-def { margin: 0 0 4px; max-width: 62ch; font: 500 var(--fs-3)/1.45 var(--face-text); color: var(--ink); text-shadow: 0 0 14px var(--halo), 0 0 4px var(--halo), 0 0 1px var(--halo); }
-
-/* the walk through the media: the piece takes the width the words leave and runs to the page's right edge, so the
-   picture is the larger half of every place; the words hold still beside it while the piece arrives and leaves */
-@media (min-width: 861px) {
-  .lm-site .place { padding-right: 0; }
-  .lm-site .place-in, .lm-site .place:nth-child(even) .place-in { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
-  .lm-site .lead-box { justify-items: end; }
-  .lm-site .lead-gate { width: 100%; }
-  .lm-site .lead-cap { justify-self: start; }
-  /* the tall Goya keeps its height and sits at the right edge */
-  .lm-site #p-exhibit .lead-gate { width: auto; justify-self: end; }
-  .lm-site #p-exhibit .lead img { width: auto; height: 82vh; max-width: 100%; }
 }
