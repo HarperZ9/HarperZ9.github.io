@@ -1,7 +1,7 @@
 {
   "compiler": "BuildLang 2.0.0 (site-src/bld/site_compiler.bld)",
   "compiled_pages": 40,
-  "total_bytes": 1659979,
+  "total_bytes": 1663628,
   "pages": [
     {"source": "site-src/bld/pages/index.rec", "bytes": 74167},
     {"source": "site-src/bld/pages/buildlang.rec", "bytes": 37722},
@@ -21,8 +21,8 @@
     {"source": "site-src/bld/pages/publications.rec", "bytes": 13476},
     {"source": "site-src/bld/pages/essays-verification.rec", "bytes": 16903},
     {"source": "site-src/bld/pages/essays-history.rec", "bytes": 19057},
-    {"source": "site-src/bld/pages/night-school.rec", "bytes": 24560},
-    {"source": "site-src/bld/pages/explainers.rec", "bytes": 87680},
+    {"source": "site-src/bld/pages/night-school.rec", "bytes": 24999},
+    {"source": "site-src/bld/pages/explainers.rec", "bytes": 89903},
     {"source": "site-src/bld/pages/person.rec", "bytes": 18164},
     {"source": "site-src/bld/pages/hire.rec", "bytes": 15838},
     {"source": "site-src/bld/pages/cv.rec", "bytes": 14168},
@@ -34,7 +34,7 @@
     {"source": "site-src/bld/pages/benchmarks.rec", "bytes": 17699},
     {"source": "site-src/bld/pages/papers.rec", "bytes": 9501},
     {"source": "site-src/bld/pages/plugins.rec", "bytes": 30528},
-    {"source": "site-src/bld/pages/guides.rec", "bytes": 21807},
+    {"source": "site-src/bld/pages/guides.rec", "bytes": 22794},
     {"source": "site-src/bld/pages/systems.rec", "bytes": 15630},
     {"source": "site-src/bld/pages/analytics.rec", "bytes": 10940},
     {"source": "site-src/bld/pages/credits.rec", "bytes": 9194},
