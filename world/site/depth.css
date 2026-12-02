@@ -1,35 +1,108 @@
-:root { --d-bldlng: 288; --d-theflywheel: 65; --d-theplygrnd: 186; --d-thecmmns: 118; --d-artiql8: 250; --d-rsrch: 349; --d-brass: 75; --d-lit-face: 0; }
-[data-hue="bldlng"] { --hue: var(--d-bldlng); --chroma: .1; --lift: -.06; }
-[data-hue="theflywheel"] { --hue: var(--d-theflywheel); --chroma: .095; }
-[data-hue="theplygrnd"] { --hue: var(--d-theplygrnd); --chroma: .1; }
-[data-hue="game"] { --hue: var(--d-theplygrnd); --chroma: .1; --lift: -.06; }
-[data-hue="thecmmns"] { --hue: var(--d-thecmmns); --chroma: .105; }
-[data-hue="artiql8"] { --hue: var(--d-artiql8); --chroma: .1; --lift: -.06; }
-[data-hue="rsrch"] { --hue: var(--d-rsrch); --chroma: .1; --lift: -.03; }
-[data-hue="brass"] { --hue: var(--d-brass); --chroma: .03; --lift: .08; }
-.d-3d { --d-s: .0058em;
-  --d-face: oklch(calc(.86 + var(--lift, 0)) var(--chroma, .09) var(--hue, 75));
-  --d-lit: oklch(.97 calc(var(--chroma, .09) * .12) var(--hue, 75));
-  --d-side: oklch(calc(.44 + var(--lift, 0) * .5) calc(var(--chroma, .09) * .7) var(--hue, 75));
-  --d-key: oklch(.13 .02 var(--hue, 75));
-  color: var(--d-face); -webkit-text-fill-color: transparent;
-  background-image: linear-gradient(180deg, color-mix(in oklab, var(--d-face), var(--d-lit) calc(var(--d-lit-face) * 55%)) 0%, var(--d-face) 38%, color-mix(in oklab, var(--d-face), var(--d-side) calc(var(--d-lit-face) * 16%)) 100%);
-  -webkit-background-clip: text; background-clip: text;
+/* depth.css: Crisp, ghost-free semantic accent hues for Zain Dana Harper's platforms.
+   Zero stacked drop-shadows, zero background-clip gradient fills, zero double-vision text ghosting.
+   Every heading and term holds >= 7:1 AAA contrast on its actual ground (dark observatory or light sheet). */
+
+:root {
+  --d-bldlng: #c4b5fd;
+  --d-theflywheel: #f5b95b;
+  --d-theplygrnd: #67e8dc;
+  --d-thecmmns: #a3e67a;
+  --d-artiql8: #93c5fd;
+  --d-rsrch: #fda4af;
+  --d-brass: #e5a93c;
+}
+
+/* Light-ground hues ONLY when actually on a light ground (explicit data-theme="light" OR light ds-sheet without dark backdrop) */
+:root[data-theme="light"],
+:root:not([data-theme="dark"]) body.ds-sheet:not(:has(.gw-backdrop)) {
+  --d-bldlng: #4c1d95;
+  --d-theflywheel: #8a4405;
+  --d-theplygrnd: #0f5c5c;
+  --d-thecmmns: #275813;
+  --d-artiql8: #1d4ed8;
+  --d-rsrch: #9f1239;
+  --d-brass: #8a4405;
+}
+
+/* Observatory dark ground (default on ocean/exhibit pages unless explicitly toggled to light) ALWAYS gets bright luminous AAA hues */
+:root:not([data-theme="light"]) body:has(.gw-backdrop) {
+  --d-bldlng: #c4b5fd;
+  --d-theflywheel: #f5b95b;
+  --d-theplygrnd: #67e8dc;
+  --d-thecmmns: #a3e67a;
+  --d-artiql8: #93c5fd;
+  --d-rsrch: #fda4af;
+  --d-brass: #e5a93c;
+}
+
+.d-3d {
+  color: var(--bui-ink, #f4f0e8);
+  -webkit-text-fill-color: currentColor;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
   text-shadow: none !important;
-  filter: drop-shadow(calc(var(--d-s) * 1.2) calc(var(--d-s) * -1.2) 0 var(--d-lit))
-          drop-shadow(calc(var(--d-s) * -1) var(--d-s) 0 var(--d-band, var(--d-side)))
-          drop-shadow(calc(var(--d-s) * -2) calc(var(--d-s) * 2) 0 var(--d-band, var(--d-side)))
-          drop-shadow(calc(var(--d-s) * -4) calc(var(--d-s) * 4) 0 var(--d-side))
-          drop-shadow(calc(var(--d-s) * -3) calc(var(--d-s) * 3) 0 var(--d-side))
-          drop-shadow(calc(var(--d-s) * -1) var(--d-s) 0 var(--d-key))
-          drop-shadow(calc(var(--d-s) * -1) var(--d-s) 0 var(--d-key)); }
-.d-3d::selection { -webkit-text-fill-color: HighlightText; color: HighlightText; background: Highlight; }
-.term, dfn.term { font-style: normal; font-weight: 700;
-  color: oklch(calc(.86 + var(--lift, 0)) var(--chroma, .09) var(--hue, 75)); text-shadow: -1px 1px 0 oklch(.3 calc(var(--chroma, .09) * .6) var(--hue, 75)), 0 0 6px rgba(7, 16, 26, .9); }
-.d-fine { color: oklch(calc(.86 + var(--lift, 0)) var(--chroma, .09) var(--hue, var(--d-brass))); text-shadow: -1px 1px 0 oklch(.3 calc(var(--chroma, .09) * .6) var(--hue, var(--d-brass))), 0 0 6px rgba(7, 16, 26, .9); }
-body.reading main h1:not(.d-3d) { text-shadow: -1px 1px 0 oklch(.3 .03 var(--d-brass)), -2px 2px 0 oklch(.13 .02 var(--d-brass)); }
-html.plain body.reading main h1, html.plain .d-3d, html.plain .term, html.plain .d-fine { color: inherit; -webkit-text-fill-color: currentColor; background: none; filter: none; text-shadow: none !important; font-weight: inherit; }
-@media print { body.reading main h1, .d-3d, .term, .d-fine { color: #000; -webkit-text-fill-color: currentColor; background: none; filter: none; text-shadow: none !important; } }
-@media (forced-colors: active) { body.reading main h1, .d-3d, .term, .d-fine { color: CanvasText; -webkit-text-fill-color: currentColor; background: none; filter: none; text-shadow: none !important; } }
-.o-places .o-sub{opacity:1;margin-top:0}
-.o-places .o-sub a{display:inline-block;padding:12px 22px 12px 0;min-height:44px;box-sizing:border-box;text-decoration:underline;text-underline-offset:.2em}
+  filter: none !important;
+}
+
+.d-3d[data-hue="bldlng"], [data-hue="bldlng"] > .d-3d { color: var(--d-bldlng); }
+.d-3d[data-hue="theflywheel"], [data-hue="theflywheel"] > .d-3d { color: var(--d-theflywheel); }
+.d-3d[data-hue="theplygrnd"], [data-hue="theplygrnd"] > .d-3d { color: var(--d-theplygrnd); }
+.d-3d[data-hue="game"], [data-hue="game"] > .d-3d { color: var(--d-theplygrnd); }
+.d-3d[data-hue="thecmmns"], [data-hue="thecmmns"] > .d-3d { color: var(--d-thecmmns); }
+.d-3d[data-hue="artiql8"], [data-hue="artiql8"] > .d-3d { color: var(--d-artiql8); }
+.d-3d[data-hue="rsrch"], [data-hue="rsrch"] > .d-3d { color: var(--d-rsrch); }
+.d-3d[data-hue="brass"], [data-hue="brass"] > .d-3d { color: var(--bui-ink, #f4f0e8); }
+
+.term,
+dfn.term {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--bui-accent, var(--d-brass));
+  text-shadow: none !important;
+}
+
+.d-fine {
+  color: var(--bui-accent, var(--d-brass));
+  text-shadow: none !important;
+}
+
+body.reading main h1,
+body.reading main h1:not(.d-3d) {
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+html.plain body.reading main h1,
+html.plain .d-3d,
+html.plain .term,
+html.plain .d-fine {
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  background: none;
+  filter: none !important;
+  text-shadow: none !important;
+}
+
+@media print {
+  body.reading main h1, .d-3d, .term, .d-fine {
+    color: #000 !important;
+    -webkit-text-fill-color: #000 !important;
+    background: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  body.reading main h1, .d-3d, .term, .d-fine {
+    color: CanvasText !important;
+    -webkit-text-fill-color: CanvasText !important;
+    background: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+  }
+}
+
+.o-places .o-sub { opacity: 1; margin-top: 0; }
+.o-places .o-sub a { display: inline-block; padding: 12px 22px 12px 0; min-height: 44px; box-sizing: border-box; text-decoration: underline; text-underline-offset: 0.2em; }

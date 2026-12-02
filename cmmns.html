@@ -21,27 +21,26 @@
 <meta name="twitter:description" content="Local-first, account-free browser extension surfacing source provenance, C2PA Content Credentials, and coordination cues across nine platforms over a 178K+ corpus.">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
-<link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/landmark.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/field.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-01cfa6e772">
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/field.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-20261202-v2">
 <style>
-:root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
-html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
-.bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}
-.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}
-.bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}
-.ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+:root{--bld-bone:#F6F5F0;--bld-ink:#111318;--bld-amber:#8A4405;--bld-rule:rgba(17,19,24,0.16);}
+html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F0E8;--bld-amber:#E5A93C;--bld-rule:rgba(244,240,232,0.16);}
+.bld-wasm-strip{margin:24px 0 0;padding:14px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.06em;text-transform:uppercase;margin-right:10px;}
+.bld-code{margin:14px 0;padding:14px 18px;border:1px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
+.ds-prov{margin-top:48px;padding-top:18px;border-top:1px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/exhibit-hall.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/buildui/buildui.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/home-field.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/ui/shell/shell.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-20261202-v2"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://harperz9.github.io/cmmns.html#application","name":"CMMNS","url":"https://harperz9.github.io/cmmns.html","softwareVersion":"3.11.0","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge, Brave, Firefox","downloadUrl":"https://github.com/HarperZ9/cmmns/releases/latest","license":"https://spdx.org/licenses/AGPL-3.0-only.html","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"isAccessibleForFree":true}]}</script>
 <script type="module" src="/world/site/commons-try.js?v=world-01cfa6e772"></script>
 </head>
@@ -91,7 +90,11 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 <main id="main" tabindex="-1">
 <article class="lp tool" data-landmark="cmmns" data-hue="thecmmns">
 <header class="lp-head">
-<h1><span class="d-3d">CMMNS</span> <span class="pf-mark">THECMMNS</span></h1>
+  <span class="bui-ug-banner" style="--ug-color:#a3e67a;--ug-light:#275813;">
+    <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle cx="-18" cy="-12" r="20" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="22" cy="-16" r="16" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="8" cy="22" r="15" fill="none" stroke="currentColor" stroke-width="7"/></svg>
+    THE COMMONS &middot; CMMNS 3.11.0 &middot; PROVENANCE &amp; C2PA
+  </span>
+  <h1><span class="d-3d" data-hue="thecmmns">CMMNS</span> <span class="pf-mark">THECMMNS</span></h1>
 <p class="lp-lede lp-lede-1">Rest the pointer on a reply and a window opens beside it: where the account is placed, signs of coordination, how it posts, how the reply argues, and whether a fact-checker has reviewed the claim. Works on X, YouTube, Reddit, Facebook, Instagram, Bluesky, Threads, TikTok and Mastodon.</p>
 <p class="lp-run"><code>irm https://raw.githubusercontent.com/HarperZ9/cmmns/main/install.ps1 | iex</code></p>
 <p class="lp-rel">Fail-closed <code>SHA256SUMS</code> installer (macOS/Linux: <code>curl -fsSL https://raw.githubusercontent.com/HarperZ9/cmmns/main/install.sh | sh</code>). CMMNS, spoken "commons", was formerly Daylight Commons and Radar; earlier installs update in place.</p>
@@ -109,6 +112,16 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 <figure style="margin:24px 0;">
   <img class="xh-hero-plate" src="/media/showcase-2026-12/hero-cmmns-2026-12.png" width="1600" height="480" decoding="async" alt="The Commons archival gallery in board-formed concrete with recessed ivory slabs and burnished brass rails, rendered at 16x-SSAA on RTX 4090.">
 </figure>
+<div class="xh-grid">
+  <figure class="xh-plate">
+    <video controls preload="none" playsinline width="1920" height="1080" poster="/media/showcase-2026-12/explainer-cmmns-2026-12-poster.webp" aria-label="The Commons CMMNS and Articulate Pass 2 Explainer"><source src="/media/showcase-2026-12/explainer-cmmns-2026-12.mp4" type="video/mp4"></video>
+    <figcaption><span class="xh-tag">Pass 2 &middot; Dec 2026 Explainer</span><strong>The Commons (CMMNS 3.11.0) &amp; Articulate (1080p)</strong>Source provenance, C2PA Content Credentials, and local prose craft over a 178K+ verified corpus.</figcaption>
+  </figure>
+  <figure class="xh-plate">
+    <img src="/media/showcase-2026-12/exhibit-cmmns-2026-12.png" width="1920" height="1080" decoding="async" alt="The Commons archive hall rendered at 16x-SSAA on RTX 4090.">
+    <figcaption><span class="xh-tag">Pass 2 &middot; 16x-SSAA RTX 4090</span><strong>Archive Hall &amp; Knowledge Commons</strong>Local-first inspection at the edge with zero account tracking and offline RFC 6962 proofs.</figcaption>
+  </figure>
+</div>
 <nav class="bui-story-bar" aria-label="Cohesive ecosystem story">
   <span class="bui-story-kicker">One Stack &middot; Full Story</span>
   <div class="bui-story-links">
@@ -189,7 +202,7 @@ cmmns provenance cib-verify ./bundle.json --json</code></pre>
 
   <span id="src-learn" aria-hidden="true"></span>
   <span id="src-witnessing-spine" aria-hidden="true"></span>
-<footer class="ds-prov" style="max-width:72rem;margin:32px auto;padding:16px 24px;"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
+<footer class="ds-prov" style="max-width:1360px;margin:32px auto;padding:18px clamp(20px,4vw,56px);"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </main>
 </body>
 </html>

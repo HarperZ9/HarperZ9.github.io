@@ -21,28 +21,27 @@
 <meta name="twitter:description" content="Self-hosted Stage-2 zero-C 5-ISA compiler with typed effect rows, V5 certified e-graph superoptimizer, buildc port, Debuild, BuildDB, and live WASM compilation.">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
-<link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/landmark.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/field.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-01cfa6e772">
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/field.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-20261202-v2">
 <style>
-:root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
-html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
-.bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}
-.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}
-.bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}
-.ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+:root{--bld-bone:#F6F5F0;--bld-ink:#111318;--bld-amber:#8A4405;--bld-rule:rgba(17,19,24,0.16);}
+html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F0E8;--bld-amber:#E5A93C;--bld-rule:rgba(244,240,232,0.16);}
+.bld-wasm-strip{margin:24px 0 0;padding:14px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.06em;text-transform:uppercase;margin-right:10px;}
+.bld-code{margin:14px 0;padding:14px 18px;border:1px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
+.ds-prov{margin-top:48px;padding-top:18px;border-top:1px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/exhibit-hall.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/buildui/buildui.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/home-field.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/buildlang-site-verifier.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/ui/shell/shell.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/buildlang-site-verifier.js?v=world-20261202-v2"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://harperz9.github.io/buildlang.html#software","name":"BuildLang","url":"https://harperz9.github.io/buildlang.html","codeRepository":"https://github.com/HarperZ9/buildlang","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"}},{"@type":"SoftwareApplication","@id":"https://harperz9.github.io/buildlang.html#application","name":"BuildLang","url":"https://harperz9.github.io/buildlang.html","softwareVersion":"2.0.0","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","downloadUrl":"https://crates.io/crates/buildlang","license":"https://spdx.org/licenses/AGPL-3.0-only.html","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"isAccessibleForFree":true}]}</script>
 <script type="module" src="/world/site/sound.js?v=world-01cfa6e772"></script>
 <script type="module" src="/world/site/explore/effects.js?v=world-01cfa6e772"></script>
@@ -94,23 +93,35 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 <main id="main" tabindex="-1">
 <article class="lp" data-landmark="buildlang" data-hue="bldlng">
 <header class="lp-head">
-<h1><span class="d-3d">BuildLang</span> <span class="pf-mark">BLDLNG</span></h1>
-<p class="lp-lede lp-lede-1">A function's type lists what it may touch. The compiler checks it, proves your laws and builds native code through C.</p>
-<p class="lp-purpose" data-canonical-purpose="buildlang">BuildLang is a systems programming language in which a program declares what it is allowed to touch. The compiler checks those declarations and its memory rules, then emits native code through C. It ships with a CLI, editor support, two-way C integration and experimental shader output.</p>
-<p class="lp-run"><code>cargo install buildlang --locked</code></p>
-<p class="lp-rel"><strong>BuildLang 2.0.0</strong> self-hosted (<code>GAPS=0</code>, 1 December 2026; crates.io <code>1.15.0</code>, N88-N99 merged on main). Compiles all 40 canonical pages of this site natively via <code>site-src/bld/site_compiler.bld</code>. Each figure below opens to the pull request or verified receipt it was read from.</p>
-<nav class="lp-ways" aria-label="On this page"><a href="#n88-n99">N88-N99 Breakthroughs</a><a href="#registry">The registry</a><a href="#laws">Laws and contracts</a><a href="#tv">Translation validation</a><a href="#parallel">Parallel by default</a><a href="#cabi">Into C, and out of it</a><a href="#builddb">BuildDB moves in</a><a href="#superopt">V5 certified superoptimizer</a><a href="#first">The first step</a></nav>
+  <span class="bui-ug-banner" style="--ug-color:#c4b5fd;--ug-light:#4c1d95;">
+    <svg viewBox="-50 -50 100 100" aria-hidden="true"><rect x="-46" y="20" width="92" height="24" fill="currentColor"/><rect x="-31" y="-10" width="62" height="24" fill="currentColor"/><rect x="-16" y="-40" width="32" height="24" fill="currentColor"/></svg>
+    BUILDLANG &middot; 2.0.0 &middot; SELF-HOSTED GAPS=0
+  </span>
+  <h1><span class="d-3d" data-hue="bldlng">BuildLang</span> <span class="pf-mark">BLDLNG</span></h1>
+  <p class="lp-lede lp-lede-1">A function's type lists what it may touch. The compiler checks it, proves your laws, and emits deterministic native code from Ring -1 Verilog RTL to GPU shaders and WebAssembly.</p>
+  <p class="lp-purpose" data-canonical-purpose="buildlang">BuildLang is a self-hosted systems programming language where programs declare every side effect and memory rule in their type signatures. It compiles all 40 canonical pages of this site natively via <code>site-src/bld/site_compiler.bld</code>.</p>
+  <p class="lp-run"><code>cargo install buildlang --locked</code></p>
+  <nav class="lp-ways" aria-label="On this page"><a href="#n88-n99">N88-N99 Breakthroughs</a><a href="#registry">The registry</a><a href="#laws">Laws and contracts</a><a href="#tv">Translation validation</a><a href="#parallel">Parallel by default</a><a href="#cabi">Into C, and out of it</a><a href="#builddb">BuildDB</a><a href="#superopt">V5 superoptimizer</a><a href="#first">The first step</a></nav>
 </header>
 <section class="xh-hall" id="n88-n99" aria-labelledby="h-n88-n99">
   <header class="xh-head">
     <div>
       <p class="xh-kicker">BuildLang 2.0.0 Self-Hosted &middot; GAPS=0 &middot; 1 December 2026</p>
       <h2 class="xh-title" id="h-n88-n99">N88 to N99 Verified Native Milestones</h2>
-      <p class="xh-lede">From Ring -1 Verilog RTL and Ring 0 BuildOS up through fused GPU Ozaki-II FP64 emulation, CPU-only HyperSym-SDM beating RTX 4090 Transformer baselines, and 192K funcs/s native binary decompilation.</p>
     </div>
-    <span class="xh-num" aria-hidden="true">2.0</span>
+    <p class="xh-lede">From Ring -1 Verilog RTL and Ring 0 BuildOS up through fused GPU Ozaki-II FP64 emulation, CPU-only HyperSym-SDM beating RTX 4090 Transformer baselines, and 192K funcs/s native binary decompilation.</p>
   </header>
   <img class="xh-hero-plate" src="/media/showcase-2026-12/hero-buildlang-2026-12.png" width="1600" height="480" decoding="async" alt="BuildLang 2.0.0 obsidian and copper optical prism with caustic dispersion rendered at 16x-SSAA on RTX 4090.">
+  <div class="xh-grid">
+    <figure class="xh-plate">
+      <video controls preload="none" playsinline width="1920" height="1080" poster="/media/showcase-2026-12/explainer-buildlang-2026-12-poster.webp" aria-label="BuildLang 2.0.0 Pass 2 Explainer"><source src="/media/showcase-2026-12/explainer-buildlang-2026-12.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">Pass 2 &middot; Dec 2026 Explainer</span><strong>BuildLang 2.0.0: Ring -1 RTL to Native Benchmarks (1080p)</strong>Self-hosted Stage-2 zero-C compiler (GAPS=0), Debuild 192K funcs/s, and unified GPU shader IR.</figcaption>
+    </figure>
+    <figure class="xh-plate">
+      <img src="/media/showcase-2026-12/exhibit-buildlang-2026-12.png" width="1920" height="1080" decoding="async" alt="BuildLang 2.0.0 optical prism bench rendered at 16x-SSAA on RTX 4090.">
+      <figcaption><span class="xh-tag">Pass 2 &middot; 16x-SSAA RTX 4090</span><strong>Optical Prism &amp; Typed Effect Dispersion</strong>Every side effect declared in the type signature; zero hidden ambient authority.</figcaption>
+    </figure>
+  </div>
   <nav class="bui-story-bar" aria-label="Cohesive ecosystem story">
     <span class="bui-story-kicker">One Stack &middot; Full Story</span>
     <div class="bui-story-links">
@@ -253,10 +264,10 @@ Type checking... OK</code></pre>
   <p>Self-hosted Stage-2 zero-C 5-ISA compiler with V5 certified e-graph superoptimization, <code>buildc port</code> (12 languages), <code>Debuild</code> (0-ULP equivalence), <code>N29</code> special functions, <code>E12</code> virtual bench, <code>N86</code> PQC, and <code>BuildDB</code> (9,447x lossless compression, 28/28 native audit).</p>
 </section>
 
-<div style="max-width:72rem;margin:24px auto 0;padding:0 24px;">
+<div style="max-width:1360px;margin:24px auto 0;padding:0 clamp(20px,4vw,56px);">
   <p class="bld-wasm-strip" role="status" aria-live="polite"><strong>BuildLang WASM</strong><span data-bld-wasm-verifier="1">Loading /system/wasm/site_verifier.wasm...</span></p>
 </div>
-<footer class="ds-prov" style="max-width:72rem;margin:32px auto;padding:16px 24px;"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
+<footer class="ds-prov" style="max-width:1360px;margin:32px auto;padding:18px clamp(20px,4vw,56px);"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </main>
 </body>
 </html>

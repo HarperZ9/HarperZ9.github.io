@@ -21,27 +21,26 @@
 <meta name="twitter:description" content="Deterministic multi-medium BLD renderer (Superframe 40/40) and live DX12 RAW v7.0 4K graphics replacement with interactive before/after comparisons.">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
-<link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/landmark.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/field.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-01cfa6e772">
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/field.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-20261202-v2">
 <style>
-:root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
-html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
-.bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}
-.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}
-.bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}
-.ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+:root{--bld-bone:#F6F5F0;--bld-ink:#111318;--bld-amber:#8A4405;--bld-rule:rgba(17,19,24,0.16);}
+html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F0E8;--bld-amber:#E5A93C;--bld-rule:rgba(244,240,232,0.16);}
+.bld-wasm-strip{margin:24px 0 0;padding:14px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.06em;text-transform:uppercase;margin-right:10px;}
+.bld-code{margin:14px 0;padding:14px 18px;border:1px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
+.ds-prov{margin-top:48px;padding-top:18px;border-top:1px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/exhibit-hall.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/buildui/buildui.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/home-field.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/ui/shell/shell.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-20261202-v2"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Superframe 40/40 & RAW DX12 Engine Films","description":"Deterministic 1080p engine renders including Cathedral, Droste, Retro Room Path-Traced Dolly, Threads Bloom, and One Step.","thumbnailUrl":"https://harperz9.github.io/media/work/cathedral-poster-960.webp","contentUrl":"https://harperz9.github.io/media/work/cathedral-1080.mp4","uploadDate":"2026-12-01"}</script>
 </head>
 <body class="reading landmark" data-hue="theplygrnd" data-compiled-by="buildlang-2.0.0">
@@ -88,14 +87,19 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 </div>
 <script>(function(){var r=document.documentElement;function s(){var t=r.dataset.theme;if(!t)return;var d=t==="dark",p=document.querySelector(".gw-backdrop picture");if(!p)return;p.querySelectorAll("source[data-s]").forEach(function(x){var on=x.dataset.s===(d?"night":"day");x.media=on?"all":"not all";});}new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]});s();})();</script>
 <main id="main" tabindex="-1">
-<article class="st" id="superframe">
-<header class="ds-sheet-head">
-  <h1 class="d-3d" data-hue="theplygrnd">Superframe 40/40 &amp; RAW DX12</h1>
-  <p class="ds-lede">Deterministic multi-medium BLD renderer (40/40 BLD shaders, 600/600 5-backend GPU shaders, 39/39 0-ULP C++23 parity), Superframe Wave 2 DAW (254/254 tests), raw-rt9 Wave 1 (583/583 runtime checks), N99 8-Strip Octahedral Impostors (70.17% overdraw collapse), and live DX12 RAW v7.0 graphics replacement (96/96 moving-camera pass).</p>
-  <nav class="ds-ways" aria-label="Interactive launchers">
+<article class="lp" id="superframe" data-landmark="superframe" data-hue="theplygrnd">
+<header class="lp-head">
+  <span class="bui-ug-banner" style="--ug-color:#67e8dc;--ug-light:#0f5c5c;">
+    <svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M14 14L43 5A39 39 0 0 1 5 43z" fill="currentColor"/><path d="M-14 14L-5 43A39 39 0 0 1 -43 5z" fill="currentColor"/><path d="M-14 -14L-43 -5A39 39 0 0 1 -5 -43z" fill="currentColor"/><path d="M14 -14L5 -43A39 39 0 0 1 43 -5z" fill="currentColor"/></svg>
+    THE PLAYGROUND &middot; SUPERFRAME 40/40 &amp; RAW v7.0 DX12
+  </span>
+  <h1><span class="d-3d" data-hue="theplygrnd">Superframe 40/40 &amp; RAW DX12</span></h1>
+  <p class="lp-lede lp-lede-1">Deterministic multi-medium rendering engine and live DX12 graphics pipeline where every real-time GPU frame is verified against a CPU ray-traced reference.</p>
+  <p class="lp-rel">40/40 BLD shaders across 5 GPU backends (600/600 shaders, 39/39 0-ULP C++23 parity), Superframe Wave 2 physical-model DAW (254/254 tests), <code>raw-rt9</code> Wave 1 (583/583 runtime checks), N99 8-Strip Octahedral Impostors (70.17% overdraw collapse), and live DX12 RAW v7.0 (96/96 moving-camera pass).</p>
+  <nav class="lp-ways" aria-label="Interactive launchers">
     <a href="#compare-raw">Optical Split</a>
-    <a href="#engine-films">Engine Films (5)</a>
-    <a href="#reference-plates">Render Plates</a>
+    <a href="#engine-films">Engine Films (6)</a>
+    <a href="#reference-plates">Reference Plates</a>
     <a href="/playground/#native">Launch Native Renderer</a>
     <a href="/studio.html">Open 34-Engine Studio</a>
     <a href="/low-water.html">Low Water World</a>
@@ -107,17 +111,16 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
     <div>
       <p class="xh-kicker">Interactive Optical Bench &middot; BT.2020 Spectral Pipeline</p>
       <h2 class="xh-title" id="h-compare-raw">Before / After: RAW Optical &amp; Crossover Shaders</h2>
-      <p class="xh-lede">Drag the brass divider to compare baseline lighting (left) against the RAW tilt-shift and spectral atmosphere pass (right), or inspect the high-resolution render plates through our digital-to-analog crossover shaders.</p>
     </div>
-    <span class="xh-num" aria-hidden="true">01</span>
+    <p class="xh-lede">Drag the brass divider to compare baseline lighting (left) against the RAW tilt-shift and spectral atmosphere pass (right), or inspect the 16x-SSAA render plates through our digital-to-analog crossover shaders.</p>
   </header>
 
-  <div class="xh-split" data-xh-split style="margin-bottom:24px;">
+  <div class="xh-split" data-xh-split style="margin-bottom:28px;">
     <span class="xh-split-badge is-left">Baseline Plain</span>
     <span class="xh-split-badge is-right">RAW Spectral + Tilt-Shift</span>
-    <img src="/media/raw-native/engine-tiltshift/town-ours-960.webp" alt="RAW spectral and tilt-shift pass" width="960" height="540">
+    <img src="/media/raw-native/engine-tiltshift/town-ours-960.webp" alt="RAW spectral and tilt-shift pass" width="960" height="540" decoding="async">
     <div class="xh-split-clip" data-xh-clip>
-      <img src="/media/raw-native/engine-tiltshift/town-plain-960.webp" alt="Baseline plain render" width="960" height="540">
+      <img src="/media/raw-native/engine-tiltshift/town-plain-960.webp" alt="Baseline plain render" width="960" height="540" decoding="async">
     </div>
     <input class="xh-split-range" type="range" min="5" max="95" value="50" aria-label="Before and after split position" data-xh-range>
   </div>
@@ -141,11 +144,11 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
     <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="spectral">Spectral Grid</button>
   </div>
 
-  <figure style="margin:0 0 20px;">
+  <figure style="margin:0 0 24px;">
     <div class="xh-stage" id="sf-hero-stage" data-xh-mode="optical">
-      <img src="/media/showcase-2026-12/exhibit-playground-2026-12.png" width="1920" height="1080" alt="PNW basalt fjord with golden shafts and dark emerald reflections">
+      <img src="/media/showcase-2026-12/exhibit-playground-2026-12.png" width="1920" height="1080" decoding="async" alt="PNW basalt fjord with golden shafts and dark emerald reflections">
     </div>
-    <figcaption data-xh-plate-cap="sf-hero-stage" style="margin-top:10px;font-size:0.9rem;color:rgba(241,236,224,0.84);">PNW Basalt Fjord (16x-SSAA RTX 4090): ridged-multifractal alpine crags, crepuscular volumetric shafts, pure-specular emerald water.</figcaption>
+    <figcaption data-xh-plate-cap="sf-hero-stage" style="margin-top:12px;font-size:0.92rem;color:var(--bui-ink-muted);">PNW Basalt Fjord (16x-SSAA RTX 4090): ridged-multifractal alpine crags, crepuscular volumetric shafts, pure-specular emerald water.</figcaption>
   </figure>
 
   <div class="xh-audio-bar" aria-label="Superframe Wave 2 DAW mastered composition">
@@ -167,7 +170,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
     </div>
   </nav>
 
-  <ul class="xh-metrics" aria-label="Superframe and RAW December 1, 2026 metrics">
+  <ul class="xh-metrics" aria-label="Superframe and RAW verified metrics">
     <li><span class="xh-m-val">70.17% Cut</span><span class="xh-m-lbl">N99 8-Strip Octahedral Impostors overdraw collapse across dense scenes.</span></li>
     <li><span class="xh-m-val">583 / 583</span><span class="xh-m-lbl">raw-rt9 Wave 1 runtime verification checks passing on live DX12 pipeline.</span></li>
     <li><span class="xh-m-val">254 / 254</span><span class="xh-m-lbl">Superframe Wave 2 DAW tests passing with deterministic DSP synthesis.</span></li>
@@ -180,15 +183,18 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
     <div>
       <p class="xh-kicker">Playable Engine Render Reel &middot; 1080p Deterministic Motion</p>
       <h2 class="xh-title" id="h-engine-films">Real-Time Engine Films &amp; Camera Studies</h2>
-      <p class="xh-lede">Five full-resolution 1080p renders captured directly from Superframe and raw-native. Every frame is a pure function of seed and time.</p>
     </div>
-    <span class="xh-num" aria-hidden="true">02</span>
+    <p class="xh-lede">Six full-resolution 1080p renders captured directly from Superframe and raw-native. Every frame is a pure function of seed and time.</p>
   </header>
 
   <div class="xh-grid">
     <figure class="xh-plate">
-      <video controls preload="none" playsinline width="1920" height="1080" poster="/media/showcase-2026-12/exhibit-ecosystem-2026-12.png" aria-label="2026-12 60fps 1080p RTX 4090 Hero Engine Reel"><source src="/media/showcase-2026-12/hero-engine-reel-2026-12.mp4" type="video/mp4"></video>
+      <video controls preload="none" playsinline width="1920" height="1080" poster="/media/showcase-2026-12/hero-engine-reel-2026-12-poster.webp" aria-label="2026-12 60fps 1080p RTX 4090 Hero Engine Reel"><source src="/media/showcase-2026-12/hero-engine-reel-2026-12.mp4" type="video/mp4"></video>
       <figcaption><span class="xh-tag">Pass 2 &middot; 60fps 4-Act RTX 4090</span><strong>Hero Engine Reel (18.87 MB, 4 Acts)</strong>Volumetric atmosphere, refractive water, caustics, and mastered 86s 48 kHz DAW score.</figcaption>
+    </figure>
+    <figure class="xh-plate">
+      <video controls preload="none" playsinline width="1920" height="1080" poster="/media/showcase-2026-12/explainer-playground-2026-12-poster.webp" aria-label="The Playground and Superframe 40/40 Pass 2 Explainer"><source src="/media/showcase-2026-12/explainer-playground-2026-12.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">Pass 2 &middot; Dec 2026 Explainer</span><strong>The Playground: Superframe 40/40 &amp; RAW DX12 (1080p)</strong>Hybrid Voxel+Polygon core, 8-Strip Octahedral Impostors, and Wave 2 physical-model DAW.</figcaption>
     </figure>
     <figure class="xh-plate">
       <video controls preload="none" playsinline width="1920" height="1080" poster="/media/work/cathedral-poster-960.webp" aria-label="Cathedral 1080p lighting study"><source src="/media/work/cathedral-1080.mp4" type="video/mp4"></video>
@@ -213,39 +219,34 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
   </div>
 </section>
 
-<section class="ds-sec" id="reference-plates" aria-labelledby="h-reference-plates">
+<section class="lp-sec" id="reference-plates" aria-labelledby="h-reference-plates">
   <h2 id="h-reference-plates">Ray-Traced Ground Truth, Optical Passes &amp; Film Studies</h2>
   <div class="xh-grid-3">
     <figure class="xh-plate">
-      <img src="/media/raw-native/live-stills/hero-1600.webp" alt="Superframe hero geometry pass" loading="lazy">
+      <img src="/media/raw-native/live-stills/hero-1600.webp" width="1600" height="900" decoding="async" alt="Superframe hero geometry pass">
       <figcaption><strong>Hero Lighting Pass</strong>Superframe WebGPU/DX12 radiance cascades.</figcaption>
     </figure>
     <figure class="xh-plate">
-      <img src="/media/raw-native/engine-tiltshift/town-look-night-960.webp" alt="Night look-development pass" loading="lazy">
+      <img src="/media/raw-native/engine-tiltshift/town-look-night-960.webp" width="960" height="540" decoding="async" alt="Night look-development pass">
       <figcaption><strong>Night Look-Development</strong>BT.2020 spectral sodium-lamp optics.</figcaption>
     </figure>
     <figure class="xh-plate">
-      <img src="/media/raw-native/engine-tiltshift/town-coc-960.webp" alt="Circle of confusion depth pass" loading="lazy">
+      <img src="/media/raw-native/engine-tiltshift/town-coc-960.webp" width="960" height="540" decoding="async" alt="Circle of confusion depth pass">
       <figcaption><strong>Circle-of-Confusion Map</strong>Physical aperture depth-of-field diagnostic.</figcaption>
     </figure>
     <figure class="xh-plate">
-      <img src="/media/films/study-cathedral.jpg" alt="Cathedral film study frame" loading="lazy">
+      <img src="/media/films/study-cathedral.jpg" width="1280" height="720" decoding="async" alt="Cathedral film study frame">
       <figcaption><strong>Film Study: Cathedral</strong>High-contrast shadow and light-cone study.</figcaption>
     </figure>
     <figure class="xh-plate">
-      <img src="/media/films/study-morphogen.jpg" alt="Morphogenesis reaction-diffusion film study" loading="lazy">
+      <img src="/media/films/study-morphogen.jpg" width="1280" height="720" decoding="async" alt="Morphogenesis reaction-diffusion film study">
       <figcaption><strong>Film Study: Morphogen</strong>Reaction-diffusion pattern growth on dark ground.</figcaption>
     </figure>
     <figure class="xh-plate">
-      <img src="/media/films/study-rorschach.jpg" alt="Symmetric ink study frame" loading="lazy">
+      <img src="/media/films/study-rorschach.jpg" width="1280" height="720" decoding="async" alt="Symmetric ink study frame">
       <figcaption><strong>Film Study: Rorschach</strong>Mirror-axis ink bleed and surface grain study.</figcaption>
     </figure>
   </div>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Superframe 40/40 BLD + Wave 2 DAW</span><span class="ds-gloss">40/40 deterministic BLD shaders verified across DX12, Vulkan, Metal, WebGPU, and CPU reference (39/39 0-ULP C++23 parity) plus Wave 2 DAW passing 254/254 tests.</span></li>
-    <li><span class="ds-term">RAW DX12 &amp; raw-rt9 Wave 1</span><span class="ds-gloss">Live DX12 Skyrim SE graphics replacement (96/96 moving-camera pass, 583/583 raw-rt9 Wave 1 runtime checks), built on lessons from Elder ENB (1,004,693 Nexus Mods downloads).</span></li>
-    <li><span class="ds-term">N99 8-Strip Octahedral Impostors</span><span class="ds-gloss">Hardware-friendly 8-strip octahedral impostor baking delivering 70.17% overdraw collapse with verified angular fidelity.</span></li>
-  </ul>
 </section>
 </article>
 
@@ -256,7 +257,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
   <span id="src-playground-renderer-35" aria-hidden="true"></span>
   <span id="src-skyrimbridge" aria-hidden="true"></span>
   <span id="src-truth-enb" aria-hidden="true"></span>
-<footer class="ds-prov" style="max-width:72rem;margin:32px auto;padding:16px 24px;"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
+<footer class="ds-prov" style="max-width:1360px;margin:32px auto;padding:18px clamp(20px,4vw,56px);"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </main>
 </body>
 </html>

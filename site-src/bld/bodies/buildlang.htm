@@ -1,22 +1,34 @@
 <article class="lp" data-landmark="buildlang" data-hue="bldlng">
 <header class="lp-head">
-<h1><span class="d-3d">BuildLang</span> <span class="pf-mark">BLDLNG</span></h1>
-<p class="lp-lede lp-lede-1">A function's type lists what it may touch. The compiler checks it, proves your laws and builds native code through C.</p>
-<p class="lp-purpose" data-canonical-purpose="buildlang">BuildLang is a systems programming language in which a program declares what it is allowed to touch. The compiler checks those declarations and its memory rules, then emits native code through C. It ships with a CLI, editor support, two-way C integration and experimental shader output.</p>
-<p class="lp-run"><code>cargo install buildlang --locked</code></p>
-<p class="lp-rel"><strong>BuildLang 2.0.0</strong> self-hosted (<code>GAPS=0</code>, 1 December 2026; crates.io <code>1.15.0</code>, N88-N99 merged on main). Compiles all 40 canonical pages of this site natively via <code>site-src/bld/site_compiler.bld</code>. Each figure below opens to the pull request or verified receipt it was read from.</p>
-<nav class="lp-ways" aria-label="On this page"><a href="#n88-n99">N88-N99 Breakthroughs</a><a href="#registry">The registry</a><a href="#laws">Laws and contracts</a><a href="#tv">Translation validation</a><a href="#parallel">Parallel by default</a><a href="#cabi">Into C, and out of it</a><a href="#builddb">BuildDB moves in</a><a href="#superopt">V5 certified superoptimizer</a><a href="#first">The first step</a></nav>
+  <span class="bui-ug-banner" style="--ug-color:#c4b5fd;--ug-light:#4c1d95;">
+    <svg viewBox="-50 -50 100 100" aria-hidden="true"><rect x="-46" y="20" width="92" height="24" fill="currentColor"/><rect x="-31" y="-10" width="62" height="24" fill="currentColor"/><rect x="-16" y="-40" width="32" height="24" fill="currentColor"/></svg>
+    BUILDLANG &middot; 2.0.0 &middot; SELF-HOSTED GAPS=0
+  </span>
+  <h1><span class="d-3d" data-hue="bldlng">BuildLang</span> <span class="pf-mark">BLDLNG</span></h1>
+  <p class="lp-lede lp-lede-1">A function's type lists what it may touch. The compiler checks it, proves your laws, and emits deterministic native code from Ring -1 Verilog RTL to GPU shaders and WebAssembly.</p>
+  <p class="lp-purpose" data-canonical-purpose="buildlang">BuildLang is a self-hosted systems programming language where programs declare every side effect and memory rule in their type signatures. It compiles all 40 canonical pages of this site natively via <code>site-src/bld/site_compiler.bld</code>.</p>
+  <p class="lp-run"><code>cargo install buildlang --locked</code></p>
+  <nav class="lp-ways" aria-label="On this page"><a href="#n88-n99">N88-N99 Breakthroughs</a><a href="#registry">The registry</a><a href="#laws">Laws and contracts</a><a href="#tv">Translation validation</a><a href="#parallel">Parallel by default</a><a href="#cabi">Into C, and out of it</a><a href="#builddb">BuildDB</a><a href="#superopt">V5 superoptimizer</a><a href="#first">The first step</a></nav>
 </header>
 <section class="xh-hall" id="n88-n99" aria-labelledby="h-n88-n99">
   <header class="xh-head">
     <div>
       <p class="xh-kicker">BuildLang 2.0.0 Self-Hosted &middot; GAPS=0 &middot; 1 December 2026</p>
       <h2 class="xh-title" id="h-n88-n99">N88 to N99 Verified Native Milestones</h2>
-      <p class="xh-lede">From Ring -1 Verilog RTL and Ring 0 BuildOS up through fused GPU Ozaki-II FP64 emulation, CPU-only HyperSym-SDM beating RTX 4090 Transformer baselines, and 192K funcs/s native binary decompilation.</p>
     </div>
-    <span class="xh-num" aria-hidden="true">2.0</span>
+    <p class="xh-lede">From Ring -1 Verilog RTL and Ring 0 BuildOS up through fused GPU Ozaki-II FP64 emulation, CPU-only HyperSym-SDM beating RTX 4090 Transformer baselines, and 192K funcs/s native binary decompilation.</p>
   </header>
   <img class="xh-hero-plate" src="/media/showcase-2026-12/hero-buildlang-2026-12.png" width="1600" height="480" decoding="async" alt="BuildLang 2.0.0 obsidian and copper optical prism with caustic dispersion rendered at 16x-SSAA on RTX 4090.">
+  <div class="xh-grid">
+    <figure class="xh-plate">
+      <video controls preload="none" playsinline width="1920" height="1080" poster="/media/showcase-2026-12/explainer-buildlang-2026-12-poster.webp" aria-label="BuildLang 2.0.0 Pass 2 Explainer"><source src="/media/showcase-2026-12/explainer-buildlang-2026-12.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">Pass 2 &middot; Dec 2026 Explainer</span><strong>BuildLang 2.0.0: Ring -1 RTL to Native Benchmarks (1080p)</strong>Self-hosted Stage-2 zero-C compiler (GAPS=0), Debuild 192K funcs/s, and unified GPU shader IR.</figcaption>
+    </figure>
+    <figure class="xh-plate">
+      <img src="/media/showcase-2026-12/exhibit-buildlang-2026-12.png" width="1920" height="1080" decoding="async" alt="BuildLang 2.0.0 optical prism bench rendered at 16x-SSAA on RTX 4090.">
+      <figcaption><span class="xh-tag">Pass 2 &middot; 16x-SSAA RTX 4090</span><strong>Optical Prism &amp; Typed Effect Dispersion</strong>Every side effect declared in the type signature; zero hidden ambient authority.</figcaption>
+    </figure>
+  </div>
   <nav class="bui-story-bar" aria-label="Cohesive ecosystem story">
     <span class="bui-story-kicker">One Stack &middot; Full Story</span>
     <div class="bui-story-links">

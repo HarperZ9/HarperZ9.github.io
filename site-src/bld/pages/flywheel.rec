@@ -8,9 +8,6 @@ HUE|theflywheel
 BODY_CLASS|reading landmark fw-page
 MAIN_CLASS|
 EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://harperz9.github.io/flywheel.html#application","name":"Flywheel","url":"https://harperz9.github.io/flywheel.html","softwareVersion":"2.1.0","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","downloadUrl":"https://pypi.org/project/flywheel-verify/","license":"https://github.com/HarperZ9/flywheel/blob/main/LICENSE","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"isAccessibleForFree":true}]}</script>
-EXTRA_HEAD|<link rel="stylesheet" href="/system/notebook-sheet.css?v=20260925-void-sheets">
-EXTRA_HEAD|<link rel="stylesheet" href="/system/explainer/explainer.css?v=20261003-explainers">
-EXTRA_HEAD|<script type="module" src="/system/explainer/live.mjs?v=20261003-explainers"></script>
 RAW_BODY_FILE|site-src/bld/bodies/flywheel.htm
 ANCHOR|src-accountable-engine
 ANCHOR|src-accountable-machines

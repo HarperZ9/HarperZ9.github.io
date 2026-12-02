@@ -10,16 +10,13 @@ BODY_CLASS|path world-home
 MAIN_CLASS|
 WASM_PANEL|1
 EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://harperz9.github.io/#person","name":"Zain Dana Harper","jobTitle":"Independent Systems Engineer, Compiler & AI Verification Toolmaker","url":"https://harperz9.github.io/","sameAs":["https://github.com/HarperZ9","https://orcid.org/0009-0001-7175-5393","https://www.linkedin.com/in/zaindanaharper/","https://huggingface.co/zaindanaharper","https://www.youtube.com/@zaindanaharper","https://crates.io/crates/buildlang","https://pypi.org/project/flywheel-verify/"]},{"@type":"WebSite","@id":"https://harperz9.github.io/#website","name":"Zain Dana Harper","url":"https://harperz9.github.io/","description":"Deterministic software checked against a reference: BuildLang 2.0.0, Flywheel, The Playground, Security, Research, and About, compiled natively into 40 canonical pages.","inLanguage":"en","author":{"@id":"https://harperz9.github.io/#person"},"publisher":{"@id":"https://harperz9.github.io/#person"}}]}</script>
-EXTRA_HEAD|<link rel="stylesheet" href="/world/universe/proto/u.css?v=world-01cfa6e772">
-EXTRA_HEAD|<link rel="stylesheet" href="/world/site/home.css?v=world-01cfa6e772">
-EXTRA_HEAD|<link rel="stylesheet" href="/world/site/work.css?v=world-01cfa6e772">
-EXTRA_HEAD|<link rel="stylesheet" href="/world/site/supergraphic.css?v=world-01cfa6e772">
-EXTRA_HEAD|<link rel="stylesheet" href="/world/site/hand-icons.css?v=world-01cfa6e772">
-EXTRA_HEAD|<link rel="preload" href="/world/site/supergraphic/AccessionSuper-signs.woff2" as="font" type="font/woff2" crossorigin>
-EXTRA_HEAD|<link rel="preload" href="/world/site/supergraphic/AccessionDisplay-name.woff2" as="font" type="font/woff2" crossorigin>
-EXTRA_HEAD|<script type="module" src="/world/site/budget.js?v=world-01cfa6e772"></script>
-EXTRA_HEAD|<script type="module" src="/world/site/hum.js?v=world-01cfa6e772"></script>
-EXTRA_HEAD|<script type="module" src="/world/site/home.js?v=world-01cfa6e772"></script>
-EXTRA_HEAD|<script type="module" src="/world/site/work.js?v=world-01cfa6e772"></script>
+EXTRA_HEAD|<link rel="stylesheet" href="/world/universe/proto/u.css?v=world-20261202-v2">
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/home.css?v=world-20261202-v2">
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/work.css?v=world-20261202-v2">
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/hand-icons.css?v=world-20261202-v2">
+EXTRA_HEAD|<script type="module" src="/world/site/budget.js?v=world-20261202-v2"></script>
+EXTRA_HEAD|<script type="module" src="/world/site/hum.js?v=world-20261202-v2"></script>
+EXTRA_HEAD|<script type="module" src="/world/site/home.js?v=world-20261202-v2"></script>
+EXTRA_HEAD|<script type="module" src="/world/site/work.js?v=world-20261202-v2"></script>
 RAW_BODY_FILE|site-src/bld/bodies/index.htm
 EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Zain Dana Harper: Live Platform Demos","description":"Interactive demos across BuildLang 2.0.0, The Flywheel, The Playground, Superframe, and Low Water.","thumbnailUrl":"https://harperz9.github.io/img/og/p/home.jpg","contentUrl":"https://harperz9.github.io/","uploadDate":"2026-12-01"}</script>

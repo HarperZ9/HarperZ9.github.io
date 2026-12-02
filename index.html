@@ -21,40 +21,36 @@
 <meta name="twitter:description" content="Deterministic software checked against a reference: BuildLang 2.0.0, Flywheel, The Playground, Security, Research, and About, compiled natively into 40 canonical pages.">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
-<link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/landmark.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/field.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-01cfa6e772">
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/field.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-20261202-v2">
 <style>
-:root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
-html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
-.bld-wasm-strip{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.875rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--bld-ink);}
-.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;text-transform:uppercase;margin-right:8px;}
-.bld-code{margin:12px 0;padding:10px 14px;border-left:2px solid var(--bld-amber);background:rgba(217,119,6,0.06);font:400 0.875rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;}
-.ds-prov{margin-top:40px;padding-top:16px;border-top:1px solid var(--bld-rule);font-size:0.85rem;opacity:0.82;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+:root{--bld-bone:#F6F5F0;--bld-ink:#111318;--bld-amber:#8A4405;--bld-rule:rgba(17,19,24,0.16);}
+html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F0E8;--bld-amber:#E5A93C;--bld-rule:rgba(244,240,232,0.16);}
+.bld-wasm-strip{margin:24px 0 0;padding:14px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.06em;text-transform:uppercase;margin-right:10px;}
+.bld-code{margin:14px 0;padding:14px 18px;border:1px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
+.ds-prov{margin-top:48px;padding-top:18px;border-top:1px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/exhibit-hall.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/buildui/buildui.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/home-field.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/buildlang-site-verifier.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/ui/shell/shell.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/buildlang-site-verifier.js?v=world-20261202-v2"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://harperz9.github.io/#person","name":"Zain Dana Harper","jobTitle":"Independent Systems Engineer, Compiler & AI Verification Toolmaker","url":"https://harperz9.github.io/","sameAs":["https://github.com/HarperZ9","https://orcid.org/0009-0001-7175-5393","https://www.linkedin.com/in/zaindanaharper/","https://huggingface.co/zaindanaharper","https://www.youtube.com/@zaindanaharper","https://crates.io/crates/buildlang","https://pypi.org/project/flywheel-verify/"]},{"@type":"WebSite","@id":"https://harperz9.github.io/#website","name":"Zain Dana Harper","url":"https://harperz9.github.io/","description":"Deterministic software checked against a reference: BuildLang 2.0.0, Flywheel, The Playground, Security, Research, and About, compiled natively into 40 canonical pages.","inLanguage":"en","author":{"@id":"https://harperz9.github.io/#person"},"publisher":{"@id":"https://harperz9.github.io/#person"}}]}</script>
-<link rel="stylesheet" href="/world/universe/proto/u.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/home.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/work.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/supergraphic.css?v=world-01cfa6e772">
-<link rel="stylesheet" href="/world/site/hand-icons.css?v=world-01cfa6e772">
-<link rel="preload" href="/world/site/supergraphic/AccessionSuper-signs.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/world/site/supergraphic/AccessionDisplay-name.woff2" as="font" type="font/woff2" crossorigin>
-<script type="module" src="/world/site/budget.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/hum.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/home.js?v=world-01cfa6e772"></script>
-<script type="module" src="/world/site/work.js?v=world-01cfa6e772"></script>
+<link rel="stylesheet" href="/world/universe/proto/u.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/home.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/work.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/hand-icons.css?v=world-20261202-v2">
+<script type="module" src="/world/site/budget.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/hum.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/home.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/site/work.js?v=world-20261202-v2"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Zain Dana Harper: Live Platform Demos","description":"Interactive demos across BuildLang 2.0.0, The Flywheel, The Playground, Superframe, and Low Water.","thumbnailUrl":"https://harperz9.github.io/img/og/p/home.jpg","contentUrl":"https://harperz9.github.io/","uploadDate":"2026-12-01"}</script>
 </head>
 <body class="path world-home" data-hue="brass" data-compiled-by="buildlang-2.0.0">
@@ -101,564 +97,373 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 </div>
 <script>(function(){var r=document.documentElement;function s(){var t=r.dataset.theme;if(!t)return;var d=t==="dark",p=document.querySelector(".gw-backdrop picture");if(!p)return;p.querySelectorAll("source[data-s]").forEach(function(x){var on=x.dataset.s===(d?"night":"day");x.media=on?"all":"not all";});}new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]});s();})();</script>
 <main id="main" tabindex="-1">
-<section class="arrival" aria-labelledby="h-name">
-    <div class="sg" aria-hidden="true">
-      <svg class="sg-defs" width="0" height="0" focusable="false"><filter id="sg-ripple" x="-8%" y="-4%" width="116%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".006 .11" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
-      <div class="sg-wall"><div class="sg-sign"><svg class="sg-glyph" viewBox="-50 -50 100 100" focusable="false" style="--sg-hue:#ada2ff;--sg-ink:#fcde3d;--sg-deep:#594d0e"><rect x="-46.0" y="20.3" width="92.0" height="25.7" fill="currentColor"/><rect x="-31.3" y="-10.4" width="62.6" height="25.7" fill="currentColor"/><rect x="-16.6" y="-41.1" width="33.1" height="25.7" fill="currentColor"/></svg><p class="sg-name d-3d" style="--sg-hue:#ada2ff;--sg-ink:#fcde3d;--sg-deep:#594d0e">BUILDLANG</p></div><div class="sg-sign"><svg class="sg-glyph" viewBox="-50 -50 100 100" focusable="false" style="--sg-hue:#ffb94c;--sg-ink:#ff6fb1;--sg-deep:#701f46"><polyline points="0.0,-8.3 1.1,-8.9 2.3,-9.3 3.7,-9.5 5.1,-9.6 6.6,-9.4 8.1,-9.0 9.6,-8.3 11.1,-7.5 12.5,-6.3 13.8,-5.0 14.9,-3.4 15.9,-1.6 16.6,0.4 17.1,2.5 17.2,4.7 17.1,7.0 16.7,9.4 15.9,11.7 14.9,14.0 13.4,16.2 11.7,18.3 9.7,20.1 7.3,21.8 4.7,23.1 1.9,24.2 -1.1,24.9 -4.2,25.2 -7.4,25.1 -10.7,24.6 -13.9,23.7 -17.1,22.3 -20.2,20.5 -23.0,18.3 -25.6,15.6 -27.9,12.7 -29.9,9.4 -31.4,5.7 -32.5,1.9 -33.1,-2.1 -33.3,-6.3 -32.9,-10.5 -31.9,-14.7 -30.4,-18.8 -28.4,-22.8 -25.8,-26.5 -22.8,-30.0 -19.3,-33.1 -15.3,-35.8 -11.0,-38.0 -6.4,-39.7 -1.5,-40.9 3.5,-41.4 8.7,-41.3 13.9,-40.5 19.0,-39.1 24.0,-37.0 28.7,-34.3 33.2,-30.9 37.2,-27.0" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle r="9" fill="currentColor"/></svg><p class="sg-name d-3d" style="--sg-hue:#ffb94c;--sg-ink:#ff6fb1;--sg-deep:#701f46">FLYWHEEL</p></div><div class="sg-sign"><svg class="sg-glyph" viewBox="-50 -50 100 100" focusable="false" style="--sg-hue:#3fdfd1;--sg-ink:#f53e39;--sg-deep:#721212"><path d="M14.8 14.8L43.9 4.9A39 39 0 0 1 4.9 43.9z" fill="currentColor"/><path d="M-14.8 14.8L-4.9 43.9A39 39 0 0 1 -43.9 4.9z" fill="currentColor"/><path d="M-14.8 -14.8L-43.9 -4.9A39 39 0 0 1 -4.9 -43.9z" fill="currentColor"/><path d="M14.8 -14.8L4.9 -43.9A39 39 0 0 1 43.9 -4.9z" fill="currentColor"/></svg><p class="sg-name d-3d" style="--sg-hue:#3fdfd1;--sg-ink:#f53e39;--sg-deep:#721212">PLAYGROUND</p></div><div class="sg-sign"><svg class="sg-glyph" viewBox="-50 -50 100 100" focusable="false" style="--sg-hue:#a6f7ec;--sg-ink:#ff6fb1;--sg-deep:#701f46"><path d="M14.8 14.8L43.9 4.9A39 39 0 0 1 4.9 43.9z" fill="currentColor"/><path d="M-14.8 14.8L-4.9 43.9A39 39 0 0 1 -43.9 4.9z" fill="currentColor"/><path d="M-14.8 -14.8L-43.9 -4.9A39 39 0 0 1 -4.9 -43.9z" fill="currentColor"/><path d="M14.8 -14.8L4.9 -43.9A39 39 0 0 1 43.9 -4.9z" fill="currentColor"/></svg><p class="sg-name d-3d" style="--sg-hue:#a6f7ec;--sg-ink:#ff6fb1;--sg-deep:#701f46">GAME</p></div><div class="sg-sign"><svg class="sg-glyph" viewBox="-50 -50 100 100" focusable="false" style="--sg-hue:#b0e562;--sg-ink:#f53e39;--sg-deep:#721212"><circle cx="-19.3" cy="-13.8" r="22.8" fill="none" stroke="currentColor" stroke-width="6"/><path d="M-19.3 -13.8h25.8a25.8 25.8 0 0 1 -25.8 25.8zM-19.3 -13.8h-25.8a25.8 25.8 0 0 1 25.8 -25.8z" fill="currentColor"/><circle cx="23.0" cy="-17.5" r="17.2" fill="none" stroke="currentColor" stroke-width="6"/><path d="M23.0 -17.5h20.2a20.2 20.2 0 0 1 -20.2 20.2zM23.0 -17.5h-20.2a20.2 20.2 0 0 1 20.2 -20.2z" fill="currentColor"/><circle cx="8.3" cy="23.0" r="15.4" fill="none" stroke="currentColor" stroke-width="6"/><path d="M8.3 23.0h18.4a18.4 18.4 0 0 1 -18.4 18.4zM8.3 23.0h-18.4a18.4 18.4 0 0 1 18.4 -18.4z" fill="currentColor"/></svg><p class="sg-name d-3d" style="--sg-hue:#b0e562;--sg-ink:#f53e39;--sg-deep:#721212">CMMNS</p></div><div class="sg-sign"><svg class="sg-glyph" viewBox="-50 -50 100 100" focusable="false" style="--sg-hue:#8cc6ff;--sg-ink:#fcde3d;--sg-deep:#594d0e"><path d="M-24 -44h48" stroke="currentColor" stroke-width="12"/><path d="M0 -44L-41.0 21.9" stroke="currentColor" stroke-width="9"/><path d="M0 -44L-24.0 36.8" stroke="currentColor" stroke-width="9"/><path d="M0 -44L-0.0 42.3" stroke="currentColor" stroke-width="9"/><path d="M0 -44L24.0 36.8" stroke="currentColor" stroke-width="9"/><path d="M0 -44L41.0 21.9" stroke="currentColor" stroke-width="9"/></svg><p class="sg-name d-3d" style="--sg-hue:#8cc6ff;--sg-ink:#fcde3d;--sg-deep:#594d0e">ARTICULATE</p></div></div>
-      <div class="sg-wall sg-mirror"><div class="sg-sign"><svg class="sg-glyph" viewBox="-50 -50 100 100" focusable="false" style="--sg-hue:#ada2ff;--sg-ink:#fcde3d;--sg-deep:#594d0e"><rect x="-46.0" y="20.3" width="92.0" height="25.7" fill="currentColor"/><rect x="-31.3" y="-10.4" width="62.6" height="25.7" fill="currentColor"/><rect x="-16.6" y="-41.1" width="33.1" height="25.7" fill="currentColor"/></svg><p class="sg-name" style="--sg-hue:#ada2ff;--sg-ink:#fcde3d;--sg-deep:#594d0e">BUILDLANG</p></div><div class="sg-sign"><svg class="sg-glyph" viewBox="-50 -50 100 100" focusable="false" style="--sg-hue:#ffb94c;--sg-ink:#ff6fb1;--sg-deep:#701f46"><polyline points="0.0,-8.3 1.1,-8.9 2.3,-9.3 3.7,-9.5 5.1,-9.6 6.6,-9.4 8.1,-9.0 9.6,-8.3 11.1,-7.5 12.5,-6.3 13.8,-5.0 14.9,-3.4 15.9,-1.6 16.6,0.4 17.1,2.5 17.2,4.7 17.1,7.0 16.7,9.4 15.9,11.7 14.9,14.0 13.4,16.2 11.7,18.3 9.7,20.1 7.3,21.8 4.7,23.1 1.9,24.2 -1.1,24.9 -4.2,25.2 -7.4,25.1 -10.7,24.6 -13.9,23.7 -17.1,22.3 -20.2,20.5 -23.0,18.3 -25.6,15.6 -27.9,12.7 -29.9,9.4 -31.4,5.7 -32.5,1.9 -33.1,-2.1 -33.3,-6.3 -32.9,-10.5 -31.9,-14.7 -30.4,-18.8 -28.4,-22.8 -25.8,-26.5 -22.8,-30.0 -19.3,-33.1 -15.3,-35.8 -11.0,-38.0 -6.4,-39.7 -1.5,-40.9 3.5,-41.4 8.7,-41.3 13.9,-40.5 19.0,-39.1 24.0,-37.0 28.7,-34.3 33.2,-30.9 37.2,-27.0" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle r="9" fill="currentColor"/></svg><p class="sg-name" style="--sg-hue:#ffb94c;--sg-ink:#ff6fb1;--sg-deep:#701f46">FLYWHEEL</p></div><div class="sg-sign"><svg class="sg-glyph" viewBox="-50 -50 100 100" focusable="false" style="--sg-hue:#3fdfd1;--sg-ink:#f53e39;--sg-deep:#721212"><path d="M14.8 14.8L43.9 4.9A39 39 0 0 1 4.9 43.9z" fill="currentColor"/><path d="M-14.8 14.8L-4.9 43.9A39 39 0 0 1 -43.9 4.9z" fill="currentColor"/><path d="M-14.8 -14.8L-43.9 -4.9A39 39 0 0 1 -4.9 -43.9z" fill="currentColor"/><path d="M14.8 -14.8L4.9 -43.9A39 39 0 0 1 43.9 -4.9z" fill="currentColor"/></svg><p class="sg-name" style="--sg-hue:#3fdfd1;--sg-ink:#f53e39;--sg-deep:#721212">PLAYGROUND</p></div><div class="sg-sign"><svg class="sg-glyph" viewBox="-50 -50 100 100" focusable="false" style="--sg-hue:#a6f7ec;--sg-ink:#ff6fb1;--sg-deep:#701f46"><path d="M14.8 14.8L43.9 4.9A39 39 0 0 1 4.9 43.9z" fill="currentColor"/><path d="M-14.8 14.8L-4.9 43.9A39 39 0 0 1 -43.9 4.9z" fill="currentColor"/><path d="M-14.8 -14.8L-43.9 -4.9A39 39 0 0 1 -4.9 -43.9z" fill="currentColor"/><path d="M14.8 -14.8L4.9 -43.9A39 39 0 0 1 43.9 -4.9z" fill="currentColor"/></svg><p class="sg-name" style="--sg-hue:#a6f7ec;--sg-ink:#ff6fb1;--sg-deep:#701f46">GAME</p></div><div class="sg-sign"><svg class="sg-glyph" viewBox="-50 -50 100 100" focusable="false" style="--sg-hue:#b0e562;--sg-ink:#f53e39;--sg-deep:#721212"><circle cx="-19.3" cy="-13.8" r="22.8" fill="none" stroke="currentColor" stroke-width="6"/><path d="M-19.3 -13.8h25.8a25.8 25.8 0 0 1 -25.8 25.8zM-19.3 -13.8h-25.8a25.8 25.8 0 0 1 25.8 -25.8z" fill="currentColor"/><circle cx="23.0" cy="-17.5" r="17.2" fill="none" stroke="currentColor" stroke-width="6"/><path d="M23.0 -17.5h20.2a20.2 20.2 0 0 1 -20.2 20.2zM23.0 -17.5h-20.2a20.2 20.2 0 0 1 20.2 -20.2z" fill="currentColor"/><circle cx="8.3" cy="23.0" r="15.4" fill="none" stroke="currentColor" stroke-width="6"/><path d="M8.3 23.0h18.4a18.4 18.4 0 0 1 -18.4 18.4zM8.3 23.0h-18.4a18.4 18.4 0 0 1 18.4 -18.4z" fill="currentColor"/></svg><p class="sg-name" style="--sg-hue:#b0e562;--sg-ink:#f53e39;--sg-deep:#721212">CMMNS</p></div><div class="sg-sign"><svg class="sg-glyph" viewBox="-50 -50 100 100" focusable="false" style="--sg-hue:#8cc6ff;--sg-ink:#fcde3d;--sg-deep:#594d0e"><path d="M-24 -44h48" stroke="currentColor" stroke-width="12"/><path d="M0 -44L-41.0 21.9" stroke="currentColor" stroke-width="9"/><path d="M0 -44L-24.0 36.8" stroke="currentColor" stroke-width="9"/><path d="M0 -44L-0.0 42.3" stroke="currentColor" stroke-width="9"/><path d="M0 -44L24.0 36.8" stroke="currentColor" stroke-width="9"/><path d="M0 -44L41.0 21.9" stroke="currentColor" stroke-width="9"/></svg><p class="sg-name" style="--sg-hue:#8cc6ff;--sg-ink:#fcde3d;--sg-deep:#594d0e">ARTICULATE</p></div></div>
+<nav class="bui-ultra-strip" aria-label="Superframe Ultra Graphics Platform Index">
+  <a class="bui-ultra-tile" href="/buildlang.html" style="--ug-color:#c4b5fd;--ug-light:#4c1d95;" data-ug-hex="#c4b5fd">
+    <div class="bui-ultra-top">
+      <svg class="bui-ultra-glyph" viewBox="-50 -50 100 100" aria-hidden="true"><rect x="-46" y="20" width="92" height="24" fill="currentColor"/><rect x="-31" y="-10" width="62" height="24" fill="currentColor"/><rect x="-16" y="-40" width="32" height="24" fill="currentColor"/></svg>
+      <span class="bui-ultra-code">BLDLNG · 2.0</span>
     </div>
-    <h1 id="h-name" class="d-3d" data-hue="brass">Zain Dana Harper</h1>
-    <p class="arrival-lede">Tools are philosophy: making checking cheaper than lying across philosophy, literature, art, science, and one sovereign vertical computing stack from silicon RTL to screen.</p>
-    <nav class="arrival-ways" aria-label="Ways in">
-      <a href="#sovereign-spine">Philosophy &amp; Stack</a><a href="#lm-buildlang">BuildLang</a><a href="#lm-flywheel">Flywheel</a><a href="#lm-engine">The Playground</a><a href="#lm-game">Low Water</a><a href="#site">Site</a><a href="#everything">Everything</a>
-    </nav>
-    <nav class="arrival-doors" aria-label="Start here">
-      <a href="/person.html">Who I am</a>
+    <div>
+      <span class="bui-ultra-label">BuildLang</span>
+      <span class="bui-ultra-sub">Effect-typed compiler &amp; RTL</span>
+    </div>
+  </a>
+  <a class="bui-ultra-tile" href="/flywheel.html" style="--ug-color:#f5b95b;--ug-light:#92400e;" data-ug-hex="#f5b95b">
+    <div class="bui-ultra-top">
+      <svg class="bui-ultra-glyph" viewBox="-50 -50 100 100" aria-hidden="true"><circle cx="0" cy="0" r="36" fill="none" stroke="currentColor" stroke-width="9"/><circle cx="0" cy="0" r="10" fill="currentColor"/></svg>
+      <span class="bui-ultra-code">FLYWHEEL · 2.1</span>
+    </div>
+    <div>
+      <span class="bui-ultra-label">Flywheel</span>
+      <span class="bui-ultra-sub">Receipts &amp; Three-Plate Oracle</span>
+    </div>
+  </a>
+  <a class="bui-ultra-tile" href="/superframe.html" style="--ug-color:#67e8dc;--ug-light:#0f5c5c;" data-ug-hex="#67e8dc">
+    <div class="bui-ultra-top">
+      <svg class="bui-ultra-glyph" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M14 14L43 5A39 39 0 0 1 5 43z" fill="currentColor"/><path d="M-14 14L-5 43A39 39 0 0 1 -43 5z" fill="currentColor"/><path d="M-14 -14L-43 -5A39 39 0 0 1 -5 -43z" fill="currentColor"/><path d="M14 -14L5 -43A39 39 0 0 1 43 -5z" fill="currentColor"/></svg>
+      <span class="bui-ultra-code">PLYGRND · 40/40</span>
+    </div>
+    <div>
+      <span class="bui-ultra-label">Playground</span>
+      <span class="bui-ultra-sub">Superframe, RAW DX12 &amp; DAW</span>
+    </div>
+  </a>
+  <a class="bui-ultra-tile" href="/low-water.html" style="--ug-color:#5eead4;--ug-light:#115e59;" data-ug-hex="#5eead4">
+    <div class="bui-ultra-top">
+      <svg class="bui-ultra-glyph" viewBox="-50 -50 100 100" aria-hidden="true"><polygon points="0,-42 40,28 -40,28" fill="none" stroke="currentColor" stroke-width="9"/><circle cx="0" cy="8" r="9" fill="currentColor"/></svg>
+      <span class="bui-ultra-code">GAME · 5 ERAS</span>
+    </div>
+    <div>
+      <span class="bui-ultra-label">Low Water</span>
+      <span class="bui-ultra-sub">Moral fiction &amp; engine proof</span>
+    </div>
+  </a>
+  <a class="bui-ultra-tile" href="/cmmns.html" style="--ug-color:#a3e67a;--ug-light:#275813;" data-ug-hex="#a3e67a">
+    <div class="bui-ultra-top">
+      <svg class="bui-ultra-glyph" viewBox="-50 -50 100 100" aria-hidden="true"><circle cx="-18" cy="-12" r="20" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="22" cy="-16" r="16" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="8" cy="22" r="15" fill="none" stroke="currentColor" stroke-width="7"/></svg>
+      <span class="bui-ultra-code">CMMNS · 3.11</span>
+    </div>
+    <div>
+      <span class="bui-ultra-label">CMMNS</span>
+      <span class="bui-ultra-sub">Provenance &amp; C2PA at the edge</span>
+    </div>
+  </a>
+  <a class="bui-ultra-tile" href="/articulate.html" style="--ug-color:#93c5fd;--ug-light:#1d4ed8;" data-ug-hex="#93c5fd">
+    <div class="bui-ultra-top">
+      <svg class="bui-ultra-glyph" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-24 -42h48M0 -42L-38 24M0 -42L-20 38M0 -42L0 42M0 -42L20 38M0 -42L38 24" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg>
+      <span class="bui-ultra-code">ARTIQL8 · 0.19</span>
+    </div>
+    <div>
+      <span class="bui-ultra-label">Articulate</span>
+      <span class="bui-ultra-sub">Deterministic prose craft</span>
+    </div>
+  </a>
+</nav>
+
+<section class="bui-hero" aria-labelledby="h-name">
+  <div class="bui-hero-copy">
+    <p class="bui-hero-eyebrow">Epistemics Engine &amp; Sovereign Stack &middot; Seattle, Washington</p>
+    <h1 id="h-name">Zain Dana Harper</h1>
+    <p class="bui-hero-thesis">Tools are philosophy: an epistemics engine and stack for everything, making checking cheaper than lying across philosophy, literature, ecology, art, science, and silicon.</p>
+    <p class="bui-hero-sub">Every layer from Ring -1 Verilog RTL and BuildLang 2.0.0 up through Superframe 40/40, RAW DX12, Flywheel cryptographic receipts, and The Commons is compiled deterministically and checked against external references.</p>
+    <nav class="bui-hero-doors" aria-label="Primary doors">
+      <a class="is-primary" href="#epistemics-constellation">Explore the Constellation</a>
+      <a href="#exhibit-hall">Pass 2 Exhibit Stage</a>
+      <a href="/person.html">Who I Am</a>
       <a href="/publications.html">36 Essays</a>
-      <a href="/low-water.html">Low Water</a>
       <a href="/architecture.html">Architecture</a>
-      <a href="/benchmarks.html">Benchmarks</a>
       <a href="/hire.html">Hire &amp; CV</a>
     </nav>
-  </section>
-<section class="bui-spine" id="sovereign-spine" aria-labelledby="h-sovereign-spine">
-  <header class="bui-spine-head">
-    <div>
-      <p class="bui-spine-kicker">Tools Are Philosophy &middot; Stewardship, Open Knowledge Commons &amp; Zero-Entropy Isomorphism</p>
-      <h2 class="bui-spine-title" id="h-sovereign-spine">One Cohesive Life's Work: Human Ideal to Silicon RTL</h2>
+  </div>
+  <figure class="bui-hero-visual">
+    <div class="bui-hero-frame">
+      <img src="/media/showcase-2026-12/exhibit-ecosystem-2026-12.png" width="1920" height="1080" decoding="async" fetchpriority="high" alt="Brutalist volcanic ziggurat and brass oculus over obsidian-teal water under golden-hour volumetric shafts, rendered at 16x-SSAA on RTX 4090.">
     </div>
-    <a class="bui-spine-go" href="/person.html">Philosophy &amp; Roots &rarr;</a>
+    <figcaption>
+      <span>Ecosystem Front Door &middot; 16x-SSAA RTX 4090 &middot; ACES Filmic</span>
+      <span><a href="/superframe.html">Inspect optical pipeline</a></span>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="bui-constellation" id="epistemics-constellation" data-bui-constellation aria-labelledby="h-constellation">
+  <header class="bui-const-head">
+    <div>
+      <p class="xh-kicker">Living Epistemics &amp; Domain Constellation</p>
+      <h2 id="h-constellation">All Domains, One Witnessing Spine</h2>
+    </div>
+    <p>Select or hover any domain to illuminate its structural bridges across philosophy, literature, arboriculture, acoustics, compilers, rendering, and civic truth. Every connection carries a real mechanism or verified artifact.</p>
   </header>
-  <p style="margin:0 0 14px;font-size:0.94rem;line-height:1.55;color:rgba(241,236,224,0.88);max-width:74ch;">Software is the vessel, not the whole story. The mission is making checking cheaper than lying across tooling, science, culture, and institutions: stewardship, archival preservation, properties over property, and bridging physics (Newton) with information (Shannon) through testable laws. Every layer below links directly into its essays, literature, art, and verified instruments.</p>
-  <div class="bui-spine-list" role="list">
-    <a class="bui-spine-row" role="listitem" href="/essays-verification.html">
-      <span class="bui-spine-num">I</span>
-      <span class="bui-spine-name">Philosophy, Epistemology &amp; Civic Counterculture</span>
-      <span class="bui-spine-detail">No-Aseity &amp; <em>Conferred Existence</em>, <em>The Witnessing Spine</em>, <em>Just Culture</em> (reseating relief valves, path to redemption), <em>Environment Makes the Organism</em>, <em>The Dual-Edge Rope</em>, and open knowledge commons.</span>
-      <span class="bui-spine-go">Essays &rarr;</span>
-    </a>
-    <a class="bui-spine-row" role="listitem" href="/publications.html">
-      <span class="bui-spine-num">II</span>
-      <span class="bui-spine-name">Literature, 36 Public Essays &amp; <em>Low Water</em></span>
-      <span class="bui-spine-detail"><em>A Bullshitter Knows a Bullshitter</em>, <em>Pick the Lock for Everyone</em>, <em>Who Knew First</em>, <em>Who Kept the Books</em>, <em>The Unbundling</em>, <em>LTJ Bukem</em>, <em>The Maker Is Part of the Story</em>, and <em>Low Water</em> as moral fiction + live engine proof.</span>
-      <span class="bui-spine-go">Writing &rarr;</span>
-    </a>
-    <a class="bui-spine-row" role="listitem" href="/superframe.html">
-      <span class="bui-spine-num">III</span>
-      <span class="bui-spine-name">Art, Cinema, Music, Perception &amp; Natural World</span>
-      <span class="bui-spine-detail">Layering across tree rings, rock strata, atmospheric light, pigment glazes, physical-model acoustics (86s 5-section DAW score, 254/254 tests), living typography, and Pass 2 16x-SSAA exhibit renders.</span>
-      <span class="bui-spine-go">Exhibit &rarr;</span>
-    </a>
-    <a class="bui-spine-row" role="listitem" href="/security.html#defensive-assurance">
-      <span class="bui-spine-num">L1</span>
-      <span class="bui-spine-name">Silicon RTL &amp; Ring 0 Bare Metal</span>
-      <span class="bui-spine-detail"><code>verilog.rs</code> RTL + <code>BuildOS</code> zero-C microkernel, GPU VRAM, NVMe CoW, and IOMMU/DMA security (<code>N90</code>, <code>N100</code>).</span>
-      <span class="bui-spine-go">Ring -1/0 &rarr;</span>
-    </a>
-    <a class="bui-spine-row" role="listitem" href="/buildlang.html">
-      <span class="bui-spine-num">L2</span>
-      <span class="bui-spine-name">BuildLang 2.0.0 &amp; Debuild Universal Lifter</span>
-      <span class="bui-spine-detail">Self-hosted (<code>GAPS=0</code>), 6-Pillar <code>--sovereign-audit</code> (Polonius CFG <code>--strict-ownership</code>), beating <code>gcc -O3</code> &amp; <code>rustc -O3</code>, <code>debuild.exe</code> (192,797 funcs/s), 12-language <code>buildc port</code>.</span>
-      <span class="bui-spine-go">Compiler &rarr;</span>
-    </a>
-    <a class="bui-spine-row" role="listitem" href="/benchmarks.html">
-      <span class="bui-spine-num">L3</span>
-      <span class="bui-spine-name">Math, Physics &amp; Home-Trainable AI</span>
-      <span class="bui-spine-detail"><code>Ozaki-II</code> Fused GPU RNS-CRT (8.29x faster, 120x more accurate than RTX 4090 FP64), <code>HyperSym-SDM</code> (2.658 BPB CPU-only, 0 VRAM), <code>N91</code> (398x FWHT / 346x Tropical), <code>N96</code> TopK SAE, <code>N101</code> 465,147-file Ontology.</span>
-      <span class="bui-spine-go">Benchmarks &rarr;</span>
-    </a>
-    <a class="bui-spine-row" role="listitem" href="/flywheel.html">
-      <span class="bui-spine-num">L4-5</span>
-      <span class="bui-spine-name">Unified Engine, Receipts &amp; Civic Truth</span>
-      <span class="bui-spine-detail">Hybrid Voxel+Polygon core (<code>N102</code>), 8-Strip Impostors (<code>N99</code>, 70.17% overdraw cut), <code>RAW DX12</code> (583/583), <code>Flywheel</code> hash-chained receipts, <code>The Commons</code> (CMMNS), <code>Articulate</code>, <code>BuildUI</code> (<code>N103</code>), 40 pages, 42 videos, 8 resumes.</span>
-      <span class="bui-spine-go">Instruments &rarr;</span>
-    </a>
+
+  <div class="bui-const-grid">
+    <div class="bui-const-stage">
+      <svg class="bui-const-svg" viewBox="0 0 760 540" role="img" aria-label="Interactive eight-domain epistemics constellation connecting Philosophy, Literature, Ecology, Art and Acoustics, BuildLang and RTL, The Playground, Flywheel, and The Commons"></svg>
+    </div>
+
+    <div class="bui-const-panel" aria-live="polite">
+      <div class="bui-const-domain-list" data-const-pills role="group" aria-label="Select a domain"></div>
+      <p class="bui-const-meta" data-const-meta>I · EPISTEMOLOGY</p>
+      <h3 class="bui-const-title" data-const-title>Philosophy, Epistemology &amp; Civic Counterculture</h3>
+      <p class="bui-const-thesis" data-const-thesis>Nothing self-warrants. Existence, standing, and verified meaning are conferred relationally from outside. Making checking cheaper than lying across tooling, science, and institutions.</p>
+      <dl class="bui-const-bridges">
+        <dt>Cross-Domain Structural Bridges</dt>
+        <dd data-const-bridges>Links directly to Flywheel (Three-Plate Oracle, Uruk receipts) and Ecology (Just Culture reseating relief valves modeled on CODIT compartmentalization).</dd>
+        <dt>Live Artifacts &amp; Instruments</dt>
+        <dd data-const-artifacts>Conferred Existence, The Witnessing Spine, Just Culture, Environment Makes the Organism, The Dual-Edge Rope.</dd>
+      </dl>
+      <nav class="bui-const-links" data-const-links aria-label="Domain doors">
+        <a href="/essays-verification.html">Verification Essays</a>
+        <a href="/person.html">Who I Am &amp; Convictions</a>
+        <a href="/publications.html">36 Public Writings</a>
+      </nav>
+    </div>
   </div>
 </section>
-<section class="work" id="dial" aria-label="The work on the dial">
-    <p id="say" class="sr-only" aria-live="polite" aria-atomic="true"></p>
-    <nav class="w-list" aria-label="The pillars"><ol><li><a href="#w-engine" data-pillar="engine"><span class="w-num" aria-hidden="true">00</span> The Playground</a></li><li><a href="#w-buildlang" data-pillar="buildlang"><span class="w-num" aria-hidden="true">01</span> BuildLang</a></li><li><a href="#w-flywheel" data-pillar="flywheel"><span class="w-num" aria-hidden="true">02</span> Flywheel</a></li><li><a href="#w-commons" data-pillar="commons"><span class="w-num" aria-hidden="true">03</span> CMMNS</a></li><li><a href="#w-articulate" data-pillar="articulate"><span class="w-num" aria-hidden="true">04</span> Articulate</a></li><li><a href="#w-low-water" data-pillar="low-water"><span class="w-num" aria-hidden="true">05</span> Low Water</a></li><li><a href="#w-writing" data-pillar="writing"><span class="w-num" aria-hidden="true">06</span> Essays and films</a></li><li><a href="#w-work" data-pillar="work"><span class="w-num" aria-hidden="true">07</span> Work and CV</a></li></ol></nav>
-    <div class="w-dial" aria-hidden="true" data-dial></div>
-    <div class="w-panels">
-    <section class="w-panel" id="w-engine" aria-labelledby="wh-engine">
-      <h2 id="wh-engine" tabindex="-1">The Playground</h2>
-      <p class="w-lede">The Playground is the rendering engine and the creative suite built on it. One seed comes back as paint, living type, lines, carved material, sound and touch, and the renderer draws each frame twice, on a CPU reference and on the GPU, and says whether they agree.</p>
-      <figure class="w-demo">
-        <div class="w-choices" role="group" aria-label="In The Playground" hidden><button type="button" data-show="0" aria-pressed="true">Distill</button><button type="button" data-show="1" aria-pressed="false">Reference and shortcut</button><button type="button" data-show="2" aria-pressed="false">One light</button><button type="button" data-show="3" aria-pressed="false">Era quantizer</button><button type="button" data-show="4" aria-pressed="false">Held frame</button></div>
-      <div class="w-states"><div class="w-state" data-state="0"><div class="ds4" id="w-distill" data-distill-picture data-example="/media/world/work/distill-engine-640.webp">
-          <p class="ds4-what"><b>Distill</b> breaks a thing into its original pieces, so it can be digested, studied, reproduced, and used as the input for something new. Here it takes a picture apart by colour.</p>
-          <ol class="ds4-stages">
-            <li><h3><span class="w-num" aria-hidden="true">1</span> The picture</h3>
-              <div data-slot="source"><img src="/media/world/work/distill-engine-1280.webp" srcset="/media/world/work/distill-engine-640.webp 640w, /media/world/work/distill-engine-1280.webp 1280w" sizes="(max-width: 860px) 92vw, 520px" width="1280" height="1280" loading="lazy" decoding="async" alt="Forty-nine spheres in seven rows under one sky: gold, red plastic, car paint, blue velvet, brushed steel, iridescent thin film and glass, each row stepping one material setting: the render Distill takes apart."></div>
-              <p data-words="source">The Playground's material gallery, rendered by the engine on the GPU: seven materials in seven steps each, read at 640 by 640 pixels.</p></li>
-            <li><h3><span class="w-num" aria-hidden="true">2</span> Its pieces</h3>
-              <div class="ds4-on"><div data-slot="onpicture"><img src="/media/world/work/distill-engine-1280.webp" srcset="/media/world/work/distill-engine-640.webp 640w, /media/world/work/distill-engine-1280.webp 1280w" sizes="(max-width: 860px) 92vw, 520px" width="1280" height="1280" loading="lazy" decoding="async" alt="The picture with what Distill took out laid on it: a core of its colours along the centre line, and its 10 swatches across it by share."></div><span data-overlay><span class="ds4-line" aria-hidden="true"></span><span class="ds4-core" aria-hidden="true" style="background:linear-gradient(to bottom, #b4c1d1 0.00% 2.08%, #abb1a9 2.08% 4.17%, #afafa1 4.17% 6.25%, #a09b83 6.25% 8.33%, #7c6c4d 8.33% 10.42%, #6f5a36 10.42% 12.50%, #6d5735 12.50% 14.58%, #beadc1 14.58% 16.67%, #a75f69 16.67% 18.75%, #a05860 18.75% 20.83%, #974847 20.83% 22.92%, #8a3733 22.92% 25.00%, #762520 25.00% 27.08%, #5a1f1f 27.08% 29.17%, #9b839b 29.17% 31.25%, #945770 31.25% 33.33%, #985567 33.33% 35.42%, #7e2d36 35.42% 37.50%, #65161c 37.50% 39.58%, #551013 39.58% 41.67%, #bbc1c8 41.67% 43.75%, #727eb0 43.75% 45.83%, #51639f 45.83% 47.92%, #435591 47.92% 50.00%, #3c4781 50.00% 52.08%, #3c3d6d 52.08% 54.17%, #382e4d 54.17% 56.25%, #625b52 56.25% 58.33%, #a6b8d2 58.33% 60.42%, #aebcd3 60.42% 62.50%, #a6b2c0 62.50% 64.58%, #686a70 64.58% 66.67%, #605957 66.67% 68.75%, #5a544f 68.75% 70.83%, #536f76 70.83% 72.92%, #231c52 72.92% 75.00%, #001d4c 75.00% 77.08%, #011c2e 77.08% 79.17%, #000002 79.17% 81.25%, #060100 81.25% 83.33%, #625a54 83.33% 85.42%, #828994 85.42% 87.50%, #7f848e 87.50% 89.58%, #7f828a 89.58% 91.67%, #7c7e82 91.67% 93.75%, #76787c 93.75% 95.83%, #767578 95.83% 97.92%, #625b52 97.92% 100.00%)"></span><span class="ds4-shares" aria-hidden="true"><i style="background:#b4bdca;flex-grow:25.1"></i><i style="background:#625c55;flex-grow:24.7"></i><i style="background:#82858f;flex-grow:9.8"></i><i style="background:#782c2d;flex-grow:8.2"></i><i style="background:#9b5966;flex-grow:7.9"></i><i style="background:#555f95;flex-grow:6.3"></i><i style="background:#101211;flex-grow:5.7"></i><i style="background:#a9a594;flex-grow:4.6"></i><i style="background:#796645;flex-grow:4"></i><i style="background:#2b3157;flex-grow:3.7"></i></span></span></div>
-              <p data-words="parts">On the picture: its colours along the centre line, drawn out as a core at the right edge, and its 10 swatches laid across it, each as wide as its share. The largest, #b4bdca, covers 25.1 percent of the picture.</p>
-              <ol class="w-strip" aria-label="The swatches, by share of the picture"><li style="--c:#b4bdca;--s:25.1;--on:#0d0b12"><span class="w-chip" aria-hidden="true"></span><code>#b4bdca</code> <span>25.1%</span></li><li style="--c:#625c55;--s:24.7;--on:#f4f2f8"><span class="w-chip" aria-hidden="true"></span><code>#625c55</code> <span>24.7%</span></li><li style="--c:#82858f;--s:9.8;--on:#0d0b12"><span class="w-chip" aria-hidden="true"></span><code>#82858f</code> <span>9.8%</span></li><li style="--c:#782c2d;--s:8.2;--on:#f4f2f8"><span class="w-chip" aria-hidden="true"></span><code>#782c2d</code> <span>8.2%</span></li><li style="--c:#9b5966;--s:7.9;--on:#0d0b12"><span class="w-chip" aria-hidden="true"></span><code>#9b5966</code> <span>7.9%</span></li><li style="--c:#555f95;--s:6.3;--on:#f4f2f8"><span class="w-chip" aria-hidden="true"></span><code>#555f95</code> <span>6.3%</span></li><li style="--c:#101211;--s:5.7;--on:#f4f2f8"><span class="w-chip" aria-hidden="true"></span><code>#101211</code> <span>5.7%</span></li><li style="--c:#a9a594;--s:4.6;--on:#0d0b12"><span class="w-chip" aria-hidden="true"></span><code>#a9a594</code> <span>4.6%</span></li><li style="--c:#796645;--s:4;--on:#0d0b12"><span class="w-chip" aria-hidden="true"></span><code>#796645</code> <span>4.0%</span></li><li style="--c:#2b3157;--s:3.7;--on:#f4f2f8"><span class="w-chip" aria-hidden="true"></span><code>#2b3157</code> <span>3.7%</span></li></ol></li>
-            <li><h3><span class="w-num" aria-hidden="true">3</span> Rebuilt from the pieces</h3>
-              <div class="w-pair"><figure><div data-slot="original"><img src="/media/world/work/distill-engine-1280.webp" srcset="/media/world/work/distill-engine-640.webp 640w, /media/world/work/distill-engine-1280.webp 1280w" sizes="(max-width: 860px) 92vw, 520px" width="1280" height="1280" loading="lazy" decoding="async" alt="The original picture."></div><figcaption>Original</figcaption></figure>
-              <figure><div data-slot="rebuilt"><img src="/media/world/work/distill-example-rebuilt-640.webp" width="640" height="640" loading="lazy" decoding="async" alt="The same picture rebuilt from its 10 swatches alone: flat colour where the original shades smoothly."></div><figcaption>From the swatches alone</figcaption></figure></div>
-              <p data-words="difference">Ten swatches bring back 27.5 percent of the picture to within the smallest step most people can see. Across the whole picture the average miss is 5.6 (delta E, where 2.3 is about that smallest step): a clear change of colour. 14.8 percent of the picture is off by more than 10, and that is the colour ten swatches cannot carry.</p></li>
-            <li><h3><span class="w-num" aria-hidden="true">4</span> Used for something new</h3>
-              <div data-slot="cloth"><img src="/media/world/work/distill-example-cloth-480.webp" width="480" height="360" loading="lazy" decoding="async" alt="The picture as woven cloth: a jacquard draft in the picture's own colours."></div>
-              <p>The pieces go on to another medium. The Loom weaves the picture's light and dark as a jacquard draft, 96 warp ends by 72 weft rows, in the picture's own colours.</p></li>
-          </ol>
-          <div class="ds4-own">
-            <button type="button" data-run hidden>Run it in this tab</button>
-            <label class="ds4-pick" hidden>Use your own picture<input type="file" accept="image/*" data-file></label>
-            <p class="ds4-how" hidden>Or drop a picture here. It is read in this tab and never uploaded.</p>
-            <p class="ds4-status" data-status role="status" aria-live="polite"></p>
-          </div>
-          <p class="ds4-also">The same taking-apart runs in three places. <a href="/elements.html#src-playground-distill">Distill, the page</a>, takes any file, archive or folder apart by its bytes. <a href="/flywheel.html#src-gather">Gather</a> takes a file apart into a tree of parts and rebuilds it byte for byte. <a href="/cmmns.html">CMMNS</a> saves a post as its parts: the media, the words and the replies.</p>
-        </div></div><div class="w-state" data-state="1"><div class="w-wipe"><div class="w-wipe-frame">
-            <img src="/media/raw-native/default-ao_rt.png" width="512" height="512" loading="lazy" decoding="async" alt="Ray-traced ambient occlusion: a soft dark halo on the ground around a box.">
-            <img class="w-wipe-top" src="/media/raw-native/default-ao_ss.png" width="512" height="512" loading="lazy" decoding="async" alt="Screen-space ambient occlusion: almost all white, with a thin dark line along the box's bottom edges.">
-          </div><label class="w-wipe-control" hidden>Split <input type="range" min="0" max="100" value="50" aria-label="Split between the ray-traced reference and the shortcut"></label>
-          <p class="w-verdict" data-verdict="drift">Refuted: error 0.135 against a tolerance of 0.12</p></div></div><div class="w-state" data-state="2"><div class="w-pair"><img src="/media/world/work/dark-field-one-light-1280.webp" srcset="/media/world/work/dark-field-one-light-640.webp 640w, /media/world/work/dark-field-one-light-1280.webp 1280w" sizes="(max-width: 860px) 92vw, 520px" width="1651" height="1032" loading="lazy" decoding="async" alt="Four spheres on grey stone in a near-black field, lit by one small warm lantern; 68.5% of the pixels fall below L* 25."><img src="/media/world/work/dark-field-control-1280.webp" srcset="/media/world/work/dark-field-control-640.webp 640w, /media/world/work/dark-field-control-1280.webp 1280w" sizes="(max-width: 860px) 92vw, 520px" width="1651" height="1032" loading="lazy" decoding="async" alt="The control: the same spheres under an even surround of the same mean light, with no shadow and no dark field."></div>
-          <p class="w-io">One lantern: 68.5% of pixels below L* 25, and every pixel above 0.95 is a highlight. Even light: 0.0%.</p></div><div class="w-state" data-state="3"><ul class="w-tiles">
-            <li><img src="/media/world/work/era-rings-source.webp" width="594" height="334" loading="lazy" decoding="async" alt="Newton's rings rendered in 24-bit colour."><span>Source</span></li>
-            <li><img src="/media/world/work/era-rings-handheld-greens.webp" width="594" height="334" loading="lazy" decoding="async" alt="The rings in four greens through an ordered Bayer dither, like a handheld screen."><span>Four greens, Bayer</span></li>
-            <li><img src="/media/world/work/era-rings-one-bit-atkinson.webp" width="594" height="334" loading="lazy" decoding="async" alt="The rings in one bit, black and white, with Atkinson error diffusion."><span>One bit, Atkinson</span></li>
-            <li><img src="/media/world/work/era-rings-two-ink-overprint.webp" width="594" height="334" loading="lazy" decoding="async" alt="The rings printed in two inks that overprint, red and blue, in a halftone."><span>Two inks, overprint</span></li>
-          </ul></div><div class="w-state" data-state="4"><div class="w-held" data-held><img src="/media/world/work/living-still-frame0-1280.webp" srcset="/media/world/work/living-still-frame0-640.webp 640w, /media/world/work/living-still-frame0-1280.webp 1280w" sizes="(max-width: 860px) 92vw, 520px" width="1649" height="928" loading="lazy" decoding="async" alt="A gabled house at night with two lit windows between bare trees, in fine grain and rain."><img class="w-held-b" src="/media/world/work/living-still-frame2-1280.webp" width="1649" height="928" loading="lazy" decoding="async" alt=""></div>
-          <p class="w-io">The house holds; the grain and the rain re-roll on twos.</p></div></div>
-      </figure>
-      <details class="w-inside"><summary>What is inside The Playground</summary>
-        <ul>
-          <li><b>The core.</b> One seed, written in plain words, rendered in every medium; the same seed gives the same piece.</li>
-          <li><b>The native renderer.</b> C++ on Direct3D 12, Vulkan and WebGPU, moving to BuildLang a module at a time.</li>
-          <li><b>Motion.</b> Scenes as pure functions of time, for films and for pages. The walk through the places further down this page runs on it.</li>
-          <li><b>Type.</b> Living type, lettering, and the house typeface as static and variable fonts.</li>
-          <li><b>Sound.</b> Instruments built as physical models, a composer that writes from a seed, and measures that stand in for listening.</li>
-          <li><b>Study tools.</b> Distill; the palette, shape, geometry and rhythm of a picture; checks for image, motion and type.</li>
-          <li><b>Materials and measured data.</b> Spectral material records and physical constants, each with its source.</li>
-          <li><b>Makers.</b> Loom drafts, plotter sheets, voxels, fractals, and pictures reduced the way old hardware reduced them.</li>
-          <li><b>Low Water.</b> The game made with it, as its full-scale demonstration.</li>
-        </ul>
-      </details>
-      <p class="w-go"><a class="w-try" href="/studio.html">Open Unified Super-Tool (34 Engines)</a> <a href="/playground/">The Playground</a> <a href="https://github.com/HarperZ9/superframe">Source</a></p>
-    </section>
-    <section class="w-panel" id="w-buildlang" aria-labelledby="wh-buildlang">
-      <h2 id="wh-buildlang" tabindex="-1">BuildLang</h2>
-      <figure class="w-demo">
-        <figcaption>The same function, with and without its effect declared.</figcaption>
-        <div class="w-choices" role="group" aria-label="Version" hidden><button type="button" data-show="0" aria-pressed="true">Undeclared</button><button type="button" data-show="1" aria-pressed="false">Declared</button></div>
-      <div class="w-states"><div class="w-state" data-state="0"><pre class="w-code">fn load_config() {
-    read_file("ops.toml");
-}</pre><p class="w-verdict" data-verdict="drift">Does not build</p><pre class="w-out">function `load_config` performs effect `FileSystem`
-but does not declare it
-  help: add ~ FileSystem to the signature</pre></div><div class="w-state" data-state="1"><pre class="w-code">fn load_config() ~ FileSystem {
-    read_file("ops.toml");
-}</pre><p class="w-verdict" data-verdict="verified">Type checking OK</p><pre class="w-out">"declared_effects": { "load_config": ["FileSystem"] }</pre></div></div>
-        <p class="w-note">Output from <code>buildc check</code>.</p>
-      </figure>
-      <p class="w-go"><a class="w-try" href="/buildlang.html">BuildLang</a> <a href="https://github.com/HarperZ9/buildlang">Source</a></p>
-    </section>
-    <section class="w-panel" id="w-flywheel" aria-labelledby="wh-flywheel">
-      <h2 id="wh-flywheel" tabindex="-1">Flywheel</h2>
-      <figure class="w-demo">
-        <figcaption>Flywheel is a workstation and coding harness for any model. This is its checker at work: the record says 41 tests passed, and here are three answers with what the checker decided about each.</figcaption>
-        <div class="w-choices" role="group" aria-label="Answers" hidden><button type="button" data-show="0" aria-pressed="true">Says 42, names the record</button><button type="button" data-show="1" aria-pressed="false">Says 41, names the record</button><button type="button" data-show="2" aria-pressed="false">Says 41, names nothing</button></div>
-      <div class="w-states"><div class="w-state" data-state="0"><p class="w-io"><span>Answer</span> tests_passed: 42, source: the test record</p><p class="w-verdict" data-verdict="drift">FAIL, held</p><p class="w-io">The value disagrees with the test record.</p></div><div class="w-state" data-state="1"><p class="w-io"><span>Answer</span> tests_passed: 41, source: the test record</p><p class="w-verdict" data-verdict="verified">PASS, released</p><p class="w-io">The value agrees with the test record.</p></div><div class="w-state" data-state="2"><p class="w-io"><span>Answer</span> tests_passed: 41, no source</p><p class="w-verdict" data-verdict="unverifiable">UNVERIFIABLE, held</p><p class="w-io">The value agrees, and the answer does not say where it came from.</p></div></div>
-        <p class="w-note">Captured checker output. <a href="/flywheel.html#demo">Run the same three checks yourself</a>.</p>
-      </figure>
-      <p class="w-go"><a class="w-try" href="/flywheel.html">Flywheel</a> <a href="/hire.html#src-flywheel-pilot">Pilot</a> <a href="https://github.com/HarperZ9/flywheel">Source</a></p>
-    </section>
-    <section class="w-panel" id="w-commons" aria-labelledby="wh-commons">
-      <h2 id="wh-commons" tabindex="-1">CMMNS</h2>
-      <figure class="w-demo">
-        <figcaption>Three findings on a demonstration thread. Every account in it is invented.</figcaption>
-        <div class="w-choices" role="group" aria-label="Finding" hidden><button type="button" data-show="0" aria-pressed="true">Sources</button><button type="button" data-show="1" aria-pressed="false">Coordination</button><button type="button" data-show="2" aria-pressed="false">Fact-check</button></div>
-      <div class="w-states"><div class="w-state" data-state="0"><img src="/media/daylight-commons/front-sources.webp" width="600" height="800" loading="lazy" decoding="async" alt="The CMMNS panel open on a reply that links to rt.com. Under Sources it reads: state-owned, Russia, with the Wikidata entry it came from."></div><div class="w-state" data-state="1"><img src="/media/daylight-commons/front-coordination.webp" width="600" height="800" loading="lazy" decoding="async" alt="The panel under Coordination: same text as two other replies in the thread, and how often that happens in ordinary threads."></div><div class="w-state" data-state="2"><img src="/media/daylight-commons/front-fact-check.webp" width="600" height="800" loading="lazy" decoding="async" alt="The panel showing that a fact-checker, Logically Facts, rated a matching claim False on 4 December 2024, with a link to the review."></div></div>
-      </figure>
-      <p class="w-io">A saved post is kept as its parts: the media, the words and the replies. That is the same taking-apart as <a href="#w-distill">Distill, in The Playground</a>.</p>
-      <p class="w-go"><a class="w-try" href="/cmmns.html">CMMNS</a> <a href="https://github.com/HarperZ9/cmmns">Source</a></p>
-    </section>
-    <section class="w-panel" id="w-articulate" aria-labelledby="wh-articulate">
-      <h2 id="wh-articulate" tabindex="-1">Articulate</h2>
-      <figure class="w-demo">
-        <figcaption>One sentence, before and after.</figcaption>
-        <div class="w-choices" role="group" aria-label="Version" hidden><button type="button" data-show="0" aria-pressed="true">Draft</button><button type="button" data-show="1" aria-pressed="false">Rewrite</button></div>
-      <div class="w-states"><div class="w-state" data-state="0"><p class="w-prose"><mark>It is important to note that</mark> this release really represents a significant step forward. Arguably, the new cache <mark>could potentially</mark> make builds faster in many cases.</p><p class="w-verdict" data-verdict="drift">Flagged: 3 medium</p><pre class="w-out">L1 MEDIUM throat-clearing opener
-L1 MEDIUM stacked hedge
-L1 MEDIUM worth-noting preamble</pre></div><div class="w-state" data-state="1"><p class="w-prose">This release adds a build cache. On our test project, a clean build took 41 seconds and a cached build took 9.</p><p class="w-verdict" data-verdict="verified">No findings</p><pre class="w-out">exit 0</pre></div></div>
-        <p class="w-note">Output from <code>articulate check</code>, Articulate 0.18.0, run on 12 November 2026.</p>
-      </figure>
-      <p class="w-go"><a class="w-try" href="/articulate.html">Articulate</a> <a href="https://pypi.org/project/articulate-writing/">pip install <span class="ident" translate="no">articulate-writing</span></a></p>
-    </section>
-    <section class="w-panel" id="w-low-water" aria-labelledby="wh-low-water">
-      <h2 id="wh-low-water" tabindex="-1">Low Water</h2>
-      <figure class="w-demo">
-        <div class="w-pair">
-          <img src="/media/low-water/walk-town-1600.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Low Water harbor town rendered under spectral coastal dusk lighting.">
-          <img src="/media/low-water/walk-forest-1600.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Low Water fog forest canopy and volumetric atmospheric scattering.">
-        </div>
-        <video class="w-loop" muted loop playsinline controls preload="none" width="480" height="360" poster="/media/front-door/heavenly-boat-poster.jpg"><source src="/media/front-door/heavenly-boat-480.mp4" type="video/mp4"></video>
-        <figcaption>Low Water live engine frames (Harbor Town and Fog Forest) paired with archival tide study from Heavenly Bodies (1920, Prelinger Archives).</figcaption>
-      </figure>
-      <p class="w-io">A five-era narrative game powered by deterministic BuildLang 2.0.0 rules, Superframe spectral atmosphere, and N99 8-Strip Octahedral Impostors (70.17% overdraw collapse).</p>
-      <p class="w-go"><a class="w-try" href="/low-water.html">Low Water Exhibit</a> <a href="/playground/#low-water">Walk in Playground</a> <a href="/superframe.html">Superframe &amp; RAW</a></p>
-    </section>
-    <section class="w-panel" id="w-writing" aria-labelledby="wh-writing">
-      <h2 id="wh-writing" tabindex="-1">Essays and films</h2>
-      <figure class="w-demo">
-        <video controls preload="none" playsinline width="1920" height="1080" poster="/media/explainers/checking-cost/poster.jpg"><source src="/media/explainers/checking-cost/checking-cost.mp4" type="video/mp4"><track kind="captions" src="/media/explainers/checking-cost/checking-cost.vtt" srclang="en" label="English"></video>
-        <figcaption>Claiming got cheap. Checking did not. A film, with captions.</figcaption>
-      </figure>
-      <ul class="w-list-plain">
-        <li><a href="/essays-history.html#src-who-knew-first">Who Knew First</a></li>
-        <li><a href="/essays-verification.html#src-checking-the-machines">An open letter on checking the machines</a></li>
-        <li><a href="/night-school.html">Night School: how AI works, in short films and labs</a></li>
-      </ul>
-      <p class="w-go"><a class="w-try" href="/publications.html">Writing</a> <a href="/explainers.html">Films</a></p>
-    </section>
-    <section class="w-panel" id="w-work" aria-labelledby="wh-work">
-      <h2 id="wh-work" tabindex="-1">Work and CV</h2>
-      <ul class="w-list-plain">
-        <li><a href="/person.html">Who I am: background, craft, convictions, and the five platforms</a></li>
-        <li><a href="/architecture.html">Five-platform architecture, benchmarks, and WF-01 to WF-08 pipelines</a></li>
-        <li><a href="/hire.html">Hire or collaborate: role-tailored resumes, cover letters, and proofs</a></li>
-        <li><a href="/cv.html">Full CV (HTML, PDF, Designed PDF, DOCX, TXT, Markdown)</a></li>
-        <li><a href="/portfolio.html">Portfolio: 41 merged upstream pull requests across 34 repositories</a></li>
-        <li><a href="/hire.html#src-flywheel-pilot">Flywheel verification pilot</a></li>
-      </ul>
-      <p class="w-go"><a class="w-try" href="/hire.html">Hire or collaborate</a> <a href="/person.html">About me</a> <a href="mailto:zaindharper@gmail.com">Email</a></p>
-    </section>
-    </div>
-  </section>
-  <section class="xh-hall" id="exhibit-hall" aria-labelledby="h-exhibit-hall">
-    <header class="xh-head">
-      <div>
-        <p class="xh-kicker">Exhibit Hall &middot; Real Engine Rendering &amp; Archival Collage &middot; 1 December 2026</p>
-        <h2 class="xh-title" id="h-exhibit-hall">Physical Light, Native Compilers &amp; Proof Surfaces</h2>
-        <p class="xh-lede">Every frame below is rendered by our own DX12, Vulkan, and WebGPU engines or drawn from public-domain scientific plates. Switch plates or pass them through our digital-to-analog crossover shaders (film stock, CRT scanline, halftone overprint, spectral metrology).</p>
-      </div>
-      <span class="xh-num" aria-hidden="true">01</span>
-    </header>
 
-    <div class="xh-controls" data-xh-plate-bar="home-engine-stage" role="group" aria-label="Select engine render plate">
-      <span class="xh-controls-label">16x-SSAA Plate</span>
-      <button type="button" class="xh-btn" aria-pressed="true" data-xh-src="/media/showcase-2026-12/exhibit-ecosystem-2026-12.png" data-xh-alt="Brutalist volcanic ziggurat and brass oculus over obsidian-teal ocean water under golden-hour volumetric shafts." data-xh-cap="Ecosystem Front Door (16x-SSAA RTX 4090): brutalist volcanic ziggurat, art-deco brass oculus, deep obsidian-teal ocean reflections, ACES filmic tone-mapping.">Ecosystem Oculus</button>
-      <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/showcase-2026-12/exhibit-buildlang-2026-12.png" data-xh-alt="Obsidian and brushed-copper optical prism bench with refractive crystal and caustic filaments." data-xh-cap="BuildLang 2.0.0 Optical Prism (16x-SSAA RTX 4090): 2-bounce refractive glass, amber-to-cobalt dispersion, grounded copper bench.">BuildLang Prism</button>
-      <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/showcase-2026-12/exhibit-playground-2026-12.png" data-xh-alt="Pacific Northwest basalt fjord with crepuscular golden shafts and brutalist tide pier." data-xh-cap="The Playground / Low Water (16x-SSAA RTX 4090): ridged-multifractal PNW basalt crags, volumetric shafts, dark emerald reflections.">PNW Fjord</button>
-      <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/showcase-2026-12/exhibit-flywheel-2026-12.png" data-xh-alt="Monumental gunmetal and aged-brass iris aperture with crystal witness lens and spectral dispersion." data-xh-cap="The Flywheel Witness Aperture (16x-SSAA RTX 4090): gunmetal iris blades, volumetric light cone, disciplined spectral bands on wet basalt.">Flywheel Iris</button>
-      <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/showcase-2026-12/exhibit-cmmns-2026-12.png" data-xh-alt="Board-formed concrete archival gallery with recessed ivory slabs and burnished brass rails." data-xh-cap="The Commons Archive Hall (16x-SSAA RTX 4090): board-formed architectural concrete, honed terrazzo reflections, brass rails.">Commons Hall</button>
-      <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/work/raw-hall-nave-v2-1920.webp" data-xh-alt="RAW Hall Nave v2 live engine render with shafts of light across stone arches." data-xh-cap="RAW Hall Nave v2: volumetric light shafts and ray-traced occlusion verified against CPU ground truth.">RAW Nave v2</button>
+<section class="xh-hall" id="exhibit-hall" aria-labelledby="h-exhibit-hall">
+  <header class="xh-head">
+    <div>
+      <p class="xh-kicker">Pass 2 Exhibition Stage &middot; 16x-SSAA RTX 4090 &amp; Archival Plates</p>
+      <h2 class="xh-title" id="h-exhibit-hall">Physical Light, Native Compilers &amp; Proof Surfaces</h2>
     </div>
+    <p class="xh-lede">Every frame below is rendered natively by our DX12, Vulkan, and WebGPU engines or drawn from public-domain scientific archives. Switch plates or pass them through our digital-to-analog crossover shaders.</p>
+  </header>
 
-    <div class="xh-controls" data-xh-modes="home-engine-stage" role="group" aria-label="Digital to analog crossover medium">
-      <span class="xh-controls-label">Crossover Shader</span>
-      <button type="button" class="xh-btn" aria-pressed="true" data-xh-set-mode="optical">Optical Raw</button>
-      <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="film">35mm Film Grain</button>
-      <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="crt">CRT Scanline</button>
-      <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="halftone">Halftone Print</button>
-      <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="spectral">Spectral Grid</button>
+  <div class="xh-controls" data-xh-plate-bar="home-engine-stage" role="group" aria-label="Select engine render plate">
+    <span class="xh-controls-label">16x-SSAA Plate</span>
+    <button type="button" class="xh-btn" aria-pressed="true" data-xh-src="/media/showcase-2026-12/exhibit-ecosystem-2026-12.png" data-xh-alt="Brutalist volcanic ziggurat and brass oculus over obsidian-teal ocean water under golden-hour volumetric shafts." data-xh-cap="Ecosystem Front Door (16x-SSAA RTX 4090): brutalist volcanic ziggurat, art-deco brass oculus, obsidian-teal reflections, ACES filmic tone-mapping.">Ecosystem Oculus</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/showcase-2026-12/exhibit-buildlang-2026-12.png" data-xh-alt="Obsidian and brushed-copper optical prism bench with refractive crystal and caustic filaments." data-xh-cap="BuildLang 2.0.0 Optical Prism (16x-SSAA RTX 4090): 2-bounce refractive glass, amber-to-cobalt dispersion, brushed copper bench.">BuildLang Prism</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/showcase-2026-12/exhibit-playground-2026-12.png" data-xh-alt="Pacific Northwest basalt fjord with crepuscular golden shafts and brutalist tide pier." data-xh-cap="The Playground / Low Water (16x-SSAA RTX 4090): ridged-multifractal PNW basalt crags, volumetric shafts, dark emerald reflections.">PNW Fjord</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/showcase-2026-12/exhibit-flywheel-2026-12.png" data-xh-alt="Monumental gunmetal and aged-brass iris aperture with crystal witness lens and spectral dispersion." data-xh-cap="The Flywheel Witness Aperture (16x-SSAA RTX 4090): gunmetal iris blades, volumetric light cone, disciplined spectral bands on wet basalt.">Flywheel Iris</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/showcase-2026-12/exhibit-cmmns-2026-12.png" data-xh-alt="Board-formed concrete archival gallery with recessed ivory slabs and burnished brass rails." data-xh-cap="The Commons Archive Hall (16x-SSAA RTX 4090): board-formed architectural concrete, honed terrazzo reflections, brass rails.">Commons Hall</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/work/raw-hall-nave-v2-1920.webp" data-xh-alt="RAW Hall Nave v2 live engine render with shafts of light across stone arches." data-xh-cap="RAW Hall Nave v2: volumetric light shafts and ray-traced occlusion verified against CPU ground truth.">RAW Nave v2</button>
+  </div>
+
+  <div class="xh-controls" data-xh-modes="home-engine-stage" role="group" aria-label="Digital to analog crossover medium">
+    <span class="xh-controls-label">Crossover Shader</span>
+    <button type="button" class="xh-btn" aria-pressed="true" data-xh-set-mode="optical">Optical Raw</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="film">35mm Film</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="crt">CRT Scanline</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="halftone">Halftone Print</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="spectral">Spectral Grid</button>
+  </div>
+
+  <figure style="margin:0 0 20px;">
+    <div class="xh-stage" id="home-engine-stage" data-xh-mode="optical">
+      <img src="/media/showcase-2026-12/exhibit-ecosystem-2026-12.png" width="1920" height="1080" decoding="async" alt="Brutalist volcanic ziggurat and brass oculus over obsidian-teal ocean water under golden-hour volumetric shafts.">
     </div>
+    <figcaption data-xh-plate-cap="home-engine-stage" style="margin-top:12px;font-size:0.92rem;color:var(--bui-ink-muted);">Ecosystem Front Door (16x-SSAA RTX 4090): brutalist volcanic ziggurat, art-deco brass oculus, obsidian-teal reflections, ACES filmic tone-mapping.</figcaption>
+  </figure>
 
-    <figure style="margin:0 0 24px;">
-      <div class="xh-stage" id="home-engine-stage" data-xh-mode="optical">
-        <img src="/media/showcase-2026-12/exhibit-ecosystem-2026-12.png" width="1920" height="1080" decoding="async" alt="Brutalist volcanic ziggurat and brass oculus over obsidian-teal ocean water under golden-hour volumetric shafts.">
-      </div>
-      <figcaption data-xh-plate-cap="home-engine-stage" style="margin-top:10px;font-size:0.9rem;color:rgba(241,236,224,0.84);">Ecosystem Front Door (16x-SSAA RTX 4090): brutalist volcanic ziggurat, art-deco brass oculus, deep obsidian-teal ocean reflections, ACES filmic tone-mapping.</figcaption>
+  <div class="xh-audio-bar" aria-label="Mastered exhibit gallery audio">
+    <div class="xh-audio-meta"><strong>Exhibit Score (Pass 2 DAW)</strong>86.0s 5-section D Dorian felt piano, bowed cello &amp; Navier glass chimes &middot; -14.05 LUFS, -1.79 dBTP, 0 clipped samples (opt-in)</div>
+    <audio controls preload="none" src="/media/showcase-2026-12/ambient-exhibit-2026-12.mp3" aria-label="Ambient Exhibit 2026-12 mastered 86-second physical-model DAW composition"></audio>
+  </div>
+
+  <div class="xh-grid">
+    <figure class="xh-plate">
+      <video controls preload="none" playsinline width="1920" height="1080" poster="/media/showcase-2026-12/hero-engine-reel-2026-12-poster.webp" aria-label="2026-12 60fps 4-act 1080p RTX 4090 hero engine reel"><source src="/media/showcase-2026-12/hero-engine-reel-2026-12.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">Pass 2 &middot; 60fps 4-Act RTX 4090</span><strong>Live Volumetric, Water &amp; Caustics 4-Act Reel (18.87 MB)</strong>Four-act 1080p 60fps showcase rendered with 2x RGSS and Lanczos-4 downsample, scored with the mastered 48 kHz DAW suite. <a href="/superframe.html#engine-films">Watch all engine films</a>.</figcaption>
     </figure>
 
-    <div class="xh-audio-bar" aria-label="Mastered exhibit gallery audio">
-      <div class="xh-audio-meta"><strong>Exhibit Score (Pass 2 DAW)</strong>86.0s 5-section D Dorian felt piano, bowed cello &amp; Navier glass chimes &middot; -14.05 LUFS, -1.79 dBTP, 0 clipped samples (opt-in)</div>
-      <audio controls preload="none" src="/media/showcase-2026-12/ambient-exhibit-2026-12.mp3" aria-label="Ambient Exhibit 2026-12 mastered 86-second physical-model DAW composition"></audio>
-    </div>
-
-    <nav class="bui-story-bar" aria-label="Cohesive ecosystem story">
-      <span class="bui-story-kicker">One Stack &middot; Full Story</span>
-      <div class="bui-story-links">
-        <a href="/person.html">Who I Am</a>
-        <a href="/architecture.html">Architecture</a>
-        <a href="/buildlang.html">BuildLang 2.0</a>
-        <a href="/flywheel.html">Flywheel 2.1</a>
-        <a href="/superframe.html">Superframe &amp; RAW</a>
-        <a href="/cmmns.html">CMMNS</a>
-        <a href="/security.html">Security</a>
-        <a href="/portfolio.html">Portfolio (41 PRs)</a>
-        <a href="/hire.html">8 Resume Tracks</a>
-      </div>
-    </nav>
-
-    <div class="xh-grid">
-      <figure class="xh-plate">
-        <video controls preload="none" playsinline width="1920" height="1080" poster="/media/showcase-2026-12/exhibit-ecosystem-2026-12.png" aria-label="2026-12 60fps 4-act 1080p RTX 4090 hero engine reel"><source src="/media/showcase-2026-12/hero-engine-reel-2026-12.mp4" type="video/mp4"></video>
-        <figcaption><span class="xh-tag">Pass 2 &middot; 60fps 4-Act RTX 4090</span><strong>Live Volumetric, Water &amp; Caustics 4-Act Reel (18.87 MB)</strong>Four-act 1080p 60fps showcase rendered with 2x RGSS and Lanczos-4 downsample, scored with the mastered 48 kHz DAW suite. <a href="/superframe.html#engine-films">Watch all 6 engine films</a>.</figcaption>
-      </figure>
-
-      <figure class="xh-plate">
-        <div class="xh-split" data-xh-split>
-          <span class="xh-split-badge is-left">Baseline</span>
-          <span class="xh-split-badge is-right">RAW Spectral</span>
-          <img src="/media/raw-native/engine-tiltshift/town-ours-960.webp" width="960" height="540" decoding="async" alt="RAW spectral and tilt-shift pass on coastal town.">
-          <div class="xh-split-clip" data-xh-clip>
-            <img src="/media/raw-native/engine-tiltshift/town-plain-960.webp" width="960" height="540" decoding="async" alt="Baseline plain render of coastal town.">
-          </div>
-          <input class="xh-split-range" type="range" min="5" max="95" value="50" aria-label="Split between baseline render and RAW spectral pass" data-xh-range>
-        </div>
-        <figcaption><span class="xh-tag">Interactive Optical Split</span><strong>RAW DX12 Spectral &amp; Tilt-Shift Pipeline</strong>Drag the brass divider to compare baseline lighting against our BT.2020 spectral atmosphere pass. <a href="/superframe.html">Open full Superframe &amp; RAW Exhibit</a>.</figcaption>
-      </figure>
-    </div>
-
-    <div class="xh-grid-3" aria-label="Archival instruments and physical texture plates">
-      <figure class="xh-plate is-square">
-        <img src="/media/front-door/astrolabe-met-1462-1200.webp" width="1200" height="900" decoding="async" alt="Brass astrolabe (1462), Metropolitan Museum of Art public domain archive.">
-        <figcaption><span class="xh-tag">Archive 1462</span><strong>Brass Astrolabe (Met Archive)</strong>Mechanical calculation inscribed in metal: lineage of deterministic instruments.</figcaption>
-      </figure>
-      <figure class="xh-plate is-square">
-        <img src="/media/front-door/volvelle-apianus-1540-1100.webp" width="1100" height="825" decoding="async" alt="Astronomicum Caesareum paper volvelle by Petrus Apianus (1540), public domain.">
-        <figcaption><span class="xh-tag">Archive 1540</span><strong>Apianus Volvelle (Astronomicum Caesareum)</strong>Layered paper dials computing planetary positions without hidden state.</figcaption>
-      </figure>
-      <figure class="xh-plate is-square">
-        <img src="/media/front-door/eclipse-nasa-2017-1200.webp" width="1200" height="900" decoding="async" alt="Total solar eclipse corona (2017), NASA public domain photograph.">
-        <figcaption><span class="xh-tag">Archive 2017</span><strong>Solar Corona (NASA)</strong>One bright ring held in deep dark: reference for dynamic range and bloom.</figcaption>
-      </figure>
-    </div>
-
-    <ul class="xh-metrics" aria-label="December 1, 2026 verified breakthroughs">
-      <li><span class="xh-m-val">BuildLang 2.0.0</span><span class="xh-m-lbl">Self-hosted Stage-2 zero-C 5-ISA compiler (GAPS=0) compiling all 40 pages natively.</span></li>
-      <li><span class="xh-m-val">2.658 BPB</span><span class="xh-m-lbl">N89/N98 HyperSym-SDM CPU-only beating RTX 4090 Transformer baseline.</span></li>
-      <li><span class="xh-m-val">8.29x FP64</span><span class="xh-m-lbl">N92/N97 Fused GPU Ozaki-II over RTX 4090 FP64 at 120x higher accuracy.</span></li>
-      <li><span class="xh-m-val">192,797 fn/s</span><span class="xh-m-lbl">N93/N95 Debuild native binary decompiler (debuild.exe) + N88 Daybreak MCP.</span></li>
-      <li><span class="xh-m-val">70.17% Cut</span><span class="xh-m-lbl">N99 8-Strip Octahedral Impostors overdraw collapse + raw-rt9 Wave 1 (583/583).</span></li>
-      <li><span class="xh-m-val">287,847 Docs</span><span class="xh-m-lbl">Lossless ecosystem_atlas.sqlite + N91 Math-Physics (398x FWHT / 346x Tropical) + N96 SAE (116x).</span></li>
-    </ul>
-  </section>
-  <div class="landmarks" id="work" data-medium="viscous">
-    <section class="lm" id="lm-buildlang" aria-labelledby="h-buildlang"><div class="lm-in">
-      <h2 id="h-buildlang" class="lm-word"><span class="d-3d" data-hue="bldlng">BuildLang</span> <span class="pf-mark">BLDLNG</span></h2><p class="lm-def"><dfn class="term" data-hue="bldlng">BuildLang</dfn> means the language, its compiler buildc and its package registry; it is not a build system.</p>
-      <div class="pf" id="pf-buildlang">
-        <div class="pf-words">
-          <h3 id="hpf-buildlang"><span class="pf-product">BuildLang <a class="pf-ver" href="https://github.com/HarperZ9/buildlang">2.0.0</a></span></h3>
-          <p class="pf-what">A self-hosted compiled language (GAPS=0) where a function's type lists what it may touch. Ships N88 Daybreak Universal MCP, N89/N98 HyperSym-SDM (2.658 BPB CPU-only beating RTX 4090 Transformer), N90 Ring -1 RTL + Ring 0 BuildOS, N91 Math-Physics (398x FWHT / 346x Tropical), N92/N97 Fused GPU Ozaki-II (8.29x over RTX 4090 FP64, 120x more accurate), N93/N95 Debuild (192,797 funcs/s + debuild.exe), N96 Distillation &amp; TopK SAE (116x), and N99 8-Strip Octahedral Impostors (70.17% overdraw collapse).</p>
-          <p class="pf-run"><code>cargo install buildlang --locked</code></p>
-          <nav class="pf-ways" aria-labelledby="hpf-buildlang"><a class="pf-go" href="#w-buildlang">See it work</a><a href="/buildlang.html">BuildLang 2.0.0 architecture &amp; proofs</a><a href="https://github.com/HarperZ9/buildlang">Source</a></nav>
-          <p class="pf-verified"><b>Verified</b> 1 December 2026: BuildLang 2.0.0 self-hosted (GAPS=0) compiles all 40 canonical pages natively via site-src/bld/site_compiler.bld; latest crates.io release 1.15.0, N88-N99 merged on main.</p>
-        </div>
-      </div>
-    </div></section>
-    <section class="lm" id="lm-flywheel" aria-labelledby="h-flywheel"><div class="lm-in">
-      <h2 id="h-flywheel" class="lm-word"><span class="d-3d" data-hue="theflywheel">Flywheel</span> <span class="pf-mark">THEFLYWHEEL</span></h2><p class="lm-def"><dfn class="term" data-hue="theflywheel">Flywheel</dfn> is an AI workstation and coding harness for any model, with runs you can recheck. CMMNS, which reads public replies, and Articulate, which checks prose, sit beside it. Each one shows its evidence and leaves the decision to you.</p>
-      <div class="pf" id="pf-flywheel">
-        <div class="pf-words">
-          <h3 id="hpf-flywheel"><span class="pf-product">Flywheel <a class="pf-ver" href="https://github.com/HarperZ9/flywheel/releases/tag/v2.1.0">2.1.0</a></span></h3>
-          <p class="pf-what">An OSI MIT-licensed AI workstation and coding harness that you host yourself. It runs any model, hosted or local, behind one interface, with a desktop assistant, a coding agent, Data Forge proof-carrying distillation (1,792.8 rows/s, RFC 6962 Merkle Dataset Cards), and local model forge (JFC3P-14B-Oracle v5 66/84 Arm C = 78.57%, JFC3P-Titan-1M v2). What sets it apart: every step is kept as a <dfn class="term" data-hue="theflywheel">receipt</dfn>: a record of each step's inputs, output and hashes that anyone can recheck offline, not a log of what the model claimed.</p>
-          <p class="pf-run"><code>pip install <span class="ident" translate="no">flywheel-verify</span></code>, then <code>flywheel up</code></p>
-          <nav class="pf-ways" aria-labelledby="hpf-flywheel"><a class="pf-go" href="#w-flywheel">See it work</a><a href="/flywheel.html#src-demo-flywheel">Watch a check, a tamper and a refusal</a><a href="https://github.com/HarperZ9/flywheel">Source</a></nav>
-          <p class="pf-verified"><b>Verified</b> 27 November 2026: version 2.1.0 is the latest GitHub release of HarperZ9/flywheel (27 November 2026) and the current PyPI version of flywheel-verify.</p>
-        </div>
-      </div>
-      <div class="pf" id="pf-cmmns">
-        <div class="pf-words">
-          <h3 id="hpf-cmmns"><span class="pf-name d-fine" data-hue="thecmmns">THE COMMONS</span><span class="pf-mark">THECMMNS</span><span class="pf-product">CMMNS <a class="pf-ver" href="https://github.com/HarperZ9/cmmns/releases/tag/v3.11.0">3.11.0</a></span></h3>
-          <p class="pf-what">A browser extension that shows where a reply comes from, how it argues, and whether a fact-checker has looked at the claim.</p>
-          <p class="pf-run">Download <span class="ident" translate="no">cmmns-chrome-3.11.0.zip</span>, then Load unpacked</p>
-          <nav class="pf-ways" aria-labelledby="hpf-cmmns"><a class="pf-go" href="#w-commons">See it work</a><a href="/cmmns.html#try">Try it on your own words</a><a href="https://github.com/HarperZ9/cmmns">Source</a></nav>
-          <p class="pf-verified"><b>Verified</b> 27 November 2026: version 3.11.0 is the latest GitHub release of HarperZ9/cmmns (27 November 2026), and cmmns-chrome-3.11.0.zip is attached to it.</p>
-        </div>
-      </div>
-      <div class="pf" id="pf-articulate">
-        <div class="pf-words">
-          <h3 id="hpf-articulate"><span class="pf-name d-fine" data-hue="artiql8">ARTICULATE</span><span class="pf-mark">ARTIQL8</span><span class="pf-product">Articulate <a class="pf-ver" href="https://github.com/HarperZ9/articulate/releases/tag/v0.19.1">0.19.1</a></span></h3>
-          <p class="pf-what">Names each writing pattern in your prose with the line it is on, on your own computer.</p>
-          <p class="pf-run"><code>pip install <span class="ident" translate="no">articulate-writing</span></code>, then <code>articulate check notes.md</code></p>
-          <nav class="pf-ways" aria-labelledby="hpf-articulate"><a class="pf-go" href="#w-articulate">See it work</a><a href="/tools.html#src-repo-explainers-articulate">How it works, animated</a><a href="https://github.com/HarperZ9/flywheel/tree/main/packages/articulate">Source</a></nav>
-          <p class="pf-verified"><b>Verified</b> 27 November 2026: version 0.19.1 is the latest GitHub release of HarperZ9/articulate (15 November 2026) and the current PyPI version of articulate-writing.</p>
-        </div>
-      </div>
-    </div></section>
-    <section class="lm" id="lm-engine" aria-labelledby="h-engine"><div class="lm-in">
-      <h2 id="h-engine" class="lm-word"><span class="d-3d" data-hue="theplygrnd">The Playground</span> <span class="pf-mark">THEPLAYGRND</span></h2><p class="lm-def"><dfn class="term" data-hue="theplygrnd">The Playground</dfn> is a rendering engine and unified creative field that turns one description into picture, weave, type, world and sound.</p>
-      <div class="pf" id="pf-raw-native">
-        <div class="pf-words">
-          <h3 id="hpf-raw-native"><span class="pf-product">The native renderer <a class="pf-ver" href="https://github.com/HarperZ9/raw-native/releases/tag/v0.8.0">0.8.0</a></span></h3>
-          <p class="pf-what">The OSI MIT-licensed part of The Playground that renders frames in C++ on Direct3D 12, Vulkan and WebGPU (9 of 9 bit-exact C++ to BuildLang renderer modules, superframe #161), released as raw-native. It draws each frame twice, on the CPU reference and on the GPU, and certifies whether they agree. Its light comes from <dfn class="term" data-hue="theplygrnd">radiance cascades</dfn>: light gathered by rings of probes, each ring reaching farther at coarser detail, an approximation checked against a traced reference.</p>
-          <p class="pf-run">Download <span class="ident" translate="no">raw-native-0.8.0-windows-x64.zip</span> from the release</p>
-          <nav class="pf-ways" aria-labelledby="hpf-raw-native"><a class="pf-go" href="#w-engine">See it work</a><a href="/playground/#native">Render the frame, then check it</a><a href="https://github.com/HarperZ9/superframe/tree/main/native">Source</a></nav>
-          <p class="pf-verified"><b>Verified</b> 27 November 2026: version 0.8.0 is the latest GitHub release of HarperZ9/raw-native (14 October 2026), and raw-native-0.8.0-windows-x64.zip is attached to it.</p>
-        </div>
-      </div>
-      <div class="pf" id="pf-superframe">
-        <div class="pf-words">
-          <h3 id="hpf-superframe"><span class="pf-product">Superframe <a class="pf-ver" href="https://github.com/HarperZ9/superframe/releases/tag/v0.4.0">0.4.0</a></span></h3>
-          <p class="pf-what">The OSI MIT-licensed core of The Playground (relicensed via superframe #162). One seed, written in plain words, comes back as paint, living type, lines, carved material, sound and touch. It is <dfn class="term" data-hue="theplygrnd">deterministic</dfn>: the same words and seed give the same bytes on every run, not just a similar picture.</p>
-          <p class="pf-run"><code>git clone https://github.com/HarperZ9/superframe</code>, then <code>npm run make</code> <span class="pf-note">(Node 24 or later)</span></p>
-          <nav class="pf-ways" aria-labelledby="hpf-superframe"><a class="pf-go" href="#w-engine">See it work</a><a href="/playground/#superframe">One recipe in every medium</a><a href="https://github.com/HarperZ9/superframe">Source</a></nav>
-          <p class="pf-verified"><b>Verified</b> 27 November 2026: version 0.4.0 is the latest GitHub release of HarperZ9/superframe (27 November 2026).</p>
-        </div>
-      </div>
-    </div></section>
-    <section class="lm" id="lm-game" aria-labelledby="h-game"><div class="lm-in">
-      <h2 id="h-game" class="lm-word"><span class="d-3d" data-hue="game">Game</span></h2><p class="lm-def">Low Water, the game made with The Playground.</p>
-      <div class="pf" id="pf-low-water">
-        <div class="pf-words">
-          <h3 id="hpf-low-water"><span class="pf-product">Low Water</span></h3>
-          <p class="pf-what">A narrative game in five eras, made with The Playground as its full-scale demonstration.</p>
-          
-          <nav class="pf-ways" aria-labelledby="hpf-low-water"><a class="pf-go" href="#w-low-water">See it work</a><a href="/low-water.html">Low Water Exhibit</a><a href="/playground/#low-water">Walk in Playground</a></nav>
-          <p class="pf-verified"><b>Verified</b> 27 November 2026: 4 pull requests are merged on main: raw-native #239 adds the fight timeline and its match against the game's JavaScript engine; raw-native #242 adds hit volumes and the timing of telegraphed strikes; buildlang #135 adds the game's rules module, written in BuildLang; buildlang #158 records 40 of 40 combat traces matching the game's own corpus.</p>
-        </div>
-      </div>
-    </div></section>
+    <figure class="xh-plate">
+      <video controls preload="none" playsinline width="1920" height="1080" poster="/media/showcase-2026-12/exhibit-unified-showcase-2026-12-poster.webp" aria-label="Unified Epistemics and Sovereign Stack Pass 2 Showcase"><source src="/media/showcase-2026-12/exhibit-unified-showcase-2026-12.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">Pass 2 &middot; Dec 2026 Unified Showcase</span><strong>Unified Epistemics &amp; Sovereign Stack (1080p)</strong>Tools Are Philosophy from Ring -1 RTL and BuildLang 2.0.0 through The Playground, Flywheel, and The Commons. <a href="/explainers.html">All Pass 2 Explainers</a>.</figcaption>
+    </figure>
   </div>
-  <section class="lm lm-site" id="site" aria-labelledby="h-site">
-    <div class="lm-in"><h2 id="h-site" class="lm-word"><span class="d-3d" data-hue="brass">Site</span></h2><p class="lm-def">This site, built with The Playground.</p>
-      <div class="pf" id="pf-site">
-        <div class="pf-words">
-          <h3 id="hpf-site"><span class="pf-product">This site</span></h3>
-          <p class="pf-what">Ten places, each a medium with the laws it draws on.</p>
-          
-          <nav class="pf-ways" aria-labelledby="hpf-site"><a class="pf-go" href="#p-light">The places</a><a href="https://github.com/HarperZ9/HarperZ9.github.io">Source</a></nav>
-          
+
+  <div class="xh-grid">
+    <figure class="xh-plate">
+      <video controls preload="none" playsinline width="1920" height="1080" poster="/media/showcase-2026-12/explainer-ecosystem-2026-12-poster.webp" aria-label="Ecosystem Overview Pass 2 Explainer"><source src="/media/showcase-2026-12/explainer-ecosystem-2026-12.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">Pass 2 &middot; Ecosystem Explainer</span><strong>An Epistemics Engine for Everything (24s)</strong>Slow architectural overview of how all five platforms interlock behind offline receipts. <a href="/architecture.html">Platform Architecture</a>.</figcaption>
+    </figure>
+
+    <figure class="xh-plate">
+      <div class="xh-split" data-xh-split>
+        <span class="xh-split-badge is-left">Baseline</span>
+        <span class="xh-split-badge is-right">RAW Spectral</span>
+        <img src="/media/raw-native/engine-tiltshift/town-ours-960.webp" width="960" height="540" decoding="async" alt="RAW spectral and tilt-shift pass on coastal town.">
+        <div class="xh-split-clip" data-xh-clip>
+          <img src="/media/raw-native/engine-tiltshift/town-plain-960.webp" width="960" height="540" decoding="async" alt="Baseline plain render of coastal town.">
         </div>
-      </div></div>
-    <div class="bazaar" aria-label="Places">
-
-  <article class="place" id="p-light" data-place="light" data-form="grain" data-medium="thin" aria-labelledby="hp-light">
-    <div class="place-in">
-      <figure class="lead-box"><div class="lead-gate"><div class="lead-piece" data-walk="aperture" data-walk-o="{&quot;blades&quot;:7}"><img class="lead" src="/media/world/glass-water/close-1920.webp" srcset="/media/world/glass-water/close-960.webp 960w, /media/world/glass-water/close-1920.webp 1920w, /media/world/glass-water/close-3840.webp 3840w" sizes="(max-width: 860px) 100vw, 66vw" width="1920" height="1080" alt="Glass letters spelling light, standing in calm water at a low sun; the horizon bends through them." loading="lazy" decoding="async"></div></div><figcaption class="lead-cap">Glass letters in calm water at a low sun. It opens like an iris.</figcaption></figure>
-      <div class="place-words">
-        <h3 id="hp-light">Light and glass</h3>
-        <ul class="laws"><li>Light bends at an interface by the ratio of refractive indices; from under water the sky shows as a window of half-angle 48.6 degrees.</li></ul>
-        <nav class="ways" aria-label="Light and glass"><a href="/elements.html#src-glass-water">Glass and water, live</a><a href="/playground/">Glass, liquid and tube</a><a href="/elements.html#src-world-playbook-examples-caustic">Caustic</a><a href="/elements.html#src-world-ui-directions-cs-max-flywheel">Flywheel in light</a></nav>
+        <input class="xh-split-range" type="range" min="5" max="95" value="50" aria-label="Split between baseline render and RAW spectral pass" data-xh-range>
       </div>
-    </div>
-  </article>
+      <figcaption><span class="xh-tag">Interactive Optical Split</span><strong>RAW DX12 Spectral &amp; Tilt-Shift Pipeline</strong>Drag the brass divider to compare baseline lighting against our BT.2020 spectral atmosphere pass. <a href="/superframe.html">Open Superframe &amp; RAW Exhibit</a>.</figcaption>
+    </figure>
+  </div>
 
-  <article class="place" id="p-type" data-place="type" data-form="glyph" data-medium="medium" aria-labelledby="hp-type">
-    <div class="place-in">
-      <figure class="lead-box"><div class="lead-gate"><div class="lead-piece" data-walk="letterSet" data-walk-o="{&quot;letters&quot;:9}"><video class="lead" muted loop playsinline preload="none" data-poster="/media/world/lettering/deco-arc" width="1280" height="720" aria-label="Accession, the name of our typeface, set in a sunburst of stepped deco strokes, the rays turning slowly." data-loop>
-      <source src="/media/world/lettering/deco-arc-640.webm" type='video/webm; codecs="av01.0.04M.08"' media="(max-width: 860px)"><source src="/media/world/lettering/deco-arc-640.mp4" type="video/mp4" media="(max-width: 860px)"><source src="/media/world/lettering/deco-arc.webm" type='video/webm; codecs="av01.0.08M.08"'><source src="/media/world/lettering/deco-arc.mp4" type="video/mp4"></video></div></div><figcaption class="lead-cap">Accession, our typeface, in stepped deco strokes. It is set a letter at a time.</figcaption></figure>
-      <div class="place-words">
-        <h3 id="hp-type">Type and lettering</h3>
-        <ul class="laws"><li>In intaglio, tone comes from line density and width under a raking light, never from flat fill; the edge exists where cuts end.</li></ul>
-        <nav class="ways" aria-label="Type and lettering"><a href="/guides.html#src-world-typeengine-living">Living type</a><a href="/guides.html#src-world-typeengine-room">The type room</a><a href="/elements.html">Element table</a><a href="/elements.html#src-accession">Accession</a></nav>
-      </div>
-    </div>
-  </article>
+  <div class="xh-grid-3" aria-label="Archival instruments and physical texture plates">
+    <figure class="xh-plate is-square">
+      <img src="/media/front-door/astrolabe-met-1462-1200.webp" width="1200" height="900" decoding="async" alt="Brass astrolabe (1462), Metropolitan Museum of Art public domain archive.">
+      <figcaption><span class="xh-tag">Archive 1462</span><strong>Brass Astrolabe (Met Archive)</strong>Mechanical calculation inscribed in metal: lineage of deterministic instruments.</figcaption>
+    </figure>
+    <figure class="xh-plate is-square">
+      <img src="/media/front-door/volvelle-apianus-1540-1100.webp" width="1100" height="825" decoding="async" alt="Astronomicum Caesareum paper volvelle by Petrus Apianus (1540), public domain.">
+      <figcaption><span class="xh-tag">Archive 1540</span><strong>Apianus Volvelle (Astronomicum Caesareum)</strong>Layered paper dials computing planetary positions without hidden state.</figcaption>
+    </figure>
+    <figure class="xh-plate is-square">
+      <img src="/media/front-door/eclipse-nasa-2017-1200.webp" width="1200" height="900" decoding="async" alt="Total solar eclipse corona (2017), NASA public domain photograph.">
+      <figcaption><span class="xh-tag">Archive 2017</span><strong>Solar Corona (NASA)</strong>One bright ring held in deep dark: reference for dynamic range and bloom.</figcaption>
+    </figure>
+  </div>
 
-  <article class="place" id="p-mosaic" data-place="mosaic" data-form="tile" data-medium="medium" aria-labelledby="hp-mosaic">
-    <div class="place-in">
-      <figure class="lead-box"><div class="lead-gate"><div class="lead-piece" data-walk="tiles" data-walk-o="{&quot;cols&quot;:8,&quot;rows&quot;:5}"><video class="lead" muted loop playsinline preload="none" data-poster="/media/world/lettering/mosaic-smalti" width="1280" height="720" aria-label="The Commons laid in gold glass smalti on a blue ground, the courses of tiles following each stroke." data-loop>
-      <source src="/media/world/lettering/mosaic-smalti-640.webm" type='video/webm; codecs="av01.0.04M.08"' media="(max-width: 860px)"><source src="/media/world/lettering/mosaic-smalti-640.mp4" type="video/mp4" media="(max-width: 860px)"><source src="/media/world/lettering/mosaic-smalti.webm" type='video/webm; codecs="av01.0.08M.08"'><source src="/media/world/lettering/mosaic-smalti.mp4" type="video/mp4"></video></div></div><figcaption class="lead-cap">The Commons in gold glass smalti. Its tiles close course by course.</figcaption></figure>
-      <div class="place-words">
-        <h3 id="hp-mosaic">Mosaic</h3>
-        <ul class="laws"><li>Tesserae are laid in courses (andamento) that follow the form's contour, so the flow of the tiles describes the shape.</li></ul>
-        <nav class="ways" aria-label="Mosaic"><a href="/elements.html#src-world-playbook-examples-mosaic">Scatter</a><a href="/elements.html">The element table</a><a href="/playground/">Plates</a></nav>
-      </div>
-    </div>
-  </article>
-
-  <article class="place" id="p-water" data-place="water" data-form="drop" data-medium="thin" aria-labelledby="hp-water">
-    <div class="place-in">
-      <figure class="lead-box"><div class="lead-gate"><div class="lead-piece" data-walk="inkBleed" data-walk-o="{}"><video class="lead" muted loop playsinline preload="none" data-poster="/media/world/lettering/pearls" width="1280" height="720" aria-label="Low Water, the title of our game, strung in nacre, its sheen moving like water over the beads." data-loop>
-      <source src="/media/world/lettering/pearls-640.webm" type='video/webm; codecs="av01.0.04M.08"' media="(max-width: 860px)"><source src="/media/world/lettering/pearls-640.mp4" type="video/mp4" media="(max-width: 860px)"><source src="/media/world/lettering/pearls.webm" type='video/webm; codecs="av01.0.08M.08"'><source src="/media/world/lettering/pearls.mp4" type="video/mp4"></video></div></div><figcaption class="lead-cap">Low Water in nacre. It spreads the way a drop of ink does.</figcaption></figure>
-      <div class="place-words">
-        <h3 id="hp-water">Ink and water</h3>
-        <ul class="laws"><li>A dye spreads with radius growing as the square root of time (r ~ t^0.5); a moving front grows linearly.</li></ul>
-        <nav class="ways" aria-label="Ink and water"><a href="/world/universe/proto/#src-world-universe-proto-path">The road</a><a href="/elements.html#src-world-exhibit-palimpsest">Palimpsest</a><a href="/world/universe/proto/index.html">The map</a></nav>
-      </div>
-    </div>
-  </article>
-
-  <article class="place" id="p-sound" data-place="sound" data-form="stroke" data-medium="thin" aria-labelledby="hp-sound">
-    <div class="place-in">
-      <figure class="lead-box"><div class="lead-gate"><div class="lead-piece" data-walk="waveform" data-walk-o="{&quot;cycles&quot;:3}"><div class="lead hum"><canvas class="hum-wave" aria-hidden="true"></canvas><button type="button" class="hum-press" data-hum aria-pressed="false" aria-describedby="hum-what">Hum v4</button><span id="hum-what" class="sr-only">Hum v4, the site's theme: 112 beats a minute, felt in half time.</span></div></div></div><figcaption class="lead-cap">Hum v4, the site’s theme. Press to play it. At rest the line marks two bars of its beat; while it plays, the line is the live waveform.</figcaption></figure>
-      <div class="place-words">
-        <h3 id="hp-sound">Sound</h3>
-        <ul class="laws"><li>The pad dips about 6 dB under each kick (5.9 dB on 92% of kicks in Stolie): separation by ducking.</li></ul>
-        <nav class="ways" aria-label="Sound"><a href="/playground/">The theme</a><a href="/elements.html#src-world-visualizer-web-grid">The score on a grid</a><a href="/elements.html#src-world-exhibit-listen">Three sounds that lie</a></nav>
-      </div>
-    </div>
-  </article>
-
-  <article class="place" id="p-data" data-place="data" data-form="tile" data-medium="medium" aria-labelledby="hp-data">
-    <div class="place-in">
-      <figure class="lead-box"><div class="lead-gate"><div class="lead-piece" data-walk="strata" data-walk-o="{&quot;layers&quot;:7}"><img class="lead" src="/media/world/library/concept-layers.webp" width="2600" height="1900" alt="The reference library's concepts in seven translucent strata, from materials down to meaning." loading="lazy" decoding="async"></div></div><figcaption class="lead-cap">The reference library in seven strata, laid from the bottom up.</figcaption></figure>
-      <div class="place-words">
-        <h3 id="hp-data">Data and the visualizer</h3>
-        <ul class="laws"><li>Perceived change follows the ratio, not the difference: each added transparent layer reads as a smaller step, so a fifth layer barely reads darker (Albers, Interaction of Color, plate XX-1).</li></ul>
-        <nav class="ways" aria-label="Data and the visualizer"><a href="/playground/">Seabed</a><a href="/elements.html#src-swatches">The swatch library</a><a href="/elements.html">The element table</a></nav>
-      </div>
-    </div>
-  </article>
-
-  <article class="place" id="p-motion" data-place="motion" data-form="stroke" data-medium="medium" aria-labelledby="hp-motion">
-    <div class="place-in">
-      <figure class="lead-box"><div class="lead-gate"><div class="lead-piece" data-walk="filmGate" data-walk-o="{&quot;frames&quot;:3}"><div class="lead" data-alive="livestill"><img src="/world/ui/assets/muybridge-758-720.webp" width="720" height="402" alt="Muybridge's cockatoo in flight, Animal Locomotion plate 758 (1887), held as a living still." loading="lazy" decoding="async"></div></div></div><figcaption class="lead-cap">Muybridge’s cockatoo, 1887, held as a living still. It is pulled into the gate a frame at a time.</figcaption></figure>
-      <div class="place-words">
-        <h3 id="hp-motion">Motion and film</h3>
-        <ul class="laws"><li>Physical imperfection (ink spread, paper grain, registration error) makes motion feel alive.</li></ul>
-        <nav class="ways" aria-label="Motion and film"><a href="/explainers.html">Films</a><a href="/elements.html#src-world-playbook-examples-cadence">Weather, on twos</a><a href="/night-school.html">Night School</a></nav>
-      </div>
-    </div>
-  </article>
-
-  <article class="place" id="p-exhibit" data-place="exhibit" data-form="grain" data-medium="viscous" aria-labelledby="hp-exhibit">
-    <div class="place-in">
-      <figure class="lead-box"><div class="lead-gate"><div class="lead-piece" data-walk="curtain" data-walk-o="{}"><div class="lead" data-alive="livestill"><img src="/world/ui/assets/goya-nobody-720.webp" width="720" height="1137" alt="Goya's Nobody knows himself: masked figures, held as a living still." loading="lazy" decoding="async"></div></div></div><figcaption class="lead-cap">Goya, Nobody knows himself. It is unmasked from the centre.</figcaption></figure>
-      <div class="place-words">
-        <h3 id="hp-exhibit">The exhibit</h3>
-        <ul class="laws"><li>Split an argument into premises, presuppositions and conclusions; read conjunctions as turns or continuations; mark the movements (chain, list, turn) so the whole can be rebuilt. The same decomposition the art studies use, applied to text.</li></ul>
-        <nav class="ways" aria-label="The exhibit"><a href="/playground/">We are here</a><a href="/elements.html#src-world-exhibit-balance">The false balance</a><a href="/elements.html#src-world-ui-directions-cs-max-exhibit">The Baron's room</a></nav>
-      </div>
-    </div>
-  </article>
-
-  <article class="place" id="p-engine" data-place="engine" data-form="glyph" data-medium="medium" aria-labelledby="hp-engine">
-    <div class="place-in">
-      <figure class="lead-box"><div class="lead-gate"><div class="lead-piece" data-walk="rake" data-walk-o="{}"><img class="lead" src="/media/world/superframe/material-lit-1920.webp" srcset="/media/world/superframe/material-lit-960.webp 960w, /media/world/superframe/material-lit-1920.webp 1920w, /media/world/superframe/material-lit-3840.webp 3840w" sizes="(max-width: 860px) 100vw, 66vw" width="1920" height="1080" alt="A superframe render as grey clay relief under light from the upper left: coral ridges stand up, a contour lens is finely grooved and the ink pools as a soft dip." loading="lazy" decoding="async"></div></div><figcaption class="lead-cap">A Playground render as clay relief. The light crosses it from the upper left.</figcaption></figure>
-      <div class="place-words">
-        <h3 id="hp-engine">The engine</h3>
-        <ul class="laws"><li>Break every reference into parts and recombine them into our own system; never copy piecewise.</li></ul>
-        <nav class="ways" aria-label="The engine"><a href="/superframe.html">Superframe &amp; RAW Exhibit</a><a href="/superframe.html#engine-films">Engine Films</a><a href="/studio.html">34-Engine Studio</a><a href="/playground/">The Playground</a></nav>
-      </div>
-    </div>
-  </article>
-
-  <article class="place" id="p-tools" data-place="tools" data-form="tile" data-medium="viscous" aria-labelledby="hp-tools">
-    <div class="place-in">
-      <figure class="lead-box"><div class="lead-gate"><div class="lead-piece" data-walk="press" data-walk-o="{}"><img class="lead" src="/media/world/lettering/intaglio-lines-1920.webp" srcset="/media/world/lettering/intaglio-lines-960.webp 960w, /media/world/lettering/intaglio-lines-1920.webp 1920w, /media/world/lettering/intaglio-lines-3840.webp 3840w" sizes="(max-width: 860px) 100vw, 66vw" width="1920" height="1080" alt="No receipt, no accept, the rule Flywheel keeps, engraved in intaglio lines and pressed into laid paper beside an embossed guilloche seal with FW in gold foil, over a dotted rule." loading="lazy" decoding="async"></div></div><figcaption class="lead-cap">The rule Flywheel keeps, engraved in intaglio. It is pressed onto the sheet.</figcaption></figure>
-      <div class="place-words">
-        <h3 id="hp-tools">Tools</h3>
-        
-        <nav class="ways" aria-label="Tools"><a href="/flywheel.html">Flywheel</a><a href="/cmmns.html" class="caps">CMMNS</a><a href="/articulate.html">Articulate</a><a href="/flywheel.html#src-emet" class="caps">EMET</a><a href="/buildlang.html">BuildLang</a><a href="/playground/#superframe">Superframe</a><a href="/playground/#native">raw-native</a><a href="/tools.html">159 Repos</a><a href="/models.html">Models</a><a href="/cmmns.html#src-learn">learn</a><a href="/guides.html#src-workshop">The workshop</a></nav>
-      </div>
-    </div>
-  </article>
-    </div>
-  </section>
-  <section class="lm lm-everything" id="everything" aria-labelledby="h-everything"><div class="lm-in">
-    <h2 id="h-everything" class="lm-word"><span class="d-3d" data-hue="brass">Everything</span></h2><p class="lm-def">Every piece of work, current and past, with its status.</p>
-      <div class="pf" id="pf-research">
-        <div class="pf-words">
-          <h3 id="hpf-research"><span class="pf-name d-fine" data-hue="rsrch">RESEARCH</span><span class="pf-mark">RSRCH</span><span class="pf-product">Essays and papers</span></h3>
-          <p class="pf-what">Essays, papers and the experiments behind them, each written down before it ran, nulls included.</p>
-          
-          <nav class="pf-ways" aria-labelledby="hpf-research"><a class="pf-go" href="#w-writing">See it work</a><a href="/research.html#src-experiments">Every experiment, nulls included</a></nav>
-          
-        </div>
-      </div>
-    <p class="lm-floor"><a href="/floor.html">Every piece of work, current and past, and every page of the site</a></p>
-  </div></section>
-  <footer class="colophon">
-    <nav aria-label="More">
-      <a href="/person.html">Who I am</a><a href="/architecture.html">Architecture</a><a href="/hire.html">Hire &amp; CV</a><a href="/security.html">Security</a><a href="/floor.html">Everything</a><a href="/world/universe/proto/index.html">Map</a><a href="/elements.html">Elements</a><a href="/elements.html#src-swatches">Swatches</a><a href="/studies/">Studies</a><a href="/guides.html#src-workshop">The workshop</a><a href="/site-index.html">Site index</a><a href="/credits.html">Credits</a>
-    </nav>
-  </footer>
-
-<section class="w-sec" id="lm-security" aria-labelledby="h-lm-security" style="max-width:72rem;margin:48px auto 0;padding:24px;border-top:1px solid var(--line, rgba(255,255,255,0.18));">
-  <h2 id="h-lm-security">Security &amp; Defensive Assurance</h2>
-  <p>Defensive and purple-team assurance tools verified against formal references and fail-closed contracts: <a href="/security.html">Security &amp; Defensive Assurance</a> (<code>N86</code> ML-KEM NTT and LLL/Babai post-quantum kernels, BuildLang Pillars 1-5 MIR verifiers with <code>--no-ub-arith</code>, <code>phantom</code>, <code>emet</code>, and <code>Accountable Surface</code> RFC 9421).</p>
-  <p>BuildLang 2.0.0 self-hosted (<code>GAPS=0</code>) compiles all 40 canonical pages natively alongside <code>N88</code> Daybreak Universal MCP, <code>N89</code>/<code>N98</code> <code>HyperSym-SDM</code> (2.658 BPB CPU-only), <code>N90</code> Ring -1 RTL + Ring 0 BuildOS, <code>N91</code> Math-Physics (398x FWHT / 346x Tropical), <code>N92</code>/<code>N97</code> Fused GPU Ozaki-II (8.29x FP64, 120x accuracy), <code>N93</code>/<code>N95</code> Debuild (192,797 funcs/s + <code>debuild.exe</code>), <code>N96</code> TopK SAE (116x), <code>N99</code> 8-Strip Octahedral Impostors (70.17% overdraw collapse), <code>superframe</code> Wave 2 DAW (254/254 tests), <code>raw-rt9</code> Wave 1 (583/583 checks), and <code>ecosystem_atlas.sqlite</code> (287,847 lossless docs). <a href="/benchmarks.html">Benchmarks</a> &middot; <a href="/hire.html">Resumes &amp; Work</a> &middot; <a href="/cv.html">Full CV</a> &middot; <a href="/portfolio.html">Portfolio</a> &middot; <a href="/studio.html">Studio</a> &middot; <a href="/playground/">The Playground</a></p>
+  <ul class="xh-metrics" aria-label="Verified engineering benchmarks">
+    <li><span class="xh-m-val">BuildLang 2.0.0</span><span class="xh-m-lbl">Self-hosted Stage-2 zero-C 5-ISA compiler (GAPS=0) compiling all 40 pages natively.</span></li>
+    <li><span class="xh-m-val">2.658 BPB</span><span class="xh-m-lbl">N89/N98 HyperSym-SDM CPU-only beating RTX 4090 Transformer baseline.</span></li>
+    <li><span class="xh-m-val">8.29x FP64</span><span class="xh-m-lbl">N92/N97 Fused GPU Ozaki-II over RTX 4090 FP64 at 120x higher accuracy.</span></li>
+    <li><span class="xh-m-val">192,797 fn/s</span><span class="xh-m-lbl">N93/N95 Debuild native binary decompiler + N88 Daybreak MCP.</span></li>
+    <li><span class="xh-m-val">70.17% Cut</span><span class="xh-m-lbl">N99 8-Strip Octahedral Impostors overdraw collapse + raw-rt9 Wave 1 (583/583).</span></li>
+    <li><span class="xh-m-val">287,847 Docs</span><span class="xh-m-lbl">Lossless ecosystem_atlas.sqlite + N91 Math-Physics (398x FWHT / 346x Tropical).</span></li>
+  </ul>
 </section>
 
-<div style="max-width:72rem;margin:24px auto 0;padding:0 24px;">
+<div class="landmarks" id="work">
+  <section class="lm" id="lm-buildlang" aria-labelledby="h-buildlang"><div class="lm-in">
+    <h2 id="h-buildlang" class="lm-word"><span class="d-3d" data-hue="bldlng">BuildLang</span> <span class="pf-mark">BLDLNG</span></h2>
+    <p class="lm-def">A self-hosted compiled language (GAPS=0) where a function's type lists what it may touch, from Ring -1 Verilog RTL and Ring 0 BuildOS to GPU shaders and all 40 pages of this site.</p>
+    <div class="pf" id="pf-buildlang">
+      <div class="pf-words">
+        <h3 id="hpf-buildlang"><span class="pf-product">BuildLang <a class="pf-ver" href="https://github.com/HarperZ9/buildlang">2.0.0</a></span></h3>
+        <p class="pf-what">Ships N88 Daybreak Universal MCP, N89/N98 HyperSym-SDM (2.658 BPB CPU-only), N90 Ring -1 RTL + Ring 0 BuildOS, N91 Math-Physics (398x FWHT / 346x Tropical), N92/N97 Fused GPU Ozaki-II (8.29x FP64, 120x accuracy), N93/N95 Debuild (192,797 funcs/s), N96 TopK SAE (116x), and 12-language <code>buildc port</code>.</p>
+        <p class="pf-run"><code>cargo install buildlang --locked</code></p>
+        <nav class="pf-ways" aria-labelledby="hpf-buildlang"><a class="pf-go" href="/buildlang.html">BuildLang 2.0.0 architecture &amp; proofs</a><a href="/benchmarks.html">Benchmarks</a><a href="https://github.com/HarperZ9/buildlang">Source</a></nav>
+        <p class="pf-verified"><b>Verified</b> 1 December 2026: BuildLang 2.0.0 self-hosted (GAPS=0) compiles all 40 canonical pages natively via site-src/bld/site_compiler.bld; crates.io 1.15.0, N88-N99 merged on main.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="lm" id="lm-flywheel" aria-labelledby="h-flywheel"><div class="lm-in">
+    <h2 id="h-flywheel" class="lm-word"><span class="d-3d" data-hue="theflywheel">Flywheel</span> <span class="pf-mark">THEFLYWHEEL</span></h2>
+    <p class="lm-def">Models propose; independent external oracles dispose. Flywheel, The Commons (CMMNS), and Articulate show their evidence and leave every decision to you.</p>
+    <div class="pf" id="pf-flywheel">
+      <div class="pf-words">
+        <h3 id="hpf-flywheel"><span class="pf-product">Flywheel <a class="pf-ver" href="https://github.com/HarperZ9/flywheel/releases/tag/v2.1.0">2.1.0</a></span></h3>
+        <p class="pf-what">Self-hosted OSI MIT AI workstation consolidating 31 packages behind offline hash-chained receipts, Three-Plate Verification Oracle (115/115 recall, 0 false accepts), Data Forge (283,687 rows/s native BuildLang), and <code>durable_log_rag</code>.</p>
+        <p class="pf-run"><code>pip install <span class="ident" translate="no">flywheel-verify</span></code>, then <code>flywheel up</code></p>
+        <nav class="pf-ways" aria-labelledby="hpf-flywheel"><a class="pf-go" href="/flywheel.html">Explore Flywheel 2.1.0</a><a href="/hire.html#src-flywheel-pilot">Pilot</a><a href="https://github.com/HarperZ9/flywheel">Source</a></nav>
+        <p class="pf-verified"><b>Verified</b> 1 December 2026: Flywheel 2.1.0, 31 packages, 287,847 lossless docs in ecosystem_atlas.sqlite.</p>
+      </div>
+    </div>
+    <div class="pf" id="pf-cmmns">
+      <div class="pf-words">
+        <h3 id="hpf-cmmns"><span class="pf-name d-3d" data-hue="thecmmns">The Commons</span><span class="pf-mark">THECMMNS</span><span class="pf-product">CMMNS <a class="pf-ver" href="https://github.com/HarperZ9/cmmns/releases/tag/v3.11.0">3.11.0</a></span></h3>
+        <p class="pf-what">Local-first browser extension surfacing source ownership, coordination cues, Content Credentials (C2PA), and fact-checks across 9 social platforms over a 178K+ verified corpus and 32 MIT WASM modules.</p>
+        <nav class="pf-ways" aria-labelledby="hpf-cmmns"><a class="pf-go" href="/cmmns.html#try">Try it on your own words</a><a href="/cmmns.html">CMMNS 3.11.0</a><a href="https://github.com/HarperZ9/cmmns">Source</a></nav>
+      </div>
+    </div>
+    <div class="pf" id="pf-articulate">
+      <div class="pf-words">
+        <h3 id="hpf-articulate"><span class="pf-name d-3d" data-hue="artiql8">Articulate</span><span class="pf-mark">ARTIQL8</span><span class="pf-product">Articulate <a class="pf-ver" href="https://github.com/HarperZ9/articulate/releases/tag/v0.19.1">0.19.1</a></span></h3>
+        <p class="pf-what">Deterministic local prose checker (27,606 docs/s BuildLang core, 2,096 tests) naming hedging, filler, and register drift without flattening human voice.</p>
+        <p class="pf-run"><code>pip install <span class="ident" translate="no">articulate-writing</span></code>, then <code>articulate check notes.md</code></p>
+        <nav class="pf-ways" aria-labelledby="hpf-articulate"><a class="pf-go" href="/articulate.html">Articulate</a><a href="https://github.com/HarperZ9/flywheel/tree/main/packages/articulate">Source</a></nav>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="lm" id="lm-engine" aria-labelledby="h-engine"><div class="lm-in">
+    <h2 id="h-engine" class="lm-word"><span class="d-3d" data-hue="theplygrnd">The Playground</span> <span class="pf-mark">THEPLAYGRND</span></h2>
+    <p class="lm-def">A deterministic rendering engine and 34-engine unified creative field turning one seed into picture, weave, living type, world, and physical-model sound.</p>
+    <div class="pf" id="pf-superframe">
+      <div class="pf-words">
+        <h3 id="hpf-superframe"><span class="pf-product">Superframe 40/40 &amp; RAW v7.0 DX12</span></h3>
+        <p class="pf-what">40/40 deterministic BLD shaders verified across DX12, Vulkan, Metal, WebGPU, and CPU reference (600/600 GPU shaders, 39/39 0-ULP C++23 parity), Superframe Wave 2 DAW (254/254 tests), raw-rt9 Wave 1 (583/583 checks), and N99 8-Strip Octahedral Impostors (70.17% overdraw collapse).</p>
+        <nav class="pf-ways" aria-labelledby="hpf-superframe"><a class="pf-go" href="/superframe.html">Superframe &amp; RAW Exhibit</a><a href="/studio.html">Open 34-Engine Studio</a><a href="/playground/">The Playground</a><a href="https://github.com/HarperZ9/superframe">Source</a></nav>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="lm" id="lm-game" aria-labelledby="h-game"><div class="lm-in">
+    <h2 id="h-game" class="lm-word"><span class="d-3d" data-hue="game">Low Water</span> <span class="pf-mark">GAME</span></h2>
+    <p class="lm-def">A five-era moral narrative game and full-scale demonstration of The Playground and BuildLang deterministic rules.</p>
+    <div class="pf" id="pf-low-water">
+      <div class="pf-words">
+        <p class="pf-what">Powered by BuildLang 2.0.0 combat and world rules (40/40 traces bit-exact, 611/611 world states hashed), Superframe spectral atmosphere, and RAW DX12 lighting.</p>
+        <nav class="pf-ways" aria-label="Low Water links"><a class="pf-go" href="/low-water.html">Low Water Exhibit</a><a href="/playground/#low-water">Walk in Playground</a></nav>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="lm" id="lm-security" aria-labelledby="h-lm-security"><div class="lm-in">
+    <h2 id="h-lm-security" class="lm-word">Security &amp; Defensive Assurance</h2>
+    <p class="lm-def">Defensive and purple-team assurance tools verified against formal references and fail-closed contracts.</p>
+    <div class="pf">
+      <div class="pf-words">
+        <p class="pf-what"><a href="/security.html">Security &amp; Defensive Assurance</a> covers <code>N86</code> ML-KEM NTT and LLL/Babai post-quantum kernels, BuildLang MIR verifiers with <code>--no-ub-arith</code>, <code>phantom</code>, <code>emet</code>, and <code>Accountable Surface</code> RFC 9421 alongside BuildDB (9,447x lossless compression, 28/28 native audit).</p>
+        <nav class="pf-ways" aria-label="Security and index links"><a class="pf-go" href="/security.html">Security &amp; Assurance</a><a href="/benchmarks.html">Benchmarks</a><a href="/hire.html">Resumes &amp; Work</a><a href="/cv.html">Full CV</a><a href="/portfolio.html">Portfolio (41 PRs)</a><a href="/floor.html">Everything</a></nav>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<section class="lm lm-site" id="site" aria-labelledby="h-site">
+  <div class="lm-in">
+    <h2 id="h-site" class="lm-word">Mediums &amp; Physical Laws</h2>
+    <p class="lm-def">Every medium in The Playground emerges from a measured physical law: optics, intaglio, mosaic andamento, acoustics, and structural colour.</p>
+    <div class="bazaar" aria-label="Places">
+      <article class="place" id="p-light" aria-labelledby="hp-light">
+        <div class="place-in">
+          <figure class="lead-box"><div class="lead-gate"><img class="lead" src="/media/world/glass-water/close-1920.webp" width="1920" height="1080" alt="Glass letters spelling light, standing in calm water at a low sun; the horizon bends through them." decoding="async"></div><figcaption class="lead-cap">Glass letters in calm water at a low sun.</figcaption></figure>
+          <div class="place-words">
+            <h3 id="hp-light">Light and glass</h3>
+            <ul class="laws"><li>Light bends at an interface by the ratio of refractive indices; from under water the sky shows as a window of half-angle 48.6 degrees.</li></ul>
+            <nav class="ways" aria-label="Light and glass"><a href="/elements.html#src-glass-water">Glass and water</a><a href="/playground/">The Playground</a></nav>
+          </div>
+        </div>
+      </article>
+      <article class="place" id="p-data" aria-labelledby="hp-data">
+        <div class="place-in">
+          <figure class="lead-box"><div class="lead-gate"><img class="lead" src="/media/world/library/concept-layers.webp" width="2600" height="1900" alt="The reference library's concepts in seven translucent strata, from materials down to meaning." decoding="async"></div><figcaption class="lead-cap">The reference library in seven translucent strata.</figcaption></figure>
+          <div class="place-words">
+            <h3 id="hp-data">Data and strata</h3>
+            <ul class="laws"><li>Perceived change follows ratio, not difference (Albers, Interaction of Color, plate XX-1).</li></ul>
+            <nav class="ways" aria-label="Data and strata"><a href="/studies/">Studies</a><a href="/elements.html">Element table</a><a href="/research.html">Research</a></nav>
+          </div>
+        </div>
+      </article>
+      <article class="place" id="p-engine" aria-labelledby="hp-engine">
+        <div class="place-in">
+          <figure class="lead-box"><div class="lead-gate"><img class="lead" src="/media/world/superframe/material-lit-1920.webp" width="1920" height="1080" alt="A Superframe render as grey clay relief under raking light from the upper left." decoding="async"></div><figcaption class="lead-cap">Superframe render as clay relief under raking light.</figcaption></figure>
+          <div class="place-words">
+            <h3 id="hp-engine">The engine</h3>
+            <ul class="laws"><li>Break every reference into parts and recombine them into our own system; never copy piecewise.</li></ul>
+            <nav class="ways" aria-label="The engine"><a href="/superframe.html">Superframe &amp; RAW</a><a href="/studio.html">34-Engine Studio</a></nav>
+          </div>
+        </div>
+      </article>
+      <article class="place" id="p-tools" aria-labelledby="hp-tools">
+        <div class="place-in">
+          <figure class="lead-box"><div class="lead-gate"><img class="lead" src="/media/world/lettering/intaglio-lines-1920.webp" width="1920" height="1080" alt="No receipt, no accept, engraved in intaglio lines beside an embossed guilloche seal." decoding="async"></div><figcaption class="lead-cap">No receipt, no accept, engraved in intaglio.</figcaption></figure>
+          <div class="place-words">
+            <h3 id="hp-tools">Tools &amp; Archive</h3>
+            <ul class="laws"><li>In intaglio, tone comes from line density and width under raking light, never from flat fill.</li></ul>
+            <nav class="ways" aria-label="Tools"><a href="/tools.html">159 Repos</a><a href="/models.html">Models</a><a href="/floor.html">Everything</a></nav>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer class="colophon">
+  <nav aria-label="More">
+    <a href="/person.html">Who I am</a>
+    <a href="/architecture.html">Architecture</a>
+    <a href="/hire.html">Hire &amp; CV</a>
+    <a href="/security.html">Security</a>
+    <a href="/floor.html">Everything</a>
+    <a href="/world/universe/proto/index.html">Map</a>
+    <a href="/elements.html">Elements</a>
+    <a href="/studies/">Studies</a>
+    <a href="/site-index.html">40-Page Index</a>
+    <a href="/credits.html">Credits</a>
+  </nav>
+</footer>
+
+<div style="max-width:1360px;margin:24px auto 0;padding:0 clamp(20px,4vw,56px);">
   <p class="bld-wasm-strip" role="status" aria-live="polite"><strong>BuildLang WASM</strong><span data-bld-wasm-verifier="1">Loading /system/wasm/site_verifier.wasm...</span></p>
 </div>
-<footer class="ds-prov" style="max-width:72rem;margin:32px auto;padding:16px 24px;"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
+<footer class="ds-prov" style="max-width:1360px;margin:32px auto;padding:18px clamp(20px,4vw,56px);"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </main>
 </body>
 </html>
