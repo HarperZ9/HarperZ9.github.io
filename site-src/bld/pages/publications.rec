@@ -9,10 +9,10 @@ H1|Writing & Publications
 LEDE|Complete catalog of signed essays, DOI-indexed preprints, empirical studies, talks, and technical records.
 META|Canonical Page|Hosted Directly in BuildLang 2.0.0
 WAY|#overview|Overview
-SEC|overview|Writing · Essays, investigations, briefings and research by Zain Dana Harper
-P|No published item matches that search and section.
-P|Findings · 9 November 2026 Updated 14 November 2026
-P|What our experiments found, one finding per page: the result with its numbers and limits, the strongest objection, and the steps to repeat it. Thirty-six findings as of November 2026, twelve of them honest nulls: tests that failed, claims that did not hold, and errors of our own that we found and fixed.
+WAY|#memory-optics|Memory, Optics &amp; Culture
+SEC|overview|Writing · 36 Signed Essays, Preprints, Empirical Studies &amp; Archives
+P|Signed first-person essays on verification, historical accountability, lived memory, optics, and music, published alongside DOI-indexed systems papers and preregistered laboratory findings.
+P|What our experiments found, one finding per page: the result with its numbers and limits, the strongest objection, and the steps to repeat it. Thirty-six findings as of December 2026, twelve of them honest nulls: tests that failed, claims that did not hold, and errors of our own that we found and fixed.
 P|Series piece · 8 October 2026 Updated 15 October 2026
 P|From Hispaniola in 1514 to the Iran-Contra inquiry, the party that controlled the money wrote the first account of it. The record moved when an inquiry, a court, an archive or a reporter outside that party obtained it.
 P|Series piece · 8 October 2026 Updated 15 October 2026
@@ -41,5 +41,10 @@ ITEM|TI Morse Field Scope Integration|canonical record|TI Morse Field Scope Inte
 ITEM|Witness and Verification Under Bounded Rationali|canonical record|Witness and Verification Under Bounded Rationality
 ITEM|EMET|canonical record|An Authority-Incapable Byte-Level Integrity Witness Systems paper · PDF · DOI · build receipt · LaTeX source
 ITEM|BuildLang|canonical record|Accountable Compute via Typed Capability Effects Systems paper · PDF · DOI · build receipt · LaTeX source
+SEC|memory-optics|Lived Memory, Crystalline Optics, 3CCD Prisms &amp; Keepsake Archives
+P|Nobody remembers in sterile 4K. Human memory holds how light bent through a room, how warm air felt at dusk, and what endured across years. Our cultural essays and rendering studies connect organic ocular physics (continuous 380nm-780nm dispersion through lens, iris, and pupil) with Sony VX2100 3CCD dichroic beam-splitter warmth (0.932 soft highlight rolloff, crisp dark-halo contours) and 1988-1991 VHS home-movie sunlight, grounding why we build open archival and rendering tools that preserve lived human texture honestly.
+ITEM|<a href="/person.html#src-current-story">Current Story</a>|Visual Chronology|Seventeen images in the order they were made: lived sequence without synthetic framing.
+ITEM|<a href="/essays-history.html">The Second Hearing &amp; LTJ Bukem</a>|Acoustics, Memory &amp; Space|Why spacious 1990s atmospheric drum and bass, analog tape floors (-44 to -49 dBFS), and unhurried cinema endure when hyper-compressed digital feeds evaporate.
+ITEM|<a href="/essays-verification.html">Borrowed Ground &amp; Low Water</a>|Stewardship &amp; Moral Fiction|What our tools and archives owe other people across generations, enacted across five eras in <a href="/low-water.html">Low Water</a>.
 VERIFIED|1 December 2026: every listing, DOI record, and feed entry in this hub is checked against publications/data/index.json and publications/data/sections.json by the site's publication contract suite.
 ANCHOR|research

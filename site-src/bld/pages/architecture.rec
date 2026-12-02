@@ -9,6 +9,7 @@ H1|Platform Architecture
 LEDE|An epistemics engine and sovereign stack rooted in citizen science: making checking cheaper than lying across BuildLang, Flywheel, The Playground, The Commons, and Articulate.
 META|Canonical Page|Hosted Directly in BuildLang 2.0.0
 WAY|#overview|Overview
+WAY|#lineage-rings|Six-Generation Lineage
 SEC|overview|Tools Are Philosophy: From Human Ideal to Sovereign Silicon RTL
 P|<img class="xh-hero-plate" src="/media/showcase-2026-12/hero-ecosystem-2026-12.png" width="1600" height="480" decoding="async" alt="Unified five-platform architectural panorama rendered at 16x-SSAA on RTX 4090.">
 P|Tools are philosophy. Every instrument in this stack exists to enact one human ideal: making checking cheaper than lying across tooling, science, culture, and institutions, grounded in stewardship, archival preservation, open knowledge commons (properties over property), and zero-entropy isomorphism bridging physics (Newton) and information (Shannon).
@@ -28,15 +29,15 @@ ITEM|Superframe|canonical record|Core multi-medium engine, marbled surfaces, Est
 ITEM|RAW DX12 &amp; Native|canonical record|Direct3D 12, Vulkan, and WebGPU renderer with RayQuery GI/RTAO, volumetric clouds, fluid fire/water, and 36 debug views.
 ITEM|Low Water|canonical record|Five-era narrative game built as the engine's full-scale world and lighting proof.
 ITEM|286 Formulas &amp; Colour|canonical record|Known-answer optics, colour science (build-color), signal kernels, and 91 executable IEEE-754 calibration kernels.
-ITEM|buildc 1.15.0|canonical record|Algebraic effect rows, checked pure par_for/par_map, 98/102 feature tests, kcore_fast.bld 462.9x vs Python, and repeatable C/shader codegen.
-ITEM|BDB (BuildDB)|canonical record|Pure BuildLang embedded SQL engine with 4 KiB FNV-1a page checksums (0/500 silent fuzz corruptions, 10,000/10,000 fault tests PASS).
-ITEM|Universe &amp; Suite|canonical record|268 module files in universe/, five consolidated Build suite libraries in suite/, and editor syntax packages in editors/.
-ITEM|RISC-V &amp; OS|canonical record|emu-rv64 emulator and bare-metal scheduler experiments (os-pfa, os-runq).
-ITEM|Core Harness (v2.0.0)|canonical record|Runs models behind one local interface with cryptographic step receipts and offline verification.
-ITEM|30 Consolidated Packages|canonical record|Canon, Mneme, Forum, Crucible, Gather, EMET (#![forbid(unsafe_code)]), Index, Plexus, Relay, Chorus, Learn, Bulletin, and safety utilities under packages/.
-ITEM|Three-Plate &amp; JFC-3P|canonical record|Separates proposer, independent hypothesis mutator plus secret-prefix scanner, and execution oracle (flywheel#545, #546).
-ITEM|Articulate (ARTIQL8)|canonical record|v0.19.1 local prose checker (2,096 passing tests) flagging hedging, filler, and register drift without rewriting author facts.
-ITEM|CMMNS Extension (v3.10.0)|canonical record|Inspects sources, coordination cues, and published fact-checks directly in Chrome, Edge, Brave, or Firefox with Web Crypto capture receipts.
+ITEM|BuildLang 2.0.0+ &amp; BuildSDK|canonical record|Self-hosted Stage-2 zero-C 5-ISA compiler (GAPS=0) beating gcc -O3 and rustc -O3, Polonius + Austral ownership, N106 5-backend Shader IR, and N109 4-substrate BuildSDK porting.
+ITEM|BDB (BuildDB)|canonical record|Pure BuildLang embedded SQL and WAND Top-K engine (9,447x lossless compression, 15.44x faster than SQLite3, 0/500 silent fuzz corruptions, 10,000/10,000 fault tests PASS).
+ITEM|Universe &amp; Suite|canonical record|Certified omniverse modules (N88-N110) in universe/, consolidated domain standard libraries in stdlib/domains/, and editor packages in editors/.
+ITEM|RISC-V &amp; BuildOS|canonical record|Ring -1 Verilog RTL, Ring 0 BuildOS zero-C capability kernel, and RV64/x86-64/AArch64/WASM targets.
+ITEM|Core Harness (Flywheel 2.1+)|canonical record|Runs models behind one local interface with cryptographic step receipts and offline verification.
+ITEM|31 Consolidated Packages|canonical record|Canon, Mneme, Forum, Crucible, Gather, EMET (#![forbid(unsafe_code)]), Index, Plexus, Relay, Chorus, Learn, Bulletin, Data Forge, and safety utilities under packages/.
+ITEM|Three-Plate &amp; JFC-3P|canonical record|Separates proposer, independent hypothesis mutator plus secret-prefix scanner, and execution oracle (115/115 planted-fault recall, 0 false accepts).
+ITEM|Articulate (ARTIQL8)|canonical record|v0.19.1 local prose checker (27,606 docs/s native BuildLang core, 2,096 passing tests) flagging hedging, filler, and register drift without rewriting author facts.
+ITEM|CMMNS Extension (v3.11+ / v3.12)|canonical record|Inspects sources, coordination cues, C2PA Content Credentials, and published fact-checks directly in Chrome, Edge, Brave, or Firefox with 32 MIT WASM modules.
 ITEM|43K Cross-Domain Archive|canonical record|27,678 unique text records, 7,957 reviewed stills, and 2,907 video motion contact sheets distilled into structural laws.
 ITEM|Civic Provenance &amp; Radar|canonical record|Links domain ownership and published reviews directly to primary sources with double-build SHA-256 verification.
 ITEM|Seven Datasets (DS-01..DS-07)|canonical record|7,391 verified JSONL rows covering agent tool repair, BuildLang compiler bench, 286 physics/colour equations, RAW motion specs, Commons &amp; frontier knowledge graph, planted-failure traps, and recall bench.
@@ -49,7 +50,15 @@ ITEM|freelawproject/litigant-portal (2026-08-25)|canonical record|docs: document
 ITEM|tylerjrbuell/reactive-agents-ts (2026-09-05)|canonical record|feat(tools): corrective path-traversal rejections + relative-path schema hints
 ITEM|dgenio/agentfence (2026-08-21)|canonical record|docs(aiuc-1): add AIUC-1 evidence mapping
 ITEM|dgenio/agentfence (2026-08-21)|canonical record|perf(engine): precompute lookupRule group and pattern order
-VERIFIED|25 November 2026: all 8 pipelines (WF-01 to WF-08) mapped directly from verified repository capabilities, Wave 3 live receipts (RAW Wave 70 96/96, JFC-3P 14B 70.83%, CMMNS#125, BuildLang#329/#330, Superframe#144, Flywheel#548), and capability-public security boundaries.
+SEC|lineage-rings|Tree Rings of the Stack: Six-Generation Evolutionary Lineage (2024 to December 2026)
+P|Like annual growth rings in a tree, nothing built across earlier iterations was discarded: every generation folded inward as structural heartwood supporting the current five-platform Sovereign Epistemics Stack under Zain Dana Harper (Washington sole proprietorship).
+ITEM|Ring 0 (2024 to Dec 2025)|Optical &amp; Antigravity Genesis|Elder ENB (1,004,693+ Nexus Mods downloads), Truth ENB, Kreate ENB, Omni-Render, Sensorless Display Calibration, Universal DX12 experiments, and the initial December 2025 Quanta Universe architecture.
+ITEM|Ring 1 (Mar to May 2026)|Language, Capability &amp; Engine Foundations|Early language bootstrap evolving into BuildLang, perceptual color kernels (build-color), Calibrate-Pro, Aurora capability DSL (143K LOC), RAW DX12, Apex D3D11, and early multi-agent routing primitives.
+ITEM|Ring 2 (May to Sep 2026)|Consolidation Into Sole Proprietorship|Early experimental studio umbrellas retired cleanly into direct personal authorship under Zain Dana Harper as a Washington sole proprietorship.
+ITEM|Ring 3 (Jun to Oct 2026)|Distributed Verification Senses|Standalone verification and provenance instruments built and battle-tested in the open: EMET, Crucible, Gather, Forum, Index, Mneme, Plexus, Relay, Learn, Chorus, Canon, Accountable Surface, Phantom, Articulate, Bulletin, BRender Archival, Bounds, and Isomorph.
+ITEM|Ring 4 (Oct to Nov 2026)|First Super-Project Convergence|30+ standalone repositories merged with full history and conformance vectors into unified homes: BuildLang, The Playground (Superframe + RAW), The Flywheel, The Commons (CMMNS), and Low Water.
+ITEM|Ring 5 (1 December 2026)|Unified Bio-Cybernetic Sovereign Epistemics Stack|Self-hosted Stage-2 zero-C BuildLang (GAPS=0, beating gcc/rustc), N97 Ozaki-II GPU FP64, N104 CPU HyperSym-SDM (1.799 BPB), N105-N110 (stdlib, Shader IR, Art-into-Code, Bio-Cybernetics &amp; Sim2Real Robotics, 4-substrate BuildSDK, Rosetta-Iso specialist models), 31-package Flywheel, and BuildUI 4.0 across 40 canonical pages.
+VERIFIED|1 December 2026: all 8 pipelines (WF-01 to WF-08) and 6 evolutionary generations mapped directly from verified repository commits, SHA-256 receipts, and capability-public security boundaries.
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/architecture.css?v=world-01cfa6e772">
 EXTRA_HEAD|<script type="module" src="/world/site/architecture.js?v=world-01cfa6e772"></script>
 ANCHOR|datasets

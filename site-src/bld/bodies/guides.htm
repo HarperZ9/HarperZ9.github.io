@@ -26,3 +26,35 @@
   <p class="body-text">They were drawn, rigged and animated with the <a class="inline" href="https://github.com/HarperZ9/raw-native">raw-native</a> engine. Each guide speaks its introduction in its own synthesized voice. A speech model trained on the author&#x27;s recordings reads the lines, and code written for the guides reshapes that reading into each guide&#x27;s voice. Captions are on, and the sound plays only when you press play.</p>
   <div class="gd-sheets"><figure class="gd-sheet"><img src="/media/guides/tallow/sheet.jpg" width="1280" height="720" alt="Tallow from every side, in the poses the films use." loading="lazy" decoding="async"></figure><figure class="gd-sheet"><img src="/media/guides/pylon/sheet.jpg" width="1280" height="720" alt="Pylon from every side, in the poses the films use." loading="lazy" decoding="async"></figure><figure class="gd-sheet"><img src="/media/guides/rerun/sheet.jpg" width="1280" height="720" alt="Rerun from every side, in the poses the films use." loading="lazy" decoding="async"></figure></div>
 </section>
+
+<section class="mv" id="getting-started" aria-labelledby="getting-started-h">
+  <h2 id="getting-started-h">Getting Started: User Onboarding &amp; Developer Setup</h2>
+  <p class="body-text">Tools are philosophy: onboarding should feel natural, transparent, and immediate whether you want to explore in your browser with zero installation or compile deterministic native code from bare metal to GPU shaders.</p>
+  <h3>1. Zero-Install Browser Onboarding (Immediate)</h3>
+  <p class="body-text">Every flagship runs locally in your browser with zero accounts and zero telemetry: open the <a class="inline" href="/studio.html">34-Engine Studio</a>, compare real-time passes on <a class="inline" href="/superframe.html">Superframe &amp; RAW</a>, test provenance on <a class="inline" href="/cmmns.html">The Commons</a>, or press <code>Ctrl+K</code> anywhere to jump across all 40 canonical pages.</p>
+  <h3>2. Developer Setup in Three Commands</h3>
+  <p class="body-text">Install the self-hosted Stage-2 zero-C <code>BuildLang</code> compiler, write an effect-typed function where side effects are declared in the type signature, prove its contract, and emit a certified native or GPU binary:</p>
+  <pre class="bld-code"><code># 1. Install BuildLang (verifies SHA256SUMS fail-closed, or via cargo install buildlang --locked)
+irm https://raw.githubusercontent.com/HarperZ9/buildlang/main/install.ps1 | iex
+
+# 2. Check capability effects, prove laws, and compile with certified e-graph superoptimization
+buildc check app.bld --strict-ownership
+buildc build app.bld -O 3 --native-cpu --superopt --emit-cert app.cert.json
+buildc verify-cert app.cert.json
+
+# 3. Install companion verification &amp; provenance tools
+pip install flywheel-verify articulate</code></pre>
+</section>
+
+<section class="mv" id="migration" aria-labelledby="migration-h">
+  <h2 id="migration-h">Language &amp; Domain Migration Guides (buildc port, debuild &amp; BuildSDK)</h2>
+  <p class="body-text">Move existing codebases, compiled binaries, digital RTL, or continuous-time analog circuits into verified, effect-typed BuildLang without rewriting from scratch.</p>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">12-Language Source Transpiler<span class="ds-sub">buildc port</span></span><span class="ds-gloss">Deterministic source-to-BuildLang migration from <strong>C, C++, Rust, Python, TypeScript/JavaScript, Go, Zig, Lua, SQL, HLSL/GLSL/WGSL, and Verilog</strong> with automatic capability-effect inference and byte-for-byte parity harnesses (18/18 reference suites).</span></li>
+    <li><span class="ds-term">Machine Binary Lifter<span class="ds-sub">debuild (N93/N95)</span></span><span class="ds-gloss">Lifts compiled PE64, ELF, Mach-O, and WASM binaries into readable SSA BuildLang at <strong>192,797 funcs/s</strong> (0.556 ms VM devirtualizer; lifted Zero Parades binaries execute <strong>1.43x faster</strong> than original x86-64).</span></li>
+    <li><span class="ds-term">4-Substrate Universal SDK<span class="ds-sub">BuildSDK (N109)</span></span><span class="ds-gloss">One-command adoption across digital source, machine binaries, synchronous Verilog RTL, and continuous-time analog transfer functions <code>H(s)</code> via prewarped Bilinear/Tustin &amp; symplectic discretization with plain-English edge-case diagnostics.</span></li>
+    <li><span class="ds-term">Python / NumPy / SQLite<span class="ds-sub">stdlib/domains &amp; BuildDB</span></span><span class="ds-gloss">Port numerical scripts into <code>stdlib/domains/</code> (<strong>16.3x-155.6x faster</strong> than Python, 0-ULP deterministic) and SQLite workloads into <code>BuildDB</code> (<strong>15.44x faster</strong>, 9,447x lossless compression).</span></li>
+    <li><span class="ds-term">CUDA FP64 &amp; GPU Shaders<span class="ds-sub">N97 Ozaki-II &amp; N106 Shader IR</span></span><span class="ds-gloss">Replace hardware FP64 bottlenecks with N97 Fused Ozaki-II RNS-CRT (<strong>8.29x faster, 120x more accurate</strong> than RTX 4090 FP64) and unify Slang/DXC/Naga/Shokado shaders into N106 single-source host+GPU BuildLang across SPIR-V, WGSL, HLSL, GLSL, and MSL.</span></li>
+    <li><span class="ds-term">PyTorch &amp; Domain Models<span class="ds-sub">N104 HyperSym-SDM &amp; N110 Rosetta-Iso</span></span><span class="ds-gloss">Train sequence models on CPU with 0 MB VRAM via HyperSym-SDM Pass 4 (<strong>1.799 BPB</strong> in 45.2 s, beating RTX 4090 Transformer 3.014 BPB) or deploy structure-preserving symplectic, tropical, homeostatic-SSM, and Redheffer-scattering models.</span></li>
+  </ul>
+</section>

@@ -1,10 +1,11 @@
-/* BuildUI 2.0 (N103): Accessible Museum-Grade Exhibition & Interaction Engine
+/* BuildUI 4.0 (v4): Living Bio-Cybernetic, Crystalline-Iris & Mycelial Interaction Engine
    Author: Zain Dana Harper (SPDX-License-Identifier: MIT)
-   - Living Epistemics & Domain Constellation (Byrne-Euclid geometric nodes + cross-domain bridges)
-   - Estuary Marbling & Spectral Lamp-Cone Canvas (O-15, respects reduced-motion & plain mode)
-   - Superframe Ultra Graphics interactive color-field resonance
-   - Unified Exhibit Navigation & Command Palette (Ctrl+K / /):
-     40 canonical pages + 5 flagship platforms + 42 playable videos + 8 resume tracks
+   - Ashby/Friston Cybernetic Homeostat tracking scroll_velocity, dwell_seconds, pointer_entropy,
+     and Variational Free Energy (regulating --bui-iris-aperture & --bui-reverie cognitive load)
+   - Bioelectric & Mycelial Living Constellation: organic dendrochronological contours, curved
+     braided hyphal anastomoses, and Michael Levin V_mem gap-junction traveling light pulses
+   - Stratified Historical Time & Growth-Ring Margin (3300 BCE Uruk to 2026 Sovereign Stack)
+   - Unified Exhibit Navigation & Command Palette (Ctrl+K / /): 40 pages + 5 platforms + videos + 8 resumes
    - Full keyboard navigation, prefers-reduced-motion, html.plain, and embedded iframe compliance */
 
 const REDUCED = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -15,155 +16,139 @@ const EPISTEMIC_DOMAINS = [
   {
     id: "philosophy",
     label: "Philosophy",
-    code: "I · EPISTEMOLOGY",
-    x: 220, y: 110,
+    x: 215, y: 102,
     color: "#e5a93c",
-    shape: "ring",
     title: "Philosophy, Epistemology & Civic Counterculture",
-    thesis: "Nothing self-warrants. Existence, standing, and verified meaning are conferred relationally from outside. Making checking cheaper than lying across tooling, science, and institutions.",
-    bridges: "Links directly to Flywheel (Three-Plate Oracle, Uruk receipts) and Ecology (Just Culture reseating relief valves modeled on CODIT compartmentalization).",
-    artifacts: "Conferred Existence, The Witnessing Spine, Just Culture, Environment Makes the Organism, The Dual-Edge Rope.",
+    thesis: "Nothing self-warrants. Existence, standing, and verified meaning are conferred relationally from outside, making checking cheaper than lying across tooling, science, and public institutions.",
+    bridges: "Connects through bioelectric and historical filaments to Playground & Flywheel (Three-Plate Oracle), History & Commons (3300 BCE Uruk receipts), and Ecology (Just Culture modeled on CODIT compartmentalization).",
+    artifacts: "Conferred Existence, The Witnessing Spine, Just Culture, Environment Makes the Organism, Rosetta-Iso Cross-Domain Morphisms (N110).",
     links: [
       { label: "Verification Essays", href: "/essays-verification.html" },
       { label: "Who I Am & Convictions", href: "/person.html" },
       { label: "36 Public Writings", href: "/publications.html" },
     ],
-    edges: ["literature", "flywheel", "commons", "ecology"],
+    edges: ["literature", "biocyber", "ecology", "commons", "playground"],
   },
   {
     id: "literature",
     label: "Literature",
-    code: "II · FICTION & VOICE",
-    x: 430, y: 92,
+    x: 455, y: 88,
     color: "#5eead4",
-    shape: "diamond",
-    title: "Literature, 36 Public Essays & Low Water",
-    thesis: "Stories live in people and writing, not counts. First-person everyman observation paired with Low Water, a five-era moral fiction and full-scale deterministic engine demonstration.",
-    bridges: "Links to The Playground (Low Water rendered in Superframe/RAW DX12) and BuildLang (40/40 combat traces & world rules compiled natively).",
-    artifacts: "Low Water (5 eras), A Bullshitter Knows a Bullshitter, Pick the Lock for Everyone, Who Knew First, Who Kept the Books.",
+    title: "Literature, Lived Memory & Low Water",
+    thesis: "Stories live in people, memory, and craft rather than counts: 36 signed essays, cultural criticism on magnetic and optical keepsakes, and Low Water, a five-era moral fiction built on deterministic world rules.",
+    bridges: "Connects to Art & Optics (1988-1991 VHS home-movie sunlight, Sony VX2100 3CCD keepsake warmth, LTJ Bukem spaciousness), Playground (Low Water in Superframe/RAW DX12), and History & Commons.",
+    artifacts: "Low Water (5 eras, 40/40 combat traces), Current Story, The Second Hearing, Borrowed Ground, Pick the Lock for Everyone.",
     links: [
       { label: "Low Water Exhibit", href: "/low-water.html" },
-      { label: "All 36 Essays", href: "/publications.html" },
+      { label: "All 36 Writings", href: "/publications.html" },
       { label: "Historical Essays", href: "/essays-history.html" },
     ],
-    edges: ["philosophy", "art", "playground", "commons"],
+    edges: ["philosophy", "art", "commons", "playground"],
+  },
+  {
+    id: "biocyber",
+    label: "Bio & Cybernetics",
+    x: 112, y: 242,
+    color: "#a3e67a",
+    title: "Biology, Neurobiology, Cybernetics & Robotics",
+    thesis: "Living and embodied systems regulate themselves without central tyrants: Bertalanffy open-system steady states, Levin V_mem bioelectric regeneration, Sapolsky four-timescale neurobiology, Friston active inference, Ashby ultrastability, and Sim2Real robotics.",
+    bridges: "Drives BuildUI's live sensory-active iris homeostat, connects to Ecology & Arboriculture (cellular regeneration and damping), and compiles natively in BuildLang (N108 & N110 Multi-Timescale Homeostatic SSM).",
+    artifacts: "N108 Unified Bio-Cybernetics & Robotics Engine, PHY-076 Staged Sensorimotor Development, Levin Gap-Junction Regeneration, Ashby Homeostat, Sapolsky Relief-Valve Attribution.",
+    links: [
+      { label: "Platform Architecture", href: "/architecture.html" },
+      { label: "Models & Rosetta-Iso", href: "/models.html" },
+      { label: "Research Hub", href: "/research.html" },
+    ],
+    edges: ["philosophy", "ecology", "silicon", "art"],
   },
   {
     id: "ecology",
-    label: "Bio & Robotics",
-    code: "III · BIO-CYBERNETICS & ROBOTICS",
-    x: 112, y: 268,
-    color: "#a3e67a",
-    shape: "hex",
-    title: "Biology, Behavioral Neurobiology, Psychology, Cybernetics & Robotics",
-    thesis: "Living and embodied systems self-regulate without central tyrants: Bertalanffy open-system homeostasis, Levin bioelectric morphogenesis, Sapolsky 4-timescale environment-attribution, Friston active inference, Wiener/Ashby ultrastable cybernetics, CODIT arboriculture, and PHY-076 Sim2Real robotics.",
-    bridges: "Links to Philosophy (environment makes the organism, reseating relief valves), Silicon (N108 native BuildLang bio-cyber-robotics engine), and Art (layering across rings, strata, and fields).",
-    artifacts: "N108 Unified Bio-Cybernetics & Robotics Engine, PHY-076 Staged Sensorimotor Development, Levin Bioelectric Regeneration, Sapolsky 4-Timescale Neurobiology, Friston Markov Blankets, Ashby Homeostat, CODIT Ecology.",
+    label: "Ecology & Trees",
+    x: 158, y: 406,
+    color: "#4ade80",
+    title: "Ecology, Arboriculture, Thigmomorphogenesis & Mycelium",
+    thesis: "Trees thicken reaction wood along mechanical wind stress (thigmomorphogenesis), wall off injury via CODIT without central command, record directional climate history in annual rings, and route nutrients across forest mycelial networks.",
+    bridges: "Directly inspires v4's viscoelastic 3D Accession grain field, the mycelial gap-junction constellation, and preregistered boreal conifer ring-width causation studies (P04 / S1b).",
+    artifacts: "S1b Boreal Tree-Ring Granger Causation (161 chronologies), Wind-Sway Tree Damping, CODIT Compartmentalization, Hyphal Context Routing.",
     links: [
-      { label: "Platform Architecture", href: "/architecture.html" },
-      { label: "Empirical Studies", href: "/studies/" },
-      { label: "Research Hub", href: "/research.html" },
+      { label: "Empirical Findings", href: "/findings/" },
+      { label: "Studies & Plates", href: "/studies/" },
+      { label: "Research Ledger", href: "/research.html" },
     ],
-    edges: ["philosophy", "art", "silicon", "playground"],
+    edges: ["philosophy", "biocyber", "silicon", "commons"],
   },
   {
     id: "art",
-    label: "Art & Acoustics",
-    code: "IV · OPTICS & SOUND",
-    x: 642, y: 158,
+    label: "Art & Optics",
+    x: 648, y: 176,
     color: "#fda4af",
-    shape: "aperture",
-    title: "Supergraphic Brutalism, Cinema, Optics & Physical Acoustics",
-    thesis: "One small steady warm light held inside a vast cold dark, counterpointed by hard two-colour Olivetti noon. Every medium (print, film, glass, audio, type) emerges from physical laws.",
-    bridges: "Links to The Playground (16x-SSAA RTX 4090 renders, 86s Wave 2 DAW score) and Literature (Tarkovsky pacing, Accession variable typography).",
-    artifacts: "Pass 2 16x-SSAA RTX 4090 plates, 60fps 4-Act Engine Reel, 86.0s D Dorian physical-model DAW score (-14.05 LUFS, 0 clips), Accession typeface.",
+    title: "Crystalline Optics, 3CCD/VHS Light, Cinema & Acoustics",
+    thesis: "Real organic optics are beautiful: continuous 380nm-780nm light refracting through a curved crystalline lens, radial iris fibers, and breathing pupil, paired with Sony VX2100 3CCD prism dispersion, Eames/Tarkovsky pacing, and physical-model acoustics.",
+    bridges: "Links directly to Playground (16x-SSAA RTX 4090 plates, 60fps 4-Act Engine Reel, 86s Wave 2 FDTD/Navier DAW score) and Silicon (N107 Art-into-Code procedural reconstruction & marbling).",
+    artifacts: "Crystalline-Lens & 3CCD Stage, Pass 2 16x-SSAA Plates, N107 Art-into-Code (28.80 dB PSNR, 27.42x compression), Wave 2 DAW (254/254 tests), Accession Variable Typeface.",
     links: [
-      { label: "Exhibit Hall Stage", href: "#exhibit-hall" },
+      { label: "Optical Bench", href: "#exhibit-hall" },
       { label: "Superframe & RAW", href: "/superframe.html" },
-      { label: "Elements & Accession", href: "/elements.html" },
+      { label: "Explainer Films", href: "/explainers.html" },
     ],
-    edges: ["literature", "ecology", "playground"],
+    edges: ["literature", "biocyber", "playground", "silicon"],
+  },
+  {
+    id: "commons",
+    label: "History & Commons",
+    x: 442, y: 458,
+    color: "#93c5fd",
+    title: "Historical Strata, CMMNS 3.11 & Articulate",
+    thesis: "From 3300 BCE Uruk clay bullae and 1540 paper volvelles to C2PA Content Credentials and RFC 6962 Merkle trees: public records held in common so any stranger can inspect source provenance and prose craft at the edge.",
+    bridges: "Connects Philosophy (conferred standing), Literature (protecting human voice from synthetic flattening), and Playground & Flywheel (cryptographic receipts and 465,147-record multimodal ontology).",
+    artifacts: "CMMNS 3.11.0 (178K+ verified corpus, 32 MIT WASM modules), Articulate 0.19.1 (27,606 docs/s native BuildLang core, 2,096 tests), Uruk-to-Merkle Provenance.",
+    links: [
+      { label: "The Commons (CMMNS)", href: "/cmmns.html" },
+      { label: "Articulate", href: "/articulate.html" },
+      { label: "Historical Essays", href: "/essays-history.html" },
+    ],
+    edges: ["philosophy", "literature", "ecology", "playground"],
   },
   {
     id: "silicon",
     label: "BuildLang & RTL",
-    code: "V · RING -1 TO COMPILER",
-    x: 214, y: 422,
+    x: 332, y: 318,
     color: "#c4b5fd",
-    shape: "ziggurat",
-    title: "Silicon RTL, Ring 0 BuildOS & BuildLang 2.0.0",
-    thesis: "Stack inception from bare metal to screen: a self-hosted Stage-2 zero-C 5-ISA compiler (GAPS=0) where function types declare what they may touch, compiling Verilog RTL, BuildOS, and all 40 site pages.",
-    bridges: "Links to The Playground (600/600 5-backend GPU shaders, 0-ULP C++23 parity) and Flywheel (Data Forge 158.2x native BuildLang core, 192,797 funcs/s Debuild).",
-    artifacts: "BuildLang 2.0.0 (GAPS=0), N90 Verilog RTL + BuildOS, N92 Ozaki-II (8.29x RTX 4090 FP64), N89/N98 HyperSym-SDM (2.658 BPB CPU-only), Debuild.",
+    title: "Silicon RTL, BuildOS, BuildLang 2.0 & BuildSDK",
+    thesis: "Self-hosted Stage-2 zero-C 5-ISA compiler (GAPS=0) beating gcc -O3 and rustc -O3, with linear + Polonius ownership, unified 5-backend GPU Shader IR, 8.29x Ozaki-II FP64, 1.799 BPB CPU HyperSym-SDM, and seamless 4-substrate BuildSDK porting.",
+    bridges: "Compiles Ring -1 Verilog RTL, Ring 0 BuildOS, all 40 pages of this site, N108 bio-cybernetics, N109 digital+analog BuildSDK adoption, and N110 Rosetta-Iso specialist architectures.",
+    artifacts: "BuildLang 2.0.0 (N105 15-cat 0-ULP), N106 Unified Shader IR (3.88M inv/s VM), N97 Ozaki-II (8.29x FP64), N104 HyperSym-SDM (1.799 BPB CPU), Debuild (192K fn/s), BuildSDK (N109).",
     links: [
       { label: "BuildLang 2.0.0", href: "/buildlang.html" },
-      { label: "Benchmarks & WASM", href: "/benchmarks.html" },
-      { label: "Security & Ring 0", href: "/security.html" },
+      { label: "Migration & Guides", href: "/guides.html#getting-started" },
+      { label: "Verified Benchmarks", href: "/benchmarks.html" },
     ],
-    edges: ["ecology", "playground", "flywheel"],
+    edges: ["biocyber", "ecology", "art", "playground"],
   },
   {
     id: "playground",
-    label: "The Playground",
-    code: "VI · ENGINE & STUDIO",
-    x: 618, y: 374,
-    color: "#67e8dc",
-    shape: "prism",
-    title: "The Playground, Superframe 40/40 & RAW DX12",
-    thesis: "A deterministic multi-medium rendering engine and 34-engine creative studio. Every real-time GPU frame is verified against a CPU ray-traced reference; one seed becomes paint, weave, type, world, and sound.",
-    bridges: "Links to Art (Pass 2 16x-SSAA plates, Wave 2 DAW 254/254 tests), Silicon (BuildLang shaders), and Literature (Low Water world).",
-    artifacts: "Superframe 40/40, RAW DX12 (583/583 raw-rt9 checks, 96/96 moving-camera), N99 8-Strip Octahedral Impostors (70.17% cut), 34-Engine Studio.",
-    links: [
-      { label: "Superframe & RAW Exhibit", href: "/superframe.html" },
-      { label: "34-Engine Studio", href: "/studio.html" },
-      { label: "The Playground Field", href: "/playground/" },
-    ],
-    edges: ["art", "literature", "silicon", "flywheel"],
-  },
-  {
-    id: "flywheel",
-    label: "Flywheel",
-    code: "VII · RECEIPTS & ORACLES",
-    x: 392, y: 312,
+    label: "Playground & Flywheel",
+    x: 598, y: 356,
     color: "#f5b95b",
-    shape: "spiral",
-    title: "The Flywheel 2.1.0 & Cryptographic Receipts",
-    thesis: "Models propose; independent external oracles dispose. A self-hosted AI workstation consolidating 31 packages behind offline-verifiable hash-chained receipts and the Three-Plate Verification Oracle.",
-    bridges: "Links to Philosophy (no-aseity, Uruk receipts), Silicon (BuildLang native verification kernels), and The Commons (shared RFC 6962 Merkle proofs).",
-    artifacts: "Flywheel 2.1.0, Three-Plate Oracle (115/115 recall, 0 false accepts), Data Forge (283K rows/s), 287,847-doc ecosystem_atlas.sqlite, durable_log_rag.",
+    title: "The Playground, RAW DX12 & Flywheel 2.1 Oracles",
+    thesis: "Models propose; independent external oracles dispose. Deterministic hybrid voxel+polygon rendering and 600/600 GPU shaders checked against CPU ray-traced ground truth, paired with 31 Flywheel packages behind offline SHA-256 receipts.",
+    bridges: "Unites Art & Optics (real-time DX12/WebGPU + DAW studio), BuildLang & RTL (single-source GPU kernels and native Data Forge at 283.7K rows/s), and Philosophy (115/115 Three-Plate Oracle recall).",
+    artifacts: "Superframe 40/40, RAW DX12 (583/583 raw-rt9 checks, N99 70.17% impostor cut), Flywheel 2.1.0 (31 packages, 115/115 Three-Plate Oracle), 34-Engine Studio.",
     links: [
+      { label: "Superframe & RAW", href: "/superframe.html" },
       { label: "The Flywheel 2.1.0", href: "/flywheel.html" },
-      { label: "Platform Architecture", href: "/architecture.html" },
-      { label: "Local Models & Forge", href: "/models.html" },
+      { label: "34-Engine Studio", href: "/studio.html" },
     ],
-    edges: ["philosophy", "silicon", "playground", "commons"],
-  },
-  {
-    id: "commons",
-    label: "The Commons",
-    code: "VIII · PROVENANCE & PROSE",
-    x: 422, y: 458,
-    color: "#93c5fd",
-    shape: "triad",
-    title: "The Commons (CMMNS 3.11.0) & Articulate",
-    thesis: "Knowledge held in common, inspected at the edge. Local-first browser extension surfacing source ownership, coordination cues, and C2PA Content Credentials across 9 platforms, paired with Articulate deterministic prose linting.",
-    bridges: "Links to Philosophy (open knowledge commons, properties over property), Literature (protecting human voice from LLM flattening), and Flywheel (RFC 6962 CIB Merkle).",
-    artifacts: "CMMNS 3.11.0 (178K+ verified corpus, 32 MIT WASM modules), Articulate 0.19.1 (27,606 docs/s BuildLang core, 2,096 tests).",
-    links: [
-      { label: "Try CMMNS Live", href: "/cmmns.html" },
-      { label: "Articulate", href: "/articulate.html" },
-      { label: "Empirical Findings (30)", href: "/findings/" },
-    ],
-    edges: ["philosophy", "literature", "flywheel"],
+    edges: ["philosophy", "literature", "art", "silicon", "commons"],
   },
 ];
 
 const PLATFORMS = [
-  { t: "BuildLang 2.0.0 (BLDLNG)", u: "/buildlang.html", c: "platforms", k: "Platform", s: "Self-hosted Stage-2 zero-C 5-ISA compiler (GAPS=0), N88-N99, 112 MIT WASM modules.", q: "buildlang buildc compiler n88 n89 n90 n91 n92 n93 n96 n99 ozaki debuild" },
-  { t: "The Flywheel 2.1.0 & Articulate", u: "/flywheel.html", c: "platforms", k: "Platform", s: "Self-hosted AI workstation, 31 packages, 287,847 atlas docs, Three-Plate Oracle (115/115).", q: "flywheel articulate oracle receipts rowan crucible forum gather index" },
-  { t: "The Playground, Superframe & RAW DX12", u: "/superframe.html", c: "platforms", k: "Platform", s: "Deterministic multi-medium engine, 600/600 GPU shaders, Wave 2 DAW (254/254), raw-rt9 (583/583).", q: "superframe raw dx12 playground studio low water shaders daw reel" },
+  { t: "BuildLang 2.0.0 & BuildSDK (BLDLNG)", u: "/buildlang.html", c: "platforms", k: "Platform", s: "Self-hosted Stage-2 zero-C 5-ISA compiler (GAPS=0), beats gcc/rustc, N88-N110, 112 MIT WASM modules.", q: "buildlang buildc buildsdk compiler n88 n97 n104 n105 n106 n107 n108 n109 n110 ozaki debuild" },
+  { t: "The Flywheel 2.1.0 & Articulate", u: "/flywheel.html", c: "platforms", k: "Platform", s: "Self-hosted AI workstation, 31 packages, 465,147 multimodal ontology records, Three-Plate Oracle (115/115).", q: "flywheel articulate oracle receipts rowan crucible forum gather index" },
+  { t: "The Playground, Superframe & RAW DX12", u: "/superframe.html", c: "platforms", k: "Platform", s: "Deterministic multi-medium engine, 600/600 GPU shaders, N102 watertight core, Wave 2 DAW (254/254), raw-rt9 (583/583).", q: "superframe raw dx12 playground studio low water shaders daw reel" },
   { t: "The Commons (CMMNS 3.11.0)", u: "/cmmns.html", c: "platforms", k: "Platform", s: "Local-first browser extension surfacing source provenance & C2PA Content Credentials across 9 platforms.", q: "cmmns commons extension c2pa provenance radar daylight" },
-  { t: "Security, Research & Defensive Assurance", u: "/security.html", c: "platforms", k: "Platform", s: "N86 ML-KEM NTT & LLL/Babai PQC, MIR verifiers, phantom, emet, Accountable Surface RFC 9421.", q: "security research findings papers pqc ml-kem emet phantom accountable surface" },
+  { t: "Security, Research & Defensive Assurance", u: "/security.html", c: "platforms", k: "Platform", s: "N86 ML-KEM NTT & LLL/Babai PQC, N100 83.8M ticks/s anti-cheat, MIR verifiers, phantom, emet, RFC 9421.", q: "security research findings papers pqc ml-kem emet phantom accountable surface" },
 ];
 
 const RESUME_TRACKS = [
@@ -178,40 +163,40 @@ const RESUME_TRACKS = [
 ];
 
 const CANONICAL_PAGES = [
-  { t: "Home (Exhibit Front Door)", u: "/", c: "pages", k: "Page", s: "Superframe Ultra Graphics, Living Epistemics Constellation, Pass 2 16x-SSAA exhibit, 60fps reel, 86s DAW score." },
-  { t: "Platform Architecture", u: "/architecture.html", c: "pages", k: "Page", s: "How all 5 platforms and 8 pipelines interlock into one receipt-backed stack." },
+  { t: "Home (Living Bio-Cybernetic Stage)", u: "/", c: "pages", k: "Page", s: "Thigmomorphogenetic 3D Accession, Crystalline-Iris Homeostat, Mycelial V_mem Constellation, Pass 2 16x-SSAA exhibit." },
+  { t: "Platform Architecture", u: "/architecture.html", c: "pages", k: "Page", s: "How all 5 platforms, bio-cybernetic layers, and 8 pipelines interlock into one receipt-backed stack." },
   { t: "Engineering Portfolio (41 Upstream PRs)", u: "/portfolio.html", c: "pages", k: "Page", s: "41 merged external PRs across 34 repos plus owned flagship systems." },
   { t: "Who I Am (Biography & Craft)", u: "/person.html", c: "pages", k: "Page", s: "Zain Dana Harper: personal background, visual identity, and engineering convictions." },
-  { t: "BuildLang 2.0.0", u: "/buildlang.html", c: "pages", k: "Page", s: "Effect-typed systems compiler, N88-N99 breakthroughs, and live WASM verifier." },
-  { t: "The Flywheel 2.1.0", u: "/flywheel.html", c: "pages", k: "Page", s: "Self-hosted AI workstation, cryptographic receipts, and playable lane demos." },
-  { t: "Superframe & RAW DX12 Exhibit", u: "/superframe.html", c: "pages", k: "Page", s: "Interactive optical split, 6 playable 1080p engine films, and 16x-SSAA plates." },
+  { t: "BuildLang 2.0.0", u: "/buildlang.html", c: "pages", k: "Page", s: "Effect-typed systems compiler beating gcc/rustc, N88-N110 breakthroughs, and live WASM verifier." },
+  { t: "The Flywheel 2.1.0", u: "/flywheel.html", c: "pages", k: "Page", s: "Self-hosted AI workstation, cryptographic receipts, and Three-Plate Oracle." },
+  { t: "Superframe & RAW DX12 Exhibit", u: "/superframe.html", c: "pages", k: "Page", s: "Interactive optical split, playable 1080p engine films, and 16x-SSAA plates." },
   { t: "The Commons (CMMNS)", u: "/cmmns.html", c: "pages", k: "Page", s: "In-browser text & C2PA Content Credentials checker and CLI provenance verifier." },
   { t: "Articulate (ARTIQL8)", u: "/articulate.html", c: "pages", k: "Page", s: "Local prose checker (27,606 docs/s native BuildLang core, 2,096 tests)." },
   { t: "The Playground (Unified Field)", u: "/playground/", c: "pages", k: "Page", s: "Estuary lantern, native renderer, Type Forge, shaders, and sound workbench." },
   { t: "Multimedia Studio (34 Engines)", u: "/studio.html", c: "pages", k: "Page", s: "Browser-native 34-engine creative workbench and WASM runtime." },
   { t: "OmniStudio Workbench", u: "/playground/omnistudio/", c: "pages", k: "Page", s: "Standalone multi-engine creative studio surface." },
   { t: "Low Water (3D Narrative Game)", u: "/low-water.html", c: "pages", k: "Page", s: "Five-era narrative game powered by deterministic BuildLang rules." },
-  { t: "Security & Purple-Team Hierarchy", u: "/security.html", c: "pages", k: "Page", s: "Capability-public security posture, N86 PQC, and published advisories." },
-  { t: "Benchmarks & Live WASM Bench", u: "/benchmarks.html", c: "pages", k: "Page", s: "Verified throughput comparisons, 0-ULP parity, and live WASM benchmarks." },
+  { t: "Security & Purple-Team Hierarchy", u: "/security.html", c: "pages", k: "Page", s: "Capability-public security posture, N86 PQC, N100 anti-cheat, and published advisories." },
+  { t: "Benchmarks & Live WASM Bench", u: "/benchmarks.html", c: "pages", k: "Page", s: "15-category peer-comparison matrix, 0-ULP parity, and live WASM benchmarks." },
   { t: "Research Hub", u: "/research.html", c: "pages", k: "Page", s: "Preregistered investigations, G9 SHA-256 receipt ledger, and open datasets." },
-  { t: "Empirical Findings (30 Studies)", u: "/findings/", c: "pages", k: "Page", s: "Interactive charts and 12 explicit null results kept public." },
+  { t: "Empirical Findings (36 Studies)", u: "/findings/", c: "pages", k: "Page", s: "Interactive charts and 12 explicit null results kept public." },
   { t: "Papers & Preprints (13 DOIs)", u: "/papers.html", c: "pages", k: "Page", s: "Zenodo DOIs on verifiable trust, capability effects, and bounded verification." },
-  { t: "Publications & Writing", u: "/publications.html", c: "pages", k: "Page", s: "Essays, briefings, and public research library." },
+  { t: "Publications & Writing", u: "/publications.html", c: "pages", k: "Page", s: "36 signed essays, optical/magnetic memory studies, and public research library." },
   { t: "Essays: Verification & AI", u: "/essays-verification.html", c: "pages", k: "Page", s: "Long-form essays on receipts, external checks, and AI accountability." },
   { t: "Essays: History & Systems", u: "/essays-history.html", c: "pages", k: "Page", s: "Historical case studies and institutional memory essays." },
-  { t: "Explainer Films (11 Videos)", u: "/explainers.html", c: "pages", k: "Page", s: "Captioned 1080p explainers on verification cost, receipts, and rendering." },
+  { t: "Explainer Films & Pass 2 Suite", u: "/explainers.html", c: "pages", k: "Page", s: "Captioned 1080p explainers on verification cost, receipts, optical memory, and rendering." },
   { t: "Night School (9 Narrated Films)", u: "/night-school.html", c: "pages", k: "Page", s: "Foundations of ML: vectors, matrices, gradients, backprop, tokens, attention." },
-  { t: "Studies & Reference Plates", u: "/studies/", c: "pages", k: "Page", s: "Optical, colour, and architectural reference studies." },
-  { t: "Models & Local Forge", u: "/models.html", c: "pages", k: "Page", s: "JFC3P-14B-Oracle v5, HyperSym-SDM, and local model receipts." },
-  { t: "Tools & 159 Repositories", u: "/tools.html", c: "pages", k: "Page", s: "Complete repository catalog, installers, and release versions." },
+  { t: "Studies & Reference Plates", u: "/studies/", c: "pages", k: "Page", s: "Optical, colour, dendrochronological, and architectural reference studies." },
+  { t: "Models, HyperSym-SDM & Rosetta-Iso", u: "/models.html", c: "pages", k: "Page", s: "HyperSym-SDM Pass 4 (1.799 BPB CPU), N110 specialist architectures, and JFC3P-14B-Oracle v5." },
+  { t: "Tools & 159 Repositories", u: "/tools.html", c: "pages", k: "Page", s: "Complete repository catalog, BuildSDK porting tools, installers, and release versions." },
   { t: "Elements & Swatch Table", u: "/elements.html", c: "pages", k: "Page", s: "Accession typeface, Distill, swatches, and shader element table." },
-  { t: "Guides & Workshop", u: "/guides.html", c: "pages", k: "Page", s: "Interactive guides for Tallow, Pylon, Rerun, and living type." },
+  { t: "Guides, Onboarding & Migration", u: "/guides.html", c: "pages", k: "Page", s: "Getting started walkthroughs, 12-language buildc port & debuild migration guides, and Tallow/Pylon/Rerun." },
   { t: "Systems Architecture Ledger", u: "/systems.html", c: "pages", k: "Page", s: "Core subsystems and cross-repo architecture specs." },
-  { t: "Analytics & Benchmark Records", u: "/analytics.html", c: "pages", k: "Page", s: "Offline benchmark records and cross-harness pilot measurements." },
+  { t: "Analytics & Benchmark Records", u: "/analytics.html", c: "pages", k: "Page", s: "Offline benchmark records and cross-harness measurements." },
   { t: "Plugins & MCP Servers", u: "/plugins.html", c: "pages", k: "Page", s: "Daybreak Universal MCP and verified plugin manifests." },
   { t: "Isomorph (Classifier Stability)", u: "/isomorph.html", c: "pages", k: "Page", s: "Model refusal and classifier-stability boundary research." },
   { t: "Sofer (Private-Line Orchestration)", u: "/sofer.html", c: "pages", k: "Page", s: "Authorized assessment orchestration architecture." },
-  { t: "Everything (Floor Index)", u: "/floor.html", c: "pages", k: "Page", s: "Every piece of work, current and past, with honest status." },
+  { t: "Everything (Floor Index)", u: "/floor.html", c: "pages", k: "Page", s: "Every piece of work, current and past, with verified status." },
   { t: "Work With Me & Resumes", u: "/hire.html", c: "pages", k: "Page", s: "Interactive 8-track resume switcher and cover letters." },
   { t: "Full Curriculum Vitae", u: "/cv.html", c: "pages", k: "Page", s: "Full CV in HTML, PDF, DOCX, and Markdown." },
   { t: "Credits & Third-Party Licenses", u: "/credits.html", c: "pages", k: "Page", s: "Archival credits, SIL OFL 1.1 Accession license, and removal contact." },
@@ -222,6 +207,7 @@ const CANONICAL_PAGES = [
 
 const VIDEOS = [
   { t: "2026-12 60fps 4-Act RTX 4090 Hero Engine Reel", u: "/superframe.html#engine-films", c: "videos", k: "Video 60fps", s: "18.87 MB 4-act 1080p reel with volumetric shafts, water, caustics & 48 kHz DAW score." },
+  { t: "Pass 2 Ecosystem & Sovereign Stack Explainer (1080p)", u: "/explainers.html#shorts", c: "videos", k: "Pass 2 Film", s: "Tools Are Philosophy from Ring -1 RTL to BuildLang, Playground, Flywheel, and Commons." },
   { t: "Cathedral Light Shafts (1080p)", u: "/superframe.html#engine-films", c: "videos", k: "Engine Film", s: "Piranesi-scale vaulted nave with volumetric dust and directional sun rays." },
   { t: "Droste Recursive Geometry (1080p)", u: "/superframe.html#engine-films", c: "videos", k: "Engine Film", s: "Conformal spiral transformation and stepped depth recursion." },
   { t: "Retro Room Path-Traced Dolly (1080p)", u: "/superframe.html#engine-films", c: "videos", k: "Engine Film", s: "Continuous camera track through warm tungsten bounce illumination." },
@@ -258,7 +244,155 @@ function score(item, tokens, raw) {
   return sc;
 }
 
-/* --- 1. Estuary Marbling & Spectral Lamp-Cone Atmosphere (O-15) --- */
+/* --- 1. Cybernetic Iris & Cognitive-Load Homeostat (Ashby / Bertalanffy / Friston) --- */
+function initCyberneticHomeostat() {
+  const root = document.documentElement;
+  const state = {
+    state: "balanced",
+    aperture: 0.72,
+    reverie: 0.28,
+    scrollVelocity: 0,
+    dwellSeconds: 0,
+    pointerEntropy: 0.18,
+    freeEnergy: 0.12,
+    horizonTransit: false,
+  };
+  window.__buiHomeostat = state;
+
+  if (REDUCED() || IS_PLAIN() || IS_EMBED()) {
+    root.style.setProperty("--bui-iris-aperture", "0.68");
+    root.style.setProperty("--bui-reverie", "0.32");
+    root.dataset.buiState = "steady";
+    return state;
+  }
+
+  let lastScrollY = window.scrollY || 0;
+  let lastScrollT = performance.now();
+  let lastActiveT = lastScrollT;
+  let lastPx = 0.5, lastPy = 0.5, lastAngle = 0;
+
+  window.addEventListener("scroll", () => {
+    const now = performance.now();
+    const dt = Math.max(0.016, (now - lastScrollT) / 1000);
+    const dy = Math.abs((window.scrollY || 0) - lastScrollY) / Math.max(360, window.innerHeight);
+    const instVel = Math.min(4.0, dy / dt);
+    state.scrollVelocity = state.scrollVelocity * 0.62 + instVel * 0.38;
+    if (instVel > 0.22) lastActiveT = now;
+    lastScrollY = window.scrollY || 0;
+    lastScrollT = now;
+  }, { passive: true });
+
+  window.addEventListener("pointermove", (ev) => {
+    const now = performance.now();
+    const nx = ev.clientX / Math.max(1, window.innerWidth);
+    const ny = ev.clientY / Math.max(1, window.innerHeight);
+    const dx = nx - lastPx, dy = ny - lastPy;
+    const dist = Math.hypot(dx, dy);
+    if (dist > 0.004) {
+      const ang = Math.atan2(dy, dx);
+      const dAng = Math.abs(Math.atan2(Math.sin(ang - lastAngle), Math.cos(ang - lastAngle))) / Math.PI;
+      lastAngle = ang;
+      const impulse = Math.min(1, dist * 5.5 + dAng * 0.45);
+      state.pointerEntropy = Math.min(1, state.pointerEntropy * 0.78 + impulse * 0.34);
+      if (dist > 0.025) lastActiveT = now;
+      lastPx = nx;
+      lastPy = ny;
+    }
+  }, { passive: true });
+
+  window.addEventListener("bui:horizon-transit", (ev) => {
+    state.horizonTransit = Boolean(ev.detail?.active);
+    if (state.horizonTransit) lastActiveT = performance.now();
+  });
+
+  // Homeostatic sensory-active update at gentle 120ms cadence (zero main-thread overhead)
+  setInterval(() => {
+    if (document.hidden || REDUCED() || IS_PLAIN()) return;
+    const now = performance.now();
+    state.scrollVelocity *= 0.78;
+    state.pointerEntropy *= 0.86;
+    state.dwellSeconds = Math.min(60, (now - lastActiveT) / 1000);
+
+    // Friston Markov Blanket sensory prediction error & Variational Free Energy F
+    const transitBoost = state.horizonTransit ? 0.38 : 0;
+    const exploreDrive = Math.max(
+      0,
+      Math.min(1, 0.48 * Math.min(1, state.scrollVelocity * 0.65) + 0.56 * state.pointerEntropy + transitBoost)
+    );
+    const calmDwell = Math.min(1, Math.max(0, (state.dwellSeconds - 2.2) / 6.5));
+
+    // Ashby ultrastable setpoint: dilates pupil during transit/exploration, contracts gently in deep reading
+    const targetAperture = Math.max(0.34, Math.min(0.96, 0.66 + exploreDrive * 0.32 - calmDwell * 0.30));
+    const epsS = targetAperture - state.aperture;
+    const piS = 2.4;
+    state.freeEnergy = Number((0.5 * piS * epsS * epsS + 0.08 * exploreDrive).toFixed(4));
+
+    state.aperture = Number((state.aperture + epsS * 0.22).toFixed(3));
+    state.reverie = Number((1 - state.aperture).toFixed(3));
+
+    const nextMode = state.horizonTransit || state.aperture > 0.76
+      ? "transit"
+      : state.dwellSeconds > 3.5 && state.aperture < 0.52
+        ? "reverie"
+        : "balanced";
+
+    if (state.state !== nextMode) {
+      state.state = nextMode;
+      root.dataset.buiState = nextMode;
+    }
+    root.style.setProperty("--bui-iris-aperture", String(state.aperture));
+    root.style.setProperty("--bui-reverie", String(state.reverie));
+  }, 120);
+
+  return state;
+}
+
+/* --- 2. Stratified Historical Time & Growth-Ring Margin --- */
+function initGrowthRingStrataMargin() {
+  if (IS_EMBED()) return;
+  const aside = document.createElement("aside");
+  aside.className = "bui-strata-margin";
+  aside.setAttribute("aria-hidden", "true");
+
+  // 21 non-uniform dendrochronological rings (modeled on boreal earlywood/latewood strata)
+  // across 5 deep-time epochs: 3300 BCE Uruk -> 1462 Astrolabe -> 1760 Piranesi/Olivetti -> 1988 VHS/3CCD -> 2026 Stack
+  const ringPositions = [
+    { p: 0, epoch: true },
+    { p: 5.5, epoch: false }, { p: 11.2, epoch: false }, { p: 17.8, epoch: false },
+    { p: 24.0, epoch: true },
+    { p: 29.4, epoch: false }, { p: 34.1, epoch: false }, { p: 39.8, epoch: false }, { p: 45.2, epoch: false },
+    { p: 51.0, epoch: true },
+    { p: 56.6, epoch: false }, { p: 61.4, epoch: false }, { p: 66.9, epoch: false }, { p: 71.8, epoch: false },
+    { p: 77.0, epoch: true },
+    { p: 82.3, epoch: false }, { p: 87.1, epoch: false }, { p: 91.8, epoch: false }, { p: 96.0, epoch: false },
+    { p: 100, epoch: true },
+  ];
+
+  const ringsHtml = ringPositions
+    .map((r) => `<i class="bui-strata-ring ${r.epoch ? "is-epoch" : "is-grain"}" style="top:${r.p}%"></i>`)
+    .join("");
+
+  aside.innerHTML = `<div class="bui-strata-spine">${ringsHtml}<i class="bui-strata-fill"></i><i class="bui-strata-bead"></i></div>`;
+  document.body.appendChild(aside);
+
+  let ticking = false;
+  const sync = () => {
+    ticking = false;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(1, Math.max(0, window.scrollY / max));
+    document.documentElement.style.setProperty("--bui-scroll", pct.toFixed(4));
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(sync);
+    }
+  }, { passive: true });
+  window.addEventListener("resize", sync, { passive: true });
+  sync();
+}
+
+/* --- 3. Estuary Marbling & Spectral Lamp-Cone Atmosphere (O-15) --- */
 function initEstuaryCanvas() {
   if (REDUCED() || IS_PLAIN() || IS_EMBED()) return;
   const cv = document.querySelector(".gw-backdrop canvas.gw-live");
@@ -288,7 +422,6 @@ function initEstuaryCanvas() {
     my = ev.clientY / Math.max(1, window.innerHeight);
   }, { passive: true });
 
-  // Allow Superframe Ultra Graphics & Constellation to shift the Estuary spectral tint
   window.addEventListener("bui:estuary-tint", (ev) => {
     const hex = ev.detail?.hex;
     if (!hex || !hex.startsWith("#") || hex.length !== 7) return;
@@ -301,16 +434,17 @@ function initEstuaryCanvas() {
 
   const draw = () => {
     if (document.hidden || IS_PLAIN()) return;
-    t += 0.0045;
+    const aperture = window.__buiHomeostat?.aperture ?? 0.72;
+    t += 0.0035 * (0.55 + 0.65 * aperture);
     ctx.clearRect(0, 0, w, h);
     const isLight = document.documentElement.dataset.theme === "light";
-    const alphaMain = isLight ? 0.08 : 0.14;
-    const alphaSec = isLight ? 0.05 : 0.09;
+    const alphaMain = (isLight ? 0.07 : 0.13) * (0.68 + 0.42 * aperture);
+    const alphaSec = (isLight ? 0.045 : 0.085) * (0.68 + 0.42 * aperture);
 
     const cx = w * (0.25 + mx * 0.5 + Math.sin(t) * 0.06);
     const cy = h * (0.18 + my * 0.45 + Math.cos(t * 0.8) * 0.05);
     const g1 = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(w, h) * 0.62);
-    g1.addColorStop(0, `rgba(${tint.r}, ${tint.g}, ${tint.b}, ${alphaMain})`);
+    g1.addColorStop(0, `rgba(${tint.r}, ${tint.g}, ${tint.b}, ${alphaMain.toFixed(3)})`);
     g1.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = g1;
     ctx.fillRect(0, 0, w, h);
@@ -318,7 +452,7 @@ function initEstuaryCanvas() {
     const cx2 = w * (0.76 - mx * 0.28 + Math.cos(t * 0.7) * 0.08);
     const cy2 = h * (0.72 - my * 0.22 + Math.sin(t * 0.6) * 0.07);
     const g2 = ctx.createRadialGradient(cx2, cy2, 10, cx2, cy2, Math.max(w, h) * 0.55);
-    g2.addColorStop(0, `rgba(64, 168, 196, ${alphaSec})`);
+    g2.addColorStop(0, `rgba(64, 168, 196, ${alphaSec.toFixed(3)})`);
     g2.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = g2;
     ctx.fillRect(0, 0, w, h);
@@ -328,14 +462,60 @@ function initEstuaryCanvas() {
   requestAnimationFrame(draw);
 }
 
-/* --- 2. Living Epistemics & Domain Constellation (Byrne-Euclid Spatial Graph) --- */
+/* --- 4. Bioelectric & Mycelial Living Epistemics Constellation --- */
+function buildOrganicRingPath(cx, cy, baseR, seed) {
+  const steps = 64;
+  let d = "";
+  for (let i = 0; i <= steps; i++) {
+    const th = (i / steps) * Math.PI * 2;
+    const dr =
+      Math.sin(th * 3 + seed * 1.3) * (baseR * 0.028) +
+      Math.cos(th * 5 - seed * 0.9) * (baseR * 0.016) +
+      Math.sin(th * 8 + seed * 2.1) * (baseR * 0.008);
+    const r = baseR + dr;
+    const x = cx + Math.cos(th) * r;
+    const y = cy + Math.sin(th) * r * 0.88;
+    d += `${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)} `;
+  }
+  return `${d}Z`;
+}
+
+function buildHyphalCurves(a, b, idx) {
+  const mx = (a.x + b.x) * 0.5;
+  const my = (a.y + b.y) * 0.5;
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = Math.max(1, Math.hypot(dx, dy));
+  const nx = -dy / len;
+  const ny = dx / len;
+
+  // Natural organic curvature pulled gently around the ocular/forest center (380, 272)
+  const sign = idx % 2 === 0 ? 1 : -1;
+  const bend = Math.min(46, len * 0.16) * sign;
+  const c1x = a.x + dx * 0.32 + nx * bend;
+  const c1y = a.y + dy * 0.32 + ny * bend;
+  const c2x = a.x + dx * 0.68 + nx * (bend * 0.62);
+  const c2y = a.y + dy * 0.68 + ny * (bend * 0.62);
+
+  // Braided collateral hypha (anastomosis strand that weaves across the primary filament)
+  const altBend = -bend * 0.58;
+  const h1x = a.x + dx * 0.28 + nx * altBend;
+  const h1y = a.y + dy * 0.28 + ny * altBend;
+  const h2x = mx + nx * (bend * 0.48);
+  const h2y = my + ny * (bend * 0.48);
+
+  return {
+    primary: `M ${a.x} ${a.y} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${b.x} ${b.y}`,
+    collateral: `M ${a.x} ${a.y} C ${h1x.toFixed(1)} ${h1y.toFixed(1)}, ${h2x.toFixed(1)} ${h2y.toFixed(1)}, ${b.x} ${b.y}`,
+  };
+}
+
 function initEpistemicsConstellation() {
   const root = document.querySelector("[data-bui-constellation]");
   if (!root) return;
 
   const svg = root.querySelector(".bui-const-svg");
   const pillsWrap = root.querySelector("[data-const-pills]");
-  const metaEl = root.querySelector("[data-const-meta]");
   const titleEl = root.querySelector("[data-const-title]");
   const thesisEl = root.querySelector("[data-const-thesis]");
   const bridgesEl = root.querySelector("[data-const-bridges]");
@@ -352,15 +532,40 @@ function initEpistemicsConstellation() {
   };
 
   svg.innerHTML = "";
-  // Concentric astrolabe / orbital reference rings
-  svg.appendChild(el("circle", { class: "bui-const-ring", cx: 380, cy: 275, r: 98 }));
-  svg.appendChild(el("circle", { class: "bui-const-ring", cx: 380, cy: 275, r: 196 }));
-  svg.appendChild(el("circle", { class: "bui-const-ring", cx: 380, cy: 275, r: 288 }));
-  svg.appendChild(el("line", { class: "bui-const-ring", x1: 60, y1: 275, x2: 700, y2: 275 }));
-  svg.appendChild(el("line", { class: "bui-const-ring", x1: 380, y1: 30, x2: 380, y2: 520 }));
 
-  const edgeEls = [];
+  // 1. Organic dendrochronological annual growth rings & ocular iris contours
+  const ringRadii = [68, 128, 192, 256, 316];
+  ringRadii.forEach((r, idx) => {
+    svg.appendChild(el("path", {
+      class: "bui-const-ring",
+      d: buildOrganicRingPath(380, 272, r, idx + 1.7),
+    }));
+  });
+
+  // 2. Fine dendritic mycelial rootlets radiating subtly from each soma
+  const tendrilEls = [];
+  EPISTEMIC_DOMAINS.forEach((d, idx) => {
+    for (let k = 0; k < 3; k++) {
+      const ang = ((idx * 2.1 + k * 2.09) % (Math.PI * 2));
+      const r1 = 28 + k * 9;
+      const cx = d.x + Math.cos(ang + 0.35) * (r1 * 0.55);
+      const cy = d.y + Math.sin(ang + 0.35) * (r1 * 0.55);
+      const ex = d.x + Math.cos(ang) * r1;
+      const ey = d.y + Math.sin(ang) * r1;
+      const tendril = el("path", {
+        class: "bui-const-tendril",
+        d: `M ${d.x} ${d.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`,
+        "data-owner": d.id,
+      });
+      svg.appendChild(tendril);
+      tendrilEls.push(tendril);
+    }
+  });
+
+  // 3. Curved primary bioelectric hyphae + braided collateral anastomoses + V_mem pulse packets
+  const filaments = [];
   const seen = new Set();
+  let edgeIdx = 0;
   for (const d of EPISTEMIC_DOMAINS) {
     for (const targetId of d.edges) {
       const key = [d.id, targetId].sort().join("--");
@@ -368,28 +573,74 @@ function initEpistemicsConstellation() {
       seen.add(key);
       const t = byId.get(targetId);
       if (!t) continue;
-      const line = el("line", {
-        class: "bui-const-edge",
-        x1: d.x, y1: d.y, x2: t.x, y2: t.y,
-        "data-a": d.id, "data-b": t.id,
+
+      const curves = buildHyphalCurves(d, t, edgeIdx++);
+      const hypha = el("path", {
+        class: "bui-const-hypha",
+        d: curves.collateral,
+        "data-a": d.id,
+        "data-b": t.id,
       });
-      svg.appendChild(line);
-      edgeEls.push(line);
+      const primary = el("path", {
+        class: "bui-const-edge",
+        d: curves.primary,
+        "data-a": d.id,
+        "data-b": t.id,
+      });
+      const pulseHalo = el("circle", {
+        class: "bui-vmem-halo",
+        r: 7.5,
+        cx: d.x,
+        cy: d.y,
+        fill: d.color,
+      });
+      const pulse = el("circle", {
+        class: "bui-vmem-pulse",
+        r: 2.9,
+        cx: d.x,
+        cy: d.y,
+        fill: "#fffaf0",
+      });
+
+      svg.appendChild(hypha);
+      svg.appendChild(primary);
+      svg.appendChild(pulseHalo);
+      svg.appendChild(pulse);
+
+      filaments.push({
+        a: d.id,
+        b: t.id,
+        colorA: d.color,
+        colorB: t.color,
+        primary,
+        hypha,
+        pulse,
+        pulseHalo,
+        phase: (edgeIdx * 0.27) % 1,
+        speed: 0.22 + (edgeIdx % 4) * 0.035,
+        len: 0,
+      });
     }
   }
 
+  // 4. Cellular soma / ocular lens nodes with haloed high-contrast labels
   const nodeEls = new Map();
+  const vMem = new Map(EPISTEMIC_DOMAINS.map((d) => [d.id, -0.65])); // Resting potential -65mV scaled
+
   for (const d of EPISTEMIC_DOMAINS) {
     const g = el("g", {
       class: "bui-const-node",
       tabindex: "0",
       role: "button",
+      style: `--node-color:${d.color}`,
       "aria-label": `${d.label}: ${d.title}`,
       "data-domain": d.id,
     });
-    g.appendChild(el("circle", { class: "bui-node-halo", cx: d.x, cy: d.y, r: 22 }));
-    g.appendChild(el("circle", { class: "bui-node-dot", cx: d.x, cy: d.y, r: 11, style: `stroke:${d.color}` }));
-    const labelY = d.y > 390 ? d.y + 30 : d.y - 20;
+    g.appendChild(el("circle", { class: "bui-node-membrane", cx: d.x, cy: d.y, r: 21 }));
+    g.appendChild(el("circle", { class: "bui-node-halo", cx: d.x, cy: d.y, r: 16.5 }));
+    g.appendChild(el("circle", { class: "bui-node-dot", cx: d.x, cy: d.y, r: 10.5 }));
+    g.appendChild(el("circle", { class: "bui-node-nucleus", cx: d.x, cy: d.y, r: 3.8 }));
+    const labelY = d.y > 395 ? d.y + 32 : d.y - 22;
     const txt = el("text", { x: d.x, y: labelY, "text-anchor": "middle" });
     txt.textContent = d.label;
     g.appendChild(txt);
@@ -399,29 +650,48 @@ function initEpistemicsConstellation() {
 
   if (pillsWrap) {
     pillsWrap.innerHTML = EPISTEMIC_DOMAINS
-      .map((d, i) => `<button type="button" class="bui-const-pill" data-domain-btn="${esc(d.id)}" aria-pressed="${i === 0 ? "true" : "false"}">${esc(d.label)}</button>`)
+      .map((d, i) => `<button type="button" class="bui-const-pill" style="--pill-color:${esc(d.color)}" data-domain-btn="${esc(d.id)}" aria-pressed="${i === 0 ? "true" : "false"}">${esc(d.label)}</button>`)
       .join("");
   }
+
+  let activeId = EPISTEMIC_DOMAINS[0].id;
 
   const selectDomain = (id) => {
     const d = byId.get(id) || EPISTEMIC_DOMAINS[0];
     if (!d) return;
+    activeId = d.id;
+    root.style.setProperty("--bui-const-active", d.color);
 
-    edgeEls.forEach((line) => {
-      const lit = line.getAttribute("data-a") === d.id || line.getAttribute("data-b") === d.id;
-      line.classList.toggle("is-lit", lit);
+    // Depolarize active soma V_mem (-10mV) to trigger Levin gap-junction propagation
+    vMem.set(d.id, -0.10);
+
+    filaments.forEach((f) => {
+      const lit = f.a === d.id || f.b === d.id;
+      f.primary.classList.toggle("is-lit", lit);
+      f.hypha.classList.toggle("is-lit", lit);
+      f.pulse.classList.toggle("is-lit", lit && !REDUCED() && !IS_PLAIN());
+      f.pulseHalo.classList.toggle("is-lit", lit && !REDUCED() && !IS_PLAIN());
+      if (lit) {
+        f.pulseHalo.setAttribute("fill", d.color);
+      }
     });
+
+    tendrilEls.forEach((tEl) => {
+      const owner = tEl.getAttribute("data-owner");
+      tEl.classList.toggle("is-lit", owner === d.id || d.edges.includes(owner));
+    });
+
     nodeEls.forEach((g, nid) => {
       g.classList.toggle("is-active", nid === d.id);
       g.classList.toggle("is-bridge", d.edges.includes(nid));
     });
+
     if (pillsWrap) {
       pillsWrap.querySelectorAll("[data-domain-btn]").forEach((btn) => {
         btn.setAttribute("aria-pressed", String(btn.getAttribute("data-domain-btn") === d.id));
       });
     }
 
-    if (metaEl) metaEl.textContent = d.code;
     titleEl.textContent = d.title;
     if (thesisEl) thesisEl.textContent = d.thesis;
     if (bridgesEl) bridgesEl.textContent = d.bridges;
@@ -434,7 +704,13 @@ function initEpistemicsConstellation() {
 
   nodeEls.forEach((g, id) => {
     g.addEventListener("click", () => selectDomain(id));
-    g.addEventListener("mouseenter", () => selectDomain(id));
+    g.addEventListener("mouseenter", () => {
+      selectDomain(id);
+      window.dispatchEvent(new CustomEvent("bui:horizon-transit", { detail: { active: true } }));
+    });
+    g.addEventListener("mouseleave", () => {
+      window.dispatchEvent(new CustomEvent("bui:horizon-transit", { detail: { active: false } }));
+    });
     g.addEventListener("keydown", (ev) => {
       if (ev.key === "Enter" || ev.key === " ") {
         ev.preventDefault();
@@ -450,44 +726,59 @@ function initEpistemicsConstellation() {
     });
   }
 
-  // Superframe Ultra Graphic tiles also resonate with the Estuary canvas
-  document.querySelectorAll(".bui-ultra-tile[data-ug-hex]").forEach((tile) => {
-    tile.addEventListener("mouseenter", () => {
-      const hex = tile.getAttribute("data-ug-hex");
-      if (hex) window.dispatchEvent(new CustomEvent("bui:estuary-tint", { detail: { hex } }));
-    });
-  });
-
   selectDomain("philosophy");
-}
 
-/* --- 3. Scroll Progress Datum --- */
-function initScrollProgress() {
-  if (IS_EMBED()) return;
-  const bar = document.createElement("div");
-  bar.className = "bui-progress";
-  bar.setAttribute("aria-hidden", "true");
-  document.body.prepend(bar);
+  // 5. Michael Levin V_mem Gap-Junction Signal Propagation Loop
+  if (!REDUCED() && !IS_PLAIN()) {
+    let visible = true;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.02 }).observe(svg);
 
-  if (!CSS.supports || !CSS.supports("animation-timeline: scroll()")) {
-    let ticking = false;
-    const sync = () => {
-      ticking = false;
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const pct = Math.min(1, Math.max(0, window.scrollY / max));
-      document.documentElement.style.setProperty("--bui-scroll", pct.toFixed(4));
-    };
-    window.addEventListener("scroll", () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(sync);
+    let prev = performance.now();
+    const stepVmem = (now) => {
+      if (REDUCED() || IS_PLAIN()) return;
+      const dt = Math.min(0.05, Math.max(0.001, (now - prev) / 1000));
+      prev = now;
+
+      if (visible && !document.hidden) {
+        // Voltage-gated gap junction current: I_gj = G_ij*(V_i - V_j)/(1 + exp((|V_i - V_j| - V0)/Vw))
+        for (const f of filaments) {
+          const va = vMem.get(f.a) ?? -0.65;
+          const vb = vMem.get(f.b) ?? -0.65;
+          const dv = va - vb;
+          const gate = 1 / (1 + Math.exp((Math.abs(dv) - 0.35) / 0.12));
+          const igj = 1.8 * dv * gate;
+          vMem.set(f.a, va - igj * dt);
+          vMem.set(f.b, vb + igj * dt);
+        }
+        for (const d of EPISTEMIC_DOMAINS) {
+          const v = vMem.get(d.id) ?? -0.65;
+          const rest = d.id === activeId ? -0.14 : -0.65;
+          vMem.set(d.id, v + (rest - v) * dt * 1.4);
+        }
+
+        for (const f of filaments) {
+          if (f.a !== activeId && f.b !== activeId) continue;
+          if (!f.len) {
+            try { f.len = f.primary.getTotalLength(); } catch { f.len = 0; }
+          }
+          if (!f.len) continue;
+          const forward = f.a === activeId;
+          f.phase = (f.phase + dt * f.speed) % 1;
+          const u = forward ? f.phase : 1 - f.phase;
+          const pt = f.primary.getPointAtLength(u * f.len);
+          f.pulse.setAttribute("cx", pt.x.toFixed(1));
+          f.pulse.setAttribute("cy", pt.y.toFixed(1));
+          f.pulseHalo.setAttribute("cx", pt.x.toFixed(1));
+          f.pulseHalo.setAttribute("cy", pt.y.toFixed(1));
+        }
       }
-    }, { passive: true });
-    sync();
+      requestAnimationFrame(stepVmem);
+    };
+    requestAnimationFrame(stepVmem);
   }
 }
 
-/* --- 4. Unified Command Palette (Ctrl+K / /) --- */
+/* --- 5. Unified Command Palette (Ctrl+K / /) --- */
 function initCommandPalette() {
   if (IS_EMBED()) return;
 
@@ -510,7 +801,7 @@ function initCommandPalette() {
     <p class="bui-pal-status" role="status" aria-live="polite"></p>
     <ul class="bui-pal-list" role="listbox" aria-label="Results"></ul>
     <div class="bui-pal-foot">
-      <span>BuildUI 2.0 (N103) &middot; Accessible Zero-Dependency Navigator</span>
+      <span>BuildUI 4.0 &middot; Bio-Cybernetic Zero-Dependency Navigator</span>
       <span>Up/Down to move &middot; Enter to open &middot; Esc to close</span>
     </div>
   `;
@@ -643,20 +934,36 @@ function initCommandPalette() {
     <a href="#main" aria-label="Back to top">Top</a>
   `;
   document.body.appendChild(dock);
-  const syncDock = () => dock.classList.toggle("is-shown", window.scrollY > 180);
+  let prevDockY = window.scrollY || 0;
+  let hideDockTimer = null;
+  const syncDock = () => {
+    const sy = window.scrollY || 0;
+    const dy = sy - prevDockY;
+    prevDockY = sy;
+    if (sy > 320 && dy < -10) {
+      dock.classList.add("is-shown");
+      if (hideDockTimer) clearTimeout(hideDockTimer);
+      hideDockTimer = setTimeout(() => {
+        if (!dock.matches(":hover, :focus-within")) dock.classList.remove("is-shown");
+      }, 2400);
+    } else if (sy <= 220 || dy > 8) {
+      if (!dock.matches(":hover, :focus-within")) dock.classList.remove("is-shown");
+    }
+  };
   window.addEventListener("scroll", syncDock, { passive: true });
-  syncDock();
 
   window.BuildUI = {
-    version: "2.0.0-n103",
+    version: "4.0.0-biocyber",
     openPalette,
     closePalette,
     indexedCount: ALL_ITEMS.length,
+    homeostat: window.__buiHomeostat,
   };
 }
 
 function bootBuildUI() {
-  initScrollProgress();
+  initCyberneticHomeostat();
+  initGrowthRingStrataMargin();
   initEstuaryCanvas();
   initEpistemicsConstellation();
   initCommandPalette();

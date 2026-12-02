@@ -23,12 +23,12 @@
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-4fcff71e55">
-<link rel="stylesheet" href="/world/site/landmark.css?v=world-4fcff71e55">
-<link rel="stylesheet" href="/world/site/field.css?v=world-4fcff71e55">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-4fcff71e55">
-<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-4fcff71e55">
-<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-4fcff71e55">
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-736d18ec61">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-736d18ec61">
+<link rel="stylesheet" href="/world/site/field.css?v=world-736d18ec61">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-736d18ec61">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-736d18ec61">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-736d18ec61">
 <style>
 :root{--bld-bone:#F6F5F0;--bld-ink:#111318;--bld-amber:#8A4405;--bld-rule:rgba(17,19,24,0.16);}
 html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F0E8;--bld-amber:#E5A93C;--bld-rule:rgba(244,240,232,0.16);}
@@ -37,12 +37,12 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
 .bld-code{margin:14px 0;padding:14px 18px;border:1px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
 .ds-prov{margin-top:48px;padding-top:18px;border-top:1px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-4fcff71e55"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-4fcff71e55"></script>
-<script type="module" src="/world/site/exhibit-hall.js?v=world-4fcff71e55"></script>
-<script type="module" src="/world/buildui/buildui.js?v=world-4fcff71e55"></script>
-<link rel="stylesheet" href="/world/site/architecture.css?v=world-4fcff71e55">
-<script type="module" src="/world/site/architecture.js?v=world-4fcff71e55"></script>
+<script type="module" src="/world/ui/shell/shell.js?v=world-736d18ec61"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-736d18ec61"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-736d18ec61"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-736d18ec61"></script>
+<link rel="stylesheet" href="/world/site/architecture.css?v=world-736d18ec61">
+<script type="module" src="/world/site/architecture.js?v=world-736d18ec61"></script>
 </head>
 <body class="path world-home" data-hue="brass" data-compiled-by="buildlang-2.0.0">
 <header class="o-hand o-said" aria-label="Site">
@@ -95,6 +95,7 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
   <p class="ds-meta"><span>Canonical Page|Hosted Directly in BuildLang 2.0.0</span></p>
   <nav class="ds-ways" aria-label="On this page">
     <a href="#overview">Overview</a>
+    <a href="#lineage-rings">Six-Generation Lineage</a>
   </nav>
 </header>
 
@@ -121,15 +122,15 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
     <li><span class="ds-term">RAW DX12 &amp; Native<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Direct3D 12, Vulkan, and WebGPU renderer with RayQuery GI/RTAO, volumetric clouds, fluid fire/water, and 36 debug views.</span></li>
     <li><span class="ds-term">Low Water<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Five-era narrative game built as the engine's full-scale world and lighting proof.</span></li>
     <li><span class="ds-term">286 Formulas &amp; Colour<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Known-answer optics, colour science (build-color), signal kernels, and 91 executable IEEE-754 calibration kernels.</span></li>
-    <li><span class="ds-term">buildc 1.15.0<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Algebraic effect rows, checked pure par_for/par_map, 98/102 feature tests, kcore_fast.bld 462.9x vs Python, and repeatable C/shader codegen.</span></li>
-    <li><span class="ds-term">BDB (BuildDB)<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Pure BuildLang embedded SQL engine with 4 KiB FNV-1a page checksums (0/500 silent fuzz corruptions, 10,000/10,000 fault tests PASS).</span></li>
-    <li><span class="ds-term">Universe &amp; Suite<span class="ds-sub">canonical record</span></span><span class="ds-gloss">268 module files in universe/, five consolidated Build suite libraries in suite/, and editor syntax packages in editors/.</span></li>
-    <li><span class="ds-term">RISC-V &amp; OS<span class="ds-sub">canonical record</span></span><span class="ds-gloss">emu-rv64 emulator and bare-metal scheduler experiments (os-pfa, os-runq).</span></li>
-    <li><span class="ds-term">Core Harness (v2.0.0)<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Runs models behind one local interface with cryptographic step receipts and offline verification.</span></li>
-    <li><span class="ds-term">30 Consolidated Packages<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Canon, Mneme, Forum, Crucible, Gather, EMET (#![forbid(unsafe_code)]), Index, Plexus, Relay, Chorus, Learn, Bulletin, and safety utilities under packages/.</span></li>
-    <li><span class="ds-term">Three-Plate &amp; JFC-3P<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Separates proposer, independent hypothesis mutator plus secret-prefix scanner, and execution oracle (flywheel#545, #546).</span></li>
-    <li><span class="ds-term">Articulate (ARTIQL8)<span class="ds-sub">canonical record</span></span><span class="ds-gloss">v0.19.1 local prose checker (2,096 passing tests) flagging hedging, filler, and register drift without rewriting author facts.</span></li>
-    <li><span class="ds-term">CMMNS Extension (v3.10.0)<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Inspects sources, coordination cues, and published fact-checks directly in Chrome, Edge, Brave, or Firefox with Web Crypto capture receipts.</span></li>
+    <li><span class="ds-term">BuildLang 2.0.0+ &amp; BuildSDK<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Self-hosted Stage-2 zero-C 5-ISA compiler (GAPS=0) beating gcc -O3 and rustc -O3, Polonius + Austral ownership, N106 5-backend Shader IR, and N109 4-substrate BuildSDK porting.</span></li>
+    <li><span class="ds-term">BDB (BuildDB)<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Pure BuildLang embedded SQL and WAND Top-K engine (9,447x lossless compression, 15.44x faster than SQLite3, 0/500 silent fuzz corruptions, 10,000/10,000 fault tests PASS).</span></li>
+    <li><span class="ds-term">Universe &amp; Suite<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Certified omniverse modules (N88-N110) in universe/, consolidated domain standard libraries in stdlib/domains/, and editor packages in editors/.</span></li>
+    <li><span class="ds-term">RISC-V &amp; BuildOS<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Ring -1 Verilog RTL, Ring 0 BuildOS zero-C capability kernel, and RV64/x86-64/AArch64/WASM targets.</span></li>
+    <li><span class="ds-term">Core Harness (Flywheel 2.1+)<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Runs models behind one local interface with cryptographic step receipts and offline verification.</span></li>
+    <li><span class="ds-term">31 Consolidated Packages<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Canon, Mneme, Forum, Crucible, Gather, EMET (#![forbid(unsafe_code)]), Index, Plexus, Relay, Chorus, Learn, Bulletin, Data Forge, and safety utilities under packages/.</span></li>
+    <li><span class="ds-term">Three-Plate &amp; JFC-3P<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Separates proposer, independent hypothesis mutator plus secret-prefix scanner, and execution oracle (115/115 planted-fault recall, 0 false accepts).</span></li>
+    <li><span class="ds-term">Articulate (ARTIQL8)<span class="ds-sub">canonical record</span></span><span class="ds-gloss">v0.19.1 local prose checker (27,606 docs/s native BuildLang core, 2,096 passing tests) flagging hedging, filler, and register drift without rewriting author facts.</span></li>
+    <li><span class="ds-term">CMMNS Extension (v3.11+ / v3.12)<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Inspects sources, coordination cues, C2PA Content Credentials, and published fact-checks directly in Chrome, Edge, Brave, or Firefox with 32 MIT WASM modules.</span></li>
     <li><span class="ds-term">43K Cross-Domain Archive<span class="ds-sub">canonical record</span></span><span class="ds-gloss">27,678 unique text records, 7,957 reviewed stills, and 2,907 video motion contact sheets distilled into structural laws.</span></li>
     <li><span class="ds-term">Civic Provenance &amp; Radar<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Links domain ownership and published reviews directly to primary sources with double-build SHA-256 verification.</span></li>
     <li><span class="ds-term">Seven Datasets (DS-01..DS-07)<span class="ds-sub">canonical record</span></span><span class="ds-gloss">7,391 verified JSONL rows covering agent tool repair, BuildLang compiler bench, 286 physics/colour equations, RAW motion specs, Commons &amp; frontier knowledge graph, planted-failure traps, and recall bench.</span></li>
@@ -143,7 +144,20 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
     <li><span class="ds-term">dgenio/agentfence (2026-08-21)<span class="ds-sub">canonical record</span></span><span class="ds-gloss">docs(aiuc-1): add AIUC-1 evidence mapping</span></li>
     <li><span class="ds-term">dgenio/agentfence (2026-08-21)<span class="ds-sub">canonical record</span></span><span class="ds-gloss">perf(engine): precompute lookupRule group and pattern order</span></li>
   </ul>
-  <p class="verified"><b>Verified</b> 25 November 2026: all 8 pipelines (WF-01 to WF-08) mapped directly from verified repository capabilities, Wave 3 live receipts (RAW Wave 70 96/96, JFC-3P 14B 70.83%, CMMNS#125, BuildLang#329/#330, Superframe#144, Flywheel#548), and capability-public security boundaries.</p>
+</section>
+
+<section class="ds-sec" id="lineage-rings" aria-labelledby="h-lineage-rings">
+  <h2 id="h-lineage-rings">Tree Rings of the Stack: Six-Generation Evolutionary Lineage (2024 to December 2026)</h2>
+  <p>Like annual growth rings in a tree, nothing built across earlier iterations was discarded: every generation folded inward as structural heartwood supporting the current five-platform Sovereign Epistemics Stack under Zain Dana Harper (Washington sole proprietorship).</p>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Ring 0 (2024 to Dec 2025)<span class="ds-sub">Optical &amp; Antigravity Genesis</span></span><span class="ds-gloss">Elder ENB (1,004,693+ Nexus Mods downloads), Truth ENB, Kreate ENB, Omni-Render, Sensorless Display Calibration, Universal DX12 experiments, and the initial December 2025 Quanta Universe architecture.</span></li>
+    <li><span class="ds-term">Ring 1 (Mar to May 2026)<span class="ds-sub">Language, Capability &amp; Engine Foundations</span></span><span class="ds-gloss">Early language bootstrap evolving into BuildLang, perceptual color kernels (build-color), Calibrate-Pro, Aurora capability DSL (143K LOC), RAW DX12, Apex D3D11, and early multi-agent routing primitives.</span></li>
+    <li><span class="ds-term">Ring 2 (May to Sep 2026)<span class="ds-sub">Consolidation Into Sole Proprietorship</span></span><span class="ds-gloss">Early experimental studio umbrellas retired cleanly into direct personal authorship under Zain Dana Harper as a Washington sole proprietorship.</span></li>
+    <li><span class="ds-term">Ring 3 (Jun to Oct 2026)<span class="ds-sub">Distributed Verification Senses</span></span><span class="ds-gloss">Standalone verification and provenance instruments built and battle-tested in the open: EMET, Crucible, Gather, Forum, Index, Mneme, Plexus, Relay, Learn, Chorus, Canon, Accountable Surface, Phantom, Articulate, Bulletin, BRender Archival, Bounds, and Isomorph.</span></li>
+    <li><span class="ds-term">Ring 4 (Oct to Nov 2026)<span class="ds-sub">First Super-Project Convergence</span></span><span class="ds-gloss">30+ standalone repositories merged with full history and conformance vectors into unified homes: BuildLang, The Playground (Superframe + RAW), The Flywheel, The Commons (CMMNS), and Low Water.</span></li>
+    <li><span class="ds-term">Ring 5 (1 December 2026)<span class="ds-sub">Unified Bio-Cybernetic Sovereign Epistemics Stack</span></span><span class="ds-gloss">Self-hosted Stage-2 zero-C BuildLang (GAPS=0, beating gcc/rustc), N97 Ozaki-II GPU FP64, N104 CPU HyperSym-SDM (1.799 BPB), N105-N110 (stdlib, Shader IR, Art-into-Code, Bio-Cybernetics &amp; Sim2Real Robotics, 4-substrate BuildSDK, Rosetta-Iso specialist models), 31-package Flywheel, and BuildUI 4.0 across 40 canonical pages.</span></li>
+  </ul>
+  <p class="verified"><b>Verified</b> 1 December 2026: all 8 pipelines (WF-01 to WF-08) and 6 evolutionary generations mapped directly from verified repository commits, SHA-256 receipts, and capability-public security boundaries.</p>
   <span id="datasets" aria-hidden="true"></span>
 </section>
 

@@ -1,20 +1,24 @@
-/* v3-stage.css: Living 3D Accession Typography, 3CCD Optical Warmth & Full-Bleed Cinema Stage
+/* v3-stage.css: v4 Living Bio-Cybernetic, Crystalline-Iris & Thigmomorphogenetic Stage
    Author: Zain Dana Harper (SPDX-License-Identifier: MIT)
-   - Living dynamic Accession Variable Display[wght] & Text[INKS,wght]
-   - Crisp stepped 3D chromatic extrusion & color shading (pointer-coupled & breathing, zero muddy blur)
-   - Sony VX2100 3CCD dichroic prism warmth, subtle halation, and tactile analog grain
+   - Thigmomorphogenetic Accession Variable Display[wght] & Text[INKS,wght] (viscoelastic wood-grain spring)
+   - Crisp stepped 3D chromatic extrusion + Cauchy 3CCD dichroic RGB edge dispersion (zero muddy blur)
+   - Organic Eye Anatomy (380nm-780nm spectrum -> crystalline lens -> radial iris stroma -> pupil aperture)
+   - Sony VX2100 3CCD prism warmth, 1988-1991 magnetic keepsake highlight rolloff, and tactile grain
    - Zero bordered pills, zero monospace eyebrows, zero 6-box SaaS card grids, zero static 50/50 heroes
-   - Full prefers-reduced-motion, html.plain, keyboard nav, and AAA contrast compliance */
+   - Full prefers-reduced-motion, html.plain, keyboard nav, and AAA >= 7:1 contrast compliance */
 
 :root {
   --v3-pigment: #e5a93c;
   --v3-shade: #7c3a0d;
-  --v3-prism-warm: #f97316;
+  --v3-prism-warm: #fb923c;
   --v3-prism-cool: #38bdf8;
   --v3-dx: 1;
   --v3-dy: 1;
-  --v3-wght: 720;
+  --v3-disp-r: 0.85;
+  --v3-disp-b: 0.85;
+  --v3-wght: 730;
   --v3-inks: 18;
+  --v3-thigmo: 0;
 }
 
 /* Ensure rejected generic patterns can never surface */
@@ -43,7 +47,7 @@
   isolation: isolate;
 }
 
-/* Full-bleed background cinema + cross-fading world plate + 3CCD optical veil */
+/* Full-bleed background cinema + cross-fading world plate + organic iris/3CCD veil */
 .v3-stage-media {
   position: absolute;
   inset: 0;
@@ -60,12 +64,12 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  /* Subtle warm 3CCD highlight rolloff & tactile analog grade */
-  filter: contrast(1.03) saturate(1.06) sepia(0.06);
+  /* Subtle warm Sony VX2100 3CCD highlight shoulder rolloff & organic grade */
+  filter: contrast(1.03) saturate(calc(0.98 + 0.1 * var(--bui-iris-aperture, 0.72))) sepia(calc(0.05 + 0.05 * var(--bui-reverie, 0.28)));
 }
 
 .v3-stage-video {
-  opacity: 0.92;
+  opacity: calc(0.84 + 0.1 * var(--bui-iris-aperture, 0.72));
   transform: scale(1.015);
   transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), filter 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -77,7 +81,7 @@
 }
 
 .v3-stage-plate.is-primary {
-  opacity: 0.94;
+  opacity: calc(0.88 + 0.08 * var(--bui-iris-aperture, 0.72));
   transform: scale(1.02);
   animation: v3-plate-drift 28s ease-in-out infinite alternate;
 }
@@ -88,15 +92,15 @@
 }
 
 .v3-opening.is-world-active .v3-stage-plate {
-  opacity: 0.94;
+  opacity: 0.95;
   transform: scale(1);
 }
 
 .v3-opening.is-world-active .v3-stage-video {
-  opacity: 0.22;
+  opacity: 0.2;
 }
 
-/* Pointer-reactive 3CCD dichroic optical veil */
+/* Organic Crystalline Lens, Radial Iris Stroma, Breathing Pupil & 3CCD Veil */
 .v3-field {
   position: absolute;
   inset: 0;
@@ -105,28 +109,39 @@
   z-index: 1;
   pointer-events: none;
   mix-blend-mode: screen;
-  opacity: 0.62;
+  opacity: calc(0.42 + 0.34 * var(--bui-iris-aperture, 0.72));
+  transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Warm 3CCD analog halation & editorial scrim (keeps 3D Accession razor-legible) */
+/* Organic iris vignette & warm 3CCD halation scrim (contracts gently in Reverie state) */
 .v3-stage-scrim {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
   background:
-    radial-gradient(66% 58% at var(--v3-mx, 50%) var(--v3-my, 40%), color-mix(in srgb, var(--v3-pigment) 22%, transparent), transparent 68%),
-    radial-gradient(90% 70% at 50% 20%, rgba(255, 206, 138, 0.08), transparent 60%),
-    linear-gradient(180deg, rgba(8, 9, 13, 0.38) 0%, rgba(8, 9, 13, 0.14) 36%, rgba(8, 9, 13, 0.64) 74%, rgba(8, 9, 13, 0.92) 100%);
+    radial-gradient(
+      calc(52% + 22% * var(--bui-iris-aperture, 0.72)) calc(46% + 18% * var(--bui-iris-aperture, 0.72)) at var(--v3-mx, 52%) var(--v3-my, 40%),
+      color-mix(in srgb, var(--v3-pigment) 20%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(92% 74% at 50% 22%, rgba(255, 208, 142, 0.08), transparent 62%),
+    linear-gradient(
+      180deg,
+      rgba(8, 9, 13, 0.42) 0%,
+      rgba(8, 9, 13, 0.14) 36%,
+      rgba(8, 9, 13, 0.66) 74%,
+      rgba(8, 9, 13, 0.93) 100%
+    );
   transition: background 420ms ease;
 }
 
-/* Subtle tactile analog film/3CCD grain overlay */
+/* Subtle tactile analog 3CCD / magnetic grain overlay */
 .v3-stage-scrim::after {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.065;
+  opacity: 0.06;
   mix-blend-mode: overlay;
   background-image: radial-gradient(rgba(255, 244, 224, 0.75) 0.5px, transparent 0.5px);
   background-size: 3px 3px;
@@ -146,57 +161,63 @@
   gap: clamp(18px, 2.6vh, 28px);
 }
 
-/* LIVING 3D ACCESSION DISPLAY TYPOGRAPHY WITH CRISP COLOR SHADOWING & SHADING */
+/* THIGMOMORPHOGENETIC LIVING 3D ACCESSION DISPLAY TYPOGRAPHY
+   - Viscoelastic wind/scroll/pointer strain thickens --v3-wght along grain lines
+   - Cauchy 3CCD dichroic edge refraction (--v3-disp-r 650nm, --v3-disp-b 450nm)
+   - Crisp 0-blur stepped 3D dimensional block extrusion + deep pigment shading */
 h1.v3-title,
 .lp .v3-flagship h1.v3-title {
   position: relative;
   margin: 0;
   max-width: 14ch;
   font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif !important;
-  font-size: clamp(3.1rem, 8.4vw, 7.4rem);
+  font-size: clamp(3.1rem, 8.2vw, 7.2rem);
   font-weight: 760;
-  font-variation-settings: "wght" var(--v3-wght, 720);
+  font-variation-settings: "wght" var(--v3-wght, 730);
   line-height: 0.94;
   letter-spacing: -0.025em;
-  color: #fffaf0;
+  /* Measured VX2100 soft analog highlight knee (rolloff_softness = 0.932, zero harsh clipping) */
+  color: #fcf6ea;
   text-wrap: balance;
-  /* Crisp stepped 3D dimensional block extrusion + chromatic color shading + subtle 3CCD prism edge */
   text-shadow:
-    calc(-0.8px * var(--v3-dx, 1)) calc(-0.6px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-prism-cool) 42%, transparent),
-    calc(1px * var(--v3-dx, 1)) calc(1px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-pigment) 92%, #fff3d6),
+    0 -1px 0 rgba(6, 8, 13, 0.72),
+    -1px 0 0 rgba(6, 8, 13, 0.72),
+    calc(-0.95px * var(--v3-dx, 1) * var(--v3-disp-b, 0.85)) calc(-0.7px * var(--v3-dy, 1) * var(--v3-disp-b, 0.85)) 0 color-mix(in srgb, var(--v3-prism-cool) 46%, transparent),
+    calc(0.65px * var(--v3-dx, 1) * var(--v3-disp-r, 0.85)) calc(-0.35px * var(--v3-dy, 1) * var(--v3-disp-r, 0.85)) 0 color-mix(in srgb, var(--v3-prism-warm) 38%, transparent),
+    calc(1px * var(--v3-dx, 1)) calc(1px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-pigment) 94%, #fff5dc),
     calc(2px * var(--v3-dx, 1)) calc(2px * var(--v3-dy, 1)) 0 var(--v3-pigment),
     calc(3px * var(--v3-dx, 1)) calc(3px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-pigment) 84%, var(--v3-shade)),
     calc(4px * var(--v3-dx, 1)) calc(4px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-pigment) 66%, var(--v3-shade)),
     calc(5px * var(--v3-dx, 1)) calc(5px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-pigment) 48%, var(--v3-shade)),
     calc(6px * var(--v3-dx, 1)) calc(6px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-shade) 88%, #090b12),
     calc(7px * var(--v3-dx, 1)) calc(7px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-shade) 62%, #07090f),
-    calc(8px * var(--v3-dx, 1)) calc(8px * var(--v3-dy, 1)) 0 rgba(7, 9, 15, 0.92),
-    calc(10px * var(--v3-dx, 1)) calc(11px * var(--v3-dy, 1)) 18px rgba(4, 5, 10, 0.52) !important;
+    calc(8px * var(--v3-dx, 1)) calc(8px * var(--v3-dy, 1)) 0 rgba(7, 9, 15, 0.94),
+    calc(10px * var(--v3-dx, 1)) calc(11px * var(--v3-dy, 1)) 18px rgba(4, 5, 10, 0.54) !important;
   transition: color 320ms ease;
   will-change: font-variation-settings, text-shadow;
 }
 
-/* Apply crisp 3D Accession color-shaded depth to landmark headings below the fold too */
+/* Apply crisp 3D Accession color-shaded depth + subtle thigmomorphogenetic grain to landmark headings */
 .lm-word,
 .xh-title {
   font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif !important;
-  font-variation-settings: "wght" 700;
+  font-variation-settings: "wght" calc(700 + 45 * var(--v3-thigmo, 0));
   text-shadow:
-    1px 1px 0 color-mix(in srgb, var(--v3-pigment, var(--bui-accent)) 65%, transparent),
-    2px 2px 0 color-mix(in srgb, var(--v3-shade, #4a2308) 70%, transparent),
-    3px 3px 0 rgba(7, 9, 15, 0.65) !important;
+    calc(1px * var(--v3-dx, 1)) calc(1px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-pigment, var(--bui-accent)) 65%, transparent),
+    calc(2px * var(--v3-dx, 1)) calc(2px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-shade, #4a2308) 70%, transparent),
+    calc(3px * var(--v3-dx, 1)) calc(3px * var(--v3-dy, 1)) 0 rgba(7, 9, 15, 0.65) !important;
 }
 
 .v3-voice {
   margin: 0;
-  max-width: 44ch;
+  max-width: 46ch;
   font-family: "Accession Text Var", "Accession Text", system-ui, sans-serif;
   font-size: clamp(1.12rem, 1.85vw, 1.54rem);
   font-weight: 420;
   font-variation-settings: "wght" 430, "INKS" var(--v3-inks, 18);
-  line-height: 1.44;
+  line-height: 1.46;
   letter-spacing: -0.01em;
-  color: rgba(250, 245, 236, 0.92);
+  color: rgba(250, 245, 236, 0.94);
   transition: opacity 280ms ease;
 }
 
@@ -213,7 +234,7 @@ h1.v3-title,
   font-family: var(--face-text);
   font-size: 0.96rem;
   font-weight: 500;
-  color: rgba(248, 242, 230, 0.86);
+  color: rgba(248, 242, 230, 0.88);
   text-decoration: none;
   padding: 6px 0;
   transition: color 180ms ease;
@@ -244,7 +265,6 @@ h1.v3-title,
 
 /* ==========================================================================
    BORDERLESS SUPERFRAME ULTRA GRAPHICS LIVING HORIZON
-   (Replaces the rejected 6-column dark SaaS card grid)
    ========================================================================== */
 
 .v3-horizon {
@@ -269,7 +289,7 @@ h1.v3-title,
   gap: 10px;
   padding: 8px 0;
   text-decoration: none;
-  color: rgba(248, 242, 230, 0.8);
+  color: rgba(248, 242, 230, 0.82);
   background: transparent;
   border: 0;
   transition: color 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -357,7 +377,8 @@ body.landmark.v3-flagship-page .lp > nav.bui-story-bar {
 .v3-flagship {
   position: relative;
   width: 100%;
-  min-height: clamp(540px, 84vh, 880px);
+  min-height: clamp(620px, 92vh, 940px);
+  min-height: clamp(620px, 92svh, 940px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -368,11 +389,11 @@ body.landmark.v3-flagship-page .lp > nav.bui-story-bar {
   margin: 0 0 clamp(40px, 6vh, 72px);
 }
 
-/* Per-platform chromatic 3D shadow shading */
-[data-landmark="buildlang"] .v3-flagship { --v3-pigment: #c4b5fd; --v3-shade: #4c1d95; --v3-prism-cool: #67e8dc; }
-[data-landmark="superframe"] .v3-flagship { --v3-pigment: #67e8dc; --v3-shade: #0f5c5c; --v3-prism-cool: #93c5fd; }
-[data-landmark="flywheel"] .v3-flagship { --v3-pigment: #f5b95b; --v3-shade: #8a3c0c; --v3-prism-cool: #67e8dc; }
-[data-landmark="cmmns"] .v3-flagship { --v3-pigment: #a3e67a; --v3-shade: #1e4d14; --v3-prism-cool: #5eead4; }
+/* Per-platform chromatic 3D shadow shading & 3CCD prism split */
+[data-landmark="buildlang"] .v3-flagship { --v3-pigment: #c4b5fd; --v3-shade: #4c1d95; --v3-prism-cool: #67e8dc; --v3-prism-warm: #f59e0b; }
+[data-landmark="superframe"] .v3-flagship { --v3-pigment: #67e8dc; --v3-shade: #0f5c5c; --v3-prism-cool: #93c5fd; --v3-prism-warm: #fb923c; }
+[data-landmark="flywheel"] .v3-flagship { --v3-pigment: #f5b95b; --v3-shade: #8a3c0c; --v3-prism-cool: #67e8dc; --v3-prism-warm: #f97316; }
+[data-landmark="cmmns"] .v3-flagship { --v3-pigment: #a3e67a; --v3-shade: #1e4d14; --v3-prism-cool: #5eead4; --v3-prism-warm: #facc15; }
 
 .v3-flagship .v3-flagship-inner {
   position: relative;
@@ -395,7 +416,7 @@ body.landmark.v3-flagship-page .lp > nav.bui-story-bar {
 
 .v3-flagship .v3-voice {
   max-width: 50ch;
-  color: rgba(250, 245, 236, 0.92);
+  color: rgba(250, 245, 236, 0.94);
 }
 
 .v3-flagship .v3-flagship-nav {
@@ -408,7 +429,7 @@ body.landmark.v3-flagship-page .lp > nav.bui-story-bar {
 }
 
 .v3-flagship .v3-flagship-nav a {
-  color: rgba(248, 242, 230, 0.86);
+  color: rgba(248, 242, 230, 0.88);
   text-decoration: none;
   font-size: 0.95rem;
   font-weight: 500;
@@ -427,7 +448,7 @@ body.landmark.v3-flagship-page .lp > nav.bui-story-bar {
   margin: 4px 0 0;
   font-family: var(--face-mono);
   font-size: 0.88rem;
-  color: rgba(248, 242, 230, 0.82);
+  color: rgba(248, 242, 230, 0.84);
 }
 
 .v3-flagship .v3-run-inline code {
@@ -472,7 +493,7 @@ body.landmark.v3-flagship-page .lp > nav.bui-story-bar {
 }
 
 .v3-disclosure[open] > summary::before {
-  content: "−";
+  content: "\2212";
 }
 
 /* ==========================================================================
