@@ -314,10 +314,12 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
             + ground_css
             + "<link rel=\"stylesheet\" href=\"/world/site/depth.css?v=" + rev + "\">\n"
             + "<link rel=\"stylesheet\" href=\"/world/site/exhibit-hall.css?v=" + rev + "\">\n"
+            + "<link rel=\"stylesheet\" href=\"/world/buildui/buildui.css?v=" + rev + "\">\n"
             + render_inline_css()
             + "<script type=\"module\" src=\"/world/ui/shell/shell.js?v=" + rev + "\"></script>\n"
             + "<script type=\"module\" src=\"/world/site/hand-scroll.js?v=" + rev + "\"></script>\n"
             + "<script type=\"module\" src=\"/world/site/exhibit-hall.js?v=" + rev + "\"></script>\n"
+            + "<script type=\"module\" src=\"/world/buildui/buildui.js?v=" + rev + "\"></script>\n"
             + ocean_field_script
     };
 

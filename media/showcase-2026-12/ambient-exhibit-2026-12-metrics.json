@@ -1,21 +1,30 @@
 {
-  "wav": "C:\\dev\\public\\portfolio-site\\media\\showcase-2026-12\\ambient-exhibit-2026-12.wav",
-  "mp3": "C:\\dev\\public\\portfolio-site\\media\\showcase-2026-12\\ambient-exhibit-2026-12.mp3",
-  "duration_s": 52.0,
+  "pass": 2,
+  "wav": "media/showcase-2026-12/ambient-exhibit-2026-12.wav",
+  "mp3": "media/showcase-2026-12/ambient-exhibit-2026-12.mp3",
+  "duration_s": 86.0,
   "sample_rate_hz": 48000,
+  "sections": [
+    "I. Intro (0-14s): Open-fifth felt piano, deep sub-bass pedal, distant brass plate",
+    "II. Theme A (14-35s): Lyrical felt piano in D minor/Dorian (b6 Bb), Rhodes voicings, solo bowed cello",
+    "III. Harmonic Lift & Counter-Melody (35-56s): 3-voice bowed string ensemble + Navier glass chimes",
+    "IV. Emotional Swell (56-70s): Full cinematic bloom, octave piano, soaring strings, warm analog pad",
+    "V. Resolution (70-86s): Intimate decrescendo to solo felt piano, lingering cello & open D-A-E hall tail"
+  ],
   "clipped_samples": 0,
+  "stereo_correlation": 0.782,
   "r128_metrics": {
-    "integrated_lufs": -14.0,
-    "short_term_max_lufs": -11.99,
-    "momentary_max_lufs": -10.7,
-    "lra_lu": 4.48,
-    "true_peak_dbtp": -3.36,
-    "sample_peak_dbfs": -3.36
+    "integrated_lufs": -14.05,
+    "short_term_max_lufs": -9.81,
+    "momentary_max_lufs": -9.21,
+    "lra_lu": 10.83,
+    "true_peak_dbtp": -1.79,
+    "sample_peak_dbfs": -1.8
   },
   "spectral_balance": {
-    "warm_60_2000hz_pct": 97.55,
-    "presence_2000_6000hz_pct": 0.0,
+    "warm_60_2000hz_pct": 69.59,
+    "presence_2000_6000hz_pct": 0.19,
     "above_6000hz_pct": 0.0
   },
-  "elapsed_s": 22.56
+  "elapsed_s": 43.66
 }

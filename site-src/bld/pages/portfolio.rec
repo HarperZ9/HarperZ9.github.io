@@ -12,6 +12,7 @@ WAY|#projects|Live Projects
 WAY|#overview|Upstream PRs
 WAY|#consolidated|Hosted Work (5 records)
 SEC|projects|Flagship Platforms &amp; Live Project Navigation
+P|<img class="xh-hero-plate" src="/media/showcase-2026-12/hero-playground-2026-12.png" width="1600" height="480" decoding="async" alt="The Playground and Superframe Pacific Northwest basalt fjord rendered at 16x-SSAA on RTX 4090.">
 P|Click any platform below to open its interactive surface, live demos, or verification ledger.
 ITEM|<a href="/buildlang.html">BuildLang 2.0.0</a>|Self-hosted (GAPS=0) &middot; N88-N99|Stage-2 zero-C 5-ISA compiler, N88 Daybreak MCP, N89/N98 HyperSym-SDM (2.658 BPB CPU-only), N90 Ring -1/0, N91 Math-Physics (398x/346x), N92/N97 Ozaki-II (8.29x FP64, 120x accuracy), N93/N95 Debuild (192,797 funcs/s), N96 TopK SAE (116x), and 112/112 live MIT WASM modules.
 ITEM|<a href="/flywheel.html">The Flywheel 2.1.0</a>|31 packages &middot; 287,847 atlas docs|Self-hosted AI workstation, <code>ecosystem_atlas.sqlite</code> (287,847 lossless docs), <code>durable_log_rag</code>, Three-Plate Verification Oracle (115/115 recall, 0 false accepts), RLVR v14, and playable lane demos.
