@@ -1,0 +1,825 @@
+/* aperture-estuary.js: Tactile Spatial Instruments for Chambers II through VII
+   Author: Zain Dana Harper (SPDX-License-Identifier: MIT)
+   - Chamber II  : Interactive 5-ray Cauchy dispersion inspector (380nm..780nm -> real .bld code)
+   - Chamber III : Spring-inertia draggable circular brass optical split loupe (clip-path: circle) + cinema shutter
+   - Chamber IV  : Tadao Ando 2100K light-cut Proposer vs Independent Oracle verdict switcher
+   - Chamber V   : Low Water 2.39:1 tide-line 5-era interactive scrub (Era I..V)
+   - Chamber VI  : Live Chladni eigenmode standing-wave sand simulator across 8 disciplines on #f3efe6 cotton rag
+   - Chamber VII : Interactive overhead pluckable catenary wire harp (y = a cosh(x/a)) with damped wave solver */
+
+const REDUCED = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const IS_PLAIN = () => document.documentElement.classList.contains("plain");
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+
+/* ============================================================================
+   CHAMBER II: OLIVETTI CAUCHY PRISM (5-RAY SPECTRAL CODE INSPECTOR)
+   ============================================================================ */
+
+const PRISM_RAYS = [
+  {
+    nm: "420 nm",
+    color: "#a78bfa",
+    meta: "420 nm · Ring -1 Silicon RTL without C or vendor wrapper glue",
+    code: `fn alu_step(a: u32, b: u32) -> u32 ~ Clock + Pure {\n  (a ^ b).rotate_left(7)\n} // buildc --emit=verilog -> synthesizable RTL`,
+    proof: "Stage-2 self-hosted BuildLang 2.0.0 emits synthesizable Verilog RTL, Ring 0 BuildOS kernels, and native executables from one typed language.",
+  },
+  {
+    nm: "480 nm",
+    color: "#38bdf8",
+    meta: "480 nm · Zero-C native x86-64 / ARM64 / RISC-V / WASM codegen",
+    code: `fn matvec_ternary(w: &[i8], x: &[f64]) -> f64 ~ Pure {\n  dot_unrolled_avx2(w, x)\n} // 1.02x gcc -O3, 1.03x rustc -O3, 2.03x smaller`,
+    proof: "Outperforms gcc -O3 (1.02x) and rustc -O3 (1.03x, 2.03x smaller binaries) on N105 0-ULP deterministic benchmarks, plus 15.44x faster than SQLite3.",
+  },
+  {
+    nm: "535 nm",
+    color: "#4ade80",
+    meta: "535 nm · Single-source host + GPU shader IR across 5 backends",
+    code: `shader cauchy_refract(ray: Ray, n_d: f32) -> Spectrum ~ GPU {\n  snell_disperse(ray, n_d, 380.0..780.0)\n} // emits SPIR-V, WGSL, HLSL, GLSL, MSL`,
+    proof: "N106 Unified Shader IR enforces static SSA uniformity and cross-ABI layout proofs across SPIR-V, WGSL, HLSL, GLSL, and MSL with zero C header drift.",
+  },
+  {
+    nm: "590 nm",
+    color: "#facc15",
+    meta: "590 nm · 3.88M invocations/s deterministic bounded-fuel VM",
+    code: `fn verify_page(bytes: &[u8]) -> BudgetVerdict ~ Fuel(4096) {\n  check_fnv1a_and_utf8(bytes)\n} // runs live in WASM on all 40 pages`,
+    proof: "Executes at 3.88M invocations/s under hard fuel metering with bit-identical results across platforms, compiling and verifying all 40 pages of this site.",
+  },
+  {
+    nm: "655 nm",
+    color: "#fb7185",
+    meta: "655 nm · E-graph proof certificates, Polonius CFG & Ozaki-II FP64",
+    code: `fn solve_rns_crt(a: Mat, b: Mat) -> Cert<Mat> ~ Pure {\n  ozaki_ii_fused(a, b)\n} // 8.29x faster & 120x more accurate than hardware FP64`,
+    proof: "Combines Polonius borrow checking, Austral linear ownership, E-graph superoptimization certificates, and N97 Ozaki-II RNS-CRT precision.",
+  },
+];
+
+function initCauchyPrismBench() {
+  const root = document.querySelector("[data-ae-prism]");
+  if (!root) return;
+  const btns = [...root.querySelectorAll("[data-ray]")];
+  const lines = [...root.querySelectorAll("[data-ray-idx]")];
+  const metaEl = root.querySelector("[data-ray-meta]");
+  const codeEl = root.querySelector("[data-ray-code]");
+  const proofEl = root.querySelector("[data-ray-proof]");
+  if (!btns.length) return;
+
+  function selectRay(idx) {
+    const ray = PRISM_RAYS[idx] || PRISM_RAYS[0];
+    root.style.setProperty("--active-ray", ray.color);
+    btns.forEach((b, i) => b.setAttribute("aria-selected", i === idx ? "true" : "false"));
+    lines.forEach((l, i) => l.classList.toggle("is-lit", i === idx));
+    if (metaEl) metaEl.textContent = ray.meta;
+    if (codeEl) codeEl.textContent = ray.code;
+    if (proofEl) proofEl.textContent = ray.proof;
+  }
+
+  btns.forEach((b, idx) => {
+    b.addEventListener("click", () => selectRay(idx));
+    b.addEventListener("pointerenter", () => selectRay(idx));
+    b.addEventListener("focus", () => selectRay(idx));
+    b.addEventListener("keydown", (ev) => {
+      if (ev.key === "ArrowDown" || ev.key === "ArrowRight") {
+        ev.preventDefault();
+        const next = (idx + 1) % btns.length;
+        btns[next].focus();
+        selectRay(next);
+      } else if (ev.key === "ArrowUp" || ev.key === "ArrowLeft") {
+        ev.preventDefault();
+        const prev = (idx - 1 + btns.length) % btns.length;
+        btns[prev].focus();
+        selectRay(prev);
+      }
+    });
+  });
+
+  selectRay(0);
+}
+
+/* ============================================================================
+   CHAMBER III: DRAGGABLE CIRCULAR BRASS OPTICAL SPLIT LOUPE + CINEMA SHUTTER
+   ============================================================================ */
+
+const LOUPE_PAIRS = {
+  hoarstead: {
+    base: "/media/showcase-2026-12/dxr-hoarstead-ink-2026-12.webp",
+    baseAlt: "D3D12+DXR Hoarstead winter lane rendered in Taiyo Matsumoto ink linework.",
+    top: "/media/showcase-2026-12/dxr-hoarstead-oil-2026-12.webp",
+    topAlt: "D3D12+DXR Hoarstead winter lane rendered in warm oil impasto inside the circular brass loupe.",
+    readout: "Oil / Ink · n_d 1.406",
+    caption: "Drag the circular brass loupe across the lane to separate DXR oil impasto from hand-inked linework.",
+  },
+  town: {
+    base: "/media/raw-native/engine-tiltshift/town-plain-960.webp",
+    baseAlt: "Baseline plain render of coastal town.",
+    top: "/media/raw-native/engine-tiltshift/town-ours-960.webp",
+    topAlt: "RAW spectral and tilt-shift atmosphere pass on coastal town inside the circular brass loupe.",
+    readout: "RAW Spectral / Plain",
+    caption: "Sweep across the coastal town to inspect RAW tilt-shift optical blur and atmospheric scatter over baseline.",
+  },
+  optics: {
+    base: "/media/showcase-2026-12/dxr-caustic-prism-2026-12.webp",
+    baseAlt: "DXR SCHOTT N-SF11 flint-glass prism spectral caustic and lens focal ring.",
+    top: "/media/showcase-2026-12/dxr-colonnade-2026-12.webp",
+    topAlt: "DXR Hosek-Wilkie sunlit architectural colonnade with mirror and pearl spheres.",
+    readout: "Hosek-Wilkie / SCHOTT",
+    caption: "Compare path-traced architectural sunlight against spectral SCHOTT N-SF11 prism caustics.",
+  },
+};
+
+function initOpticalSplitLoupe() {
+  const wrap = document.querySelector("[data-ae-loupe]");
+  if (!wrap) return;
+  const frame = wrap.querySelector(".ae-loupe-frame");
+  const reveal = wrap.querySelector("[data-loupe-reveal]");
+  const ring = wrap.querySelector("[data-loupe-ring]");
+  const baseImg = wrap.querySelector("[data-loupe-base]");
+  const topImg = wrap.querySelector("[data-loupe-top]");
+  const readoutEl = wrap.querySelector("[data-loupe-readout]");
+  const capEl = wrap.querySelector("[data-loupe-caption]");
+  const pairBtns = [...wrap.querySelectorAll("[data-pair-id]")];
+  if (!frame || !reveal || !ring) return;
+
+  let curX = 0.54, curY = 0.46;
+  let tgtX = 0.54, tgtY = 0.46;
+  let vx = 0, vy = 0;
+  let radiusPx = 132;
+  let dragging = false;
+
+  function applyLoupe() {
+    const r = frame.getBoundingClientRect();
+    const w = Math.max(240, r.width);
+    const h = Math.max(140, r.height);
+    const effR = Math.min(radiusPx, Math.min(w, h) * 0.36);
+    const px = curX * w;
+    const py = curY * h;
+
+    reveal.style.clipPath = `circle(${effR.toFixed(1)}px at ${px.toFixed(1)}px ${py.toFixed(1)}px)`;
+    ring.style.width = `${(effR * 2).toFixed(1)}px`;
+    ring.style.height = `${(effR * 2).toFixed(1)}px`;
+    const tilt = Math.max(-18, Math.min(18, vx * 14));
+    ring.style.transform = `translate3d(${(px - effR).toFixed(1)}px, ${(py - effR).toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
+  }
+
+  function setFromPointer(ev) {
+    const r = frame.getBoundingClientRect();
+    tgtX = Math.max(0.10, Math.min(0.90, (ev.clientX - r.left) / Math.max(1, r.width)));
+    tgtY = Math.max(0.14, Math.min(0.86, (ev.clientY - r.top) / Math.max(1, r.height)));
+    if (REDUCED()) {
+      curX = tgtX;
+      curY = tgtY;
+      applyLoupe();
+    }
+  }
+
+  frame.addEventListener("pointerdown", (ev) => {
+    dragging = true;
+    frame.classList.add("is-dragging");
+    try { frame.setPointerCapture(ev.pointerId); } catch { /* ignore */ }
+    setFromPointer(ev);
+  });
+  frame.addEventListener("pointermove", (ev) => {
+    if (dragging) setFromPointer(ev);
+  });
+  frame.addEventListener("pointerup", () => {
+    dragging = false;
+    frame.classList.remove("is-dragging");
+  });
+  frame.addEventListener("pointercancel", () => {
+    dragging = false;
+    frame.classList.remove("is-dragging");
+  });
+
+  frame.addEventListener("keydown", (ev) => {
+    const step = 0.05;
+    if (ev.key === "ArrowLeft") { ev.preventDefault(); tgtX = Math.max(0.10, tgtX - step); }
+    else if (ev.key === "ArrowRight") { ev.preventDefault(); tgtX = Math.min(0.90, tgtX + step); }
+    else if (ev.key === "ArrowUp") { ev.preventDefault(); tgtY = Math.max(0.14, tgtY - step); }
+    else if (ev.key === "ArrowDown") { ev.preventDefault(); tgtY = Math.min(0.86, tgtY + step); }
+    else if (ev.key === "+" || ev.key === "=") { ev.preventDefault(); radiusPx = Math.min(200, radiusPx + 14); }
+    else if (ev.key === "-" || ev.key === "_") { ev.preventDefault(); radiusPx = Math.max(76, radiusPx - 14); }
+    if (REDUCED()) { curX = tgtX; curY = tgtY; applyLoupe(); }
+  });
+
+  pairBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.pairId;
+      const spec = LOUPE_PAIRS[id];
+      if (!spec) return;
+      pairBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      if (baseImg) { baseImg.src = spec.base; baseImg.alt = spec.baseAlt; }
+      if (topImg) { topImg.src = spec.top; topImg.alt = spec.topAlt; }
+      if (readoutEl) readoutEl.textContent = spec.readout;
+      if (capEl) capEl.textContent = spec.caption;
+    });
+  });
+
+  // Spring-inertia tracking loop (pauses when off-screen)
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.02 }).observe(frame);
+  let lastT = performance.now();
+
+  function tick(now) {
+    const dt = Math.min(0.04, Math.max(0.001, (now - lastT) / 1000));
+    lastT = now;
+    if (visible && !IS_PLAIN() && !document.hidden) {
+      if (REDUCED()) {
+        curX = tgtX;
+        curY = tgtY;
+        vx = 0;
+        vy = 0;
+      } else {
+        const k = 150, c = 18;
+        const ax = k * (tgtX - curX) - c * vx;
+        const ay = k * (tgtY - curY) - c * vy;
+        vx += ax * dt;
+        vy += ay * dt;
+        curX += vx * dt;
+        curY += vy * dt;
+      }
+      applyLoupe();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener("resize", applyLoupe, { passive: true });
+  applyLoupe();
+  requestAnimationFrame(tick);
+
+  // Frameless cinema reel optical shutter button
+  const reel = document.querySelector("[data-ae-reel]");
+  if (reel) {
+    const vid = reel.querySelector("video");
+    const btn = reel.querySelector("[data-reel-toggle]");
+    const lbl = reel.querySelector("[data-reel-lbl]");
+    if (vid && btn) {
+      const sync = () => {
+        const on = !vid.paused && !vid.ended;
+        btn.setAttribute("aria-pressed", String(on));
+        reel.classList.toggle("is-playing", on);
+        if (lbl) lbl.textContent = on ? "Pause Reel" : "Play 60fps Reel";
+      };
+      btn.addEventListener("click", () => {
+        if (vid.paused) {
+          vid.controls = true;
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+        sync();
+      });
+      vid.addEventListener("play", sync);
+      vid.addEventListener("pause", sync);
+      vid.addEventListener("ended", sync);
+    }
+  }
+}
+
+/* ============================================================================
+   CHAMBER IV: 2100K LIGHT-CUT PROPOSER VS INDEPENDENT ORACLE
+   ============================================================================ */
+
+const ORACLE_STATES = {
+  match: {
+    proposer: "Candidate claim, model output, or patch submitted with declared inputs and deterministic seed.",
+    verdict: "Offline SHA-256 verification receipt checked by an uncoupled verifier (115/115 Three-Plate fault recall).",
+    readout: "MATCH: receipt envelope agrees with stored SHA-256 digest and C2PA provenance chain; accepted without trusting the proposer.",
+  },
+  drift: {
+    proposer: "Model reports tests passed after editing a shared boundary file without re-running the pinned oracle.",
+    verdict: "External verifier recomputes the canonical hash and catches a byte-level divergence across the light-cut.",
+    readout: "DRIFT: claim fails independent replay; halted before merge with exact diff and failing line cited.",
+  },
+  unverifiable: {
+    proposer: "Output arrives from a closed remote service with no reproducible environment, seed, or artifact hash.",
+    verdict: "Oracle refuses to fabricate certainty: missing inputs stay marked honestly rather than rounded up to pass.",
+    readout: "UNVERIFIABLE: honest null preserved; checking stays cheaper than pretending to know.",
+  },
+};
+
+function initOracleLightCut() {
+  const btns = [...document.querySelectorAll("[data-oracle-state]")];
+  const propEl = document.querySelector("[data-oracle-proposer]");
+  const verdEl = document.querySelector("[data-oracle-verdict]");
+  const readEl = document.querySelector("[data-oracle-readout]");
+  if (!btns.length) return;
+
+  btns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.oracleState;
+      const spec = ORACLE_STATES[key];
+      if (!spec) return;
+      btns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      if (propEl) propEl.textContent = spec.proposer;
+      if (verdEl) verdEl.textContent = spec.verdict;
+      if (readEl) readEl.textContent = spec.readout;
+    });
+  });
+}
+
+/* ============================================================================
+   CHAMBER V: LOW WATER TIDE-LINE 5-ERA SCRUB
+   ============================================================================ */
+
+const LOW_WATER_ERAS = [
+  {
+    datum: "Era I · +4.2 m High Quay",
+    title: "The High Quay",
+    body: "Five eras of moral fiction in one harbour governed by deterministic BuildLang rules: stone locks, shared ledger tallies, and every past decision carried into the tide.",
+  },
+  {
+    datum: "Era II · +1.8 m Slack Tide",
+    title: "Slack Tide",
+    body: "Harbour charters diverge from soundings taken at the quay wall. Who controls the tide gauge decides whose hull clears the sill before dusk.",
+  },
+  {
+    datum: "Era III · 0.0 m The Drawdown",
+    title: "The Drawdown",
+    body: "Channels narrow to one lantern-lit lock under cold winter mist. Every passage leaves a deterministic state trace; no faction resets its ledger.",
+  },
+  {
+    datum: "Era IV · -1.9 m Low Water",
+    title: "Low Water",
+    body: "Exposed timber pilings reveal old foundations, buried ballast, and forgotten compacts in dark silt. One 1950K streetlamp holds the whole cold lane.",
+  },
+  {
+    datum: "Era V · +0.6 m Return Current",
+    title: "The Return Current",
+    body: "The sea returns over the structures left standing by earlier eras. Built on RAW DX12 lighting and verified 40/40 combat and world-rule traces.",
+  },
+];
+
+function initLowWaterTideline() {
+  const wrap = document.querySelector("[data-ae-tideline]");
+  if (!wrap) return;
+  const range = wrap.querySelector("[data-tide-range]");
+  const btns = [...wrap.querySelectorAll("[data-era]")];
+  const datumEl = document.querySelector("[data-era-datum]");
+  const titleEl = wrap.querySelector("[data-era-title]");
+  const bodyEl = wrap.querySelector("[data-era-body]");
+
+  function setEra(idx) {
+    const clamped = Math.max(0, Math.min(LOW_WATER_ERAS.length - 1, idx));
+    const era = LOW_WATER_ERAS[clamped];
+    if (range) range.value = String(clamped);
+    btns.forEach((b, i) => b.setAttribute("aria-pressed", i === clamped ? "true" : "false"));
+    if (datumEl) datumEl.textContent = era.datum;
+    if (titleEl) titleEl.textContent = era.title;
+    if (bodyEl) bodyEl.textContent = era.body;
+  }
+
+  range?.addEventListener("input", () => setEra(Number.parseInt(range.value, 10) || 0));
+  btns.forEach((b, i) => b.addEventListener("click", () => setEra(i)));
+  setEra(0);
+}
+
+/* ============================================================================
+   CHAMBER VI: FULL-BLEED #F3EFE6 COTTON RAG & LIVE CHLADNI EIGENMODES (8 DOMAINS)
+   ============================================================================ */
+
+const CHLADNI_DISCIPLINES = [
+  {
+    id: "philosophy",
+    label: "Philosophy",
+    n: 3, m: 5,
+    nx: 0.50, ny: 0.14,
+    root: "episteme + logos · eigenmode (3, 5)",
+    title: "Philosophy, Epistemology & Civic Accountability",
+    thesis: "Epistemology (from Greek episteme, grounded knowledge, and logos, reasoned account) asks how a claim earns standing. Nothing self-warrants: a measurement, a proof, or an institutional record holds weight only when an independent party can check it for less effort than it took to produce.",
+    bridges: "Bridges Playground & Flywheel (proposer separated from oracle), History & Commons (3300 BCE Uruk tablets to Merkle logs), and Ecology & Trees (blameless crew safety halts).",
+    works: "Conferred Existence, The Witnessing Spine, Just Culture, Rosetta-Iso Morphisms (N110).",
+    links: [
+      { label: "Verification Essays", href: "/essays-verification.html" },
+      { label: "Who I Am", href: "/person.html" },
+      { label: "36 Public Writings", href: "/publications.html" },
+    ],
+  },
+  {
+    id: "literature",
+    label: "Literature",
+    n: 2, m: 5,
+    nx: 0.78, ny: 0.24,
+    root: "littera · human scale · eigenmode (2, 5)",
+    title: "Literature, Lived Memory & Low Water",
+    thesis: "Clear prose names concrete things at human scale rather than hiding behind passive institutional drift. Across 36 signed essays, criticism on magnetic and optical keepsakes, and Low Water, narrative stakes rest on clear rules and accountable choices.",
+    bridges: "Connects to Art & Optics (1988-1991 VHS home-movie light, Sony VX2100 three-CCD keepsakes, LTJ Bukem acoustic space) and History & Commons (Articulate local prose checking).",
+    works: "Low Water (5 eras, 40/40 traces), Current Story, The Second Hearing, Pick the Lock for Everyone.",
+    links: [
+      { label: "Low Water Exhibit", href: "/low-water.html" },
+      { label: "All 36 Writings", href: "/publications.html" },
+      { label: "Historical Essays", href: "/essays-history.html" },
+    ],
+  },
+  {
+    id: "biocyber",
+    label: "Bio & Cybernetics",
+    n: 4, m: 7,
+    nx: 0.20, ny: 0.30,
+    root: "kybernetes (steersman) · eigenmode (4, 7)",
+    title: "Cybernetics, Physiology, Neurobiology & Robotics",
+    thesis: "Cybernetics comes from Greek kybernetes, steersman: how closed-loop feedback holds an organism or machine within safe bounds under disturbance. We model open-system steady states (Bertalanffy), gap-junction signaling (Levin), multi-timescale physiology (Sapolsky), active inference (Friston), and ultrastable regulators (Ashby).",
+    bridges: "Informs BuildUI's reading-pace governor, pairs with Ecology & Trees on structural damping, and compiles into verified BuildLang simulation modules (N108 and N110).",
+    works: "N108 Bio-Cybernetics & Sim2Real Robotics, PHY-076 Sensorimotor Control, Ashby Regulator.",
+    links: [
+      { label: "Platform Architecture", href: "/architecture.html" },
+      { label: "Models & Rosetta-Iso", href: "/models.html" },
+      { label: "Research Hub", href: "/research.html" },
+    ],
+  },
+  {
+    id: "ecology",
+    label: "Ecology & Trees",
+    n: 3, m: 7,
+    nx: 0.16, ny: 0.66,
+    root: "arbor + colere · CODIT · eigenmode (3, 7)",
+    title: "Arboriculture, Forest Ecology & Dendrochronology",
+    thesis: "Grounded in eleven years of commercial tree-care and rigging work. Arboriculture (from Latin arbor, tree, and colere, to tend) studies how woody plants lay down reaction wood along wind load (thigmomorphogenesis), wall off decay in four stages (Shigo's CODIT model), and record climate in annual growth rings.",
+    bridges: "Shapes our safety culture (anyone on the crew can call an immediate halt), motivates preregistered boreal tree-ring tests (161 chronologies, including published null findings), and informs damped mechanical motion.",
+    works: "S1b Boreal Tree-Ring Granger Causation (161 chronologies), F63 & F675 Ring Studies, CODIT Models.",
+    links: [
+      { label: "Empirical Findings", href: "/findings/" },
+      { label: "Studies & Plates", href: "/studies/" },
+      { label: "Research Ledger", href: "/research.html" },
+    ],
+  },
+  {
+    id: "art",
+    label: "Art & Optics",
+    n: 5, m: 8,
+    nx: 0.85, ny: 0.52,
+    root: "optike · 380nm..780nm · eigenmode (5, 8)",
+    title: "Physical Optics, Colorimetry, Cinema & Acoustics",
+    thesis: "Optics and acoustics bridge physical measurement and human perception: visible-spectrum Cauchy refraction (380nm to 780nm), three-CCD dichroic color separation, soft highlight rolloff on magnetic tape, unhurried documentary pacing, and FDTD physical modeling of strings and plates.",
+    bridges: "Connects to Playground & Flywheel (D3D12+DXR reference plates, 60fps 4-act engine reel, 86s Wave 2 DAW score) and BuildLang (N107 DCT-II, OKLab, and SDF reconstruction).",
+    works: "Superframe Spectral & 3-CCD Passes, N107 Reconstruction (28.80 dB PSNR), Wave 2 DAW (254/254), Accession.",
+    links: [
+      { label: "Optical Loupe Bench", href: "#exhibit-hall" },
+      { label: "Superframe & RAW", href: "/superframe.html" },
+      { label: "Explainer Films", href: "/explainers.html" },
+    ],
+  },
+  {
+    id: "commons",
+    label: "History & Commons",
+    n: 2, m: 7,
+    nx: 0.44, ny: 0.86,
+    root: "provenir · 3300 BCE Uruk · eigenmode (2, 7)",
+    title: "Archival Provenance, CMMNS & Articulate",
+    thesis: "Provenance (from French provenir, to come forth from a source) predates computing by five millennia, from 3300 BCE Uruk clay bullae and 1540 paper volvelles to C2PA Content Credentials and RFC 6962 Merkle trees: public records arranged so a reader can trace where a claim came from.",
+    bridges: "Connects Philosophy (independent checks), Literature (preserving human prose without flattening voice), and Flywheel (offline SHA-256 receipts across 465,147 ontology records).",
+    works: "CMMNS 3.11.0 (178K+ verified corpus, 32 MIT WASM modules), Articulate 0.19.1 (27,606 docs/s).",
+    links: [
+      { label: "The Commons (CMMNS)", href: "/cmmns.html" },
+      { label: "Articulate", href: "/articulate.html" },
+      { label: "Historical Essays", href: "/essays-history.html" },
+    ],
+  },
+  {
+    id: "silicon",
+    label: "BuildLang & RTL",
+    n: 4, m: 9,
+    nx: 0.48, ny: 0.50,
+    root: "isos + morphe · eigenmode (4, 9)",
+    title: "Compilers, Silicon RTL, BuildOS & Isomorphisms",
+    thesis: "Isomorphism (from Greek isos, equal, and morphe, form) appears whenever two domains obey the same structure: an electrical RC network, a mechanical damper, and a discrete filter share one differential operator. BuildLang 2.0 is a self-hosted 5-ISA compiler where function types declare side effects.",
+    bridges: "Compiles Ring -1 Verilog RTL, Ring 0 BuildOS, 5-backend GPU shaders, all 40 pages of this site, N108 control kernels, N109 digital and analog BuildSDK targets, and N110 Rosetta-Iso models.",
+    works: "BuildLang 2.0.0 (N105 0-ULP suite), N106 Unified Shader IR, N97 Ozaki-II, N104 HyperSym-SDM, Debuild.",
+    links: [
+      { label: "BuildLang 2.0.0", href: "/buildlang.html" },
+      { label: "Porting Guides", href: "/guides.html#getting-started" },
+      { label: "Verified Benchmarks", href: "/benchmarks.html" },
+    ],
+  },
+  {
+    id: "playground",
+    label: "Playground & Flywheel",
+    n: 5, m: 7,
+    nx: 0.76, ny: 0.78,
+    root: "y = a cosh(x / a) · eigenmode (5, 7)",
+    title: "The Playground, RAW DX12 & Flywheel 2.1 Oracles",
+    thesis: "Models propose; independent external checks dispose. Deterministic hybrid voxel and polygon rendering and 600/600 GPU shaders are checked against CPU ray-traced references, paired with 31 Flywheel packages that seal offline SHA-256 verification receipts.",
+    bridges: "Joins Art & Optics (real-time DX12/WebGPU rendering and physical-model audio), BuildLang & RTL (single-source GPU kernels and Data Forge at 283.7K rows/s), and Philosophy (115/115 oracle recall).",
+    works: "Superframe 40/40, RAW DX12 (583/583 raw-rt9), Flywheel 2.1.0 (31 packages), 34-Engine Studio.",
+    links: [
+      { label: "Superframe & RAW", href: "/superframe.html" },
+      { label: "The Flywheel 2.1.0", href: "/flywheel.html" },
+      { label: "34-Engine Studio", href: "/studio.html" },
+    ],
+  },
+];
+
+function chladniValue(x, y, n, m) {
+  return Math.cos(n * Math.PI * x) * Math.cos(m * Math.PI * y)
+       - Math.cos(m * Math.PI * x) * Math.cos(n * Math.PI * y);
+}
+
+function initChladniRagField() {
+  const sec = document.querySelector("[data-ae-chladni]");
+  if (!sec) return;
+  const canvas = sec.querySelector("[data-ch-canvas]");
+  const nodesWrap = sec.querySelector("[data-ch-nodes]");
+  const rootEl = sec.querySelector("[data-ch-root]");
+  const titleEl = sec.querySelector("[data-ch-title]");
+  const thesisEl = sec.querySelector("[data-ch-thesis]");
+  const bridgesEl = sec.querySelector("[data-ch-bridges]");
+  const worksEl = sec.querySelector("[data-ch-works]");
+  const linksEl = sec.querySelector("[data-ch-links]");
+  if (!canvas || !nodesWrap) return;
+
+  // Build unboxed iron-gall typographic coordinate buttons positioned at nodal geometry
+  nodesWrap.innerHTML = CHLADNI_DISCIPLINES.map((d, idx) => `
+    <button type="button" class="ae-ch-node" data-ch-idx="${idx}" aria-pressed="${idx === 0 ? "true" : "false"}" style="left:${(d.nx * 100).toFixed(1)}%;top:${(d.ny * 100).toFixed(1)}%;">
+      <span class="ae-ch-dot" aria-hidden="true"></span>
+      <span class="ae-ch-lbl">${esc(d.label)}</span>
+      <span class="ae-ch-nm">(${d.n},${d.m})</span>
+    </button>
+  `).join("");
+
+  const nodeBtns = [...nodesWrap.querySelectorAll("[data-ch-idx]")];
+
+  // 1,600 fine iron-gall sand particles settling onto Chladni nodal curves
+  const GRAIN_COUNT = 1600;
+  const grains = new Float32Array(GRAIN_COUNT * 2);
+  for (let i = 0; i < GRAIN_COUNT; i++) {
+    // Deterministic Halton-like seeding inside circular brass plate [-0.95..0.95]
+    const a = ((i * 2.39996323) % (Math.PI * 2));
+    const r = Math.sqrt((i + 0.5) / GRAIN_COUNT) * 0.94;
+    grains[i * 2] = Math.cos(a) * r;
+    grains[i * 2 + 1] = Math.sin(a) * r;
+  }
+
+  let modeN = CHLADNI_DISCIPLINES[0].n;
+  let modeM = CHLADNI_DISCIPLINES[0].m;
+  let energy = 1.0;
+
+  function settleInstant() {
+    for (let step = 0; step < 34; step++) {
+      for (let i = 0; i < GRAIN_COUNT; i++) {
+        let gx = grains[i * 2];
+        let gy = grains[i * 2 + 1];
+        const v = chladniValue(gx, gy, modeN, modeM);
+        const eps = 0.008;
+        const dx = (chladniValue(gx + eps, gy, modeN, modeM) - v) / eps;
+        const dy = (chladniValue(gx, gy + eps, modeN, modeM) - v) / eps;
+        const grad = Math.hypot(dx, dy) + 1e-4;
+        const pull = Math.max(-0.04, Math.min(0.04, (v / grad) * 0.35));
+        gx -= (dx / grad) * pull;
+        gy -= (dy / grad) * pull;
+        const rad = Math.hypot(gx, gy);
+        if (rad > 0.95) {
+          gx = (gx / rad) * 0.94;
+          gy = (gy / rad) * 0.94;
+        }
+        grains[i * 2] = gx;
+        grains[i * 2 + 1] = gy;
+      }
+    }
+  }
+
+  const ctx = canvas.getContext("2d");
+
+  function drawPlate() {
+    if (!ctx) return;
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(280, Math.round((rect.width || 560) * dpr));
+    const h = Math.max(280, Math.round((rect.height || 560) * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+
+    ctx.clearRect(0, 0, w, h);
+    const cx = w * 0.5;
+    const cy = h * 0.5;
+    const rad = Math.min(w, h) * 0.44;
+
+    // Fine engraved brass/iron-gall plate boundary circle & cardinal crosshairs
+    ctx.strokeStyle = "rgba(20, 18, 16, 0.24)";
+    ctx.lineWidth = 1 * dpr;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(20, 18, 16, 0.08)";
+    ctx.beginPath();
+    ctx.moveTo(cx - rad, cy); ctx.lineTo(cx + rad, cy);
+    ctx.moveTo(cx, cy - rad); ctx.lineTo(cx, cy + rad);
+    ctx.stroke();
+
+    // Draw iron-gall sand grains concentrated along standing-wave nodal lines
+    ctx.fillStyle = "rgba(20, 18, 16, 0.78)";
+    const dotSize = Math.max(1.1, 1.35 * dpr);
+    for (let i = 0; i < GRAIN_COUNT; i++) {
+      const px = cx + grains[i * 2] * rad;
+      const py = cy + grains[i * 2 + 1] * rad;
+      ctx.fillRect(px, py, dotSize, dotSize);
+    }
+  }
+
+  function selectDiscipline(idx) {
+    const d = CHLADNI_DISCIPLINES[idx] || CHLADNI_DISCIPLINES[0];
+    modeN = d.n;
+    modeM = d.m;
+    energy = 1.0;
+
+    nodeBtns.forEach((b, i) => b.setAttribute("aria-pressed", i === idx ? "true" : "false"));
+    if (rootEl) rootEl.textContent = d.root;
+    if (titleEl) titleEl.textContent = d.title;
+    if (thesisEl) thesisEl.textContent = d.thesis;
+    if (bridgesEl) bridgesEl.textContent = d.bridges;
+    if (worksEl) worksEl.textContent = d.works;
+    if (linksEl) {
+      linksEl.innerHTML = d.links.map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join("");
+    }
+    window.__v5Worlds?.setChladniModes?.(d.n, d.m);
+
+    if (REDUCED()) {
+      settleInstant();
+      drawPlate();
+    } else {
+      // Gentle physical acoustic impulse shakes grains off prior antinodes
+      for (let i = 0; i < GRAIN_COUNT; i++) {
+        const jx = (Math.sin(i * 12.9898 + modeN * 3.1) * 0.5) * 0.10;
+        const jy = (Math.cos(i * 78.233 + modeM * 2.7) * 0.5) * 0.10;
+        grains[i * 2] = Math.max(-0.94, Math.min(0.94, grains[i * 2] + jx));
+        grains[i * 2 + 1] = Math.max(-0.94, Math.min(0.94, grains[i * 2 + 1] + jy));
+      }
+    }
+  }
+
+  nodeBtns.forEach((b, idx) => {
+    b.addEventListener("click", () => selectDiscipline(idx));
+    b.addEventListener("focus", () => selectDiscipline(idx));
+  });
+
+  settleInstant();
+  selectDiscipline(0);
+  drawPlate();
+
+  let visible = false;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.05 }).observe(sec);
+
+  function tick() {
+    if (visible && !REDUCED() && !IS_PLAIN() && !document.hidden && energy > 0.015) {
+      const eps = 0.01;
+      for (let i = 0; i < GRAIN_COUNT; i++) {
+        let gx = grains[i * 2];
+        let gy = grains[i * 2 + 1];
+        const v = chladniValue(gx, gy, modeN, modeM);
+        const absV = Math.abs(v);
+        if (absV > 0.012) {
+          const dx = (chladniValue(gx + eps, gy, modeN, modeM) - v) / eps;
+          const dy = (chladniValue(gx, gy + eps, modeN, modeM) - v) / eps;
+          const grad = Math.hypot(dx, dy) + 1e-4;
+          const step = Math.min(0.022, absV * 0.032) * (0.4 + 0.6 * energy);
+          const sign = v > 0 ? 1 : -1;
+          gx -= (dx / grad) * sign * step + (Math.random() - 0.5) * absV * 0.018 * energy;
+          gy -= (dy / grad) * sign * step + (Math.random() - 0.5) * absV * 0.018 * energy;
+          const r = Math.hypot(gx, gy);
+          if (r > 0.95) {
+            gx = (gx / r) * 0.94;
+            gy = (gy / r) * 0.94;
+          }
+          grains[i * 2] = gx;
+          grains[i * 2 + 1] = gy;
+        }
+      }
+      energy *= 0.985;
+      drawPlate();
+    }
+    requestAnimationFrame(tick);
+  }
+  window.addEventListener("resize", drawPlate, { passive: true });
+  requestAnimationFrame(tick);
+}
+
+/* ============================================================================
+   CHAMBER VII: INTERACTIVE OVERHEAD PLUCKABLE CATENARY WIRE HARP (y = a cosh(x/a))
+   ============================================================================ */
+
+function initOverheadCatenaryHarp() {
+  const wrap = document.querySelector("[data-ae-harp]");
+  if (!wrap) return;
+  const canvas = wrap.querySelector("[data-harp-canvas]");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const SPANS = [
+    { y0: 0.16, y1: 0.24, sag: 0.22, freq: 14.5, damp: 2.0, amp: 0, vel: 0, pluckX: 0.5, weight: 1.55 },
+    { y0: 0.28, y1: 0.34, sag: 0.27, freq: 17.8, damp: 2.2, amp: 0, vel: 0, pluckX: 0.5, weight: 1.25 },
+    { y0: 0.42, y1: 0.46, sag: 0.31, freq: 21.2, damp: 2.5, amp: 0, vel: 0, pluckX: 0.5, weight: 1.15 },
+    { y0: 0.55, y1: 0.58, sag: 0.25, freq: 24.6, damp: 2.8, amp: 0, vel: 0, pluckX: 0.5, weight: 1.0 },
+  ];
+
+  const kCat = 1.32;
+  const denom = Math.cosh(kCat) - 1;
+
+  function wireYAt(sp, t, h) {
+    const u = (t * 2 - 1) * kCat;
+    const cat = ((Math.cosh(u) - 1) / denom - 1) * sp.sag * h;
+    const base = (sp.y0 + (sp.y1 - sp.y0) * t) * h - cat;
+    const env = Math.sin(Math.PI * t) * Math.exp(-Math.abs(t - sp.pluckX) * 1.4);
+    return base + sp.amp * env;
+  }
+
+  let prevPy = null;
+  function handleSweep(clientX, clientY) {
+    const r = canvas.getBoundingClientRect();
+    const xFrac = Math.max(0.04, Math.min(0.96, (clientX - r.left) / Math.max(1, r.width)));
+    const yPx = clientY - r.top;
+    const h = Math.max(120, r.height);
+    for (const sp of SPANS) {
+      const wy = wireYAt(sp, xFrac, h);
+      const crossed = prevPy !== null && ((prevPy - wy) * (yPx - wy) <= 0);
+      if (crossed || Math.abs(yPx - wy) < 12) {
+        const dir = prevPy !== null ? Math.sign(yPx - prevPy) || 1 : 1;
+        sp.vel += dir * 240;
+        sp.pluckX = xFrac;
+        window.__v5Worlds?.pluckWire?.(xFrac, 0.85);
+        window.__apianusVolvelle?.pluckString?.(0.75, xFrac);
+      }
+    }
+    prevPy = yPx;
+  }
+
+  canvas.addEventListener("pointermove", (ev) => handleSweep(ev.clientX, ev.clientY), { passive: true });
+  canvas.addEventListener("pointerdown", (ev) => {
+    prevPy = null;
+    handleSweep(ev.clientX, ev.clientY);
+  });
+  canvas.addEventListener("pointerleave", () => { prevPy = null; });
+
+  let visible = false;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.02 }).observe(wrap);
+  let lastT = performance.now();
+
+  function draw(now) {
+    const dt = Math.min(0.04, Math.max(0.001, (now - lastT) / 1000));
+    lastT = now;
+
+    if (visible && !IS_PLAIN() && !document.hidden) {
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const w = Math.max(320, Math.round((r.width || window.innerWidth) * dpr));
+      const h = Math.max(140, Math.round((r.height || 220) * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+
+      ctx.clearRect(0, 0, w, h);
+      for (const sp of SPANS) {
+        if (!REDUCED()) {
+          const acc = -sp.freq * sp.freq * sp.amp - sp.damp * sp.vel;
+          sp.vel += acc * dt;
+          sp.amp += sp.vel * dt;
+          if (Math.abs(sp.amp) < 0.05 && Math.abs(sp.vel) < 0.2) {
+            sp.amp = 0;
+            sp.vel = 0;
+          }
+        } else {
+          sp.amp = 0;
+          sp.vel = 0;
+        }
+
+        const energy = Math.min(1, Math.abs(sp.amp) / 18);
+        ctx.beginPath();
+        const steps = 80;
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          const x = t * w;
+          const y = wireYAt(sp, t, h);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = energy > 0.06
+          ? `rgba(248, 198, 128, ${(0.55 + energy * 0.42).toFixed(3)})`
+          : "rgba(244, 210, 165, 0.22)";
+        ctx.lineWidth = (sp.weight + energy * 0.9) * dpr;
+        ctx.stroke();
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
+
+function bootApertureEstuary() {
+  if (!document.body.classList.contains("world-home")) return;
+  initCauchyPrismBench();
+  initOpticalSplitLoupe();
+  initOracleLightCut();
+  initLowWaterTideline();
+  initChladniRagField();
+  initOverheadCatenaryHarp();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootApertureEstuary, { once: true });
+} else {
+  bootApertureEstuary();
+}

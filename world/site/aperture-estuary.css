@@ -1,0 +1,1815 @@
+/* aperture-estuary.css: "The Aperture & The Estuary" Spatial Instrument UI
+   Author: Zain Dana Harper (SPDX-License-Identifier: MIT)
+   - Zero opaque SaaS section slabs over the 3D WebGL2 worlds
+   - Sculptural .d-3d Accession Display typography whose chromatic extrusion tracks scene light
+   - Docked Apianus Brass & Dichroic Volvelle Compass + pluckable y = a cosh(x/a) catenary score
+   - Seven radically distinct spatial chambers honoring ma (negative space) & AAA >= 7:1 contrast
+   - Zero side-stripe borders, zero gradient text, zero ghost-card shadows, zero uppercase eyebrows,
+     zero identical card grids, full prefers-reduced-motion & html.plain compliance */
+
+:root {
+  --ae-ink: #fcf6ea;
+  --ae-muted: rgba(249, 243, 232, 0.88);
+  --ae-rule: rgba(248, 242, 230, 0.20);
+  --ae-brass: #e5b762;
+  --ae-rag-bg: #f3efe6;
+  --ae-rag-ink: #141210;
+  --ae-rag-muted: #2e2923;
+  --ae-rag-rule: rgba(20, 18, 16, 0.22);
+  --ae-z-world: 0;
+  --ae-z-chamber: 2;
+  --ae-z-instrument: 35;
+  --ae-z-shell: 40;
+}
+
+/* Retire legacy homepage clutter cleanly on the spatial home */
+body.world-home {
+  padding-top: 0 !important;
+}
+
+body.world-home .bui-strata-margin,
+body.world-home .v5-world-dial,
+body.world-home .bui-dock {
+  display: none !important;
+}
+
+/* Harmonize floating .o-hand shell ink smoothly across bright-sky Horizon, nocturne worlds & #f3efe6 cotton rag */
+html:not(.plain)[data-v5-webgl="ready"] body.world-home .o-hand {
+  --ink: #f8f2e6;
+  --wall: rgba(8, 10, 16, 0.86);
+}
+
+html:not(.plain)[data-v5-webgl="ready"][data-v5-active-theme="bryce-dichroic"] body.world-home .o-hand,
+html:not(.plain)[data-v5-webgl="ready"][data-v5-active-theme="turner-cedar-storm"] body.world-home .o-hand,
+html:not(.plain)[data-v5-webgl="ready"][data-v5-scheme="rag-light"] body.world-home .o-hand {
+  --ink: #141210;
+  --wall: rgba(243, 239, 230, 0.92);
+}
+
+html:not(.plain)[data-v5-webgl="ready"][data-v5-active-theme="bryce-dichroic"] body.world-home .o-hand .o-home,
+html:not(.plain)[data-v5-webgl="ready"][data-v5-active-theme="bryce-dichroic"] body.world-home .o-hand .o-under,
+html:not(.plain)[data-v5-webgl="ready"][data-v5-active-theme="turner-cedar-storm"] body.world-home .o-hand .o-home,
+html:not(.plain)[data-v5-webgl="ready"][data-v5-active-theme="turner-cedar-storm"] body.world-home .o-hand .o-under,
+html:not(.plain)[data-v5-webgl="ready"][data-v5-scheme="rag-light"] body.world-home .o-hand .o-home,
+html:not(.plain)[data-v5-webgl="ready"][data-v5-scheme="rag-light"] body.world-home .o-hand .o-under {
+  color: #141210 !important;
+  text-shadow: 0 1px 6px rgba(248, 244, 236, 0.9) !important;
+}
+
+/* ============================================================================
+   SCULPTURAL .d-3d ACCESSION TYPOGRAPHY (Light-Coupled Chromatic Extrusion)
+   ============================================================================ */
+
+body.world-home .ae-sculpt.d-3d {
+  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif !important;
+  font-variation-settings: "wght" var(--v3-wght, 750);
+  letter-spacing: -0.025em;
+  line-height: 0.94;
+  text-wrap: balance;
+  color: #fcf7ee !important;
+  -webkit-text-fill-color: #fcf7ee !important;
+  text-shadow:
+    calc(1px * var(--v3-dx, 1)) calc(1px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-pigment, #e5a93c) 44%, var(--ae-shade, #4a2308)),
+    calc(2px * var(--v3-dx, 1)) calc(2px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-pigment, #e5a93c) 28%, #100c09),
+    calc(3.5px * var(--v3-dx, 1)) calc(3.5px * var(--v3-dy, 1)) 0 rgba(8, 10, 16, 0.86),
+    calc(5px * var(--v3-dx, 1)) calc(5px * var(--v3-dy, 1)) 0 rgba(5, 7, 12, 0.62),
+    calc(-0.6px * var(--v3-dx, 1)) 0 0 rgba(103, 232, 220, 0.24),
+    calc(0.6px * var(--v3-dx, 1)) 0 0 rgba(251, 146, 60, 0.22) !important;
+}
+
+.ae-display {
+  margin: 0;
+  font-size: clamp(2.4rem, 5.2vw, 4.6rem);
+  font-weight: 760;
+}
+
+.ae-display-sm {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.2vw, 2.9rem);
+  font-weight: 760;
+}
+
+.ae-display-rag {
+  margin: 0;
+  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif;
+  font-size: clamp(2.2rem, 4.6vw, 4.1rem);
+  font-weight: 780;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: var(--ae-rag-ink);
+  text-wrap: balance;
+}
+
+.ae-lede {
+  margin: 14px 0 0;
+  max-width: 52ch;
+  font-family: var(--face-text);
+  font-size: clamp(1.04rem, 1.38vw, 1.24rem);
+  line-height: 1.56;
+  color: var(--ae-muted);
+  text-wrap: pretty;
+}
+
+.ae-anchor {
+  position: relative;
+  display: block;
+  height: 0;
+  scroll-margin-top: 24px;
+}
+
+/* Unboxed underlined architectural navigation doors */
+.ae-doors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+  margin-top: 20px;
+}
+
+.ae-doors a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ae-ink);
+  font-family: var(--face-text);
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--v3-pigment, #e5b762) 72%, transparent);
+  text-underline-offset: 0.34em;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+.ae-doors a:hover,
+.ae-doors a:focus-visible {
+  color: var(--v3-pigment, #e5b762);
+  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
+}
+
+.ae-doors-rag a {
+  color: var(--ae-rag-ink);
+  text-decoration-color: rgba(154, 91, 19, 0.72);
+}
+
+.ae-doors-rag a:hover,
+.ae-doors-rag a:focus-visible {
+  color: #7c3a0d;
+}
+
+/* Base spatial chamber wrapper (ZERO full-width dark slabs!) */
+.ae-aperture-root {
+  position: relative;
+  z-index: var(--ae-z-chamber);
+}
+
+.ae-chamber {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: transparent;
+  color: var(--ae-ink);
+  overflow-x: clip;
+}
+
+/* ============================================================================
+   CHAMBER I: ARRIVAL (BRYCE HORIZON - UPPER 72% UNTOUCHED)
+   ============================================================================ */
+
+body.world-home .ae-chamber-horizon.v3-opening {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  padding-right: 0;
+  background: transparent;
+}
+
+body.world-home .ae-chamber-horizon .v3-stage-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 8, 14, 0.0) 0%,
+    rgba(6, 8, 14, 0.0) 56%,
+    rgba(6, 8, 14, 0.44) 76%,
+    rgba(6, 8, 14, 0.84) 100%
+  );
+}
+
+.ae-horizon-anchor {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(220px, 60svh, 680px) clamp(24px, 14vw, 224px) clamp(18px, 2.6vh, 30px) clamp(24px, 5vw, 72px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+body.world-home .ae-chamber-horizon h1.v3-title {
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
+  letter-spacing: -0.025em;
+  max-width: 15ch;
+}
+
+body.world-home .ae-chamber-horizon .v3-voice {
+  max-width: 44ch;
+  font-size: clamp(1.06rem, 1.55vw, 1.36rem);
+  color: rgba(252, 246, 234, 0.94);
+  text-shadow: 0 2px 18px rgba(5, 7, 12, 0.72);
+}
+
+body.world-home .ae-landmark-horizon.v3-horizon {
+  max-width: 1440px;
+  padding: 16px clamp(24px, 14vw, 224px) clamp(20px, 3vh, 34px) clamp(24px, 5vw, 72px);
+  box-sizing: border-box;
+  border-top: 1px solid rgba(250, 244, 232, 0.22);
+}
+
+/* ============================================================================
+   CHAMBER II: SILICON TO SHADER (OLIVETTI CAUCHY PRISM)
+   ============================================================================ */
+
+.ae-chamber-prism {
+  display: flex;
+  align-items: center;
+  padding: clamp(72px, 11vh, 128px) clamp(24px, 14vw, 224px) clamp(72px, 11vh, 128px) clamp(24px, 5vw, 72px);
+  /* Localized organic ink falloff purely behind reading planes, keeping prism dispersion unboxed */
+  background:
+    radial-gradient(ellipse 46% 42% at 64% 66%, rgba(6, 8, 14, 0.72) 0%, transparent 100%),
+    radial-gradient(75% 78% at 24% 62%, rgba(7, 9, 14, 0.64) 0%, rgba(7, 9, 14, 0.16) 66%, transparent 100%);
+}
+
+.ae-prism-stage {
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+  display: grid;
+  gap: clamp(32px, 5vh, 56px);
+}
+
+.ae-prism-head {
+  max-width: 48ch;
+}
+
+.ae-prism-bench {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 72px);
+  align-items: end;
+}
+
+.ae-prism-rays-svg {
+  position: absolute;
+  inset: -12px 0;
+  width: 100%;
+  height: calc(100% + 24px);
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 48%, transparent 62%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 48%, transparent 62%);
+}
+
+.ae-ray-line {
+  stroke-width: 1.1;
+  opacity: 0.28;
+  transition: opacity 220ms ease, stroke-width 220ms ease;
+}
+
+.ae-ray-line.is-lit {
+  stroke-width: 2.3;
+  opacity: 0.92;
+}
+
+.ae-ray-fan {
+  position: relative;
+  z-index: 2;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ae-ray-node {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(250, 244, 232, 0.16);
+  padding: 10px 0 12px;
+  margin-left: var(--ray-offset, 0%);
+  width: calc(100% - var(--ray-offset, 0%));
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  text-align: left;
+  cursor: pointer;
+  color: rgba(250, 244, 232, 0.80);
+  transition: color 180ms ease, border-color 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ae-ray-node:hover,
+.ae-ray-node:focus-visible,
+.ae-ray-node[aria-selected="true"] {
+  color: #ffffff;
+  border-bottom-color: var(--ray-color, #f97316);
+  transform: translate3d(8px, 0, 0);
+}
+
+.ae-ray-nm {
+  font-family: var(--face-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ray-color, #f97316);
+  min-width: 56px;
+}
+
+.ae-ray-title {
+  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif;
+  font-size: clamp(1.18rem, 1.9vw, 1.62rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.ae-ray-inspector {
+  position: relative;
+  z-index: 2;
+  padding: 20px 0;
+  border-top: 1px solid var(--active-ray, #a78bfa);
+  background: transparent;
+  text-shadow: 0 1px 10px rgba(4, 6, 12, 0.92);
+  display: grid;
+  gap: 14px;
+}
+
+.ae-ray-meta {
+  margin: 0;
+  font-family: var(--face-mono);
+  font-size: 0.84rem;
+  color: var(--active-ray, #a78bfa);
+}
+
+.ae-ray-code {
+  margin: 0;
+  padding: 14px 0;
+  border-top: 1px solid rgba(250, 244, 232, 0.14);
+  border-bottom: 1px solid rgba(250, 244, 232, 0.14);
+  background: transparent;
+  overflow-x: auto;
+  font-family: var(--face-mono);
+  font-size: clamp(0.84rem, 1.05vw, 0.94rem);
+  line-height: 1.58;
+  color: #fcf7ee;
+}
+
+.ae-ray-proof {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--ae-muted);
+}
+
+/* ============================================================================
+   CHAMBER III: OPTICAL ENGINE (TURNER STORM SWELL & DRAGGABLE BRASS LOUPE)
+   ============================================================================ */
+
+.ae-chamber-swell {
+  display: flex;
+  align-items: center;
+  padding: clamp(56px, 8vh, 96px) clamp(24px, 14vw, 224px) clamp(64px, 9vh, 108px) clamp(24px, 5vw, 72px);
+  background: linear-gradient(180deg, rgba(6, 12, 16, 0.44) 0%, rgba(6, 14, 18, 0.24) 44%, rgba(6, 12, 16, 0.70) 100%);
+}
+
+.ae-swell-layout {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.88fr);
+  gap: clamp(24px, 3.5vw, 48px);
+  align-items: start;
+}
+
+.ae-swell-head {
+  grid-column: 1 / -1;
+  max-width: 58ch;
+}
+
+.ae-loupe-stage {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ae-loupe-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: clamp(220px, 28vw, 440px);
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  background: #070b0e;
+  outline-offset: 4px;
+}
+
+.ae-loupe-frame.is-dragging {
+  cursor: grabbing;
+}
+
+.ae-loupe-base {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.ae-loupe-lens-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.ae-loupe-reveal {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: circle(132px at 54% 46%);
+  will-change: clip-path;
+}
+
+.ae-loupe-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 264px;
+  height: 264px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ae-loupe-ring svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.ae-loupe-brass-out {
+  fill: none;
+  stroke: rgba(235, 194, 114, 0.94);
+  stroke-width: 2.4;
+}
+
+.ae-loupe-brass-in {
+  fill: none;
+  stroke: rgba(255, 246, 224, 0.42);
+  stroke-width: 0.9;
+  stroke-dasharray: 4 6;
+}
+
+.ae-loupe-cross,
+.ae-loupe-tick {
+  stroke: rgba(235, 194, 114, 0.86);
+  stroke-width: 1.2;
+}
+
+.ae-loupe-readout {
+  position: absolute;
+  left: 50%;
+  bottom: -24px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--face-mono);
+  font-size: 0.76rem;
+  color: #fcf6ea;
+  text-shadow: 0 1px 10px rgba(4, 6, 10, 0.92);
+}
+
+/* Lens crossover modes from Volvelle inner iris also affect the loupe lens */
+html[data-ae-lens="vx2100"] .ae-loupe-lens-img {
+  filter: sepia(0.14) saturate(1.12) contrast(1.06);
+}
+html[data-ae-lens="intaglio"] .ae-loupe-lens-img {
+  filter: grayscale(0.86) contrast(1.34);
+}
+html[data-ae-lens="impasto"] .ae-loupe-lens-img {
+  filter: saturate(1.24) contrast(1.1);
+}
+
+.ae-loupe-foot {
+  display: grid;
+  gap: 8px;
+}
+
+.ae-loupe-pairs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+
+.ae-hair-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  padding: 6px 0;
+  min-height: 36px;
+  font-family: var(--face-text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(249, 243, 232, 0.78);
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.ae-hair-btn:hover,
+.ae-hair-btn:focus-visible {
+  color: #ffffff;
+}
+
+.ae-hair-btn[aria-pressed="true"] {
+  color: #ffffff;
+  font-weight: 680;
+  border-bottom-color: var(--v3-pigment, #67e8dc);
+}
+
+.ae-loupe-hint {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ae-muted);
+}
+
+/* Frameless cinema aperture */
+.ae-swell-cinema {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ae-cinema-aperture {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ae-reel-video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 300px;
+  object-fit: cover;
+  display: block;
+  background: #05080c;
+}
+
+.ae-shutter-btn {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  appearance: none;
+  background: rgba(6, 10, 14, 0.56);
+  color: #fcf6ea;
+  border: 1.5px solid rgba(235, 194, 114, 0.88);
+  border-radius: 999px;
+  padding: 12px 22px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--face-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+.ae-shutter-btn:hover,
+.ae-shutter-btn:focus-visible {
+  background: rgba(6, 10, 14, 0.82);
+  transform: translate(-50%, -50%) scale(1.04);
+}
+
+.ae-cinema-aperture.is-playing .ae-shutter-btn {
+  top: 16px;
+  left: 16px;
+  transform: none;
+  padding: 6px 14px;
+  min-height: 36px;
+  opacity: 0.84;
+}
+
+.ae-shutter-ring {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #e5b762;
+  background: transparent;
+}
+
+.ae-cinema-aperture.is-playing .ae-shutter-ring {
+  background: #e5b762;
+}
+
+.ae-cinema-cap {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ae-muted);
+}
+
+/* ============================================================================
+   CHAMBER IV: WITNESSING IN RAIN (2100K SODIUM RAIN & ANDO LIGHT-CUT)
+   Right 60% remains wide open to wet cobblestones, puddles & golden rain!
+   ============================================================================ */
+
+.ae-chamber-rain {
+  --verified: #63d4ce;
+  --drift: #f59e6c;
+  --unverifiable: #c4c2f4;
+  display: flex;
+  align-items: center;
+  padding: clamp(44px, 6vh, 84px) clamp(24px, 14vw, 224px) clamp(48px, 6.5vh, 88px) clamp(24px, 5vw, 72px);
+  /* Localized soft falloff strictly on the left 48% behind the architectural folio */
+  background: linear-gradient(90deg, rgba(6, 8, 12, 0.84) 0%, rgba(6, 8, 12, 0.64) 35%, rgba(6, 8, 12, 0.08) 58%, transparent 100%);
+}
+
+.ae-rain-folio {
+  width: 100%;
+  max-width: 44ch;
+  display: grid;
+  gap: 14px;
+}
+
+.ae-lightcut {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr);
+  gap: 0 22px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(245, 185, 91, 0.28);
+  border-bottom: 1px solid rgba(245, 185, 91, 0.28);
+}
+
+.ae-cut-slit {
+  width: 2px;
+  background: linear-gradient(180deg, rgba(255, 224, 152, 0.25), #f5b95b 48%, rgba(255, 224, 152, 0.25));
+  box-shadow: 0 0 12px rgba(245, 185, 91, 0.72);
+}
+
+.ae-cut-role {
+  display: block;
+  font-family: var(--face-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #f5b95b;
+  margin-bottom: 8px;
+}
+
+.ae-cut-text {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.56;
+  color: var(--ae-ink);
+}
+
+.ae-verdict-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+
+.ae-verdict-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 6px 0;
+  min-height: 40px;
+  cursor: pointer;
+  opacity: 0.74;
+  transition: opacity 160ms ease, border-color 160ms ease;
+}
+
+.ae-verdict-btn:hover,
+.ae-verdict-btn:focus-visible,
+.ae-verdict-btn[aria-pressed="true"] {
+  opacity: 1;
+  border-bottom-color: currentColor;
+}
+
+.ae-oracle-readout {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--ae-muted);
+}
+
+.ae-security-wing {
+  margin-top: 14px;
+  padding-top: 22px;
+  border-top: 1px solid var(--ae-rule);
+  display: grid;
+  gap: 10px;
+}
+
+.ae-subhead {
+  margin: 0;
+  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 740;
+  letter-spacing: -0.02em;
+  color: #fcf7ee;
+}
+
+.ae-body-quiet {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.58;
+  color: var(--ae-muted);
+}
+
+/* ============================================================================
+   CHAMBER V: A LANTERN IN COLD DARK (LOW WATER - 2.39:1 CINEMA LETTERBOX)
+   ============================================================================ */
+
+.ae-chamber-lantern {
+  display: grid;
+  grid-template-rows: auto minmax(44svh, 1fr) auto;
+  min-height: 100svh;
+  min-height: 100vh;
+}
+
+.ae-matte-top {
+  background: #050609;
+  padding: clamp(22px, 3.2vh, 36px) clamp(24px, 14vw, 224px) clamp(18px, 2.4vh, 26px) clamp(24px, 5vw, 72px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 24px;
+  border-bottom: 1px solid rgba(94, 234, 212, 0.20);
+}
+
+.ae-era-datum {
+  margin: 0;
+  font-family: var(--face-mono);
+  font-size: 0.88rem;
+  color: #5eead4;
+}
+
+.ae-letterbox-window {
+  /* Completely open transparent cinema aperture showcasing Hoarstead Nocturne & 1950K lantern */
+  min-height: clamp(320px, 46svh, 540px);
+  pointer-events: none;
+}
+
+.ae-matte-bottom {
+  background: linear-gradient(180deg, rgba(5, 6, 9, 0.90) 0%, #050609 28%);
+  padding: clamp(22px, 3vh, 34px) clamp(24px, 14vw, 224px) clamp(28px, 4vh, 44px) clamp(24px, 5vw, 72px);
+  border-top: 1px solid rgba(94, 234, 212, 0.22);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 18px 48px;
+  align-items: end;
+}
+
+.ae-tideline-copy {
+  display: grid;
+  gap: 6px;
+}
+
+.ae-era-title {
+  margin: 0;
+  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif;
+  font-size: clamp(1.3rem, 2.1vw, 1.75rem);
+  font-weight: 740;
+  color: #fcf6ea;
+}
+
+.ae-era-body {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 0.96rem;
+  line-height: 1.56;
+  color: var(--ae-muted);
+}
+
+.ae-tide-gauge {
+  display: grid;
+  gap: 10px;
+}
+
+.ae-tide-slider {
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  accent-color: #5eead4;
+  cursor: pointer;
+}
+
+.ae-tide-stops {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ae-tide-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  padding: 4px 0;
+  min-height: 36px;
+  font-family: var(--face-mono);
+  font-size: 0.84rem;
+  color: rgba(249, 243, 232, 0.72);
+  cursor: pointer;
+}
+
+.ae-tide-btn[aria-pressed="true"],
+.ae-tide-btn:hover {
+  color: #5eead4;
+  border-bottom-color: #5eead4;
+}
+
+.ae-matte-bottom .ae-doors {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+
+/* ============================================================================
+   CHAMBER VI: FULL-BLEED #F3EFE6 COTTON RAG & LIVE CHLADNI EIGENMODES
+   Zero boxes, zero cards, zero pills; 14.5:1 iron-gall AAA contrast!
+   ============================================================================ */
+
+.ae-chamber-chladni {
+  display: flex;
+  align-items: center;
+  color: var(--ae-rag-ink);
+  padding: clamp(76px, 11vh, 132px) clamp(24px, 14vw, 224px) clamp(76px, 11vh, 132px) clamp(24px, 5vw, 72px);
+  /* Subtle warm paper clarity so text stays >= 14:1 even during shader transitions */
+  background: radial-gradient(78% 82% at 24% 50%, rgba(243, 239, 230, 0.84) 0%, rgba(243, 239, 230, 0.34) 68%, rgba(243, 239, 230, 0.14) 100%);
+}
+
+.ae-chladni-grid {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.ae-chladni-marginalia {
+  display: grid;
+  gap: 18px;
+}
+
+.ae-rag-intro {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ae-rag-muted);
+}
+
+.ae-rag-intro code {
+  font-family: var(--face-mono);
+  color: #7c3a0d;
+  font-weight: 600;
+}
+
+.ae-etym-rule {
+  padding-top: 18px;
+  border-top: 1.5px solid var(--ae-rag-ink);
+  display: grid;
+  gap: 12px;
+}
+
+.ae-etym-root {
+  margin: 0;
+  font-family: var(--face-mono);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #8a4405;
+}
+
+.ae-etym-title {
+  margin: 0;
+  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif;
+  font-size: clamp(1.38rem, 2.2vw, 1.95rem);
+  font-weight: 760;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ae-rag-ink);
+  text-wrap: balance;
+}
+
+.ae-etym-thesis {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--ae-rag-ink);
+}
+
+.ae-etym-bridges,
+.ae-etym-works {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: var(--ae-rag-muted);
+}
+
+.ae-etym-works {
+  padding-top: 10px;
+  border-top: 1px solid var(--ae-rag-rule);
+}
+
+.ae-chladni-field {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.ae-chladni-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.ae-chladni-nodes {
+  position: absolute;
+  inset: 0;
+}
+
+.ae-ch-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  appearance: none;
+  background: radial-gradient(ellipse 68% 68% at 50% 50%, rgba(243, 239, 230, 0.92) 48%, rgba(243, 239, 230, 0) 100%);
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  padding: 5px 10px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--ae-rag-ink);
+  white-space: nowrap;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease;
+}
+
+.ae-ch-node:hover,
+.ae-ch-node:focus-visible {
+  transform: translate(-50%, -54%);
+  border-bottom-color: #8a4405;
+}
+
+.ae-ch-node[aria-pressed="true"] {
+  border-bottom: 2px solid #8a4405;
+}
+
+.ae-ch-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ae-rag-ink);
+  background: transparent;
+  flex: none;
+}
+
+.ae-ch-node[aria-pressed="true"] .ae-ch-dot {
+  background: #8a4405;
+  border-color: #8a4405;
+}
+
+.ae-ch-lbl {
+  font-family: var(--face-text);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ae-rag-ink);
+}
+
+.ae-ch-nm {
+  font-family: var(--face-mono);
+  font-size: 0.74rem;
+  color: #6b3408;
+}
+
+/* ============================================================================
+   CHAMBER VII: WIRES AND THE SACRED & ASYMMETRIC MUSEUM FOLIO + COLOPHON
+   ============================================================================ */
+
+.ae-chamber-wires {
+  padding: 0 0 24px;
+  background: linear-gradient(180deg, rgba(8, 10, 20, 0.06) 0%, rgba(8, 10, 20, 0.36) 34%, rgba(7, 9, 16, 0.82) 74%, rgba(6, 8, 14, 0.94) 100%);
+}
+
+.ae-sky-harp {
+  position: relative;
+  width: 100%;
+  height: clamp(190px, 28svh, 300px);
+}
+
+.ae-harp-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+
+.ae-harp-note {
+  position: absolute;
+  left: clamp(24px, 5vw, 72px);
+  bottom: 12px;
+  margin: 0;
+  font-family: var(--face-mono);
+  font-size: 0.8rem;
+  color: rgba(252, 246, 234, 0.76);
+  pointer-events: none;
+}
+
+.ae-folio-wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(20px, 3vh, 36px) clamp(24px, 14vw, 224px) 0 clamp(24px, 5vw, 72px);
+  box-sizing: border-box;
+  display: grid;
+  gap: clamp(44px, 7vh, 84px);
+}
+
+.ae-wires-head {
+  max-width: 58ch;
+}
+
+/* Staggered asymmetric museum plate hang (NEVER a uniform 3-box grid!) */
+.ae-asymmetric-folio {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 28px clamp(18px, 2.8vw, 40px);
+  align-items: start;
+}
+
+.ae-plate {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.ae-plate img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #07090e;
+}
+
+.ae-plate-astrolabe {
+  grid-column: 1 / span 5;
+}
+
+.ae-plate-astrolabe img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.ae-plate-volvelle {
+  grid-column: 7 / span 5;
+  margin-top: clamp(-36px, -4vh, 0px);
+}
+
+.ae-plate-volvelle img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.ae-plate-corona {
+  grid-column: 4 / span 7;
+  margin-top: clamp(16px, 3vh, 42px);
+}
+
+.ae-plate-corona img {
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+}
+
+.ae-plate figcaption {
+  font-size: 0.92rem;
+  line-height: 1.54;
+  color: var(--ae-muted);
+}
+
+.ae-plate figcaption strong {
+  display: block;
+  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 720;
+  color: #fcf7ee;
+  margin-bottom: 3px;
+}
+
+.ae-plate figcaption a {
+  color: var(--v3-pigment, #f29b4b);
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+
+/* Single-hairline architectural colophon + integrated 1-line live WASM witness mark */
+.ae-colophon {
+  padding: 28px 0 18px;
+  border-top: 1px solid var(--ae-rule);
+}
+
+.ae-colophon nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.ae-colophon a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--ae-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.ae-colophon a:hover,
+.ae-colophon a:focus-visible {
+  color: #ffffff;
+  border-bottom-color: var(--v3-pigment, #f29b4b);
+}
+
+/* Unbox compiler-appended WASM verifier & provenance line on homepage into one full-bleed colophon witness mark */
+body.world-home main#main > div:has(.bld-wasm-strip),
+body.world-home main#main > footer.ds-prov {
+  position: relative;
+  z-index: var(--ae-z-chamber);
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding-left: max(clamp(24px, 5vw, 72px), calc((100vw - 1440px) / 2 + 72px)) !important;
+  padding-right: max(clamp(24px, 14vw, 224px), calc((100vw - 1440px) / 2 + 224px)) !important;
+  box-sizing: border-box;
+  background: rgba(6, 8, 14, 0.94);
+}
+
+body.world-home .bld-wasm-strip {
+  margin: 0 !important;
+  padding: 12px 0 8px !important;
+  border-top: 1px solid rgba(248, 242, 230, 0.14) !important;
+  border-bottom: 0 !important;
+  font-family: var(--face-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: rgba(248, 242, 230, 0.74) !important;
+}
+
+body.world-home .bld-wasm-strip strong {
+  color: #e5b762 !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none !important;
+  margin-right: 10px;
+}
+
+body.world-home main#main > footer.ds-prov {
+  padding-top: 8px !important;
+  padding-bottom: 36px !important;
+  border-top: 0 !important;
+  font-size: 0.8rem;
+  color: rgba(248, 242, 230, 0.68);
+}
+
+body.world-home main#main > footer.ds-prov a {
+  color: rgba(248, 242, 230, 0.88);
+}
+
+/* ============================================================================
+   DIEGETIC INSTRUMENT 1: APIANUS BRASS & DICHROIC VOLVELLE COMPASS
+   ============================================================================ */
+
+.av-compass {
+  position: fixed;
+  right: clamp(14px, 2vw, 30px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--ae-z-instrument);
+  width: 176px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #f6efe2;
+  user-select: none;
+  pointer-events: auto;
+  transition: color 320ms ease;
+}
+
+html[data-v5-scheme="rag-light"] .av-compass {
+  color: #141210;
+}
+
+.av-dial-shell {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, rgba(28, 24, 18, 0.74), rgba(8, 10, 16, 0.84) 78%);
+  cursor: grab;
+  touch-action: none;
+}
+
+.av-dial-shell.is-dragging {
+  cursor: grabbing;
+}
+
+html[data-v5-scheme="rag-light"] .av-dial-shell {
+  background: radial-gradient(circle at 36% 32%, rgba(243, 239, 230, 0.90), rgba(226, 219, 204, 0.92) 78%);
+}
+
+.av-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.av-static-outer {
+  fill: none;
+  stroke: rgba(229, 183, 98, 0.44);
+  stroke-width: 1.1;
+}
+
+html[data-v5-scheme="rag-light"] .av-static-outer {
+  stroke: rgba(20, 18, 16, 0.42);
+}
+
+.av-index-needle {
+  fill: #e5b762;
+}
+
+.av-index-hair {
+  stroke: rgba(229, 183, 98, 0.65);
+  stroke-width: 0.85;
+}
+
+html[data-v5-scheme="rag-light"] .av-index-needle {
+  fill: #8a4405;
+}
+
+html[data-v5-scheme="rag-light"] .av-index-hair {
+  stroke: rgba(138, 68, 5, 0.72);
+}
+
+.av-ring-track {
+  fill: none;
+  stroke: rgba(229, 183, 98, 0.62);
+  stroke-width: 0.9;
+}
+
+.av-ring-inner {
+  fill: none;
+  stroke: rgba(229, 183, 98, 0.36);
+  stroke-width: 0.85;
+}
+
+.av-ring-dichroic {
+  fill: none;
+  stroke-width: 1.4;
+  opacity: 0.82;
+}
+
+.av-rete-arc {
+  fill: none;
+  stroke: rgba(229, 183, 98, 0.22);
+  stroke-width: 0.75;
+  stroke-dasharray: 3 4;
+}
+
+.av-tick {
+  stroke: rgba(248, 240, 224, 0.32);
+  stroke-width: 0.65;
+}
+
+.av-tick.is-major {
+  stroke: rgba(229, 183, 98, 0.85);
+  stroke-width: 1.1;
+}
+
+html[data-v5-scheme="rag-light"] .av-ring-track,
+html[data-v5-scheme="rag-light"] .av-ring-inner {
+  stroke: rgba(20, 18, 16, 0.52);
+}
+
+html[data-v5-scheme="rag-light"] .av-tick {
+  stroke: rgba(20, 18, 16, 0.30);
+}
+
+html[data-v5-scheme="rag-light"] .av-tick.is-major {
+  stroke: rgba(20, 18, 16, 0.85);
+}
+
+.av-stop {
+  cursor: pointer;
+}
+
+.av-stop-hit {
+  fill: transparent;
+}
+
+.av-stop-pip {
+  fill: rgba(248, 240, 224, 0.45);
+  transition: fill 180ms ease;
+}
+
+.av-stop-num {
+  font-family: var(--face-mono);
+  font-size: 9.2px;
+  font-weight: 600;
+  fill: rgba(248, 240, 224, 0.78);
+  transition: fill 180ms ease;
+}
+
+.av-stop.is-active .av-stop-pip,
+.av-stop:hover .av-stop-pip {
+  fill: #e5b762;
+}
+
+.av-stop.is-active .av-stop-num,
+.av-stop:hover .av-stop-num {
+  fill: #ffffff;
+  font-weight: 800;
+}
+
+html[data-v5-scheme="rag-light"] .av-stop-num {
+  fill: rgba(20, 18, 16, 0.78);
+}
+
+html[data-v5-scheme="rag-light"] .av-stop.is-active .av-stop-num {
+  fill: #8a4405;
+}
+
+.av-iris-well {
+  fill: rgba(6, 8, 14, 0.78);
+  stroke: rgba(229, 183, 98, 0.52);
+  stroke-width: 1;
+}
+
+html[data-v5-scheme="rag-light"] .av-iris-well {
+  fill: rgba(243, 239, 230, 0.92);
+  stroke: rgba(20, 18, 16, 0.48);
+}
+
+.av-iris-blade {
+  fill: rgba(229, 183, 98, 0.14);
+  stroke: rgba(229, 183, 98, 0.56);
+  stroke-width: 0.85;
+}
+
+html[data-v5-scheme="rag-light"] .av-iris-blade {
+  fill: rgba(20, 18, 16, 0.08);
+  stroke: rgba(20, 18, 16, 0.48);
+}
+
+.av-iris-aperture {
+  fill: none;
+  stroke: rgba(229, 183, 98, 0.74);
+  stroke-width: 0.9;
+}
+
+.av-iris-center-dot {
+  fill: #e5b762;
+  opacity: 0.75;
+}
+
+.av-iris-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.av-iris-code {
+  font-family: var(--face-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+
+.av-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 10px;
+  font-family: var(--face-mono);
+  font-size: 0.78rem;
+  background: transparent;
+  text-shadow: 0 1px 3px rgba(4, 6, 12, 0.96), 0 0 12px rgba(4, 6, 12, 0.88);
+}
+
+html[data-v5-scheme="rag-light"] .av-readout {
+  background: transparent;
+  text-shadow: 0 1px 8px rgba(243, 239, 230, 0.92);
+}
+
+.av-ch-num {
+  color: #e5b762;
+  font-weight: 700;
+}
+
+html[data-v5-scheme="rag-light"] .av-ch-num {
+  color: #8a4405;
+}
+
+.av-catenary-btn {
+  appearance: none;
+  width: 164px;
+  padding: 4px 8px 6px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+}
+
+html[data-v5-scheme="rag-light"] .av-catenary-btn {
+  background: transparent;
+}
+
+.av-catenary-canvas {
+  width: 164px;
+  height: 34px;
+  display: block;
+  filter: drop-shadow(0 1px 4px rgba(5, 7, 12, 0.94));
+}
+
+html[data-v5-scheme="rag-light"] .av-catenary-canvas {
+  filter: none;
+}
+
+.av-catenary-label {
+  font-family: var(--face-mono);
+  font-size: 0.72rem;
+  opacity: 0.92;
+  text-shadow: 0 1px 3px rgba(4, 6, 12, 0.96), 0 0 10px rgba(4, 6, 12, 0.88);
+}
+
+html[data-v5-scheme="rag-light"] .av-catenary-label {
+  text-shadow: 0 1px 6px rgba(243, 239, 230, 0.92);
+}
+
+.av-mobile-arc {
+  display: none;
+}
+
+/* ============================================================================
+   RESPONSIVE BREAKPOINTS (TABLET & 390px MOBILE BOTTOM ARC)
+   ============================================================================ */
+
+@media (max-width: 960px) {
+  .ae-horizon-anchor,
+  body.world-home .ae-landmark-horizon.v3-horizon,
+  .ae-chamber-prism,
+  .ae-chamber-swell,
+  .ae-chamber-rain,
+  .ae-matte-top,
+  .ae-matte-bottom,
+  .ae-chamber-chladni,
+  .ae-folio-wrap,
+  body.world-home main#main > div:has(.bld-wasm-strip),
+  body.world-home main#main > footer.ds-prov {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  body.world-home .ae-landmark-horizon.v3-horizon {
+    padding-bottom: 84px !important;
+  }
+
+  .ae-horizon-anchor {
+    padding-top: clamp(140px, 34svh, 290px);
+  }
+
+  .ae-chamber-wires {
+    padding-bottom: 92px;
+  }
+
+  body.world-home main#main > footer.ds-prov {
+    padding-bottom: 96px !important;
+  }
+
+  .ae-prism-bench,
+  .ae-swell-layout,
+  .ae-matte-bottom,
+  .ae-chladni-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ae-ray-node {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  .ae-prism-rays-svg {
+    display: none;
+  }
+
+  .ae-chamber-rain {
+    background: linear-gradient(180deg, rgba(6, 8, 12, 0.42) 0%, rgba(6, 8, 12, 0.82) 38%, rgba(6, 8, 12, 0.86) 100%);
+  }
+
+  .ae-lightcut {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .ae-cut-slit {
+    width: 100%;
+    height: 1.5px;
+  }
+
+  .ae-asymmetric-folio {
+    grid-template-columns: 1fr;
+  }
+
+  .ae-plate-astrolabe,
+  .ae-plate-volvelle,
+  .ae-plate-corona {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .ae-plate-corona img {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Sleek mobile bottom arc replacing circular right-docked compass */
+  .av-compass {
+    right: 0;
+    left: 0;
+    top: auto;
+    bottom: 0;
+    transform: none;
+    width: 100%;
+    padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+    background: rgba(7, 9, 15, 0.92);
+    border-top: 1px solid rgba(229, 183, 98, 0.36);
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+  }
+
+  html[data-v5-scheme="rag-light"] .av-compass {
+    background: rgba(243, 239, 230, 0.96);
+    border-top-color: rgba(20, 18, 16, 0.24);
+  }
+
+  .av-dial-shell,
+  .av-readout {
+    display: none;
+  }
+
+  .av-mobile-arc {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: 1 1 auto;
+    justify-content: space-between;
+  }
+
+  .av-m-btn {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: inherit;
+    font-family: var(--face-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    min-width: 30px;
+    min-height: 36px;
+    padding: 4px 2px;
+    cursor: pointer;
+    opacity: 0.74;
+  }
+
+  .av-m-btn[aria-pressed="true"] {
+    opacity: 1;
+    color: #e5b762;
+    border-bottom-color: #e5b762;
+  }
+
+  html[data-v5-scheme="rag-light"] .av-m-btn[aria-pressed="true"] {
+    color: #8a4405;
+    border-bottom-color: #8a4405;
+  }
+
+  .av-catenary-btn {
+    width: 82px;
+    flex: none;
+    padding: 0;
+  }
+
+  .av-catenary-canvas {
+    width: 82px;
+    height: 22px;
+  }
+
+  .av-catenary-label {
+    font-size: 0.64rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .ae-horizon-anchor {
+    padding-top: clamp(88px, 20svh, 190px);
+    padding-bottom: 12px;
+    gap: 8px;
+  }
+
+  body.world-home .ae-chamber-horizon h1.v3-title {
+    font-size: clamp(2.15rem, 9.2vw, 3rem);
+  }
+
+  body.world-home .ae-chamber-horizon .v3-voice {
+    font-size: 0.98rem;
+    line-height: 1.44;
+  }
+
+  body.world-home .ae-landmark-horizon.v3-horizon {
+    gap: 4px 12px;
+    padding-top: 10px !important;
+    padding-bottom: 68px !important;
+  }
+
+  body.world-home .ae-landmark-horizon.v3-horizon a {
+    min-height: 36px;
+    padding: 4px 0;
+  }
+
+  .ae-chladni-field {
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+
+  .ae-chladni-canvas {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 320px;
+    margin: 0 auto 14px;
+  }
+
+  .ae-chladni-nodes {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+
+  .ae-ch-node {
+    position: static;
+    transform: none !important;
+    padding: 4px 6px;
+  }
+}
+
+/* ============================================================================
+   PLAIN VIEW & PREFERS-REDUCED-MOTION
+   ============================================================================ */
+
+html.plain .av-compass,
+html.plain .ae-sky-harp,
+html.plain .ae-loupe-ring,
+html.plain .ae-prism-rays-svg,
+html.plain .ae-chladni-canvas,
+html.plain .ae-letterbox-window {
+  display: none !important;
+}
+
+html.plain .ae-chamber {
+  min-height: auto !important;
+  background: var(--bui-bg, #f6f5f0) !important;
+  color: var(--bui-ink, #111318) !important;
+  padding: 36px 20px !important;
+  border-bottom: 1px solid var(--bui-rule, rgba(17, 19, 24, 0.16));
+}
+
+html.plain .ae-horizon-anchor {
+  padding: 24px 0 12px !important;
+}
+
+html.plain .ae-sculpt.d-3d,
+html.plain .ae-display,
+html.plain .ae-display-sm,
+html.plain .ae-display-rag,
+html.plain .ae-subhead,
+html.plain .ae-era-title,
+html.plain .ae-lede,
+html.plain .ae-ray-node,
+html.plain .ae-ray-code,
+html.plain .ae-ray-proof,
+html.plain .ae-doors a,
+html.plain .ae-cut-text,
+html.plain .ae-oracle-readout,
+html.plain .ae-body-quiet,
+html.plain .ae-era-body,
+html.plain .ae-loupe-hint,
+html.plain .ae-cinema-cap,
+html.plain .ae-plate figcaption,
+html.plain .ae-plate figcaption strong,
+html.plain .ae-colophon a,
+html.plain .bld-wasm-strip,
+html.plain footer.ds-prov {
+  color: var(--bui-ink, #111318) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+}
+
+html.plain .ae-matte-top,
+html.plain .ae-matte-bottom,
+html.plain main#main > div:has(.bld-wasm-strip),
+html.plain main#main > footer.ds-prov {
+  background: transparent !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+html.plain .ae-loupe-reveal {
+  clip-path: inset(0 50% 0 0) !important;
+}
+
+html.plain .ae-chladni-nodes {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+html.plain .ae-ch-node {
+  position: static;
+  transform: none !important;
+  background: transparent !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ae-ray-node,
+  .ae-ray-line,
+  .ae-shutter-btn,
+  .ae-ch-node,
+  .av-compass,
+  .ae-doors a {
+    transition: none !important;
+  }
+}

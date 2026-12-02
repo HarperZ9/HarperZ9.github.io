@@ -1,9 +1,9 @@
 {
   "compiler": "BuildLang 2.0.0 (site-src/bld/site_compiler.bld)",
   "compiled_pages": 40,
-  "total_bytes": 1634195,
+  "total_bytes": 1633925,
   "pages": [
-    {"source": "site-src/bld/pages/index.rec", "bytes": 36768},
+    {"source": "site-src/bld/pages/index.rec", "bytes": 36498},
     {"source": "site-src/bld/pages/buildlang.rec", "bytes": 40352},
     {"source": "site-src/bld/pages/flywheel.rec", "bytes": 20195},
     {"source": "site-src/bld/pages/cmmns.rec", "bytes": 21984},
