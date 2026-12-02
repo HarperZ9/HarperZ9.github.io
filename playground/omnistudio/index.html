@@ -44,7 +44,7 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 </head>
-<body class="path world-home" data-hue="theplygrnd" data-compiled-by="buildlang-2.0.0">
+<body class="path world-home" data-hue="theplygrnd" data-compiled-by="buildlang-2.1.0">
 <header class="o-hand o-said" aria-label="Site">
   <a class="skip" href="#main">Skip to the page</a>
   <a class="o-home" href="/">Zain Dana Harper</a>
@@ -91,8 +91,8 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
 <!-- CANONICAL SITE MASTHEAD (.frame / .bar / .mid / .seal + STEPPED ART DECO ACCESSION SVG) -->
   <div class="site-frame">
     <div class="frame-bar font-conso">
-      <span><strong>Zain Dana Harper</strong> &middot; The Playground consolidated creative engine</span>
-      <span id="hdrReceiptBadge" style="color: var(--amber);">seed: HarperZ9.github.io (4032715359) &middot; Verified</span>
+      <span><strong>Zain Dana Harper</strong>, The Playground consolidated creative engine</span>
+      <span id="hdrReceiptBadge" style="color: var(--amber);">seed: HarperZ9.github.io (4032715359), verified</span>
     </div>
     <div class="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div class="space-y-2">
@@ -126,7 +126,7 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
     </div>
     <div class="frame-seal font-conso">
       <span>Open editions, given away. The seed is the provenance.</span>
-      <span class="metric-only" id="sealTelemetry">xmur3-mulberry32/1 &middot; 705,600,000 flicks/s &middot; CPU/Fast parity: MATCH (err 0.000 &lt;= 0.12)</span>
+      <span class="metric-only" id="sealTelemetry">xmur3-mulberry32 at 705,600,000 flicks/s, CPU parity MATCH (err 0.000)</span>
     </div>
   </div>
 
@@ -650,7 +650,7 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
         </p>
         <div class="studio-elev p-3 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-conso text-xs font-bold" style="color: var(--teal);">Reproducible BuildLang 2.0.0 Surface Build Command:</span>
+            <span class="font-conso text-xs font-bold" style="color: var(--teal);">Reproducible BuildLang v2.1.0 Surface Build Command:</span>
             <button id="btnCopyDeployCmd" class="studio-btn studio-btn-amber text-xs">Copy Build Command</button>
           </div>
           <code id="deployCmdText" class="block font-conso text-[11px] p-2 overflow-x-auto" style="background: var(--bg-void); color: var(--ink-bright);">node scripts/build-surfaces.mjs &amp;&amp; node scripts/world-asset-revision.mjs</code>
@@ -660,7 +660,7 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
       <div class="lg:col-span-5 studio-panel p-4 space-y-2.5">
         <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--brass);">For Every Kind of Reader: Piece Study &amp; superstack.receipt/1</h2>
         <p class="text-[11px]" style="color: var(--ink-muted);">
-          Each render writes `study.md` (plain words and alt text), `study.json` (machine-readable laws and survival per medium), `tactile.json` (vibration/relief pattern), `piece_recipe.bld` (BuildLang 2.0.0), and `receipts.json` (`superstack.receipt/1`).
+          Each render writes `study.md` (plain words and alt text), `study.json` (machine-readable laws and survival per medium), `tactile.json` (vibration/relief pattern), `piece_recipe.bld` (BuildLang v2.1.0), and `receipts.json` (`superstack.receipt/1`).
         </p>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
           <button id="btnDlStudyMd" class="studio-btn justify-center text-xs">study.md</button>
@@ -708,7 +708,7 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
 <!-- CANONICAL SITE COLOPHON -->
 <footer class="border-t px-3 sm:px-5 py-3 mt-4 font-conso text-[11px]" style="background: var(--bg-frame); border-color: var(--rule);">
   <div class="max-w-[1560px] mx-auto flex flex-wrap items-center justify-between gap-2" style="color: var(--ink-muted);">
-    <span>Zain Dana Harper &middot; Kent, Washington &middot; THEPLAYGRND / Superframe v2.1.0 &middot; BuildLang 2.0.0+ (GAPS=0)</span>
+    <span>Zain Dana Harper &middot; Kent, Washington &middot; THEPLAYGRND / Superframe v2.1.0 &middot; BuildLang v2.1.0 (GAPS=0)</span>
     <span>No receipt, no accept &middot; Zero third-party telemetry &middot; Everything runs locally in this tab</span>
   </div>
 </footer>
@@ -2205,7 +2205,7 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
     const tactileJson = { schema: "superframe.tactile/1", units: "um", grid: 24, relief_um: relief };
 
     const recipeBld = [
-      "// BuildLang 2.0.0 Piece Recipe (THEPLAYGRND)",
+      "// BuildLang v2.1.0 Piece Recipe (THEPLAYGRND)",
       "fn main() ~ Console + Process {",
       "    let seed_u32: i64 = " + state.seedU32 + ";",
       "    let law_id: i64 = " + state.law + ";",
@@ -2721,7 +2721,7 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
 })();
 </script>
 
-<footer class="ds-prov" style="max-width:1360px;margin:32px auto;padding:18px clamp(20px,4vw,56px);"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
+<footer class="ds-prov" style="max-width:1360px;margin:32px auto;padding:18px clamp(20px,4vw,56px);"><span>Compiled natively by BuildLang 2.1.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture, <a href="/site-index.html">All 40 pages</a>, <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </main>
 </body>
 </html>

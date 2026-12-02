@@ -6,7 +6,7 @@ Dear reviewer,
 
 Maintainers of 34 open-source projects have merged 41 of my pull requests, counted November 14, 2026, including three fixes landed in one day in python-grimp/grimp (#303, #304, #305), Datasette (#2815, #2861), TOMLKit (#549), DeepEval (#2822), Pydantic AI (#6205), and Biome (#11518). Most follow one habit: reproduce the reported failure, write the smallest durable fix, and leave a regression test someone else can run.
 
-Across my five consolidated open-source platforms, I own the full path from design and testing to packaging and user troubleshooting. I ship Flywheel 2.0.0 and Articulate 0.19.1 on PyPI (with Homebrew, Scoop, and Windows installers), BuildLang 1.15.0 on crates.io, Calibrate Pro 2.0.1 (884 tests), and Elder ENB, a Skyrim lighting preset supported across 1,004,693 downloads and 179,218 unique users on Nexus Mods.
+Across my five consolidated open-source platforms, I own the full path from design and testing to packaging and user troubleshooting. I ship Flywheel 2.0.0 and Articulate 0.19.1 on PyPI (with Homebrew, Scoop, and Windows installers), BuildLang v2.1.0 on crates.io, Calibrate Pro 2.0.1 (884 tests), and Elder ENB, a Skyrim lighting preset supported across 1,004,693 downloads and 179,218 unique users on Nexus Mods.
 
 My background combines about thirteen years of independent programming with eleven years leading commercial arboriculture operations in the Seattle area (scoping jobs, setting clear constraints, coordinating crews and clients, and managing physical hazards) plus prior Xbox networking support by phone and chat across TCP/IP, DNS, NAT, firewalls, and routers.
 

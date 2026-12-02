@@ -14,7 +14,7 @@ I build tests that tell a working AI system from a broken one, and renderers and
 
 - Open source: 41 pull requests merged in 34 other people's projects, counted November 14, 2026: 38 engineering changes in 31 repositories and 3 list entries. Of the engineering pull requests, 17 more were closed without merge and 13 are open. Examples: DeepEval #2822, Pydantic AI #6205, Datasette #2815, TOMLKit #549 and Biome #11518. harperz9.github.io/portfolio.html
 
-- Shipped tools: Flywheel 2.0.0, Articulate 0.19.1, EMET 1.3.1, Accountable Surface 0.3.1, Calibrate Pro 2.0.1 and Build Color 1.0.2 on PyPI; BuildLang 1.15.0 on crates.io; CMMNS 3.10.0, Superframe 0.3.0 and Phantom 1.1.1 as GitHub releases. Versions read from the registries on November 20, 2026.
+- Shipped tools: Flywheel 2.0.0, Articulate 0.19.1, EMET 1.3.1, Accountable Surface 0.3.1, Calibrate Pro 2.0.1 and Build Color 1.0.2 on PyPI; BuildLang v2.1.0 on crates.io; CMMNS 3.10.0, Superframe 0.3.0 and Phantom 1.1.1 as GitHub releases. Versions read from the registries on November 20, 2026.
 
 - Elder ENB: 1,004,693 total downloads, 179,218 unique downloads, 2,418 endorsements and 147,566 views on Nexus Mods as of November 13, 2026, at version final-elder-9. First uploaded April 21, 2024. nexusmods.com/skyrimspecialedition/mods/117327
 
@@ -24,13 +24,13 @@ I build tests that tell a working AI system from a broken one, and renderers and
 
 ## Flagship Projects
 
-- Flywheel 2.0.0 runs any model across 31 packages (FlagshipAgentSDK, accountable-surface 563 tests, gather/deconstruct, unsafe-free Rust EMET 1.3.1, Three-Plate Oracle 115/115). github.com/HarperZ9/flywheel/releases/tag/v2.0.0
+- Flywheel 2.0.0 runs any model across 33 packages (FlagshipAgentSDK, accountable-surface 563 tests, gather/deconstruct, unsafe-free Rust EMET 1.3.1, Three-Plate Oracle 115/115). github.com/HarperZ9/flywheel/releases/tag/v2.0.0
 
 - CMMNS (formerly Daylight Commons) shows reply sources across nine platforms with 32 MIT WASM modules (Web Crypto receipts, 1,726 tests; slur sign 91.0% precision, 3,995 of 4,392). github.com/HarperZ9/cmmns/blob/main/project-docs/EVALUATION.md
 
 - Articulate 0.19.1 is deterministic prose analysis for CLI, LSP, and SARIF CI (2,096 tests; Markdown masks removed 5,123 separator-row findings across 3,000 files). github.com/HarperZ9/flywheel/tree/main/packages/articulate
 
-- BuildLang 1.15.0 / BuildOS-2.2 (crates.io): zero-C 5-ISA compiler, 600/600 5-backend GPU shaders (5-way GLSL FMA parity), unified 4-pillar --sovereign-audit MIR verifiers, 112/112 live MIT WASM, BuildDB V11 (4,451 rows), RLVR v14 (1,280 tasks), 27/27 native auditors, 10-paper systems decet, 15/15 open-source gold standard. crates.io/crates/buildlang
+- BuildLang v2.1.0 / BuildOS-2.2 (crates.io): zero-C 5-ISA compiler, 600/600 5-backend GPU shaders (5-way GLSL FMA parity), unified 4-pillar --sovereign-audit MIR verifiers, 112/112 live MIT WASM, BuildDB V11 (4,451 rows), RLVR v14 (1,280 tasks), 27/27 native auditors, 10-paper systems decet, 15/15 open-source gold standard. crates.io/crates/buildlang
 
 - Superframe 0.3.0 (The Playground) + RAW DX12: C++23 CPU/D3D12/Vulkan/WebGPU renderer (39/39 0-ULP C++23 parity, raw-native 0.8.0 byte-identical), RAW 96/96 live pass, spectral 64v/126t meshlet forge, SI physai (30,670 steps/s), NOH-1 (1,149.9x), Low Water. github.com/HarperZ9/superframe
 
@@ -150,9 +150,9 @@ Earlier HLSL and C++ modding covered post-processing, Direct3D 11 integration, s
 
 ### BuildLang | Language, compiler and developer tooling
 
-Developed a systems-language toolchain with typed capability effects, type inference, parser and intermediate-representation work, native C output, shader output, and language-server support; self-hosting in BuildLang (Stage-2 zero-C 5-ISA, Stage-0 Rust bootstrap). Version 1.15.0, released November 14, 2026, is on crates.io. The 1.14.0 test run passed 2,079 with 0 failed. crates.io/crates/buildlang
+Developed a systems-language toolchain with typed capability effects, type inference, parser and intermediate-representation work, native C output, shader output, and language-server support; self-hosting in BuildLang (Stage-2 zero-C 5-ISA, Stage-0 Rust bootstrap). Version 2.1.0, released November 14, 2026, is on crates.io. The 1.14.0 test run passed 2,079 with 0 failed. crates.io/crates/buildlang
 
-Released in 1.15.0 as experimental targets: a WebAssembly target that writes a binary module, with SHA-256 and Merkle programs running in Node, and x86-64 executables for Windows and Linux written with no C compiler, assembler or linker, limited to integers, control flow, calls and printing; nine test programs match the C backend output on Windows. Also in 1.15.0: a one-step C-subset to BuildLang translator whose five corpus programs match gcc output byte for byte. Merged and not named in a release: a RISC-V toolchain written in BuildLang, with an RV64 emulator (machine, supervisor and user modes, Sv39, a timer, interrupts and a replay check), a text assembler and a code generator that runs BuildLang programs on the emulator. github.com/HarperZ9/buildlang/releases/tag/v1.15.0
+Released in 2.1.0 as experimental targets: a WebAssembly target that writes a binary module, with SHA-256 and Merkle programs running in Node, and x86-64 executables for Windows and Linux written with no C compiler, assembler or linker, limited to integers, control flow, calls and printing; nine test programs match the C backend output on Windows. Also in 2.1.0: a one-step C-subset to BuildLang translator whose five corpus programs match gcc output byte for byte. Merged and not named in a release: a RISC-V toolchain written in BuildLang, with an RV64 emulator (machine, supervisor and user modes, Sv39, a timer, interrupts and a replay check), a text assembler and a code generator that runs BuildLang programs on the emulator. github.com/HarperZ9/buildlang/releases/tag/v2.1.0
 
 ### EMET | Byte-integrity witnessing
 

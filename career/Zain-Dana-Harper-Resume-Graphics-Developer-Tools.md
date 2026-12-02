@@ -16,7 +16,7 @@ I write renderers, shader presets and compilers and check each fast path against
 
 - Merged 41 pull requests in 34 other people's projects, 3 of them list entries, counted November 14, 2026. Biome #11518 fixed TypeScript modifier order in the formatter. TOMLKit #549 kept sibling keys when a dotted key is replaced. Grimp #303, #304, and #305 fixed absent-module errors, replaced a Rust panic with ValueError, and resolved CI lint. harperz9.github.io/portfolio.html
 
-- Shipped BuildLang 1.15.0 on crates.io, Calibrate Pro 2.0.1 and Build Color 1.0.2 on PyPI, and Superframe 0.3.0 and raw-native 0.8.0 as GitHub releases. Versions read November 14, 2026.
+- Shipped BuildLang v2.1.0 on crates.io, Calibrate Pro 2.0.1 and Build Color 1.0.2 on PyPI, and Superframe 0.3.0 and raw-native 0.8.0 as GitHub releases. Versions read November 14, 2026.
 
 - Published the BuildLang systems paper: doi.org/10.5281/zenodo.21231253
 
@@ -26,7 +26,7 @@ I write renderers, shader presets and compilers and check each fast path against
 
 Kent, Washington | September 2026 to Present
 
-- Architected and released Flywheel 2.0.0, Articulate 0.19.1, EMET 1.3.1, and Accountable Surface 0.3.1 on PyPI, BuildLang 1.15.0 on crates.io, and raw-native 0.8.0 / Superframe 0.3.0; merged 41 upstream pull requests across 34 repositories.
+- Architected and released Flywheel 2.0.0, Articulate 0.19.1, EMET 1.3.1, and Accountable Surface 0.3.1 on PyPI, BuildLang v2.1.0 on crates.io, and raw-native 0.8.0 / Superframe 0.3.0; merged 41 upstream pull requests across 34 repositories.
 
 ### Arboriculture and Field Operations | Legendary Tree
 
@@ -44,7 +44,7 @@ Seattle area | April 25, 2015 to June 2, 2026
 
 - Added Superframe spectral material and 64v/126t SDF/flora meshlet forge, SI rigid-body PGS/Coulomb physai (30,670 steps/s), NOH-1 (1,149.9x), and native CLAP/VST3 physical-model audio.
 
-- Developed BuildLang 1.15.0 / BuildOS-2.2 (zero-C 5-ISA compiler, 600/600 5-backend GPU shaders, 112/112 live MIT WASM, 4-pillar --sovereign-audit MIR verifiers, BuildDB V11 4,451 rows, 27/27 native auditors).
+- Developed BuildLang v2.1.0 / BuildOS-2.2 (zero-C 5-ISA compiler, 600/600 5-backend GPU shaders, 112/112 live MIT WASM, 4-pillar --sovereign-audit MIR verifiers, BuildDB V11 4,451 rows, 27/27 native auditors).
 
 - Brought Argonaut's 1990s BRender engine to 64-bit Windows and Linux from its public source.
 

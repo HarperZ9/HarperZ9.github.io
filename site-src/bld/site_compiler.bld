@@ -1,13 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Zain Dana Harper
 // SPDX-License-Identifier: MIT
 //
-// Native BuildLang 2.0.0 Static Site Compiler (site-src/bld/site_compiler.bld)
+// Native BuildLang 2.1.0 Static Site Compiler (site-src/bld/site_compiler.bld)
 // Deterministically compiles the 40-page canonical portfolio site under DESIGN-RULES.md:
 //   - Two harmonized grounds: Open Ocean (landmark.css + .gw-backdrop) and
 //     Measured Drafting Sheet (studies/studies.css + .ds-sheet, #F4F1EA / #13161B / #D97706).
 //   - Zero SaaS card grids, zero pill walls, zero collapsible <details> hiding work, zero em-dashes.
 //   - Canonical 6-landmark order: BuildLang, Flywheel, The Playground, Game, Site, Everything.
-//   - Typed effect rows (~ FileSystem + Console) verified at compile time by buildc 2.0.0.
+//   - Typed effect rows (~ FileSystem + Console) verified at compile time by buildc 2.1.0.
 
 fn find_char_from(s: str, target: str, start: i32) -> i32 {
     let n: i32 = s.len() as i32;
@@ -118,7 +118,7 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
 
     let mut out_path: str = "";
     let mut title: str = "Zain Dana Harper";
-    let mut desc: str = "Deterministic software checked against a reference, compiled natively in BuildLang 2.0.0.";
+    let mut desc: str = "Deterministic software checked against a reference, compiled natively in BuildLang 2.1.0.";
     let mut canon: str = "https://harperz9.github.io/";
     let mut ground: str = "sheet";
     let mut hue: str = "brass";
@@ -352,7 +352,7 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
         + wasm_script
         + extra_head
         + "</head>\n"
-        + "<body class=\"" + body_class + "\" data-hue=\"" + hue + "\" data-compiled-by=\"buildlang-2.0.0\"" + body_attr + ">\n";
+        + "<body class=\"" + body_class + "\" data-hue=\"" + hue + "\" data-compiled-by=\"buildlang-2.1.0\"" + body_attr + ">\n";
 
     let cur_url: str = if out_path == "index.html" { "/" } else { "/" + out_path };
     let nav: str = if no_shell_nav { "" } else { render_header_nav(cur_url, is_ocean) };
@@ -381,7 +381,7 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
                 + raw_body + "\n"
                 + sections_html
                 + wasm_wrap
-                + "<footer class=\"ds-prov\" style=\"max-width:1360px;margin:32px auto;padding:18px clamp(20px,4vw,56px);\"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href=\"/site-index.html\">All 40 pages</a> &middot; <a href=\"/credits.html\">Credits &amp; Licenses</a></span></footer>\n"
+                + "<footer class=\"ds-prov\" style=\"max-width:1360px;margin:32px auto;padding:18px clamp(20px,4vw,56px);\"><span>Compiled natively by BuildLang 2.1.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture, <a href=\"/site-index.html\">All 40 pages</a>, <a href=\"/credits.html\">Credits &amp; Licenses</a></span></footer>\n"
                 + "</main>\n"
                 + foot_raw
         }
@@ -417,7 +417,7 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
             + wasm_box
             + "</header>\n\n"
             + sections_html + "\n"
-            + "<footer class=\"ds-prov\"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href=\"/site-index.html\">All 40 pages</a> &middot; <a href=\"/credits.html\">Credits &amp; Licenses</a></span></footer>\n"
+            + "<footer class=\"ds-prov\"><span>Compiled natively by BuildLang 2.1.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture, <a href=\"/site-index.html\">All 40 pages</a>, <a href=\"/credits.html\">Credits &amp; Licenses</a></span></footer>\n"
             + "</article>\n"
             + "</main>\n"
     };
@@ -435,7 +435,7 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
 }
 
 fn main() ~ FileSystem + Console {
-    println("BuildLang 2.0.0 Native Site Compiler (site-src/bld/site_compiler.bld)");
+    println("BuildLang 2.1.0 Native Site Compiler (site-src/bld/site_compiler.bld)");
     let manifest: str = read_file("site-src/bld/manifest.txt");
     let mlen: i32 = manifest.len() as i32;
     let mut pos: i32 = 0;
@@ -463,7 +463,7 @@ fn main() ~ FileSystem + Console {
     }
 
     let receipt: str = "{\n"
-        + "  \"compiler\": \"BuildLang 2.0.0 (site-src/bld/site_compiler.bld)\",\n"
+        + "  \"compiler\": \"BuildLang 2.1.0 (site-src/bld/site_compiler.bld)\",\n"
         + format!("  \"compiled_pages\": {},\n", count)
         + format!("  \"total_bytes\": {},\n", total_bytes)
         + "  \"pages\": [\n"

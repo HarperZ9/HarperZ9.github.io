@@ -54,7 +54,7 @@ cmmns provenance cib-verify ./bundle.json --json</code></pre>
 <h2 id="install">Install</h2>
 <h3>Chrome, Edge or Brave</h3>
 <ol>
-<li>Download <code>cmmns-chrome-3.11.0.zip</code> from <a href="https://github.com/HarperZ9/cmmns/releases/tag/v3.11.0">the 3.11.0 release</a> and unzip it.</li>
+<li>Download <code>cmmns-chrome-3.12.0.zip</code> from <a href="https://github.com/HarperZ9/cmmns/releases/tag/v3.12.0">the 3.12.0 release</a> and unzip it.</li>
 <li>Open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>) and turn on Developer mode.</li>
 <li>Choose Load unpacked and pick the unzipped folder.</li>
 <li>Pick your sites on the first-run page and press Start CMMNS.</li>
@@ -62,12 +62,12 @@ cmmns provenance cib-verify ./bundle.json --json</code></pre>
 <p>To update, replace the folder and press Reload. Settings carry over, and pages left open get the new buttons without a reload.</p>
 <h3>Firefox 128 or later</h3>
 <ol>
-<li>Download <code>cmmns-firefox-3.11.0.xpi</code> from the same release.</li>
+<li>Download <code>cmmns-firefox-3.12.0.xpi</code> from the same release.</li>
 <li>Open <code>about:debugging#/runtime/this-firefox</code>, choose Load Temporary Add-on and pick the file.</li>
 </ol>
 <p>Firefox removes temporary add-ons on restart until a signed build is published.</p>
 <h3>Command line</h3>
-<p>Unzip <code>cmmns-cli-3.11.0.zip</code> and run it with Node 22 or later on a saved thread or your own export:</p>
+<p>Unzip <code>cmmns-cli-3.12.0.zip</code> and run it with Node 22 or later on a saved thread or your own export:</p>
 <pre class="cmd" tabindex="0" aria-label="Command"><code>node bin/radar.mjs analyze saved-thread.html</code></pre>
 
 <h2 id="verify">Check the download</h2>
@@ -83,10 +83,10 @@ cmmns provenance cib-verify ./bundle.json --json</code></pre>
 <h2 id="privacy">What it sends and keeps</h2>
 <p>It reads what the site shows you and requests account details only from the site you are on. Other coverage and evidence lookups reach further, and only after you turn them on and click. Account details stay in your browser for 14 days and thread history for 60, both adjustable, and one control clears everything.</p>
 
-<h2 id="new">New in 3.11.0</h2>
-<p>The Download control leaves with the pointer, and it now shows on X and Instagram pictures that sit under a clear layer: 10 of 10 tries on each path in the release's timing test, against 0 of 10 before. A gallery saves four files at a time, so the last file reaches the browser after 452 ms instead of 1,173 ms. A download the browser stopped now reads "Not saved" with the browser's reason. <a href="https://github.com/HarperZ9/cmmns/releases/tag/v3.11.0">Release notes</a>.</p>
+<h2 id="new">New in 3.12.0</h2>
+<p>The Download control leaves with the pointer, and it now shows on X and Instagram pictures that sit under a clear layer: 10 of 10 tries on each path in the release's timing test, against 0 of 10 before. A gallery saves four files at a time, so the last file reaches the browser after 452 ms instead of 1,173 ms. A download the browser stopped now reads "Not saved" with the browser's reason. <a href="https://github.com/HarperZ9/cmmns/releases/tag/v3.12.0">Release notes</a>.</p>
 <p>Since 3.9.0 the extension carries the new name. Everything saved before, every case and every signed bundle still reads and verifies. New installs save into Downloads/CMMNS, and an install from before keeps Downloads/Daylight. The command line answers to <code>cmmns</code>, and <code>daylight</code> still works.</p>
-<p class="verified"><b>Verified</b> 2 November 2026: the version, the date and the download names against the GitHub release <code>v3.11.0</code> (HarperZ9/cmmns, published 28 October 2026); the timings are the release notes' own measurements and were not rerun for this page.</p>
+<p class="verified"><b>Verified</b> 2 November 2026: the version, the date and the download names against the GitHub release <code>v3.12.0</code> (HarperZ9/cmmns, published 28 October 2026); the timings are the release notes' own measurements and were not rerun for this page.</p>
 </article>
 
 <section class="ds-sec" id="cmmns-corpus" aria-labelledby="h-cmmns-corpus" style="max-width:72rem;margin:32px auto;padding:20px 24px;border-top:1px solid var(--line, rgba(255,255,255,0.18));">

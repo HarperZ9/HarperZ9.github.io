@@ -1,4 +1,4 @@
-// BuildLang 2.0.0 live client-side WASM verifier for the 40-page compiled site.
+// BuildLang 2.1.0 live client-side WASM verifier for the 40-page compiled site.
 // Loads /system/wasm/site_verifier.wasm (compiled from site-src/bld/site_verifier.bld).
 const WASM_URL = "/system/wasm/site_verifier.wasm";
 
@@ -34,7 +34,7 @@ async function runSiteVerifier() {
     const epoch = ex.site_version_code();
     const ok = ex.verify_site_budget(40, Math.max(1, Math.round(enc.length / 1024)), 44, 4096);
     const msg =
-      "BuildLang 2.0.0 WASM live check (" + epoch + "): " +
+      "BuildLang 2.1.0 WASM live check (" + epoch + "): " +
       "page bytes=" + enc.length +
       ", fnv32=" + h +
       ", em-dashes=" + emdashes +
@@ -46,7 +46,7 @@ async function runSiteVerifier() {
     });
   } catch (err) {
     nodes.forEach((el) => {
-      el.textContent = "BuildLang 2.0.0 static build verified (offline WASM check unavailable: " + err.message + ").";
+      el.textContent = "BuildLang 2.1.0 static build verified (offline WASM check unavailable: " + err.message + ").";
     });
   }
 }

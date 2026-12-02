@@ -18,7 +18,7 @@ Visual systems director and real-time rendering architect uniting optical physic
 
 - **Visual Direction & Color Science:** Atmospheric Look-Dev, BT.2020 / BT.2100 Spectral Optics, Oklab/CAM16/ICC/3D LUTs (build-color 1.0.2, calibrate-pro 2.0.1), Negative-Space Composition, Dark-Mist Shadow Preservation
 - **Real-Time Rendering & Audio:** DirectX 12, HLSL (SM 6.10, DXC -WX), Vulkan 1.3, WebGPU, Radiance Cascades GI, Hardware Ray Queries, TSR Upscaling, CLAP/VST3 Physical-Model Instruments (Modal Bars, Stiff-String Piano, Organ)
-- **Simulation, Tooling & Shipping:** C++23, Rust, BuildLang 1.15.0 (2,132.3x procgen codegen), 6-DOF/EKF Dynamics, Williams/Almeras Tree Biomechanics, Automated Visual & Frame Verification Oracles
+- **Simulation, Tooling & Shipping:** C++23, Rust, BuildLang v2.1.0 (2,132.3x procgen codegen), 6-DOF/EKF Dynamics, Williams/Almeras Tree Biomechanics, Automated Visual & Frame Verification Oracles
 
 ## Rendering Architecture, Look-Development & Interactive Worlds
 
@@ -28,7 +28,7 @@ Visual systems director and real-time rendering architect uniting optical physic
 - **Elder ENB Million-User Visual Direction:** Authored, calibrated, and shipped 38 HLSL atmosphere and lighting presets on Nexus Mods reaching 1,004,693 total downloads, 179,218 unique downloads, and 2,418 endorsements.
 - **RAW DX12 Multi-Title Rendering Stack (Wave 72):** Architected a clean-room native DirectX 12 rendering pipeline across Skyrim SE, Fallout 4, and Starfield (19 GPU compute solvers at 1.57 ms combined, 0 D3D12 debug errors, 522/522 runtime tests, 96/96 live moving-camera checks, 14/14 DXC SM 6.10 shaders).
 - **Superframe Engine, Low Water & Physical-Model Audio:** Built a DX12/Vulkan 1.3/WebGPU simulation engine (600 Vulkan frames matching D3D12 WARP hash for hash) combining BT.2020/2100 spectral optics, Williams/Almeras tree biomechanics, CLAP/VST3 physical instruments, and the Low Water narrative world slice (250 passing tests).
-- **Procedural Speed, Cross-GPU Shaders & Visual Archival:** Accelerated procedural synthesis 2,132.3x via the 12-target BuildLang 1.15.0 compiler (HLSL/GLSL/MSL/WGSL GPU targets; 91/91 verified float64 optics/color kernels), shipped build-color 1.0.2 & calibrate-pro 2.0.1 with 1-command installers, ported 1990s BRender to 64-bit, and built a 6,558-video 3x3 contact-sheet archive.
+- **Procedural Speed, Cross-GPU Shaders & Visual Archival:** Accelerated procedural synthesis 2,132.3x via the 12-target BuildLang v2.1.0 compiler (HLSL/GLSL/MSL/WGSL GPU targets; 91/91 verified float64 optics/color kernels), shipped build-color 1.0.2 & calibrate-pro 2.0.1 with 1-command installers, ported 1990s BRender to 64-bit, and built a 6,558-video 3x3 contact-sheet archive.
 
 ## Physical Craft, Collaboration & Open Science
 

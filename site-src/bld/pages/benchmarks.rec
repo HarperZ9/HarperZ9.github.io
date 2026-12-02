@@ -6,7 +6,7 @@ CANON|https://harperz9.github.io/benchmarks.html
 GROUND|sheet
 HUE|bldlng
 H1|Verified Benchmarks & Audit Ledger
-LEDE|Complete quantitative proof ledger: BuildLang 2.0.0 V5 superopt certs, 3-run build-hash, 28/28 native audit, 9,447x BuildDB compression, 600/600 GPU shaders, 112/112 WASM, 115/115 Three-Plate Oracle, and 641-to-40 site compiler telemetry.
+LEDE|Complete quantitative proof ledger: BuildLang v2.1.0 V5 superopt certs, 3-run build-hash, 28/28 native audit, 9,447x BuildDB compression, 600/600 GPU shaders, 112/112 WASM, 115/115 Three-Plate Oracle, and 641-to-40 site compiler telemetry.
 WASM_PANEL|1
 META|28/28 Native Audit
 META|26/26 Wire-Check
@@ -17,14 +17,14 @@ WAY|#site-proof|BuildLang 40-Page Site Proof
 WAY|#compiler|Compiler, PQC & Signal Stack
 WAY|#gpu-ai|GPU, WASM & AI Oracles
 WAY|#consolidated|Archived Benchmark Suites
-SEC|site-proof|BuildLang 2.0.0 Native Site Compiler vs Legacy Pipeline
-P|Compiling the entire portfolio natively with <code>site-src/bld/site_compiler.bld</code> (BuildLang 2.0.0, <code>-O 3 --superopt --emit-cert</code>) collapses 641 fragmented HTML pages (19.23 MB) into 40 canonical pages hosting all work directly in full substance, executing a full deterministic rebuild in milliseconds.
+SEC|site-proof|BuildLang v2.1.0 Native Site Compiler vs Legacy Pipeline
+P|Compiling the entire portfolio natively with <code>site-src/bld/site_compiler.bld</code> (BuildLang v2.1.0, <code>-O 3 --superopt --emit-cert</code>) collapses 641 fragmented HTML pages (19.23 MB) into 40 canonical pages hosting all work directly in full substance, executing a full deterministic rebuild in milliseconds.
 ITEM|Page Count Reduction|641 to 40 HTML pages (-93.8%)|Zero thin link directories, zero collapsible hidden drawers, 601 append-only <code>moved</code> redirects in <code>addresses.json</code>.
 ITEM|Superopt Proof Certificate|buildlang.superopt-cert/v1|Independently verified fail-closed via <code>buildc verify-cert</code> and 3-run bit-identical <code>buildc build-hash</code>.
 ITEM|Live Browser WASM Verification|1,379-byte site_verifier.wasm|Compiled directly from <code>site-src/bld/site_verifier.bld</code> via <code>buildc --target wasm -O 2</code> to verify FNV-1a checksums, byte budgets, and zero em-dashes live in the browser.
 VERIFIED|1 December 2026: site_compiler.bld compiled with --superopt --emit-cert, verified by verify-cert and 3-run build-hash; site_verifier.wasm 1,379 bytes.
 SEC|compiler|Verified Peer Comparisons &amp; Native Benchmarks (N86-N110)
-ITEM|Systems &amp; Compute (BuildLang 2.0.0+, N105, #436)|Beats gcc -O3 &amp; rustc -O3|15-category matrix (15/15 0-ULP parity): beats <code>gcc -O3</code> on Lanes 8 &amp; 15 (1.02x-1.04x), beats <code>rustc -O3</code> on Lanes 6 &amp; 12 (1.01x-1.07x, 2.03x smaller binaries), 15.44x faster than SQLite3, 1.59x-6.95x faster than Node.js, and 16.31x-155.63x faster than Python, with Polonius CFG + Austral linear ownership (#435).
+ITEM|Systems &amp; Compute (BuildLang v2.1.0, N105, #436)|Beats gcc -O3 &amp; rustc -O3|15-category matrix (15/15 0-ULP parity): beats <code>gcc -O3</code> on Lanes 8 &amp; 15 (1.02x-1.04x), beats <code>rustc -O3</code> on Lanes 6 &amp; 12 (1.01x-1.07x, 2.03x smaller binaries), 15.44x faster than SQLite3, 1.59x-6.95x faster than Node.js, and 16.31x-155.63x faster than Python, with Polonius CFG + Austral linear ownership (#435).
 ITEM|GPU Scientific Precision (N97 Ozaki-II RNS-CRT)|8.29x RTX 4090 FP64 &middot; 120x accuracy|Fused INT8/FP16 tensor-core Ozaki-II running 8.29x faster and 120x more accurate than native RTX 4090 hardware FP64.
 ITEM|GPU Shader Infrastructure (N106 vs Slang/DXC/Naga)|5 Backends &middot; 3.88M inv/s|Single-source host+GPU language (zero C header bridging traps vs Shokado/Bento, Slang, DXC, Naga), static SSA uniformity &amp; cross-ABI layout proofs (std140/std430/HLSL/MSL), SPIR-V/WGSL/HLSL/GLSL/MSL emission, bounded-fuel VM.
 ITEM|Sequence Modeling (N98/N104 HyperSym-SDM)|1.799 BPB CPU &middot; 0 MB VRAM|67.94% top-1 and 88.75% top-5 trained in 45.2 s on CPU with 0 MB VRAM, beating RTX 4090 3.28M-param Causal Transformer (3.014 BPB).

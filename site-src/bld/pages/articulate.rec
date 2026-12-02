@@ -8,7 +8,7 @@ HUE|rsrch
 H1|Articulate
 EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://harperz9.github.io/articulate.html#application","name":"Articulate","url":"https://harperz9.github.io/articulate.html","softwareVersion":"0.19.1","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","downloadUrl":"https://pypi.org/project/articulate-writing/","license":"https://github.com/HarperZ9/articulate/blob/main/LICENSE","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"isAccessibleForFree":true}]}</script>
 LEDE|Deterministic prose linter and register-adaptive writing standard (STE) enforcing claim boundaries, zero em-dashes, active precision, and verifiable technical prose.
-META|Canonical Page|Hosted Directly in BuildLang 2.0.0
+META|Canonical Page|Hosted Directly in BuildLang v2.1.0
 WAY|#overview|Overview
 SEC|overview|Articulate / Zain Dana Harper
 P|Articulate checks prose for named patterns such as hedging, filler words and stock phrases, and tells you the line each one is on. It is for writers, editors and teams who want those checks in a terminal, an editor or CI. The checks run on your own computer. This site checks its pages with it.

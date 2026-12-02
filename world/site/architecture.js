@@ -21,10 +21,10 @@ if (root) {
     const renderInspector = (id) => {
       if (id === "all") {
         inspector.removeAttribute("data-plat");
-        inspector.innerHTML = `<h3>All Five Platforms Connected</h3>
-          <p class="graph-inspector-mark">7 verified cross-platform flows / one field</p>
-          <p>BuildLang compiles bit-exact kernels for The Playground and hashes builds for The Flywheel. The Playground sends engine-receipt/1 render proofs into The Flywheel. The Commons feeds claim threads and the 43K archive to The Flywheel and Research, and Research loops calibration suites back into The Playground.</p>
-          <p class="graph-verified"><b>Verified:</b> 25 November 2026: all five platforms live on GitHub with cross-platform receipt schemas and open benchmark datasets.</p>`;
+        inspector.innerHTML = `<h3>Full Ecosystem Connected</h3>
+          <p class="graph-inspector-mark">Verified cross-system flows across one shared field</p>
+          <p>BuildLang v2.1.0, BuildOS, BuildSDK, Debuild, and BuildDB compile bit-exact kernels for Superframe v2.1.0, RAW DX12 v7.1.0, Low Water, and N116 Multiphysics. Rendering and model suites emit engine-receipt/1 proofs into The Flywheel v2.2.0 (33 packages), while CMMNS v3.12.0, Daylight, Phantom, and WARDEN enforce provenance and defensive assurance.</p>
+          <p class="graph-verified"><b>Verified:</b> 2 December 2026: BuildLang v2.1.0, Superframe v2.1.0, RAW DX12 v7.1.0, The Flywheel v2.2.0, The Commons v3.12.0, and 159 open repositories live on GitHub.</p>`;
         return;
       }
       const p = byId[id];

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Live browser verification of the 40-page BuildLang 2.0.0 compiled site and
+// Live browser verification of the 40-page BuildLang 2.1.0 compiled site and
 // /system/wasm/site_verifier.wasm in Chromium.
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
@@ -31,10 +31,10 @@ const PAGES = [
       const resp = await page.goto(BASE + p, { waitUntil: "domcontentloaded", timeout: 20000 });
       assert.equal(resp.status(), 200, `${p} returned HTTP ${resp.status()}`);
       const compiledBy = await page.evaluate(() => document.body.getAttribute("data-compiled-by"));
-      assert.equal(compiledBy, "buildlang-2.0.0", `${p} missing data-compiled-by="buildlang-2.0.0"`);
+      assert.equal(compiledBy, "buildlang-2.1.0", `${p} missing data-compiled-by="buildlang-2.1.0"`);
     }
 
-    // Verify BuildLang 2.0.0 WASM verifier executes live on index.html and buildlang.html
+    // Verify BuildLang 2.1.0 WASM verifier executes live on index.html and buildlang.html
     for (const p of ["/", "/buildlang.html"]) {
       await page.goto(BASE + p, { waitUntil: "networkidle", timeout: 20000 });
       await page.waitForFunction(
@@ -46,7 +46,7 @@ const PAGES = [
         { timeout: 15000 }
       );
       const txt = await page.textContent("[data-bld-wasm-verifier='1']");
-      assert.match(txt, /BuildLang 2\.0\.0 WASM live check/, `${p} WASM text: ${txt}`);
+      assert.match(txt, /BuildLang 2\.1\.0 WASM live check/, `${p} WASM text: ${txt}`);
       assert.match(txt, /em-dashes=0/, `${p} WASM reported em-dashes: ${txt}`);
       assert.match(txt, /budget=PASS/, `${p} WASM budget failed: ${txt}`);
     }

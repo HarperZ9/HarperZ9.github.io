@@ -14,7 +14,7 @@ I turn reported failures into reproducible tests and clear write-ups. Maintainer
 
 - Merged 41 pull requests in 34 other people's projects, 3 of them list entries, counted November 14, 2026. Grimp #303/#304/#305 fixed absent-module errors, a Rust panic, and CI lint; Datasette #2815/#2861 fixed HTTP 400 validation and write task IDs; Hebbian Robotics #157 and Voxwire #44 added drift and replay tests. harperz9.github.io/portfolio.html
 
-- Shipped Flywheel 2.0.0 and Articulate 0.19.1 (2,096 tests) on PyPI, BuildLang 1.15.0 on crates.io (147/147 repeatable hashes, BDB v2 0/500 silent corruptions), Calibrate Pro 2.0.1 (884 tests), Phantom 1.1.1 (273 tests), and CMMNS 3.10.0.
+- Shipped Flywheel 2.0.0 and Articulate 0.19.1 (2,096 tests) on PyPI, BuildLang v2.1.0 on crates.io (147/147 repeatable hashes, BDB v2 0/500 silent corruptions), Calibrate Pro 2.0.1 (884 tests), Phantom 1.1.1 (273 tests), and CMMNS 3.10.0.
 
 - Released and supported Elder ENB, a Skyrim lighting mod: 1,004,693 downloads (179,218 unique) and 2,418 endorsements as of November 13, 2026. nexusmods.com/skyrimspecialedition/mods/117327
 
@@ -26,7 +26,7 @@ I turn reported failures into reproducible tests and clear write-ups. Maintainer
 
 Kent, Washington | September 2026 to Present
 
-- Architected and released Flywheel 2.0.0, Articulate 0.19.1, EMET 1.3.1, and Accountable Surface 0.3.1 on PyPI, BuildLang 1.15.0 on crates.io, and raw-native 0.8.0 / Superframe 0.3.0; merged 41 upstream pull requests across 34 repositories.
+- Architected and released Flywheel 2.0.0, Articulate 0.19.1, EMET 1.3.1, and Accountable Surface 0.3.1 on PyPI, BuildLang v2.1.0 on crates.io, and raw-native 0.8.0 / Superframe 0.3.0; merged 41 upstream pull requests across 34 repositories.
 
 ### Arboriculture and Field Operations | Legendary Tree
 

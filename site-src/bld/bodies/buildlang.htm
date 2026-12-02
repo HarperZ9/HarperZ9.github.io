@@ -135,7 +135,7 @@
 <p class="fig-src">bql verify rebuilds the store and compares it table by table. No incremental view ships without sampled agreement against a rebuild, and two planted faults are caught. <a href="https://github.com/HarperZ9/buildlang/pull/119">buildlang #119</a>.</p></details></li></ul>
 </section>
 <section class="lp-sec" id="superopt" aria-labelledby="h-superopt">
-<h2 id="h-superopt"><span class="d-3d">BuildLang 2.0.0+, V5 certified e-graph superoptimizer &amp; N88-N110 breakthroughs</span></h2>
+<h2 id="h-superopt"><span class="d-3d">BuildLang v2.1.0, V5 certified e-graph superoptimizer &amp; N88-N110 breakthroughs</span></h2>
 <p class="lp-status">Synced 1 December 2026 (GAPS=0, self-hosted Stage-2 zero-C across 5 ISAs, <a href="https://github.com/HarperZ9/buildlang/pull/435">#435</a> Polonius CFG + Austral linear ownership, <a href="https://github.com/HarperZ9/buildlang/pull/436">#436</a> beating <code>gcc -O3</code> &amp; <code>rustc -O3</code>).</p>
 <p class="lp-lede">Equality saturation, certified GPU polyhedral loop tiling + uniformity-safe subgroup auto-vectorization across 5 shader targets (SPIR-V, WGSL, HLSL, GLSL, MSL), N105 15-category domain standard library (15/15 0-ULP parity, 15.44x faster than SQLite3, 16.3x-155.6x faster than Python, 2.03x smaller binaries than <code>rustc -O3</code>), N97 Fused GPU Ozaki-II RNS-CRT (8.29x faster &amp; 120x more accurate than RTX 4090 FP64), N104 HyperSym-SDM Pass 4 (1.799 BPB CPU-only with 0 MB VRAM beating RTX 4090 Transformer), N106 Unified Host-GPU Shader IR (3.88M inv/s bounded-fuel VM), N93/N95 Debuild PE64 lifter (192,797 funcs/s, lifted Zero Parades running 1.43x faster than original x86-64), N107 Art-into-Code procedural synthesis (28.80 dB PSNR, 27.42x compression), N108 Bio-Cybernetics &amp; Sim2Real Robotics, N109 4-substrate digital+analog BuildSDK porting, and N110 Rosetta-Iso cross-domain specialist models.</p>
 <p class="lp-run"><code>buildc build prog.bld --superopt --emit-cert cert.json &amp;&amp; buildc verify-cert cert.json</code></p>
@@ -161,10 +161,11 @@ $ buildc check load_config.bld --receipt receipt.json
 Type checking... OK</code></pre>
 <p class="lp-source">The language guide goes on from here: <a href="https://github.com/HarperZ9/buildlang/blob/main/docs/GETTING_STARTED.md">the getting-started guide</a>, <a href="https://github.com/HarperZ9/buildlang">the source</a>.</p>
 </section>
-<p class="lp-verified"><b>Verified</b> 1 December 2026: BuildLang 2.0.0+ (self-hosted Stage-2 zero-C across 5 ISAs, GAPS=0), merged pull requests #435-#437 and N88-N110 omniverse suites, and 28/28 native audit checks. See <a href="/guides.html#getting-started">Getting Started &amp; 12-Language Migration Guides</a>.</p>
+<p class="lp-verified"><b>Verified</b> 1 December 2026: BuildLang v2.1.0 (self-hosted Stage-2 zero-C across 5 ISAs, GAPS=0), merged pull requests #435-#437 and N88-N110 omniverse suites, and 28/28 native audit checks. See <a href="/guides.html#getting-started">Getting Started &amp; 12-Language Migration Guides</a>.</p>
 </article>
 
-<section class="ds-sec" id="buildlang-2-0-0" aria-labelledby="h-buildlang-2-0-0" style="max-width:72rem;margin:32px auto;padding:20px 24px;border-top:1px solid var(--line, rgba(255,255,255,0.18));">
-  <h2 id="h-buildlang-2-0-0">BuildLang 2.0.0 Native Compiler, BuildSDK &amp; Milestones</h2>
+<span id="buildlang-2-0-0" aria-hidden="true"></span>
+<section class="ds-sec" id="buildlang-2-1-0" aria-labelledby="h-buildlang-2-0-0" style="max-width:72rem;margin:32px auto;padding:20px 24px;border-top:1px solid var(--line, rgba(255,255,255,0.18));">
+  <h2 id="h-buildlang-2-0-0">BuildLang v2.1.0 Native Compiler, BuildSDK &amp; Milestones</h2>
   <p>Self-hosted Stage-2 zero-C 5-ISA compiler (GAPS=0) with V5 certified e-graph superoptimization, <code>buildc port</code> (12 languages) + <code>BuildSDK</code> (N109 4-substrate digital &amp; analog one-command porting), <code>Debuild</code> (192,797 funcs/s, 0-ULP equivalence), <code>N29</code> special functions, <code>E12</code> virtual bench, <code>N86</code> PQC, and <code>BuildDB</code> (9,447x lossless compression, 28/28 native audit).</p>
 </section>

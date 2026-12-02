@@ -641,9 +641,186 @@ html[data-ae-lens="impasto"] .ae-loupe-lens-img {
   color: var(--ae-muted);
 }
 
+/* Embedded Live 60fps WebGL2 Multiphysics & Occlusion-Layer Workbench (Chamber III) */
+.mp-bench {
+  grid-column: 1 / -1;
+  margin-top: clamp(24px, 4vh, 44px);
+  padding-top: clamp(22px, 3vh, 32px);
+  border-top: 1px solid rgba(103, 232, 220, 0.24);
+  display: grid;
+  gap: 16px;
+}
+
+.mp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 28px;
+}
+
+.mp-head > div:first-child {
+  max-width: 58ch;
+  display: grid;
+  gap: 6px;
+}
+
+.mp-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+
+.mp-stage-shell {
+  position: relative;
+  width: 100%;
+}
+
+.mp-gl-canvas {
+  width: 100%;
+  height: clamp(320px, 44vh, 480px);
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+  background: #070b10;
+}
+
+.mp-gl-canvas[hidden],
+.mp-cloth-layers[hidden] {
+  display: none !important;
+}
+
+.mp-cloth-layers {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 38px);
+  align-items: start;
+}
+
+.mp-cloth-pane,
+.mp-layer-pane {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mp-cloth-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.mp-pattern-canvas,
+.mp-cloth-canvas {
+  width: 100%;
+  height: clamp(260px, 34vh, 360px);
+  display: block;
+  touch-action: none;
+}
+
+.mp-pattern-canvas {
+  cursor: ew-resize;
+  background: #f3efe6;
+}
+
+.mp-cloth-canvas {
+  cursor: grab;
+  background: #0a0e18;
+}
+
+.mp-pane-note {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ae-muted);
+}
+
+.mp-layer-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(260px, 34vh, 360px);
+  perspective: 1100px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 48%, rgba(28, 36, 48, 0.45), rgba(7, 10, 16, 0.72) 82%);
+}
+
+.mp-layer-stack {
+  position: relative;
+  width: 66%;
+  aspect-ratio: 16 / 9;
+  transform-style: preserve-3d;
+  transition: transform 160ms ease-out;
+}
+
+.mp-layer-plate {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+}
+
+.mp-layer-plate[hidden] {
+  display: none !important;
+}
+
+.mp-layer-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mp-layer-plate.is-exploded img {
+  outline: 1px solid rgba(229, 183, 98, 0.52);
+  box-shadow: 0 12px 26px rgba(4, 6, 12, 0.42);
+}
+
+.mp-layer-tag {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  font-family: var(--face-mono);
+  font-size: 0.72rem;
+  color: #fcf7ee;
+  text-shadow: 0 1px 4px rgba(4, 6, 12, 0.96), 0 0 10px rgba(4, 6, 12, 0.9);
+  opacity: 0;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+}
+
+.mp-layer-plate.is-exploded .mp-layer-tag {
+  opacity: 0.96;
+}
+
+.mp-layer-controls {
+  display: grid;
+  gap: 8px;
+}
+
+.mp-explode-lbl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  font-family: var(--face-mono);
+  font-size: 0.8rem;
+  color: var(--ae-ink);
+}
+
+.mp-stack-switch,
+.mp-layer-toggles,
+.mp-subcontrols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+
 /* ============================================================================
    CHAMBER IV: WITNESSING IN RAIN (2100K SODIUM RAIN & ANDO LIGHT-CUT)
-   Right 60% remains wide open to wet cobblestones, puddles & golden rain!
+   Center and upper-right sky stay wide open to golden rain & wet cobblestones!
    ============================================================================ */
 
 .ae-chamber-rain {
@@ -657,11 +834,57 @@ html[data-ae-lens="impasto"] .ae-loupe-lens-img {
   background: linear-gradient(90deg, rgba(6, 8, 12, 0.84) 0%, rgba(6, 8, 12, 0.64) 35%, rgba(6, 8, 12, 0.08) 58%, transparent 100%);
 }
 
+.ae-rain-layout {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 44ch) minmax(0, 1fr);
+  gap: 28px clamp(32px, 5vw, 84px);
+  align-items: end;
+}
+
 .ae-rain-folio {
   width: 100%;
   max-width: 44ch;
   display: grid;
   gap: 14px;
+}
+
+.ae-rain-specimen {
+  margin: 0 0 18px;
+  justify-self: end;
+  width: 100%;
+  max-width: 370px;
+  display: grid;
+  gap: 10px;
+}
+
+.ae-rain-specimen img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  outline: 1px solid rgba(245, 185, 91, 0.28);
+}
+
+.ae-rain-specimen figcaption {
+  display: grid;
+  gap: 4px;
+  text-shadow: 0 1px 6px rgba(4, 6, 12, 0.94);
+}
+
+.ae-spec-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.ae-spec-cap {
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--ae-muted);
 }
 
 .ae-lightcut {
@@ -1096,8 +1319,28 @@ html[data-ae-lens="impasto"] .ae-loupe-lens-img {
   background: #07090e;
 }
 
+.ae-plate-glass {
+  grid-column: 1 / span 7;
+}
+
+.ae-plate-glass img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.ae-plate-strata {
+  grid-column: 8 / span 5;
+  margin-top: clamp(28px, 5vh, 64px);
+}
+
+.ae-plate-strata img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
 .ae-plate-astrolabe {
-  grid-column: 1 / span 5;
+  grid-column: 2 / span 4;
+  margin-top: clamp(-24px, -3vh, 0px);
 }
 
 .ae-plate-astrolabe img {
@@ -1107,7 +1350,7 @@ html[data-ae-lens="impasto"] .ae-loupe-lens-img {
 
 .ae-plate-volvelle {
   grid-column: 7 / span 5;
-  margin-top: clamp(-36px, -4vh, 0px);
+  margin-top: clamp(12px, 2vh, 28px);
 }
 
 .ae-plate-volvelle img {
@@ -1116,12 +1359,12 @@ html[data-ae-lens="impasto"] .ae-loupe-lens-img {
 }
 
 .ae-plate-corona {
-  grid-column: 4 / span 7;
-  margin-top: clamp(16px, 3vh, 42px);
+  grid-column: 3 / span 8;
+  margin-top: clamp(18px, 3vh, 42px);
 }
 
 .ae-plate-corona img {
-  aspect-ratio: 21 / 9;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
@@ -1144,6 +1387,152 @@ html[data-ae-lens="impasto"] .ae-loupe-lens-img {
   color: var(--v3-pigment, #f29b4b);
   text-decoration: underline;
   text-underline-offset: 0.28em;
+}
+
+/* Full-Ecosystem Constellation & All-Tools Directory (Chamber VII, zero cards/slabs) */
+.ae-ecosystem-atlas {
+  padding-top: clamp(28px, 4vh, 48px);
+  border-top: 1px solid var(--ae-rule);
+  display: grid;
+  gap: 24px;
+}
+
+.ae-eco-head {
+  display: grid;
+  gap: 16px;
+}
+
+.ae-eco-head > div:first-child {
+  max-width: 64ch;
+  display: grid;
+  gap: 8px;
+}
+
+.ae-eco-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.ae-eco-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.ae-eco-search {
+  min-width: 270px;
+  width: min(100%, 290px);
+  min-height: 40px;
+  padding: 6px 2px;
+  border: 0;
+  border-bottom: 1px solid rgba(248, 242, 230, 0.34);
+  background: transparent;
+  color: #fcf7ee;
+  font-family: var(--face-mono);
+  font-size: 0.86rem;
+}
+
+.ae-eco-search::placeholder {
+  color: rgba(248, 242, 230, 0.56);
+}
+
+.ae-eco-search:focus-visible {
+  outline: none;
+  border-bottom-color: var(--v3-pigment, #f29b4b);
+}
+
+.ae-eco-families {
+  display: grid;
+  gap: 18px;
+}
+
+.ae-eco-row {
+  display: grid;
+  grid-template-columns: minmax(0, 26ch) minmax(0, 1fr);
+  gap: 8px 32px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(248, 242, 230, 0.14);
+  align-items: baseline;
+}
+
+.ae-eco-row[hidden] {
+  display: none !important;
+}
+
+.ae-eco-row h4 {
+  margin: 0;
+  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif;
+  font-size: 1.06rem;
+  font-weight: 720;
+  color: #e5b762;
+  letter-spacing: -0.01em;
+}
+
+.ae-eco-row p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--ae-muted);
+}
+
+.ae-eco-row a {
+  color: #fcf7ee;
+  text-decoration: underline;
+  text-decoration-color: rgba(229, 183, 98, 0.55);
+  text-underline-offset: 0.28em;
+}
+
+.ae-eco-row a:hover,
+.ae-eco-row a:focus-visible {
+  color: var(--v3-pigment, #f29b4b);
+  text-decoration-color: currentColor;
+}
+
+.ae-eco-live-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.ae-eco-live-results[hidden] {
+  display: none !important;
+}
+
+.ae-eco-live-results li {
+  padding-top: 10px;
+  border-top: 1px solid rgba(248, 242, 230, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: baseline;
+  font-size: 0.9rem;
+  color: var(--ae-muted);
+}
+
+.ae-eco-live-results a {
+  color: #fcf7ee;
+  font-weight: 680;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.ae-eco-foot {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.ae-eco-foot a {
+  color: var(--v3-pigment, #f29b4b);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 
 /* Single-hairline architectural colophon + integrated 1-line live WASM witness mark */
@@ -1549,9 +1938,18 @@ html[data-v5-scheme="rag-light"] .av-catenary-label {
 
   .ae-prism-bench,
   .ae-swell-layout,
+  .ae-rain-layout,
+  .ae-eco-row,
+  .mp-cloth-layers,
+  .mp-cloth-pair,
   .ae-matte-bottom,
   .ae-chladni-grid {
     grid-template-columns: 1fr;
+  }
+
+  .ae-rain-specimen {
+    justify-self: start;
+    max-width: 100%;
   }
 
   .ae-ray-node {
@@ -1581,6 +1979,8 @@ html[data-v5-scheme="rag-light"] .av-catenary-label {
     grid-template-columns: 1fr;
   }
 
+  .ae-plate-glass,
+  .ae-plate-strata,
   .ae-plate-astrolabe,
   .ae-plate-volvelle,
   .ae-plate-corona {
@@ -1734,7 +2134,10 @@ html.plain .ae-sky-harp,
 html.plain .ae-loupe-ring,
 html.plain .ae-prism-rays-svg,
 html.plain .ae-chladni-canvas,
-html.plain .ae-letterbox-window {
+html.plain .ae-letterbox-window,
+html.plain .mp-gl-canvas,
+html.plain .mp-cloth-layers,
+html.plain .mp-subcontrols {
   display: none !important;
 }
 

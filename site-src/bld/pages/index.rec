@@ -1,7 +1,7 @@
 OUT|index.html
 ID|home
 TITLE|Zain Dana Harper
-DESC|Systems engineering, compilers, rendering, AI verification, and public writing by Zain Dana Harper: making checking cheaper than lying across 5 open platforms.
+DESC|Systems engineering, compilers, rendering, AI verification, and public writing by Zain Dana Harper: making checking cheaper than lying across 159 open repositories and native systems.
 CANON|https://harperz9.github.io/
 GROUND|ocean
 HUE|brass
@@ -9,7 +9,7 @@ HTML_ATTR|data-alive-auto="off" data-alive-grain="off"
 BODY_CLASS|path world-home
 MAIN_CLASS|
 WASM_PANEL|1
-EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://harperz9.github.io/#person","name":"Zain Dana Harper","jobTitle":"Independent Systems Engineer, Compiler & AI Verification Toolmaker","url":"https://harperz9.github.io/","sameAs":["https://github.com/HarperZ9","https://orcid.org/0009-0001-7175-5393","https://www.linkedin.com/in/zaindanaharper/","https://huggingface.co/zaindanaharper","https://www.youtube.com/@zaindanaharper","https://crates.io/crates/buildlang","https://pypi.org/project/flywheel-verify/"]},{"@type":"WebSite","@id":"https://harperz9.github.io/#website","name":"Zain Dana Harper","url":"https://harperz9.github.io/","description":"Deterministic software checked against a reference: BuildLang 2.0.0, Flywheel, The Playground, Security, Research, and About, compiled natively into 40 canonical pages.","inLanguage":"en","author":{"@id":"https://harperz9.github.io/#person"},"publisher":{"@id":"https://harperz9.github.io/#person"}}]}</script>
+EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://harperz9.github.io/#person","name":"Zain Dana Harper","jobTitle":"Independent Systems Engineer, Compiler & AI Verification Toolmaker","url":"https://harperz9.github.io/","sameAs":["https://github.com/HarperZ9","https://orcid.org/0009-0001-7175-5393","https://www.linkedin.com/in/zaindanaharper/","https://huggingface.co/zaindanaharper","https://www.youtube.com/@zaindanaharper","https://crates.io/crates/buildlang","https://pypi.org/project/flywheel-verify/"]},{"@type":"WebSite","@id":"https://harperz9.github.io/#website","name":"Zain Dana Harper","url":"https://harperz9.github.io/","description":"Deterministic software checked against a reference: BuildLang v2.1.0, Flywheel, The Playground, Security, Research, and About, compiled natively into 40 canonical pages.","inLanguage":"en","author":{"@id":"https://harperz9.github.io/#person"},"publisher":{"@id":"https://harperz9.github.io/#person"}}]}</script>
 EXTRA_HEAD|<link rel="stylesheet" href="/world/universe/proto/u.css?v=world-20261202-v2">
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/home.css?v=world-20261202-v2">
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/work.css?v=world-20261202-v2">
@@ -21,9 +21,10 @@ EXTRA_HEAD|<script type="module" src="/world/site/v3-stage.js?v=world-20261202-v
 EXTRA_HEAD|<script type="module" src="/world/site/live-3d-worlds.js?v=world-20261202-v2"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/apianus-volvelle.js?v=world-20261202-v2"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/aperture-estuary.js?v=world-20261202-v2"></script>
+EXTRA_HEAD|<script type="module" src="/world/site/gpu-multiphysics-bench.js?v=world-20261202-v2"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/budget.js?v=world-20261202-v2"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/hum.js?v=world-20261202-v2"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/home.js?v=world-20261202-v2"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/work.js?v=world-20261202-v2"></script>
 RAW_BODY_FILE|site-src/bld/bodies/index.htm
-EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Zain Dana Harper: Live Platform Demos","description":"Interactive demos across BuildLang 2.0.0, The Flywheel, The Playground, Superframe, and Low Water.","thumbnailUrl":"https://harperz9.github.io/img/og/p/home.jpg","contentUrl":"https://harperz9.github.io/","uploadDate":"2026-12-01"}</script>
+EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Zain Dana Harper: Live Platform Demos","description":"Interactive demos across BuildLang v2.1.0, The Flywheel, The Playground, Superframe, and Low Water.","thumbnailUrl":"https://harperz9.github.io/img/og/p/home.jpg","contentUrl":"https://harperz9.github.io/","uploadDate":"2026-12-01"}</script>

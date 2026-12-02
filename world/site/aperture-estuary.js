@@ -22,35 +22,35 @@ const PRISM_RAYS = [
   {
     nm: "420 nm",
     color: "#a78bfa",
-    meta: "420 nm · Ring -1 Silicon RTL without C or vendor wrapper glue",
+    meta: "Ring -1 silicon RTL emitted at 420 nm without C or wrapper glue",
     code: `fn alu_step(a: u32, b: u32) -> u32 ~ Clock + Pure {\n  (a ^ b).rotate_left(7)\n} // buildc --emit=verilog -> synthesizable RTL`,
-    proof: "Stage-2 self-hosted BuildLang 2.0.0 emits synthesizable Verilog RTL, Ring 0 BuildOS kernels, and native executables from one typed language.",
+    proof: "Stage-2 self-hosted BuildLang v2.1.0 emits synthesizable Verilog RTL, Ring 0 BuildOS kernels, 117 certified omniverse kernels, and native executables with zero open gaps.",
   },
   {
     nm: "480 nm",
     color: "#38bdf8",
-    meta: "480 nm · Zero-C native x86-64 / ARM64 / RISC-V / WASM codegen",
+    meta: "Zero-C native codegen at 480 nm across x86-64, ARM64, RISC-V, and WebAssembly",
     code: `fn matvec_ternary(w: &[i8], x: &[f64]) -> f64 ~ Pure {\n  dot_unrolled_avx2(w, x)\n} // 1.02x gcc -O3, 1.03x rustc -O3, 2.03x smaller`,
     proof: "Outperforms gcc -O3 (1.02x) and rustc -O3 (1.03x, 2.03x smaller binaries) on N105 0-ULP deterministic benchmarks, plus 15.44x faster than SQLite3.",
   },
   {
     nm: "535 nm",
     color: "#4ade80",
-    meta: "535 nm · Single-source host + GPU shader IR across 5 backends",
+    meta: "Single-source host and GPU shader IR at 535 nm across five backends",
     code: `shader cauchy_refract(ray: Ray, n_d: f32) -> Spectrum ~ GPU {\n  snell_disperse(ray, n_d, 380.0..780.0)\n} // emits SPIR-V, WGSL, HLSL, GLSL, MSL`,
     proof: "N106 Unified Shader IR enforces static SSA uniformity and cross-ABI layout proofs across SPIR-V, WGSL, HLSL, GLSL, and MSL with zero C header drift.",
   },
   {
     nm: "590 nm",
     color: "#facc15",
-    meta: "590 nm · 3.88M invocations/s deterministic bounded-fuel VM",
+    meta: "Deterministic bounded-fuel VM at 590 nm reaching 3.88M invocations per second",
     code: `fn verify_page(bytes: &[u8]) -> BudgetVerdict ~ Fuel(4096) {\n  check_fnv1a_and_utf8(bytes)\n} // runs live in WASM on all 40 pages`,
     proof: "Executes at 3.88M invocations/s under hard fuel metering with bit-identical results across platforms, compiling and verifying all 40 pages of this site.",
   },
   {
     nm: "655 nm",
     color: "#fb7185",
-    meta: "655 nm · E-graph proof certificates, Polonius CFG & Ozaki-II FP64",
+    meta: "E-graph proof certificates, Polonius borrow checking, and Ozaki-II precision at 655 nm",
     code: `fn solve_rns_crt(a: Mat, b: Mat) -> Cert<Mat> ~ Pure {\n  ozaki_ii_fused(a, b)\n} // 8.29x faster & 120x more accurate than hardware FP64`,
     proof: "Combines Polonius borrow checking, Austral linear ownership, E-graph superoptimization certificates, and N97 Ozaki-II RNS-CRT precision.",
   },
@@ -108,24 +108,24 @@ const LOUPE_PAIRS = {
     baseAlt: "D3D12+DXR Hoarstead winter lane rendered in Taiyo Matsumoto ink linework.",
     top: "/media/showcase-2026-12/dxr-hoarstead-oil-2026-12.webp",
     topAlt: "D3D12+DXR Hoarstead winter lane rendered in warm oil impasto inside the circular brass loupe.",
-    readout: "Oil / Ink · n_d 1.406",
+    readout: "Oil over ink",
     caption: "Drag the circular brass loupe across the lane to separate DXR oil impasto from hand-inked linework.",
   },
-  town: {
-    base: "/media/raw-native/engine-tiltshift/town-plain-960.webp",
-    baseAlt: "Baseline plain render of coastal town.",
-    top: "/media/raw-native/engine-tiltshift/town-ours-960.webp",
-    topAlt: "RAW spectral and tilt-shift atmosphere pass on coastal town inside the circular brass loupe.",
-    readout: "RAW Spectral / Plain",
-    caption: "Sweep across the coastal town to inspect RAW tilt-shift optical blur and atmospheric scatter over baseline.",
+  superframe: {
+    base: "/media/world/superframe/lines-1920.webp",
+    baseAlt: "Superframe burin topographic contour engraving generated from one shared relief field.",
+    top: "/media/world/superframe/paint-1920.webp",
+    topAlt: "Superframe impasto pigment pass from the exact same deterministic relief field inside the circular brass loupe.",
+    readout: "Paint over burin",
+    caption: "Sweep across Zain's Superframe relief study to separate impasto pigment from exact-aligned burin contour lines.",
   },
-  optics: {
-    base: "/media/showcase-2026-12/dxr-caustic-prism-2026-12.webp",
-    baseAlt: "DXR SCHOTT N-SF11 flint-glass prism spectral caustic and lens focal ring.",
-    top: "/media/showcase-2026-12/dxr-colonnade-2026-12.webp",
-    topAlt: "DXR Hosek-Wilkie sunlit architectural colonnade with mirror and pearl spheres.",
-    readout: "Hosek-Wilkie / SCHOTT",
-    caption: "Compare path-traced architectural sunlight against spectral SCHOTT N-SF11 prism caustics.",
+  glass: {
+    base: "/media/world/glass-water/low-sun-1920.webp",
+    baseAlt: "Refractive glass Low Water letters resting on a golden sunset ocean surface.",
+    top: "/media/world/glass-water/close-1920.webp",
+    topAlt: "Refractive crystal glass letters spelling light over daytime ocean waves inside the circular brass loupe.",
+    readout: "Daylight over sunset",
+    caption: "Compare daylight Cauchy glass refraction against low-angle sunset water reflections from the same optical solver.",
   },
 };
 
@@ -317,6 +317,35 @@ function initOracleLightCut() {
       if (readEl) readEl.textContent = spec.readout;
     });
   });
+
+  // Chamber IV owned artwork specimen toggle (Intaglio Receipt vs Smalti Mosaic)
+  const specWrap = document.querySelector("[data-ae-specimen]");
+  if (specWrap) {
+    const img = specWrap.querySelector("[data-spec-img]");
+    const cap = specWrap.querySelector("[data-spec-cap]");
+    const sBtns = [...specWrap.querySelectorAll("[data-spec-id]")];
+    const SPECIMENS = {
+      intaglio: {
+        src: "/media/world/lettering/intaglio-lines-1920.webp",
+        alt: "Banknote-style engraved intaglio guilloche plate reading No receipt no accept.",
+        cap: "Engraved guilloche lettering study: no receipt, no accept.",
+      },
+      smalti: {
+        src: "/media/world/lettering/mosaic-smalti-poster.webp",
+        alt: "Venetian cobalt and gold glass smalti tesserae spelling The Commons.",
+        cap: "Venetian cobalt and gold glass smalti tesserae study for The Commons.",
+      },
+    };
+    sBtns.forEach((b) => {
+      b.addEventListener("click", () => {
+        const s = SPECIMENS[b.dataset.specId];
+        if (!s) return;
+        sBtns.forEach((o) => o.setAttribute("aria-pressed", o === b ? "true" : "false"));
+        if (img) { img.src = s.src; img.alt = s.alt; }
+        if (cap) cap.textContent = s.cap;
+      });
+    });
+  }
 }
 
 /* ============================================================================
@@ -325,27 +354,27 @@ function initOracleLightCut() {
 
 const LOW_WATER_ERAS = [
   {
-    datum: "Era I · +4.2 m High Quay",
+    datum: "Era I, High Quay (+4.2 m)",
     title: "The High Quay",
     body: "Five eras of moral fiction in one harbour governed by deterministic BuildLang rules: stone locks, shared ledger tallies, and every past decision carried into the tide.",
   },
   {
-    datum: "Era II · +1.8 m Slack Tide",
+    datum: "Era II, Slack Tide (+1.8 m)",
     title: "Slack Tide",
     body: "Harbour charters diverge from soundings taken at the quay wall. Who controls the tide gauge decides whose hull clears the sill before dusk.",
   },
   {
-    datum: "Era III · 0.0 m The Drawdown",
+    datum: "Era III, The Drawdown (0.0 m)",
     title: "The Drawdown",
     body: "Channels narrow to one lantern-lit lock under cold winter mist. Every passage leaves a deterministic state trace; no faction resets its ledger.",
   },
   {
-    datum: "Era IV · -1.9 m Low Water",
+    datum: "Era IV, Low Water (-1.9 m)",
     title: "Low Water",
     body: "Exposed timber pilings reveal old foundations, buried ballast, and forgotten compacts in dark silt. One 1950K streetlamp holds the whole cold lane.",
   },
   {
-    datum: "Era V · +0.6 m Return Current",
+    datum: "Era V, Return Current (+0.6 m)",
     title: "The Return Current",
     body: "The sea returns over the structures left standing by earlier eras. Built on RAW DX12 lighting and verified 40/40 combat and world-rule traces.",
   },
@@ -385,7 +414,7 @@ const CHLADNI_DISCIPLINES = [
     label: "Philosophy",
     n: 3, m: 5,
     nx: 0.50, ny: 0.14,
-    root: "episteme + logos · eigenmode (3, 5)",
+    root: "Greek episteme and logos, standing mode (3, 5)",
     title: "Philosophy, Epistemology & Civic Accountability",
     thesis: "Epistemology (from Greek episteme, grounded knowledge, and logos, reasoned account) asks how a claim earns standing. Nothing self-warrants: a measurement, a proof, or an institutional record holds weight only when an independent party can check it for less effort than it took to produce.",
     bridges: "Bridges Playground & Flywheel (proposer separated from oracle), History & Commons (3300 BCE Uruk tablets to Merkle logs), and Ecology & Trees (blameless crew safety halts).",
@@ -401,7 +430,7 @@ const CHLADNI_DISCIPLINES = [
     label: "Literature",
     n: 2, m: 5,
     nx: 0.78, ny: 0.24,
-    root: "littera · human scale · eigenmode (2, 5)",
+    root: "Latin littera at human scale, standing mode (2, 5)",
     title: "Literature, Lived Memory & Low Water",
     thesis: "Clear prose names concrete things at human scale rather than hiding behind passive institutional drift. Across 36 signed essays, criticism on magnetic and optical keepsakes, and Low Water, narrative stakes rest on clear rules and accountable choices.",
     bridges: "Connects to Art & Optics (1988-1991 VHS home-movie light, Sony VX2100 three-CCD keepsakes, LTJ Bukem acoustic space) and History & Commons (Articulate local prose checking).",
@@ -417,7 +446,7 @@ const CHLADNI_DISCIPLINES = [
     label: "Bio & Cybernetics",
     n: 4, m: 7,
     nx: 0.20, ny: 0.30,
-    root: "kybernetes (steersman) · eigenmode (4, 7)",
+    root: "Greek kybernetes (steersman), standing mode (4, 7)",
     title: "Cybernetics, Physiology, Neurobiology & Robotics",
     thesis: "Cybernetics comes from Greek kybernetes, steersman: how closed-loop feedback holds an organism or machine within safe bounds under disturbance. We model open-system steady states (Bertalanffy), gap-junction signaling (Levin), multi-timescale physiology (Sapolsky), active inference (Friston), and ultrastable regulators (Ashby).",
     bridges: "Informs BuildUI's reading-pace governor, pairs with Ecology & Trees on structural damping, and compiles into verified BuildLang simulation modules (N108 and N110).",
@@ -433,7 +462,7 @@ const CHLADNI_DISCIPLINES = [
     label: "Ecology & Trees",
     n: 3, m: 7,
     nx: 0.16, ny: 0.66,
-    root: "arbor + colere · CODIT · eigenmode (3, 7)",
+    root: "Latin arbor and colere, CODIT standing mode (3, 7)",
     title: "Arboriculture, Forest Ecology & Dendrochronology",
     thesis: "Grounded in eleven years of commercial tree-care and rigging work. Arboriculture (from Latin arbor, tree, and colere, to tend) studies how woody plants lay down reaction wood along wind load (thigmomorphogenesis), wall off decay in four stages (Shigo's CODIT model), and record climate in annual growth rings.",
     bridges: "Shapes our safety culture (anyone on the crew can call an immediate halt), motivates preregistered boreal tree-ring tests (161 chronologies, including published null findings), and informs damped mechanical motion.",
@@ -449,7 +478,7 @@ const CHLADNI_DISCIPLINES = [
     label: "Art & Optics",
     n: 5, m: 8,
     nx: 0.85, ny: 0.52,
-    root: "optike · 380nm..780nm · eigenmode (5, 8)",
+    root: "Greek optike across 380nm to 780nm, standing mode (5, 8)",
     title: "Physical Optics, Colorimetry, Cinema & Acoustics",
     thesis: "Optics and acoustics bridge physical measurement and human perception: visible-spectrum Cauchy refraction (380nm to 780nm), three-CCD dichroic color separation, soft highlight rolloff on magnetic tape, unhurried documentary pacing, and FDTD physical modeling of strings and plates.",
     bridges: "Connects to Playground & Flywheel (D3D12+DXR reference plates, 60fps 4-act engine reel, 86s Wave 2 DAW score) and BuildLang (N107 DCT-II, OKLab, and SDF reconstruction).",
@@ -465,11 +494,11 @@ const CHLADNI_DISCIPLINES = [
     label: "History & Commons",
     n: 2, m: 7,
     nx: 0.44, ny: 0.86,
-    root: "provenir · 3300 BCE Uruk · eigenmode (2, 7)",
+    root: "French provenir from 3300 BCE Uruk, standing mode (2, 7)",
     title: "Archival Provenance, CMMNS & Articulate",
     thesis: "Provenance (from French provenir, to come forth from a source) predates computing by five millennia, from 3300 BCE Uruk clay bullae and 1540 paper volvelles to C2PA Content Credentials and RFC 6962 Merkle trees: public records arranged so a reader can trace where a claim came from.",
     bridges: "Connects Philosophy (independent checks), Literature (preserving human prose without flattening voice), and Flywheel (offline SHA-256 receipts across 465,147 ontology records).",
-    works: "CMMNS 3.11.0 (178K+ verified corpus, 32 MIT WASM modules), Articulate 0.19.1 (27,606 docs/s).",
+    works: "CMMNS v3.12.0 (1,800/1,800 tests, 178K+ verified corpus, 32 MIT WASM modules), Daylight (53,000+ local captures), Articulate v0.19.1 (27,606 docs/s).",
     links: [
       { label: "The Commons (CMMNS)", href: "/cmmns.html" },
       { label: "Articulate", href: "/articulate.html" },
@@ -481,13 +510,13 @@ const CHLADNI_DISCIPLINES = [
     label: "BuildLang & RTL",
     n: 4, m: 9,
     nx: 0.48, ny: 0.50,
-    root: "isos + morphe · eigenmode (4, 9)",
+    root: "Greek isos and morphe, standing mode (4, 9)",
     title: "Compilers, Silicon RTL, BuildOS & Isomorphisms",
-    thesis: "Isomorphism (from Greek isos, equal, and morphe, form) appears whenever two domains obey the same structure: an electrical RC network, a mechanical damper, and a discrete filter share one differential operator. BuildLang 2.0 is a self-hosted 5-ISA compiler where function types declare side effects.",
-    bridges: "Compiles Ring -1 Verilog RTL, Ring 0 BuildOS, 5-backend GPU shaders, all 40 pages of this site, N108 control kernels, N109 digital and analog BuildSDK targets, and N110 Rosetta-Iso models.",
-    works: "BuildLang 2.0.0 (N105 0-ULP suite), N106 Unified Shader IR, N97 Ozaki-II, N104 HyperSym-SDM, Debuild.",
+    thesis: "Isomorphism (from Greek isos, equal, and morphe, form) appears whenever two domains obey the same structure: an electrical RC network, a mechanical damper, and a discrete filter share one differential operator. BuildLang v2.1.0 is a self-hosted 5-ISA compiler where function types declare side effects.",
+    bridges: "Compiles Ring -1 Verilog RTL, Ring 0 BuildOS, 5-backend GPU shaders, all 40 pages of this site, 117 certified omniverse kernels (N108-N117), BuildSDK, and Debuild.",
+    works: "BuildLang v2.1.0 (0 open gaps, N105 0-ULP suite), BuildOS, BuildSDK (N109), Debuild, N112 Merkle AST Bus, N104 HyperSym-SDM.",
     links: [
-      { label: "BuildLang 2.0.0", href: "/buildlang.html" },
+      { label: "BuildLang v2.1.0", href: "/buildlang.html" },
       { label: "Porting Guides", href: "/guides.html#getting-started" },
       { label: "Verified Benchmarks", href: "/benchmarks.html" },
     ],
@@ -497,14 +526,14 @@ const CHLADNI_DISCIPLINES = [
     label: "Playground & Flywheel",
     n: 5, m: 7,
     nx: 0.76, ny: 0.78,
-    root: "y = a cosh(x / a) · eigenmode (5, 7)",
-    title: "The Playground, RAW DX12 & Flywheel 2.1 Oracles",
-    thesis: "Models propose; independent external checks dispose. Deterministic hybrid voxel and polygon rendering and 600/600 GPU shaders are checked against CPU ray-traced references, paired with 31 Flywheel packages that seal offline SHA-256 verification receipts.",
+    root: "Catenary curve y = a cosh(x / a), standing mode (5, 7)",
+    title: "The Playground v2.1.0, RAW DX12 v7.1.0 & Flywheel v2.2.0",
+    thesis: "Models propose; independent external checks dispose. Deterministic hybrid voxel and polygon rendering, N116 multiphysics, and 600/600 GPU shaders are checked against CPU ray-traced references, paired with 33 Flywheel packages that seal offline SHA-256 verification receipts.",
     bridges: "Joins Art & Optics (real-time DX12/WebGPU rendering and physical-model audio), BuildLang & RTL (single-source GPU kernels and Data Forge at 283.7K rows/s), and Philosophy (115/115 oracle recall).",
-    works: "Superframe 40/40, RAW DX12 (583/583 raw-rt9), Flywheel 2.1.0 (31 packages), 34-Engine Studio.",
+    works: "Superframe v2.1.0, RAW DX12 v7.1.0 (583/583 checks), Flywheel v2.2.0 (33 packages), N116 Multiphysics, 34-Engine Studio.",
     links: [
-      { label: "Superframe & RAW", href: "/superframe.html" },
-      { label: "The Flywheel 2.1.0", href: "/flywheel.html" },
+      { label: "Superframe & RAW v7.1.0", href: "/superframe.html" },
+      { label: "The Flywheel v2.2.0", href: "/flywheel.html" },
       { label: "34-Engine Studio", href: "/studio.html" },
     ],
   },
@@ -808,6 +837,70 @@ function initOverheadCatenaryHarp() {
   requestAnimationFrame(draw);
 }
 
+function initEcosystemDirectory() {
+  const root = document.querySelector("[data-ae-ecosystem]");
+  if (!root) return;
+  const filterBtns = [...root.querySelectorAll("[data-eco-cat]")];
+  const rows = [...root.querySelectorAll("[data-eco-group]")];
+  const searchInput = root.querySelector("[data-eco-search]");
+  const resultsList = root.querySelector("[data-eco-results]");
+  let catalogCache = null;
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cat = btn.dataset.ecoCat;
+      filterBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      rows.forEach((r) => { r.hidden = cat !== "all" && r.dataset.ecoGroup !== cat; });
+      if (searchInput && searchInput.value.trim()) {
+        searchInput.value = "";
+        if (resultsList) { resultsList.innerHTML = ""; resultsList.hidden = true; }
+      }
+    });
+  });
+
+  async function ensureCatalog() {
+    if (catalogCache) return catalogCache;
+    try {
+      const res = await fetch("/assets/data/unified/all_public_repos_catalog.json");
+      if (!res.ok) return [];
+      const data = await res.json();
+      catalogCache = Array.isArray(data) ? data : (data.repositories || data.repos || []);
+    } catch {
+      catalogCache = [];
+    }
+    return catalogCache;
+  }
+
+  searchInput?.addEventListener("input", async () => {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!resultsList) return;
+    if (!q) {
+      resultsList.hidden = true;
+      resultsList.innerHTML = "";
+      rows.forEach((r) => { r.hidden = false; });
+      return;
+    }
+    rows.forEach((r) => {
+      r.hidden = !r.textContent.toLowerCase().includes(q);
+    });
+    const repos = await ensureCatalog();
+    const matches = repos.filter((item) => {
+      const blob = `${item.name || ""} ${item.description || ""} ${item.domain || ""} ${item.category || ""}`.toLowerCase();
+      return blob.includes(q);
+    }).slice(0, 14);
+    if (!matches.length) {
+      resultsList.hidden = true;
+      resultsList.innerHTML = "";
+      return;
+    }
+    resultsList.innerHTML = matches.map((m) => {
+      const href = m.url || m.html_url || `https://github.com/HarperZ9/${encodeURIComponent(m.name || "")}`;
+      return `<li><a href="${esc(href)}" rel="noopener">${esc(m.name)}</a><span>${esc(m.description || m.summary || "")}</span></li>`;
+    }).join("");
+    resultsList.hidden = false;
+  });
+}
+
 function bootApertureEstuary() {
   if (!document.body.classList.contains("world-home")) return;
   initCauchyPrismBench();
@@ -816,6 +909,7 @@ function bootApertureEstuary() {
   initLowWaterTideline();
   initChladniRagField();
   initOverheadCatenaryHarp();
+  initEcosystemDirectory();
 }
 
 if (document.readyState === "loading") {
