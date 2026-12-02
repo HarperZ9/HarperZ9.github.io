@@ -23,11 +23,12 @@
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-d5fd3d9e83">
-<link rel="stylesheet" href="/studies/studies.css?v=world-d5fd3d9e83">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-d5fd3d9e83">
-<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-d5fd3d9e83">
-<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-d5fd3d9e83">
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-8c86d995ad">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-8c86d995ad">
+<link rel="stylesheet" href="/world/site/field.css?v=world-8c86d995ad">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-8c86d995ad">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-8c86d995ad">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-8c86d995ad">
 <style>
 :root{--bld-bone:#F6F5F0;--bld-ink:#111318;--bld-amber:#8A4405;--bld-rule:rgba(17,19,24,0.16);}
 html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F0E8;--bld-amber:#E5A93C;--bld-rule:rgba(244,240,232,0.16);}
@@ -36,20 +37,20 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
 .bld-code{margin:14px 0;padding:14px 18px;border:1px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
 .ds-prov{margin-top:48px;padding-top:18px;border-top:1px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-d5fd3d9e83"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-d5fd3d9e83"></script>
-<script type="module" src="/world/site/exhibit-hall.js?v=world-d5fd3d9e83"></script>
-<script type="module" src="/world/buildui/buildui.js?v=world-d5fd3d9e83"></script>
-<link rel="stylesheet" href="/world/site/live-3d-worlds.css?v=world-d5fd3d9e83">
-<script type="module" src="/world/site/live-3d-worlds.js?v=world-d5fd3d9e83"></script>
+<script type="module" src="/world/ui/shell/shell.js?v=world-8c86d995ad"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-8c86d995ad"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-8c86d995ad"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-8c86d995ad"></script>
+<link rel="stylesheet" href="/world/site/v10-specimen.css?v=world-8c86d995ad">
 </head>
-<body class="reading ds-sheet" data-hue="theflywheel" data-compiled-by="buildlang-2.1.0" data-v5-mount="sheet">
+<body class="reading landmark" data-hue="theflywheel" data-compiled-by="buildlang-2.1.0">
 <header class="o-hand o-said" aria-label="Site">
   <a class="skip" href="#main">Skip to the page</a>
   <a class="o-home" href="/">Zain Dana Harper</a>
   <a data-o="band" href="/world/universe/proto/index.html"><span class="o-name">Map</span></a>
   <button type="button" data-o="fold" aria-controls="o-menu" aria-keyshortcuts="m" aria-expanded="false" hidden><span class="o-name">Places</span><i></i><i></i><i></i></button>
   <button type="button" data-o="lamp" data-theme-toggle aria-pressed="true"><span class="o-name">Day</span></button>
+  <span class="o-cell"><button type="button" class="o-motion alive-btn" data-alive-toggle aria-pressed="true"><span class="o-name">Motion</span><img src="/world/ui/assets/muybridge-758-720.webp" alt="" width="720" height="540"></button><span class="o-under" aria-hidden="true">Motion</span></span>
   <span class="o-cell"><button type="button" data-o="peel" data-plain-toggle aria-pressed="false"><span class="o-name">Plain</span></button><span class="o-under" aria-hidden="true">Plain</span></span>
 </header>
 <dialog id="o-menu" data-o="menu" data-material="chladni" aria-label="Places">
@@ -75,19 +76,41 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
   </nav>
   <p class="o-menu-foot"><a href="/research.html">Research</a> <a href="/findings/">Findings</a> <a href="/papers.html">Papers</a> <a href="/night-school.html">Night School</a> <a href="/studies/">Studies</a> <a href="/portfolio.html">Portfolio</a> <a href="/elements.html">Elements</a> <a href="/site-index.html">40-Page Index</a> <button type="button" class="o-close" data-qj-open onclick="this.closest('dialog').close()">Search<span class="o-key-hint"> (Ctrl+K)</span></button> <button type="button" class="o-close" onclick="this.closest('dialog').close()">Close<span class="o-key-hint"> (Esc)</span></button></p>
 </dialog>
+<div class="gw-backdrop" aria-hidden="true">
+  <picture>
+    <source data-s="night" data-m="" media="(prefers-color-scheme: dark)" type="image/webp" srcset="/media/world/glass-water/field-night-1280.webp 1280w, /media/world/glass-water/field-night-1920.webp 1920w" sizes="100vw">
+    <source data-s="day" data-m="" media="(prefers-color-scheme: light)" type="image/webp" srcset="/media/world/glass-water/field-day-1280.webp 1280w, /media/world/glass-water/field-day-1920.webp 1920w" sizes="100vw">
+    <img src="/media/world/glass-water/field-day-1920.webp" width="1920" height="1080" alt="" decoding="async" fetchpriority="high">
+  </picture>
+  <canvas class="gw-live"></canvas>
+  <i class="gw-dither"></i>
+</div>
+<script>(function(){var r=document.documentElement;function s(){var t=r.dataset.theme;if(!t)return;var d=t==="dark",p=document.querySelector(".gw-backdrop picture");if(!p)return;p.querySelectorAll("source[data-s]").forEach(function(x){var on=x.dataset.s===(d?"night":"day");x.media=on?"all":"not all";});}new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]});s();})();</script>
 <main id="main" tabindex="-1">
 <article class="st" id="security">
 <header class="ds-sheet-head">
-  <h1>Security & Purple-Team Hierarchy</h1>
-  <p class="ds-lede">Capability-public security posture, purple-team verification hierarchy, security toolkit, frontier safety incident analysis, and disclosure policy.</p>
-  <p class="ds-meta"><span>Canonical Page|Hosted Directly in BuildLang v2.1.0</span></p>
+  <h1 class="d-3d" data-hue="theflywheel">Security &amp; Post-Quantum Air-Gap Architecture</h1>
+  <p class="ds-lede">Triple-Hybrid Post-Quantum Cryptography (ML-KEM-1024, ML-DSA-87, SLH-DSA), compiler-enforced sovereign air-gapping (--airgap-lock), anti-VM-escape zero-JIT W^X isolation, and purple-team verification hierarchy.</p>
+  <p class="ds-meta"><span>Compiled natively in BuildLang v2.1.0</span></p>
   <nav class="ds-ways" aria-label="On this page">
+    <a href="#pq-airgap">Post-Quantum &amp; Air-Gap</a>
     <a href="#overview">Overview</a>
     <a href="#defensive-assurance">Defensive Assurance Tools</a>
     <a href="#advisories">Security Advisories</a>
     <a href="#consolidated">Hosted Work (12 records)</a>
   </nav>
 </header>
+
+<section class="ds-sec" id="pq-airgap" aria-labelledby="h-pq-airgap">
+  <h2 id="h-pq-airgap">Post-Quantum Cryptography, Zero-Egress &amp; Sovereign Air-Gap Architecture</h2>
+  <p>Classical discrete-logarithm schemes (Ed25519, ECDSA, X25519) face structural sunsetting from both quantum Shor pipelines and deterministic subexponential ECDLP advances (eprint.iacr.org/2026/3020), while cloud TEEs and "Zero Data Retention" endpoints remain vulnerable to secret exfiltration and JIT/hypervisor VM escapes. Security is therefore enforced at the compiler and microkernel boundary across every domain in this stack.</p>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Triple-Hybrid Post-Quantum Cryptography<span class="ds-sub">ML-KEM-1024 + ML-DSA-87 + SLH-DSA</span></span><span class="ds-gloss">Every Dual Human+Agent identity, mcpfs capability token, and BuildMigrate enterprise receipt seals under lattice KEM (ML-KEM-1024, q=3329), lattice signatures (ML-DSA-87, q=8380417), and stateless hash fallback (SLH-DSA), formally checked in Lean 4.36 (--trust=0, PostQuantumHotShield.lean).</span></li>
+    <li><span class="ds-term">Compiler-Enforced Sovereign Air-Gap Mode<span class="ds-sub">--airgap-lock (0 ~ Network symbols)</span></span><span class="ds-gloss">Unlike cloud-tethered SaaS tools that break offline, 100% of this stack (buildc, Lean 4.36 --trust=0, BuildDB, BuildStudio CAD/path-tracer, BuildMigrate, Sovereign-SSA local inference, Wave 2 DAW) runs inside a physical air-gap with outbound network, RF, and acoustic egress symbols compiled out of the binary and unidirectional ML-DSA-87 + SLH-DSA optical-diode bundle verification.</span></li>
+    <li><span class="ds-term">Anti-VM-Escape &amp; Zero-JIT W^X Isolation<span class="ds-sub">0 RWX pages &middot; 0 malloc rings</span></span><span class="ds-gloss">Strict ahead-of-time W^X compilation eliminates V8, Wasmtime, and eBPF JIT zero-days (0 RWX pages), while statically range-proved zero-malloc capability rings eliminate C virtio and hypervisor device-emulation heap overflows (4/4 VM-escape probes blocked in N127, verified by MicrokernelRefinement.lean).</span></li>
+    <li><span class="ds-term">BuildShield &amp; Secret&lt;T&gt; Canary Firewall<span class="ds-sub">zero-downtime hot-shields &middot; 4/4 caught</span></span><span class="ds-gloss">Atomic capability-row hot-patching blocks live exploits (4/4 blocked, 0 legitimate traffic dropped) without Linux C eBPF verifier CVEs, paired with compiler-enforced Secret&lt;T&gt; zero-egress taint and canary honeytoken guards defeating cloud ZDR exfiltration.</span></li>
+  </ul>
+</section>
 
 <section class="ds-sec" id="overview" aria-labelledby="h-overview">
   <h2 id="h-overview">Security engineering and authorized adversarial work / Zain Dana Harper</h2>

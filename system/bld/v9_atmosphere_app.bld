@@ -1,8 +1,11 @@
-// v9_atmosphere_app.bld: Pure BuildLang 2.1.0 Living Atmosphere WebGL2 + DOM App
+// v9_atmosphere_app.bld: Pure BuildLang 2.1.0 Living Hog-Bristle Painting, Fluid Vorticity & Optics App (v10)
 // Compiles cleanly via `buildc system/bld/v9_atmosphere_app.bld --target wasm -O 2 -o system/wasm/v9_atmosphere_app.wasm`
-// Modes: 0 Impasto, 1 Oil, 2 Watercolor, 3 Sandstone GI, 4 Glass Caustics
-// Closed-form Kubelka-Munk pigment mixing, structure-tensor bristle relief,
-// Manning eroded Navajo sandstone multi-bounce GI, and 7-wavelength Cauchy Jacobian caustics.
+// Modes:
+//   0: Impasto (Maxime Heckel directional hog-bristle dabs painting moonlit harbour, mountains & bottle-green estuary)
+//   1: Fluid Oil (VL_Shch Eulerian velocity & curl-vorticity filaments glazing twilight water reflections)
+//   2: Watercolor & Nib (Cold-press archival rag granulation, capillary backruns & 0.18mm bistre architectural ink)
+//   3: Sandstone GI (Manning-eroded Navajo sandstone slot canyon with cross-bedded strata & 3-bounce red radiosity)
+//   4: Glass Caustics (7-wavelength Cauchy dispersion Schott lens & lacy optical caustic network on honed stone)
 
 fn bld_clamp(x: f64, lo: f64, hi: f64) -> f64 {
     if x < lo { return lo; }
@@ -70,6 +73,7 @@ fn vs_quad() -> str {
 
 fn glsl_noise() -> str {
     return "float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\n" +
+        "vec2 h22(vec2 p){vec3 p3=fract(vec3(p.xyx)*vec3(0.1031,0.1030,0.0973));p3+=dot(p3,p3.yzx+33.33);return fract((p3.xx+p3.yz)*p3.zy);}\n" +
         "float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);\n" +
         "  float a=h21(i),b=h21(i+vec2(1,0)),c=h21(i+vec2(0,1)),d=h21(i+vec2(1,1));\n" +
         "  return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}\n" +
@@ -80,115 +84,287 @@ fn glsl_noise() -> str {
 }
 
 fn glsl_km() -> str {
-    return "vec3 kmKS(vec3 r){vec3 c=clamp(r,0.006,0.994);return (1.0-c)*(1.0-c)/(2.0*c);}\n" +
+    return "vec3 kmKS(vec3 r){vec3 c=clamp(r,0.008,0.992);return (1.0-c)*(1.0-c)/(2.0*c);}\n" +
         "vec3 kmR(vec3 ks){vec3 k=max(ks,0.0);return clamp(1.0+k-sqrt(max(k*k+2.0*k,0.0)),0.0,1.0);}\n" +
         "vec3 kmMix(vec3 a,vec3 b,float t){return kmR(mix(kmKS(a),kmKS(b),clamp(t,0.0,1.0)));}\n";
 }
 
+// Pass 0: Eulerian Semi-Lagrangian Velocity + Curl-Vorticity Confinement Field (VL_Shch inspired)
 fn fs_trail() -> str {
     return "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 oCol;\n" +
         "uniform sampler2D uTex0;\nuniform float uP[16];\n" +
         "void main(){\n" +
-        "  float t=uP[2], dt=uP[3], px=uP[4], py=uP[5], vx=uP[6], vy=uP[7];\n" +
+        "  float t=uP[2], dt=clamp(uP[3],0.004,0.033), px=uP[4], py=uP[5], vx=uP[6], vy=uP[7];\n" +
         "  float down=uP[8], act=uP[9], mode=uP[10];\n" +
         "  vec2 asp=vec2(max(uP[0]/max(uP[1],1.0),0.5),1.0);\n" +
-        "  vec2 drift=vec2(sin(vUv.y*6.2+t*0.35),cos(vUv.x*5.1-t*0.28))*0.0007;\n" +
-        "  vec4 prev=texture(uTex0,clamp(vUv-drift,0.002,0.998));\n" +
-        "  float decay=mix(0.986,0.992,step(1.5,mode));\n" +
-        "  vec2 flow=prev.xy*0.972;\n" +
-        "  float dep=prev.z*decay;\n" +
-        "  float wet=prev.w*0.982;\n" +
-        "  vec2 autoP=vec2(0.5+0.28*sin(t*0.41)*cos(t*0.19),0.52+0.21*cos(t*0.33));\n" +
-        "  vec2 autoV=vec2(0.28*0.41*cos(t*0.41),-0.21*0.33*sin(t*0.33));\n" +
-        "  float da=length((vUv-autoP)*asp);\n" +
-        "  float ga=exp(-da*da*46.0);\n" +
-        "  flow+=normalize(autoV+vec2(1e-4))*ga*0.12;\n" +
-        "  dep=clamp(dep+ga*0.11,0.0,1.0);\n" +
-        "  wet=clamp(wet+ga*0.09,0.0,1.0);\n" +
+        "  vec2 tx=vec2(1.0/512.0,1.0/256.0);\n" +
+        "  vec4 c=texture(uTex0,vUv);\n" +
+        "  // Semi-Lagrangian backtrace along velocity + estuary current\n" +
+        "  vec2 baseFlow=vec2(0.06*cos(vUv.y*5.0+t*0.35),0.025*sin(vUv.x*7.0-t*0.28));\n" +
+        "  vec2 advUv=clamp(vUv-(c.xy*0.011+baseFlow*0.006),0.002,0.998);\n" +
+        "  vec4 prev=texture(uTex0,advUv);\n" +
+        "  // Finite-difference curl & vorticity confinement\n" +
+        "  vec2 vL=texture(uTex0,vUv-vec2(tx.x,0.0)).xy;\n" +
+        "  vec2 vR=texture(uTex0,vUv+vec2(tx.x,0.0)).xy;\n" +
+        "  vec2 vD=texture(uTex0,vUv-vec2(0.0,tx.y)).xy;\n" +
+        "  vec2 vU=texture(uTex0,vUv+vec2(0.0,tx.y)).xy;\n" +
+        "  float curl=(vR.y-vL.y)-(vU.x-vD.x);\n" +
+        "  float cL=abs((texture(uTex0,vUv-vec2(2.0*tx.x,0.0)).y-c.y));\n" +
+        "  float cR=abs((texture(uTex0,vUv+vec2(2.0*tx.x,0.0)).y-c.y));\n" +
+        "  float cD=abs((texture(uTex0,vUv-vec2(0.0,2.0*tx.y)).x-c.x));\n" +
+        "  float cU=abs((texture(uTex0,vUv+vec2(0.0,2.0*tx.y)).x-c.x));\n" +
+        "  vec2 eta=vec2(cR-cL,cU-cD);\n" +
+        "  float eLen=length(eta)+1e-4;\n" +
+        "  vec2 nEta=eta/eLen;\n" +
+        "  vec2 vortF=vec2(nEta.y,-nEta.x)*curl*0.38;\n" +
+        "  float vDecay=mix(0.985,0.992,step(0.5,mode));\n" +
+        "  vec2 vel=prev.xy*vDecay+vortF*dt*8.0;\n" +
+        "  float dye=prev.z*mix(0.988,0.993,step(0.5,mode));\n" +
+        "  float vortM=clamp(prev.w*0.975+abs(curl)*0.55,0.0,1.0);\n" +
+        "  // Twin natural counter-rotating atmospheric / water eddies so fluid is alive at rest\n" +
+        "  vec2 e1=vec2(0.32+0.14*sin(t*0.31),0.34+0.09*cos(t*0.42));\n" +
+        "  vec2 e2=vec2(0.68+0.12*cos(t*0.27),0.29+0.08*sin(t*0.37));\n" +
+        "  vec2 d1=(vUv-e1)*asp; float g1=exp(-dot(d1,d1)*28.0);\n" +
+        "  vec2 d2=(vUv-e2)*asp; float g2=exp(-dot(d2,d2)*32.0);\n" +
+        "  vel+=vec2(-d1.y,d1.x)*g1*0.28+vec2(d2.y,-d2.x)*g2*0.26;\n" +
+        "  dye=clamp(dye+(g1+g2)*0.045,0.0,1.0);\n" +
         "  if(act>0.5){\n" +
         "    float dp=length((vUv-vec2(px,py))*asp);\n" +
-        "    float rad=mix(56.0,34.0,down);\n" +
+        "    float rad=mix(64.0,32.0,down);\n" +
         "    float gp=exp(-dp*dp*rad);\n" +
         "    vec2 pv=vec2(vx,vy);\n" +
-        "    float sp=clamp(length(pv)*22.0,0.2,1.6);\n" +
-        "    flow+=normalize(pv+vec2(0.01,0.005))*gp*(0.45+0.4*down)*sp;\n" +
-        "    dep=clamp(dep+gp*(0.24+0.34*down),0.0,1.0);\n" +
-        "    wet=clamp(wet+gp*(0.30+0.42*down),0.0,1.0);\n" +
+        "    float sp=clamp(length(pv)*28.0,0.25,2.2);\n" +
+        "    vel+=normalize(pv+vec2(0.008,0.004))*gp*(0.62+0.55*down)*sp;\n" +
+        "    dye=clamp(dye+gp*(0.28+0.42*down),0.0,1.0);\n" +
+        "    vortM=clamp(vortM+gp*(0.35+0.35*down),0.0,1.0);\n" +
         "  }\n" +
-        "  oCol=vec4(clamp(flow,-1.5,1.5),dep,wet);\n" +
+        "  oCol=vec4(clamp(vel,-2.2,2.2),dye,vortM);\n" +
         "}\n";
 }
 
+// Pass 1 Part 1: Recognizable Moonlit Harbour, Mountain Ridge & Bottle-Green Estuary Scene
+// Synthesized from Zain's own moon/twilight photos (08-9f45f77e, 10-475a628e, 14-a4a8c2d0)
+// + 08d9bb16f7ef5a80 (bottle-green harbour & warm lit cathedral windows) + Architectural Glaze Sheet
 fn fs_paint_part1() -> str {
     return "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 oCol;\n" +
         "uniform sampler2D uTex0;\nuniform float uP[16];\n" +
         glsl_noise() + glsl_km() +
-        "float baseField(vec2 uv,float t,float sc){\n" +
-        "  vec2 q=vec2(uv.x*2.6,uv.y*1.7+sc*0.45);\n" +
-        "  float w1=fbm(q+vec2(t*0.045,-t*0.03));\n" +
-        "  float w2=fbm(q*1.85+vec2(w1*1.4-t*0.04,w1*0.9));\n" +
-        "  float swell=0.5+0.5*sin((uv.x*4.2+w2*2.8)+t*0.26);\n" +
-        "  return clamp(w2*0.68+swell*0.32,0.0,1.0);\n" +
+        "void pickPalette(int idx,out vec3 skyTop,out vec3 skyLow,out vec3 moonCol,out vec3 waterDeep,out vec3 waterLit,out vec3 archCol){\n" +
+        "  if(idx==1){\n" + // Ochre & Sienna Dusk (14-a4a8c2d0 sunset over dark pines)
+        "    skyTop=vec3(0.11,0.16,0.28); skyLow=vec3(0.76,0.42,0.18); moonCol=vec3(0.98,0.82,0.44);\n" +
+        "    waterDeep=vec3(0.05,0.12,0.16); waterLit=vec3(0.84,0.48,0.18); archCol=vec3(0.06,0.05,0.06);\n" +
+        "  } else if(idx==2){\n" + // Prussian & Gold Nocturne (10-475a628e moon on Prussian plaster)
+        "    skyTop=vec3(0.05,0.12,0.27); skyLow=vec3(0.16,0.32,0.48); moonCol=vec3(0.98,0.88,0.52);\n" +
+        "    waterDeep=vec3(0.03,0.11,0.21); waterLit=vec3(0.88,0.70,0.24); archCol=vec3(0.04,0.06,0.10);\n" +
+        "  } else if(idx==3){\n" + // Verdigris & Limestone Mist (Pacific NW overcast estuary)
+        "    skyTop=vec3(0.13,0.22,0.26); skyLow=vec3(0.46,0.54,0.52); moonCol=vec3(0.96,0.90,0.72);\n" +
+        "    waterDeep=vec3(0.04,0.17,0.19); waterLit=vec3(0.28,0.68,0.62); archCol=vec3(0.07,0.09,0.10);\n" +
+        "  } else {\n" + // Default 0: Bottle Emerald, Prussian Blue & Lantern Amber (08d9bb16 + 08-9f45f77e)
+        "    skyTop=vec3(0.05,0.12,0.24); skyLow=vec3(0.16,0.29,0.33); moonCol=vec3(0.98,0.84,0.44);\n" +
+        "    waterDeep=vec3(0.03,0.16,0.15); waterLit=vec3(0.92,0.72,0.22); archCol=vec3(0.04,0.07,0.08);\n" +
+        "  }\n" +
         "}\n" +
-        "vec4 pickPalette(int idx,out vec3 c2,out vec3 c3){\n" +
-        "  if(idx==1){c2=vec3(0.88,0.62,0.16);c3=vec3(0.56,0.20,0.09);return vec4(0.11,0.20,0.34,1.0);}\n" +
-        "  if(idx==2){c2=vec3(0.92,0.74,0.20);c3=vec3(0.10,0.44,0.48);return vec4(0.05,0.15,0.36,1.0);}\n" +
-        "  if(idx==3){c2=vec3(0.22,0.72,0.62);c3=vec3(0.86,0.82,0.70);return vec4(0.08,0.20,0.28,1.0);}\n" +
-        "  c2=vec3(0.91,0.73,0.15);c3=vec3(0.76,0.36,0.14);return vec4(0.05,0.21,0.56,1.0);\n" +
+        "float ridgeFar(float x){return 0.48+0.11*sin(x*4.4+0.6)+0.055*sin(x*10.2-1.1)+0.028*fbm(vec2(x*7.0,2.3));}\n" +
+        "float ridgeNear(float x){return 0.44+0.07*sin(x*5.8-1.4)+0.035*cos(x*13.0+0.4)+0.022*fbm(vec2(x*11.0,5.1));}\n" +
+        "// Architectural harbour monolith & glowing amber cathedral window grid\n" +
+        "vec2 harbourMask(vec2 uv){\n" +
+        "  float b=0.0, win=0.0;\n" +
+        "  // Left waterfront colonnade / factory block (08d9bb16 silhouette)\n" +
+        "  if(uv.x>0.06&&uv.x<0.29&&uv.y>=0.435&&uv.y<0.665){\n" +
+        "    float roof=0.635+0.03*step(0.15,uv.x)-0.04*step(0.25,uv.x);\n" +
+        "    if(uv.y<roof){\n" +
+        "      b=1.0;\n" +
+        "      vec2 cell=fract(vec2((uv.x-0.07)*46.0,(uv.y-0.45)*34.0));\n" +
+        "      vec2 cid=floor(vec2((uv.x-0.07)*46.0,(uv.y-0.45)*34.0));\n" +
+        "      float lit=step(0.36,h21(cid+vec2(3.1,7.4)));\n" +
+        "      if(cell.x>0.22&&cell.x<0.78&&cell.y>0.26&&cell.y<0.78&&uv.y<roof-0.022&&uv.y>0.46){win=lit;}\n" +
+        "    }\n" +
+        "  }\n" +
+        "  // Distant tall chimney / bell tower spire\n" +
+        "  if(uv.x>0.235&&uv.x<0.268&&uv.y>=0.435&&uv.y<0.73){b=1.0;}\n" +
+        "  // Right quay lighthouse / observatory lantern\n" +
+        "  if(uv.x>0.80&&uv.x<0.93&&uv.y>=0.435&&uv.y<0.605){\n" +
+        "    float roofR=0.55+0.052*step(0.84,uv.x)*step(uv.x,0.895);\n" +
+        "    if(uv.y<roofR){\n" +
+        "      b=1.0;\n" +
+        "      vec2 cell=fract(vec2((uv.x-0.80)*44.0,(uv.y-0.45)*32.0));\n" +
+        "      vec2 cid=floor(vec2((uv.x-0.80)*44.0,(uv.y-0.45)*32.0));\n" +
+        "      float lit=step(0.42,h21(cid+vec2(11.7,2.9)));\n" +
+        "      if(cell.x>0.24&&cell.x<0.76&&cell.y>0.28&&cell.y<0.76&&uv.y<roofR-0.018&&uv.y>0.455){win=lit;}\n" +
+        "    }\n" +
+        "  }\n" +
+        "  return vec2(b,win);\n" +
+        "}\n" +
+        "// Analytical physical twilight scene color + natural brushstroke tangent angle\n" +
+        "vec4 sampleLandscape(vec2 uv,int pal,float t,vec2 asp,out float strokeAng,out float brushScale){\n" +
+        "  vec3 skyTop,skyLow,moonCol,waterDeep,waterLit,archCol;\n" +
+        "  pickPalette(pal,skyTop,skyLow,moonCol,waterDeep,waterLit,archCol);\n" +
+        "  vec2 moonPos=vec2(0.62,0.77);\n" +
+        "  float horiz=0.44;\n" +
+        "  strokeAng=0.0; brushScale=1.0;\n" +
+        "  if(uv.y>=horiz){\n" +
+        "    float sy=clamp((uv.y-horiz)/(1.0-horiz),0.0,1.0);\n" +
+        "    vec3 col=mix(skyLow,skyTop,pow(sy,0.68));\n" +
+        "    // Drifting painted twilight cloud bands\n" +
+        "    float cl=fbm(vec2(uv.x*3.8+t*0.015,uv.y*7.5));\n" +
+        "    float cMask=smoothstep(0.46,0.78,cl)*smoothstep(0.95,0.22,sy);\n" +
+        "    vec3 cloudWarm=kmMix(skyLow,moonCol,0.34);\n" +
+        "    col=mix(col,cloudWarm,cMask*0.36);\n" +
+        "    // Luminous haloed amber moon (Zain's 08-9f45f77e + 10-475a628e)\n" +
+        "    vec2 md=(uv-moonPos)*asp;\n" +
+        "    float mDist=length(md);\n" +
+        "    float corona=exp(-mDist*mDist*14.0)*0.72+exp(-mDist*3.6)*0.34;\n" +
+        "    float disc=smoothstep(0.068,0.056,mDist);\n" +
+        "    col+=moonCol*corona*0.85;\n" +
+        "    col=mix(col,mix(moonCol,vec3(1.0,0.96,0.84),0.55),disc);\n" +
+        "    // Brushstrokes swirl around the moon halo & drift gently across twilight clouds\n" +
+        "    float radialAng=atan(md.y,md.x)+1.5707963;\n" +
+        "    strokeAng=mix(0.18*sin(uv.x*4.0+cl*2.0),radialAng,exp(-mDist*mDist*8.5));\n" +
+        "    brushScale=mix(1.0,0.72,exp(-mDist*mDist*12.0));\n" +
+        "    // Distant & near layered mountain ridges\n" +
+        "    float rFar=ridgeFar(uv.x);\n" +
+        "    if(uv.y<rFar){\n" +
+        "      vec3 farCol=mix(skyTop*0.85+vec3(0.04,0.07,0.10),skyLow*0.58,smoothstep(horiz,rFar,uv.y)*0.55);\n" +
+        "      col=farCol; strokeAng=-0.38; brushScale=0.85;\n" +
+        "    }\n" +
+        "    float rNear=ridgeNear(uv.x);\n" +
+        "    if(uv.y<rNear){\n" +
+        "      vec3 nearCol=kmMix(waterDeep*0.85,archCol,0.52);\n" +
+        "      col=nearCol; strokeAng=0.32; brushScale=0.78;\n" +
+        "    }\n" +
+        "    // Harbour monoliths & glowing lantern-amber windows\n" +
+        "    vec2 hm=harbourMask(uv);\n" +
+        "    if(hm.x>0.5){\n" +
+        "      col=mix(archCol,skyLow*0.22,0.18);\n" +
+        "      if(hm.y>0.5){col=mix(vec3(0.95,0.68,0.22),vec3(1.0,0.92,0.62),0.55);}\n" +
+        "      strokeAng=1.5707963; brushScale=0.55;\n" +
+        "    }\n" +
+        "    return vec4(col,hm.y);\n" +
+        "  } else {\n" +
+        "    // Deep Bottle-Green & Prussian Estuary Water with Kubelka-Munk Emerald + Broken Golden Reflections\n" +
+        "    float wy=clamp((horiz-uv.y)/horiz,0.0,1.0);\n" +
+        "    float rip=sin(uv.x*22.0+wy*14.0+t*0.9)*0.012+0.018*(fbm(vec2(uv.x*9.0-t*0.08,wy*16.0))-0.5);\n" +
+        "    vec2 rUv=vec2(uv.x+rip*(0.5+wy),horiz+(horiz-uv.y)*0.92);\n" +
+        "    // True Kubelka-Munk Prussian/Water + Raw Ochre moonlight -> natural emerald bottle-green glow!\n" +
+        "    float kmWave=clamp(0.18+0.42*fbm(vec2(uv.x*5.2+t*0.04,wy*11.0))*(1.0-wy*0.35),0.0,0.68);\n" +
+        "    vec3 baseW=kmMix(waterDeep,waterLit,kmWave*0.42);\n" +
+        "    baseW=mix(baseW,skyLow*0.42,exp(-wy*4.5)*0.48);\n" +
+        "    // Shimmering broken moon path down the estuary\n" +
+        "    float mxDist=abs(uv.x-(moonPos.x+rip*2.4));\n" +
+        "    float shimmer=exp(-mxDist*mxDist/(0.0022+wy*0.012));\n" +
+        "    float waveSpark=smoothstep(0.32,0.82,vnoise(vec2(uv.x*18.0,wy*48.0-t*1.2)));\n" +
+        "    vec3 col=mix(baseW,kmMix(baseW,moonCol,0.78),shimmer*(0.35+0.62*waveSpark));\n" +
+        "    // Warm amber harbour window reflection streaks rippling into bottle-green water\n" +
+        "    vec2 refH=harbourMask(vec2(uv.x+rip*1.8,clamp(rUv.y,0.44,0.72)));\n" +
+        "    float winStreak=refH.y*smoothstep(0.25,0.78,vnoise(vec2(uv.x*32.0,wy*55.0-t*1.5)))*(1.0-wy*0.52);\n" +
+        "    col+=vec3(0.95,0.68,0.22)*winStreak*0.72;\n" +
+        "    // Horizontal painterly water reflection strokes\n" +
+        "    strokeAng=rip*5.5;\n" +
+        "    brushScale=mix(0.65,1.25,wy);\n" +
+        "    return vec4(col,shimmer*waveSpark+winStreak);\n" +
+        "  }\n" +
         "}\n";
 }
 
+// Pass 1 Part 2: Directional Multi-Scale Hog-Bristle Dabs (Mode 0), Fluid Vorticity Oil (Mode 1), Watercolor & Nib (Mode 2)
 fn fs_paint_part2() -> str {
-    return "void main(){\n" +
+    return "// Oriented Voronoi elliptical brush dab sampler (Maxime Heckel style)\n" +
+        "void evalBrushLayer(vec2 uv,vec2 asp,float gridN,float t,int pal,vec2 fluidV,out vec3 dabCol,out float bristleH,out float dabMask){\n" +
+        "  vec2 p=uv*asp*gridN;\n" +
+        "  vec2 id=floor(p);\n" +
+        "  float bestD=99.0; vec2 bestRel=vec2(0.0); vec2 bestUv=uv; float bestAng=0.0; float bestSeed=0.0;\n" +
+        "  for(int oy=-1;oy<=1;oy++){\n" +
+        "    for(int ox=-1;ox<=1;ox++){\n" +
+        "      vec2 nb=id+vec2(float(ox),float(oy));\n" +
+        "      vec2 rnd=h22(nb);\n" +
+        "      vec2 center=nb+0.15+0.70*rnd;\n" +
+        "      vec2 cUv=clamp(center/(asp*gridN),0.002,0.998);\n" +
+        "      float sAng=0.0, sSc=1.0;\n" +
+        "      // Quick tangent lookup aligned with scene horizon & moon\n" +
+        "      vec2 md=(cUv-vec2(0.62,0.77))*asp;\n" +
+        "      float mW=exp(-dot(md,md)*8.5);\n" +
+        "      sAng=mix(0.15*sin(cUv.x*5.0),atan(md.y,md.x)+1.5707963,mW);\n" +
+        "      if(cUv.y<0.44){sAng=0.04*sin(cUv.y*30.0);}\n" +
+        "      else if((cUv.x>0.06&&cUv.x<0.29&&cUv.y<0.66)||(cUv.x>0.80&&cUv.x<0.93&&cUv.y<0.60)){sAng=1.5707963;}\n" +
+        "      // Fluid vorticity steers brush stroke orientation live!\n" +
+        "      float fMag=length(fluidV);\n" +
+        "      if(fMag>0.04){sAng=mix(sAng,atan(fluidV.y,fluidV.x),clamp(fMag*0.85,0.0,0.85));}\n" +
+        "      sAng+=(rnd.x-0.5)*0.22;\n" +
+        "      float ca=cos(-sAng), sa=sin(-sAng);\n" +
+        "      vec2 rel=mat2(ca,-sa,sa,ca)*(p-center);\n" +
+        "      // Elongated hog-bristle dab aspect ratio (2.4 : 1)\n" +
+        "      vec2 eRel=vec2(rel.x*0.48,rel.y*1.28);\n" +
+        "      float d=dot(eRel,eRel);\n" +
+        "      if(d<bestD){bestD=d;bestRel=eRel;bestUv=cUv;bestAng=sAng;bestSeed=rnd.y;}\n" +
+        "    }\n" +
+        "  }\n" +
+        "  float dummyA=0.0, dummyS=1.0;\n" +
+        "  vec4 sc=sampleLandscape(bestUv,pal,t,asp,dummyA,dummyS);\n" +
+        "  dabCol=sc.rgb*(0.93+0.14*bestSeed);\n" +
+        "  // Individual parallel hog-bristle hair grooves + raised trailing impasto paint lip\n" +
+        "  float hair1=vnoise(vec2(bestRel.x*3.5+bestSeed*11.0,bestRel.y*22.0));\n" +
+        "  float hair2=vnoise(vec2(bestRel.x*6.5+bestSeed*23.0,bestRel.y*42.0));\n" +
+        "  float hairs=mix(hair1,hair2,0.45);\n" +
+        "  float body=smoothstep(0.92,0.18,bestD);\n" +
+        "  float rimLip=smoothstep(0.28,0.72,bestD)*smoothstep(0.95,0.68,bestD);\n" +
+        "  bristleH=clamp(body*(0.42+0.55*hairs)+rimLip*0.48+sc.a*0.18,0.0,1.0);\n" +
+        "  dabMask=body;\n" +
+        "}\n" +
+        "void main(){\n" +
         "  float t=uP[2], sc=uP[3], mode=uP[4], rel=uP[6], peel=uP[7];\n" +
         "  int pal=int(uP[5]+0.5);\n" +
         "  vec2 asp=vec2(max(uP[0]/max(uP[1],1.0),0.5),1.0);\n" +
-        "  vec2 eps=vec2(4.0/max(uP[0],300.0),4.0/max(uP[1],200.0));\n" +
-        "  float fL=baseField(vUv-vec2(eps.x,0.0),t,sc), fR=baseField(vUv+vec2(eps.x,0.0),t,sc);\n" +
-        "  float fD=baseField(vUv-vec2(0.0,eps.y),t,sc), fU=baseField(vUv+vec2(0.0,eps.y),t,sc);\n" +
-        "  float gx=(fR-fL)*0.5, gy=(fU-fD)*0.5;\n" +
-        "  vec4 tr=texture(uTex0,vUv);\n" +
-        "  gx+=tr.x*0.35; gy+=tr.y*0.35;\n" +
-        "  float jxx=gx*gx, jyy=gy*gy, jxy=gx*gy;\n" +
-        "  float theta=0.5*atan(2.0*jxy,jxx-jyy)+1.5707963;\n" +
-        "  float aniso=sqrt(max((jxx-jyy)*(jxx-jyy)+4.0*jxy*jxy,0.0))/max(jxx+jyy+0.002,0.002);\n" +
-        "  float cs=cos(theta), sn=sin(theta);\n" +
-        "  vec2 rotP=mat2(cs,-sn,sn,cs)*((vUv-0.5)*asp);\n" +
-        "  float bend=rotP.x*rotP.x*mix(0.32,0.14,step(1.5,mode));\n" +
-        "  vec2 brP=vec2(rotP.x,rotP.y+bend*0.18);\n" +
-        "  float fScale=mix(26.0,15.0,step(0.5,mode));\n" +
-        "  float r1=vnoise(vec2(brP.x*fScale*0.35,brP.y*fScale*4.6));\n" +
-        "  float r2=vnoise(vec2(brP.x*fScale*0.75+3.1,brP.y*fScale*9.8));\n" +
-        "  float ridges=mix(r1,r2,0.42);\n" +
-        "  float tooth=vnoise(vUv*asp*145.0)*0.6+vnoise(vUv*asp*290.0)*0.4;\n" +
-        "  float load=clamp(0.52+0.42*fbm(brP*6.0+vec2(t*0.03,0.0))+tr.z*0.48,0.0,1.0);\n" +
-        "  float dryEdge=smoothstep(0.18,0.82,ridges*load+tooth*0.18);\n" +
-        "  float f0=baseField(vUv+vec2(cs,sn)*0.012*aniso,t,sc);\n" +
-        "  float fLayer2=baseField(vUv*1.18-vec2(0.04,0.02)+tr.xy*0.05,t*0.8,sc+0.2);\n" +
-        "  vec3 c2,c3; vec3 c1=pickPalette(pal,c2,c3).rgb;\n" +
-        "  vec3 deepOcean=vec3(0.025,0.062,0.095);\n" +
-        "  float mixT=clamp(f0*0.88+tr.w*0.42-0.14,0.0,1.0);\n" +
-        "  vec3 kmAB=kmMix(c1,c2,mixT);\n" +
-        "  vec3 kmWarm=kmMix(kmAB,c3,smoothstep(0.48,0.92,fLayer2+tr.z*0.35)*0.65);\n" +
-        "  vec3 paintCol=mix(deepOcean,kmWarm,smoothstep(0.06,0.78,load*0.85+f0*0.4));\n" +
-        "  float impH=0.0;\n" +
+        "  vec4 fl=texture(uTex0,vUv);\n" +
+        "  float sAng=0.0, bSc=1.0;\n" +
+        "  vec2 warpUv=clamp(vUv+fl.xy*mix(0.012,0.036,step(0.5,mode)),0.002,0.998);\n" +
+        "  vec4 baseSc=sampleLandscape(warpUv,pal,t,asp,sAng,bSc);\n" +
+        "  vec3 paintCol=baseSc.rgb;\n" +
+        "  float impH=0.35;\n" +
         "  if(mode<0.5){\n" +
-        "    paintCol=kmMix(paintCol,c2,smoothstep(0.62,0.95,ridges*load)*0.36);\n" +
-        "    impH=clamp((ridges*0.64+dryEdge*0.24+tr.z*0.42)*rel*(0.65+0.45*aniso),0.0,1.0);\n" +
+        "    // Mode 0: True Maxime Heckel Directional Multi-Scale Hog-Bristle Impasto\n" +
+        "    vec3 cCoarse,cFine; float hCoarse,hFine,mCoarse,mFine;\n" +
+        "    evalBrushLayer(warpUv,asp,26.0,t,pal,fl.xy,cCoarse,hCoarse,mCoarse);\n" +
+        "    evalBrushLayer(warpUv+vec2(0.004,-0.003),asp,56.0,t,pal,fl.xy,cFine,hFine,mFine);\n" +
+        "    // Keep windows & moon disc crisp through fine dabs while sky/water get rich chunky blocking\n" +
+        "    float detailKeep=clamp(baseSc.a*1.15+smoothstep(0.38,0.48,vUv.y)*smoothstep(0.58,0.44,vUv.y)*0.55,0.28,0.88);\n" +
+        "    paintCol=mix(cCoarse,cFine,detailKeep*mFine);\n" +
+        "    // Subtle canvas linen weave tooth visible in paint valleys\n" +
+        "    float weave=0.5+0.25*sin(vUv.x*asp.x*320.0)+0.25*sin(vUv.y*320.0);\n" +
+        "    impH=clamp(mix(hCoarse,hFine,0.58)*rel+weave*0.09+fl.z*0.18,0.0,1.0);\n" +
         "  } else if(mode<1.5){\n" +
-        "    vec3 glaze=kmMix(c1,c2,smoothstep(0.25,0.85,fLayer2));\n" +
-        "    paintCol=mix(paintCol,glaze,0.38)*mix(0.86,1.12,ridges);\n" +
-        "    impH=clamp((ridges*0.40+load*0.25+tr.z*0.30)*rel*0.72,0.0,1.0);\n" +
+        "    // Mode 1: VL_Shch Eulerian Navier-Stokes Vorticity Ribbons + Wet Oil Glaze\n" +
+        "    vec2 curlUv=clamp(vUv-fl.xy*0.048,0.002,0.998);\n" +
+        "    vec4 cAdv=sampleLandscape(curlUv,pal,t,asp,sAng,bSc);\n" +
+        "    vec3 ribA=vec3(0.24,0.82,0.78); vec3 ribB=vec3(0.96,0.74,0.28); vec3 ribC=vec3(0.90,0.16,0.45);\n" +
+        "    float vSpeed=clamp(length(fl.xy)*1.4,0.0,1.0);\n" +
+        "    float fil=smoothstep(0.14,0.78,fl.w*1.35+vSpeed*0.55);\n" +
+        "    float streak=vnoise(vec2(vUv.x*asp.x*24.0-fl.x*18.0,vUv.y*24.0-fl.y*18.0));\n" +
+        "    vec3 dyeCol=mix(ribA,ribB,smoothstep(0.2,0.8,streak));\n" +
+        "    dyeCol=mix(dyeCol,ribC,smoothstep(0.58,0.92,fl.w)*0.48);\n" +
+        "    paintCol=mix(cAdv.rgb,kmMix(cAdv.rgb,dyeCol,0.68),fil*0.72);\n" +
+        "    paintCol+=dyeCol*pow(vSpeed,1.8)*0.24;\n" +
+        "    impH=clamp(0.28+fil*0.46+streak*0.20,0.0,1.0);\n" +
         "  } else {\n" +
-        "    float gran=smoothstep(0.28,0.78,tooth*0.72+r1*0.35);\n" +
-        "    float bloom=smoothstep(0.46,0.62,f0)-smoothstep(0.62,0.76,f0);\n" +
-        "    vec3 paper=vec3(0.08,0.12,0.15)+vec3(0.06,0.055,0.045)*tooth;\n" +
-        "    vec3 wash=kmMix(c1,c2,clamp(f0*1.12+tr.w*0.35,0.0,1.0));\n" +
-        "    wash=kmMix(wash,c3,bloom*0.58);\n" +
-        "    paintCol=mix(paper,wash,clamp(0.42+0.52*gran+tr.z*0.35,0.0,0.94));\n" +
-        "    impH=clamp((tooth*0.42+bloom*0.36+tr.z*0.18)*0.45,0.0,1.0);\n" +
+        "    // Mode 2: Archival Cold-Press Watercolor Wash + 0.18mm Architectural Nib Linework\n" +
+        "    float paperGrain=vnoise(vUv*asp*190.0)*0.6+vnoise(vUv*asp*380.0)*0.4;\n" +
+        "    vec3 ragPaper=vec3(0.91,0.89,0.84)-vec3(0.05,0.045,0.04)*paperGrain;\n" +
+        "    float washN=fbm(vUv*asp*6.5+fl.xy*1.2);\n" +
+        "    float backrun=smoothstep(0.46,0.54,washN)-smoothstep(0.54,0.62,washN);\n" +
+        "    vec3 pig=mix(vec3(0.12,0.26,0.42),baseSc.rgb*1.25+vec3(0.06,0.05,0.03),0.76);\n" +
+        "    float pigmentDensity=clamp(0.42+0.44*paperGrain+backrun*0.36+fl.z*0.22,0.0,0.92);\n" +
+        "    paintCol=mix(ragPaper,pig,pigmentDensity);\n" +
+        "    // Crisp 0.18mm Sepia-Bistre architectural nib silhouette ink aligned with wash\n" +
+        "    vec2 hm0=harbourMask(warpUv); vec2 hmX=harbourMask(warpUv+vec2(0.0020,0.0)); vec2 hmY=harbourMask(warpUv+vec2(0.0,0.0030));\n" +
+        "    float inkEdge=clamp(abs(hm0.x-hmX.x)+abs(hm0.x-hmY.x)+smoothstep(0.0038,0.0,abs(warpUv.y-ridgeNear(warpUv.x)))*0.72+smoothstep(0.0038,0.0,abs(warpUv.y-ridgeFar(warpUv.x)))*0.48,0.0,1.0);\n" +
+        "    paintCol=mix(paintCol,vec3(0.10,0.08,0.07),inkEdge*0.78);\n" +
+        "    impH=clamp(paperGrain*0.45+backrun*0.25,0.0,1.0);\n" +
         "  }\n" +
-        "  if(peel>0.5){float band=smoothstep(0.2,0.8,fLayer2);paintCol=mix(paintCol,kmAB*1.08,0.35*band);}\n" +
+        "  if(peel>0.5){\n" +
+        "    // RGBA Depth-Peel Architectural Stratum Inspection (Everyday Practice inspired)\n" +
+        "    float zBand=smoothstep(0.44,0.445,vUv.y)*0.5+step(0.5,harbourMask(vUv).x)*0.5;\n" +
+        "    float iso=smoothstep(0.94,0.99,abs(sin((vUv.x*asp.x+vUv.y)*24.0)))+smoothstep(0.94,0.99,abs(sin((vUv.x*asp.x-vUv.y)*24.0)));\n" +
+        "    paintCol=mix(paintCol,vec3(0.90,0.10,0.42),clamp(iso*0.28+abs(zBand-0.5)*0.12,0.0,0.45));\n" +
+        "  }\n" +
         "  oCol=vec4(paintCol,impH);\n" +
         "}\n";
 }
@@ -197,17 +373,15 @@ fn fs_paint() -> str {
     return fs_paint_part1() + fs_paint_part2();
 }
 
+// Pass 2: Grazing Studio Raking Light + Anisotropic Hog-Bristle Specular Relief
 fn fs_light() -> str {
     return "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 oCol;\n" +
         "uniform sampler2D uTex0;\nuniform sampler2D uTex1;\nuniform float uP[16];\n" +
         glsl_noise() +
         "void main(){\n" +
-        "  vec2 texel=vec2(1.4/max(uP[0],300.0),1.4/max(uP[1],200.0));\n" +
-        "  float px=uP[4], py=uP[5], mode=uP[6], rel=uP[7], sc=uP[3];\n" +
-        "  vec2 par=(vec2(px,py)-0.5)*0.018;\n" +
+        "  vec2 texel=vec2(1.25/max(uP[0],300.0),1.25/max(uP[1],200.0));\n" +
+        "  float px=uP[4], py=uP[5], mode=uP[6], rel=uP[7];\n" +
         "  vec4 c0=texture(uTex0,clamp(vUv,0.002,0.998));\n" +
-        "  vec4 cDeep=texture(uTex0,clamp(vUv-par*0.9,0.002,0.998));\n" +
-        "  vec4 cGlaze=texture(uTex0,clamp(vUv+par*1.1,0.002,0.998));\n" +
         "  float hTL=texture(uTex0,vUv+vec2(-texel.x,texel.y)).a;\n" +
         "  float hT =texture(uTex0,vUv+vec2(0.0,texel.y)).a;\n" +
         "  float hTR=texture(uTex0,vUv+vec2(texel.x,texel.y)).a;\n" +
@@ -218,35 +392,35 @@ fn fs_light() -> str {
         "  float hBR=texture(uTex0,vUv+vec2(texel.x,-texel.y)).a;\n" +
         "  float dX=(hTR+2.0*hR+hBR)-(hTL+2.0*hL+hBL);\n" +
         "  float dY=(hTL+2.0*hT+hTR)-(hBL+2.0*hB+hBR);\n" +
-        "  float strength=mix(4.2,2.4,step(0.5,mode))*mix(1.0,0.45,step(1.5,mode))*rel;\n" +
+        "  float strength=mix(3.6,2.1,step(0.5,mode))*mix(1.0,0.32,step(1.5,mode))*rel;\n" +
         "  vec3 N=normalize(vec3(-dX*strength,-dY*strength,1.0));\n" +
-        "  vec3 L=normalize(vec3((px-0.5)*2.1,(py-0.45)*1.8+0.42,0.68));\n" +
+        "  vec3 L=normalize(vec3((px-0.5)*1.9+0.35,(py-0.45)*1.5+0.55,0.72));\n" +
         "  vec3 V=vec3(0.0,0.0,1.0);\n" +
         "  vec3 H=normalize(L+V);\n" +
         "  float ndl=max(dot(N,L),0.0);\n" +
         "  float ndh=max(dot(N,H),0.0);\n" +
-        "  float rough=mix(0.28,0.18,step(0.5,mode));\n" +
+        "  float rough=mix(0.24,0.16,step(0.5,mode));\n" +
         "  float a2=rough*rough;\n" +
         "  float denom=ndh*ndh*(a2-1.0)+1.0;\n" +
         "  float ggx=a2/(3.14159*denom*denom+1e-4);\n" +
-        "  vec3 T=normalize(vec3(-N.y,N.x,0.15));\n" +
+        "  vec3 T=normalize(vec3(-N.y,N.x,0.12));\n" +
         "  float tdh=dot(T,H);\n" +
-        "  float kk=pow(sqrt(max(1.0-tdh*tdh,0.001)),18.0)*0.28;\n" +
-        "  vec3 albedo=mix(cDeep.rgb*0.86,c0.rgb,0.78)+cGlaze.rgb*0.14*c0.a;\n" +
-        "  vec3 skyAmb=vec3(0.24,0.34,0.42)*0.48;\n" +
-        "  vec3 warmKey=vec3(1.06,0.92,0.74)*(0.42+0.78*ndl);\n" +
-        "  vec3 spec=vec3(1.02,0.90,0.70)*(ggx*0.14+kk)*(0.35+0.65*c0.a);\n" +
-        "  vec3 trCol=vec3(0.32,0.88,0.82)*texture(uTex1,vUv).z*0.09;\n" +
-        "  vec3 col=albedo*(skyAmb+warmKey)+spec+trCol;\n" +
-        "  float edgeNoise=(fbm(vUv*5.5+vec2(0.0,sc*0.4))-0.5)*0.11;\n" +
-        "  float mx=smoothstep(0.0,0.12,vUv.x+edgeNoise)*smoothstep(0.0,0.12,1.0-vUv.x+edgeNoise);\n" +
-        "  float my=smoothstep(0.0,0.14,vUv.y+edgeNoise)*smoothstep(0.0,0.14,1.0-vUv.y+edgeNoise);\n" +
-        "  float mask=clamp(mx*my,0.0,1.0);\n" +
+        "  float kk=pow(sqrt(max(1.0-tdh*tdh,0.001)),22.0)*0.22;\n" +
+        "  // Preserve luminous watercolor rag brightness vs deep observatory impasto\n" +
+        "  vec3 col=c0.rgb;\n" +
+        "  if(mode<1.5){\n" +
+        "    vec3 lightBal=vec3(0.32,0.38,0.44)*0.44+vec3(1.04,0.95,0.82)*(0.58+0.62*ndl);\n" +
+        "    vec3 spec=vec3(1.04,0.94,0.76)*(ggx*0.11+kk*0.75)*(0.25+0.75*c0.a);\n" +
+        "    col=c0.rgb*lightBal+spec;\n" +
+        "  } else {\n" +
+        "    col=c0.rgb*(0.86+0.20*ndl);\n" +
+        "  }\n" +
         "  vec3 tone=agxSoft(col);\n" +
-        "  oCol=vec4(tone*mask,mask);\n" +
+        "  oCol=vec4(tone,1.0);\n" +
         "}\n";
 }
 
+// Mode 3: Manning-Eroded Navajo Sandstone Slot Canyon (upgraded crisp strata & optical survey sphere)
 fn fs_sandstone_part1() -> str {
     return "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 oCol;\n" +
         "uniform float uP[16];\n" +
@@ -282,23 +456,23 @@ fn fs_sandstone_part2() -> str {
     return "vec3 rockAlbedo(vec3 p){\n" +
         "  float l=laminaField(p);\n" +
         "  float varnish=smoothstep(0.64,0.92,fbm(vec2(p.z*2.2,p.y*0.6)));\n" +
-        "  vec3 sienna=vec3(0.56,0.24,0.16), ochre=vec3(0.86,0.52,0.26), apricot=vec3(0.94,0.74,0.48);\n" +
+        "  vec3 sienna=vec3(0.56,0.22,0.14), ochre=vec3(0.86,0.50,0.24), apricot=vec3(0.95,0.75,0.48);\n" +
         "  vec3 base=mix(sienna,ochre,smoothstep(0.14,0.68,l));\n" +
-        "  base=mix(base,apricot,smoothstep(0.70,0.95,l)*0.62);\n" +
-        "  return mix(base,vec3(0.22,0.14,0.16),varnish*0.26);\n" +
+        "  base=mix(base,apricot,smoothstep(0.70,0.95,l)*0.65);\n" +
+        "  return mix(base,vec3(0.20,0.12,0.14),varnish*0.26);\n" +
         "}\n" +
         "vec3 shadeCanyon(vec3 p,vec3 n,vec3 rd,vec3 sunDir){\n" +
         "  vec3 alb=rockAlbedo(p);\n" +
         "  float skyVis=smoothstep(-1.0,1.45,p.y)*clamp(0.42+0.58*n.y,0.08,1.0);\n" +
         "  float sunDot=max(dot(n,sunDir),0.0);\n" +
         "  float slit=smoothstep(-0.35,0.95,p.y+0.42*n.y);\n" +
-        "  vec3 direct=vec3(1.32,0.98,0.68)*sunDot*slit;\n" +
-        "  vec3 r1=alb*vec3(1.06,0.62,0.34)*(0.38+0.62*skyVis);\n" +
-        "  vec3 r2=alb*alb*vec3(1.18,0.46,0.24)*(0.45+0.55*(1.0-abs(n.y)));\n" +
+        "  vec3 direct=vec3(1.36,0.98,0.68)*sunDot*slit;\n" +
+        "  vec3 r1=alb*vec3(1.08,0.60,0.32)*(0.38+0.62*skyVis);\n" +
+        "  vec3 r2=alb*alb*vec3(1.22,0.44,0.22)*(0.45+0.55*(1.0-abs(n.y)));\n" +
         "  vec3 r3=vec3(0.32,0.14,0.18)*(1.0-skyVis)*0.55;\n" +
-        "  vec3 skyCol=vec3(0.20,0.48,0.72)*skyVis*0.42;\n" +
-        "  float glint=pow(max(dot(reflect(-sunDir,n),-rd),0.0),32.0)*step(0.70,vnoise(p.xz*26.0+p.y*14.0))*0.24;\n" +
-        "  return alb*(direct+r1*0.62+r2*0.68+skyCol)+r3*alb+vec3(1.0,0.90,0.76)*glint;\n" +
+        "  vec3 skyCol=vec3(0.18,0.46,0.74)*skyVis*0.44;\n" +
+        "  float glint=pow(max(dot(reflect(-sunDir,n),-rd),0.0),32.0)*step(0.72,vnoise(p.xz*28.0+p.y*14.0))*0.24;\n" +
+        "  return alb*(direct+r1*0.64+r2*0.70+skyCol)+r3*alb+vec3(1.0,0.90,0.76)*glint;\n" +
         "}\n" +
         "void main(){\n" +
         "  vec2 asp=vec2(max(uP[0]/max(uP[1],1.0),0.5),1.0);\n" +
@@ -316,7 +490,7 @@ fn fs_sandstone_part2() -> str {
         "    td+=d*0.52; if(td>18.0) break;\n" +
         "  }\n" +
         "  if(hitM==-1&&rd.y<0.22){hitM=0;}\n" +
-        "  vec3 col=mix(vec3(0.18,0.44,0.68),vec3(0.95,0.78,0.52),smoothstep(0.15,0.95,rd.y*0.6+0.5));\n" +
+        "  vec3 col=mix(vec3(0.16,0.44,0.70),vec3(0.95,0.78,0.52),smoothstep(0.15,0.95,rd.y*0.6+0.5));\n" +
         "  if(hitM==0){\n" +
         "    vec3 pos=ro+rd*td; vec3 n=calcN(pos);\n" +
         "    col=shadeCanyon(pos,n,rd,sunDir);\n" +
@@ -325,12 +499,12 @@ fn fs_sandstone_part2() -> str {
         "    vec3 pos=ro+rd*td; vec3 n=calcN(pos);\n" +
         "    vec3 rf=reflect(rd,n);\n" +
         "    float fres=0.22+0.78*pow(1.0-max(dot(n,-rd),0.0),4.0);\n" +
-        "    vec3 env=mix(vec3(0.84,0.46,0.24),vec3(0.32,0.68,0.90),smoothstep(-0.18,0.62,rf.y));\n" +
-        "    float sp=pow(max(dot(rf,sunDir),0.0),48.0);\n" +
-        "    col=mix(vec3(0.78,0.60,0.34)*0.52,env*vec3(1.04,0.90,0.70),fres)+vec3(1.0,0.92,0.76)*sp*0.72;\n" +
+        "    vec3 env=mix(vec3(0.84,0.46,0.24),vec3(0.28,0.68,0.92),smoothstep(-0.18,0.62,rf.y));\n" +
+        "    float sp=pow(max(dot(rf,sunDir),0.0),52.0);\n" +
+        "    col=mix(vec3(0.78,0.60,0.34)*0.52,env*vec3(1.04,0.90,0.70),fres)+vec3(1.0,0.92,0.76)*sp*0.74;\n" +
         "  }\n" +
-        "  float en=(fbm(vUv*5.0)-0.5)*0.10;\n" +
-        "  float mask=clamp(smoothstep(0.0,0.12,vUv.x+en)*smoothstep(0.0,0.12,1.0-vUv.x+en)*smoothstep(0.0,0.13,vUv.y+en)*smoothstep(0.0,0.13,1.0-vUv.y+en),0.0,1.0);\n" +
+        "  float deckle=(fbm(vUv*14.0)-0.5)*0.018;\n" +
+        "  float mask=clamp(smoothstep(0.006,0.024,vUv.x+deckle)*smoothstep(0.006,0.024,1.0-vUv.x+deckle)*smoothstep(0.008,0.028,vUv.y+deckle)*smoothstep(0.008,0.028,1.0-vUv.y+deckle),0.0,1.0);\n" +
         "  vec3 tone=agxSoft(col);\n" +
         "  oCol=vec4(tone*mask,mask);\n" +
         "}\n";
@@ -340,28 +514,35 @@ fn fs_sandstone() -> str {
     return fs_sandstone_part1() + fs_sandstone_part2();
 }
 
+// Mode 4: Crystal 7-Wavelength Cauchy Optical Caustics over Honed Slate & Beveled Schott Glass Lens
+// Zero concentric brown bullseye rings! Genuine multi-directional wave refraction + sharp spectral filaments.
 fn fs_caustics_part1() -> str {
     return "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 oCol;\n" +
         "uniform float uP[16];\n" +
         glsl_noise() +
         "float waveH(vec2 q,float t,vec2 ptr){\n" +
-        "  float r1=sin(q.x*6.2+t*1.65)*cos(q.y*5.4-t*1.25)*0.045;\n" +
-        "  float r2=sin(length(q-vec2(0.18,-0.12))*12.5-t*2.4)*0.028;\n" +
+        "  // Multi-directional Gerstner-like wave train (zero concentric bullseye artifacts)\n" +
+        "  float w=0.0;\n" +
+        "  w+=sin(dot(q,vec2(3.8,2.1))+t*1.15)*0.032;\n" +
+        "  w+=sin(dot(q,vec2(-2.9,4.4))-t*1.42)*0.026;\n" +
+        "  w+=sin(dot(q,vec2(5.6,-3.3))+t*0.88)*0.018;\n" +
+        "  w+=sin(dot(q,vec2(-4.7,-5.1))-t*1.65)*0.014;\n" +
+        "  w+=(fbm(q*2.4+vec2(t*0.18,-t*0.14))-0.5)*0.048;\n" +
         "  float dp=length(q-ptr);\n" +
-        "  float rp=sin(dp*18.0-t*4.2)*exp(-dp*2.4)*0.052;\n" +
-        "  return r1+r2+rp+fbm(q*3.4+vec2(t*0.25,-t*0.18))*0.032;\n" +
+        "  w+=sin(dp*14.0-t*3.6)*exp(-dp*2.8)*0.028;\n" +
+        "  return w;\n" +
         "}\n" +
         "vec2 waveGrad(vec2 q,float t,vec2 ptr){\n" +
-        "  float e=0.014;\n" +
+        "  float e=0.016;\n" +
         "  return vec2(waveH(q+vec2(e,0.0),t,ptr)-waveH(q-vec2(e,0.0),t,ptr),\n" +
         "              waveH(q+vec2(0.0,e),t,ptr)-waveH(q-vec2(0.0,e),t,ptr))/(2.0*e);\n" +
         "}\n" +
         "vec2 landPt(vec2 q,float t,vec2 ptr,float ior,vec2 sunXZ){\n" +
         "  vec2 g=waveGrad(q,t,ptr);\n" +
-        "  vec3 n=normalize(vec3(-g.x,1.0,-g.y));\n" +
+        "  vec3 n=normalize(vec3(-g.x*1.35,1.0,-g.y*1.35));\n" +
         "  vec3 L=normalize(vec3(sunXZ.x,-1.0,sunXZ.y));\n" +
         "  vec3 rf=refract(L,n,1.0/ior);\n" +
-        "  float depth=0.68+0.12*waveH(q,t,ptr);\n" +
+        "  float depth=0.72+0.12*waveH(q,t,ptr);\n" +
         "  return q+rf.xz*(depth/max(-rf.y,0.18));\n" +
         "}\n" +
         "float jacobianFlux(vec2 q,float t,vec2 ptr,float ior,vec2 sunXZ){\n" +
@@ -369,61 +550,70 @@ fn fs_caustics_part1() -> str {
         "  vec2 dx=(landPt(q+vec2(e,0.0),t,ptr,ior,sunXZ)-landPt(q-vec2(e,0.0),t,ptr,ior,sunXZ))/(2.0*e);\n" +
         "  vec2 dy=(landPt(q+vec2(0.0,e),t,ptr,ior,sunXZ)-landPt(q-vec2(0.0,e),t,ptr,ior,sunXZ))/(2.0*e);\n" +
         "  float det=abs(dx.x*dy.y-dx.y*dy.x);\n" +
-        "  return clamp(0.42/(0.14+det),0.0,3.2);\n" +
+        "  return clamp(0.28/(0.08+det*det*1.4),0.0,2.8);\n" +
         "}\n";
 }
 
 fn fs_caustics_part2() -> str {
     return "vec3 spectral7(vec2 q,float t,vec2 ptr,vec2 sunXZ){\n" +
         "  float lams[7]=float[7](0.42,0.46,0.50,0.54,0.58,0.62,0.66);\n" +
-        "  vec3 wts[7]=vec3[7](vec3(0.32,0.08,0.88),vec3(0.06,0.42,0.92),vec3(0.05,0.82,0.74),\n" +
-        "    vec3(0.32,0.90,0.22),vec3(0.92,0.76,0.08),vec3(0.96,0.34,0.06),vec3(0.78,0.10,0.08));\n" +
+        "  vec3 wts[7]=vec3[7](vec3(0.32,0.08,0.92),vec3(0.06,0.44,0.94),vec3(0.05,0.84,0.78),\n" +
+        "    vec3(0.32,0.92,0.22),vec3(0.94,0.78,0.08),vec3(0.98,0.36,0.08),vec3(0.84,0.10,0.26));\n" +
         "  vec3 sum=vec3(0.0);\n" +
         "  for(int i=0;i<7;i++){\n" +
         "    float ior=1.324+0.003046/(lams[i]*lams[i]);\n" +
-        "    float shift=(ior-1.333)*3.6;\n" +
+        "    float shift=(ior-1.333)*5.2;\n" +
         "    float f=jacobianFlux(q+sunXZ*shift,t,ptr,ior,sunXZ);\n" +
-        "    sum+=wts[i]*pow(f,1.48)*0.27;\n" +
+        "    sum+=wts[i]*pow(f,1.72)*0.19;\n" +
         "  }\n" +
         "  return sum;\n" +
         "}\n" +
-        "vec3 woodTable(vec2 q){\n" +
-        "  float grain=sin(q.x*16.0+fbm(q*3.2)*4.2)*0.5+0.5;\n" +
-        "  float fine=vnoise(vec2(q.x*48.0,q.y*6.0));\n" +
-        "  vec3 darkW=vec3(0.075,0.052,0.042), warmW=vec3(0.18,0.115,0.078);\n" +
-        "  return mix(darkW,warmW,grain*0.65+fine*0.25);\n" +
+        "vec3 honedBasalt(vec2 q){\n" +
+        "  float strata=fbm(vec2(q.x*3.2,q.y*5.4));\n" +
+        "  float pores=vnoise(q*54.0)*0.5+vnoise(q*112.0)*0.5;\n" +
+        "  // Clean architectural ashlar joint lines\n" +
+        "  float jx=smoothstep(0.008,0.0,abs(fract(q.x*0.62)-0.5));\n" +
+        "  float jy=smoothstep(0.008,0.0,abs(fract(q.y*0.88)-0.5));\n" +
+        "  vec3 sDark=vec3(0.065,0.085,0.105), sMid=vec3(0.135,0.165,0.195);\n" +
+        "  vec3 stone=mix(sDark,sMid,strata*0.65+pores*0.35);\n" +
+        "  return stone*(1.0-0.28*max(jx,jy));\n" +
         "}\n" +
         "void main(){\n" +
         "  vec2 asp=vec2(max(uP[0]/max(uP[1],1.0),0.5),1.0);\n" +
         "  vec2 p=(vUv*2.0-1.0)*asp;\n" +
         "  float t=uP[2], px=uP[4], py=uP[5];\n" +
         "  vec2 ptr=(vec2(px,py)*2.0-1.0)*asp*0.7;\n" +
-        "  vec2 sunXZ=vec2(0.46+(px-0.5)*0.65,-0.28+(py-0.5)*0.4);\n" +
-        "  vec2 tbl=p*vec2(1.05,1.35);\n" +
-        "  vec3 base=woodTable(tbl);\n" +
-        "  vec2 gC=vec2(-0.22,-0.04);\n" +
-        "  float rG=length((p-gC)*vec2(1.0,1.25));\n" +
-        "  vec2 caustC=gC+sunXZ*0.62;\n" +
-        "  float caustEnv=exp(-dot((p-caustC)*vec2(0.85,1.15),(p-caustC)*vec2(0.85,1.15))*1.35);\n" +
-        "  vec3 cFloor=spectral7(tbl*0.95,t,ptr,sunXZ)*(0.42+1.25*caustEnv);\n" +
-        "  float shadow=smoothstep(0.16,0.62,length((p-(gC+sunXZ*0.24))*vec2(1.0,1.35)));\n" +
-        "  vec3 col=base*(0.42+0.58*shadow)+cFloor*(0.52+0.48*shadow);\n" +
-        "  float vesselMask=smoothstep(0.54,0.47,rG);\n" +
-        "  if(vesselMask>0.001){\n" +
-        "    vec2 loc=(p-gC)/0.50;\n" +
-        "    float rim=smoothstep(0.76,0.98,length(loc));\n" +
-        "    float meniscus=smoothstep(0.68,0.88,length(loc))*smoothstep(1.0,0.88,length(loc));\n" +
-        "    vec2 wg=waveGrad(loc*1.3,t,ptr);\n" +
-        "    vec3 wn=normalize(vec3(-wg.x*1.4,1.0,-wg.y*1.4));\n" +
-        "    vec3 waterTint=vec3(0.14,0.44,0.52)*0.48+spectral7(loc*1.1,t,ptr,sunXZ)*0.62;\n" +
-        "    float spec=pow(max(dot(wn,normalize(vec3(sunXZ.x,0.82,sunXZ.y))),0.0),46.0);\n" +
-        "    float fres=0.14+0.86*pow(clamp(length(loc),0.0,1.0),3.2);\n" +
-        "    vec3 glassRim=mix(vec3(0.42,0.84,0.88),vec3(0.96,0.86,0.68),0.45)*(rim*0.85+meniscus*0.42);\n" +
-        "    vec3 inside=mix(col*0.65+waterTint,glassRim,fres*0.65)+vec3(1.0,0.95,0.85)*spec*0.68;\n" +
-        "    col=mix(col,inside,vesselMask);\n" +
+        "  vec2 sunXZ=vec2(0.48+(px-0.5)*0.65,-0.24+(py-0.5)*0.4);\n" +
+        "  vec3 base=honedBasalt(p*1.15);\n" +
+        "  vec2 gC=vec2(-0.34,0.02);\n" +
+        "  float rG=length((p-gC)*vec2(1.0,1.06));\n" +
+        "  // Projected focused spectral fan beside the Schott BK7 optical lens\n" +
+        "  vec2 focusC=gC+sunXZ*0.92;\n" +
+        "  float focusEnv=exp(-dot((p-focusC)*vec2(0.75,1.25),(p-focusC)*vec2(0.75,1.25))*1.4);\n" +
+        "  vec3 cFloor=spectral7(p*1.22,t,ptr,sunXZ)*(0.38+1.55*focusEnv);\n" +
+        "  // Rainbow dispersive fan edge from the lens bevel\n" +
+        "  float fanDist=length(p-(gC+sunXZ*0.68));\n" +
+        "  vec3 prismFan=vec3(exp(-pow((fanDist-0.46)*9.0,2.0)),exp(-pow((fanDist-0.52)*9.0,2.0)),exp(-pow((fanDist-0.58)*9.0,2.0)))*0.42*focusEnv;\n" +
+        "  float shadow=smoothstep(0.20,0.58,length((p-(gC+sunXZ*0.26))*vec2(1.0,1.12)));\n" +
+        "  vec3 col=base*(0.45+0.55*shadow)+cFloor*(0.55+0.45*shadow)+prismFan;\n" +
+        "  // Beveled cylindrical Schott BK7 optical glass lens element\n" +
+        "  float lensMask=smoothstep(0.48,0.455,rG);\n" +
+        "  if(lensMask>0.001){\n" +
+        "    vec2 loc=(p-gC)/0.46;\n" +
+        "    float rr=clamp(length(loc),0.0,1.0);\n" +
+        "    float rim=smoothstep(0.84,0.98,rr);\n" +
+        "    float innerRing=smoothstep(0.74,0.82,rr)*smoothstep(0.89,0.82,rr);\n" +
+        "    vec3 sphN=normalize(vec3(loc.x*0.72,loc.y*0.72,sqrt(max(1.0-rr*rr*0.6,0.05))));\n" +
+        "    vec2 refrUv=p+sphN.xy*0.16;\n" +
+        "    vec3 refrC=honedBasalt(refrUv*1.15)*0.82+spectral7(refrUv*1.35,t,ptr,sunXZ)*1.15;\n" +
+        "    float fres=0.08+0.92*pow(rr,3.4);\n" +
+        "    float spec=pow(max(dot(sphN,normalize(vec3(sunXZ.x,sunXZ.y,0.86))),0.0),76.0);\n" +
+        "    vec3 coat=mix(vec3(0.28,0.82,0.88),vec3(0.92,0.22,0.54),pow(rr,1.8));\n" +
+        "    vec3 inside=mix(refrC,coat*0.95,fres*0.58)+vec3(1.0,0.96,0.88)*(spec*0.92+innerRing*0.22+rim*0.42);\n" +
+        "    col=mix(col,inside,lensMask);\n" +
         "  }\n" +
-        "  float en=(fbm(vUv*5.2)-0.5)*0.10;\n" +
-        "  float mask=clamp(smoothstep(0.0,0.12,vUv.x+en)*smoothstep(0.0,0.12,1.0-vUv.x+en)*smoothstep(0.0,0.13,vUv.y+en)*smoothstep(0.0,0.13,1.0-vUv.y+en),0.0,1.0);\n" +
+        "  float deckle=(fbm(vUv*14.0)-0.5)*0.018;\n" +
+        "  float mask=clamp(smoothstep(0.006,0.024,vUv.x+deckle)*smoothstep(0.006,0.024,1.0-vUv.x+deckle)*smoothstep(0.008,0.028,vUv.y+deckle)*smoothstep(0.008,0.028,1.0-vUv.y+deckle),0.0,1.0);\n" +
         "  vec3 tone=agxSoft(col);\n" +
         "  oCol=vec4(tone*mask,mask);\n" +
         "}\n";
@@ -463,11 +653,11 @@ fn u_light(st: AtmoState) -> Vec<f64> {
 }
 
 fn mode_caption(idx: i32) -> str {
-    if idx == 1 { return "Wet-on-wet oil glaze along curl-noise currents with Kubelka-Munk optical pigment mixing."; }
-    if idx == 2 { return "Cold-press watercolor granulation and capillary bloom over translucent indigo and ochre washes."; }
-    if idx == 3 { return "Manning-eroded Navajo sandstone slot canyon with cross-bedded lamina strata and three-bounce red radiosity."; }
-    if idx == 4 { return "Seven-wavelength Cauchy glass-water dispersion with exact Jacobian photon flux caustics."; }
-    return "Structure-tensor steered hog-bristle impasto with Kubelka-Munk emerald pigment mixing and grazing relief light.";
+    if idx == 1 { return "Eulerian Navier-Stokes curl-vorticity filaments gliding over twilight harbour water reflections with wet oil specular sheen."; }
+    if idx == 2 { return "Archival cold-press watercolor wash with pigment granulation, capillary backruns, and 0.18mm bistre ink harbour contours."; }
+    if idx == 3 { return "Manning-eroded Navajo sandstone slot canyon with cross-bedded sedimentary strata and three-bounce terracotta radiosity."; }
+    if idx == 4 { return "Seven-wavelength Cauchy dispersion projected through a beveled Schott BK7 optical lens onto honed basalt ashlar stone."; }
+    return "Directional multi-scale hog-bristle impasto painting a haloed amber moon, mountain ridges, and lantern-lit harbour reflections in Kubelka-Munk Prussian and emerald water.";
 }
 
 fn f_to_idx(x: f64) -> i32 {
@@ -511,8 +701,8 @@ fn render_atmo(st: AtmoState) ~ Console {
 
 fn init() -> AtmoState ~ Console {
     let mut s: Vec<f64> = Vec::new();
-    s.push(0.0); s.push(0.0); s.push(0.58); s.push(0.52);
-    s.push(0.58); s.push(0.52); s.push(0.0); s.push(0.0);
+    s.push(0.0); s.push(0.0); s.push(0.58); s.push(0.56);
+    s.push(0.58); s.push(0.56); s.push(0.0); s.push(0.0);
     s.push(0.0); s.push(0.0); s.push(1.2); s.push(0.016);
     s.push(0.0); s.push(0.0); s.push(1280.0); s.push(580.0);
     s.push(1.0); s.push(0.0);

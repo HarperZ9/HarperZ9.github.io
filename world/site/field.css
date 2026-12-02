@@ -60,23 +60,23 @@ body:has(.gw-backdrop) {
   color: var(--ink);
 }
 
-/* Day / Drafting Plate theme when explicitly toggled to light */
+/* Day / Archival Limestone Drafting Plate theme (sampled from corpus sheet #e8e7e2) */
 :root[data-theme="light"] .gw-backdrop {
   background:
-    radial-gradient(ellipse 70% 44% at 16% 6%, rgba(180, 108, 22, 0.06), transparent 66%),
-    radial-gradient(ellipse 55% 40% at 84% 16%, rgba(30, 88, 128, 0.05), transparent 70%),
-    linear-gradient(180deg, #f8f7f3 0%, #f4f2ec 100%);
+    radial-gradient(ellipse 68% 42% at 14% 6%, rgba(201, 92, 22, 0.055), transparent 66%),
+    radial-gradient(ellipse 56% 42% at 86% 14%, rgba(29, 78, 115, 0.055), transparent 70%),
+    linear-gradient(180deg, #ecebe6 0%, #e8e7e2 56%, #e4e2dc 100%);
 }
 
 :root[data-theme="light"] body:has(.gw-backdrop) {
-  --ink: #111318;
-  --soft: #3f444e;
-  --wall: #f6f5f0;
-  --wall-2: #eae7df;
-  --line: rgba(17, 19, 24, 0.16);
-  --on-ink: #f6f5f0;
+  --ink: #14171d;
+  --soft: #3d434e;
+  --wall: #e8e7e2;
+  --wall-2: #dfddd6;
+  --line: rgba(20, 23, 29, 0.18);
+  --on-ink: #e8e7e2;
   color-scheme: light;
-  background: #f6f5f0;
+  background: #e8e7e2;
   color: var(--ink);
 }
 

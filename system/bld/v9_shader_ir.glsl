@@ -43,6 +43,16 @@ float sandstone_lamina_f32(float x, float y, float z) {
     return ((y * 4.5) + warp);
 }
 
+float hog_bristle_ridge_f32(float along, float across, float load) {
+    float lip = (1.0 - (along * along));
+    float groove = (0.5 + (0.5 * (across * 0.72)));
+    return (((groove * 0.65) + (lip * 0.35)) * load);
+}
+
+float vorticity_confinement_f32(float curl_val, float grad_mag, float eps) {
+    return ((curl_val * eps) / (grad_mag + 0.0005));
+}
+
 float agx_soft_ceiling_f32(float v) {
     return ((v / (1.0 + (v * 0.42))) * 0.92);
 }

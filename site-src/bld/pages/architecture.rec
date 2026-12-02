@@ -5,9 +5,10 @@ DESC|How BuildLang, Flywheel, The Playground, The Commons, and Articulate fit to
 CANON|https://harperz9.github.io/architecture.html
 GROUND|ocean
 HUE|brass
+BODY_CLASS|reading landmark
 H1|Platform Architecture
 LEDE|How 159 open repositories and native systems fit together: making checking cheaper than lying across BuildLang, Flywheel, The Playground, The Commons, and Articulate.
-META|Canonical Page|Hosted Directly in BuildLang v2.1.0
+META|Compiled natively in BuildLang v2.1.0
 WAY|#overview|Overview
 WAY|#lineage-rings|Six-Generation Lineage
 SEC|overview|Tools Are Philosophy: From Human Judgment to Verified Silicon
@@ -20,11 +21,9 @@ ITEM|<a href="/benchmarks.html">L3: Math, Physics, Control Theory &amp; Robotics
 ITEM|<a href="/superframe.html">L4: Unified Engine (Playground, RAW DX12, Low Water &amp; DAW)</a>|N99 &middot; N102 &middot; 583/583|Hybrid Voxel + Polygon zero-clipping core, 8-Strip Octahedral Impostors (70.17% overdraw cut), physical-model DAW (254/254 tests), and RAW DX12 modding showcase (583/583 runtime checks).
 ITEM|<a href="/flywheel.html">L5: Verification, Civic Truth &amp; Craft</a>|Flywheel &middot; CMMNS &middot; Articulate &middot; BuildUI|Offline hash-chained receipts, 40/40 BuildLang-compiled interactive exhibit hall, 42 playable videos, and 8 resume tracks (<a href="/hire.html">Hire &amp; Resumes</a>).
 P|Select any platform in the diagram or button row to trace what it consumes, what it produces, and how its receipts cross into the other platforms. With scripts off, the full open ecosystem and every cross-platform flow remain listed in full below.
-P|THE PLAYGRND / HarperZ9/superframe + raw
-P|A deterministic rendering engine and multi-medium creative suite. One seed produces images, living type, plotter lines, sound, and 3D worlds, while the native C++ Direct3D 12, Vulkan, and WebGPU renderer checks real-time lighting passes against ray-traced and path-traced references.
-P|Verified: 1 December 2026: BuildLang v2.1.0 self-hosted (GAPS=0) with N88 Daybreak Universal MCP, N89/N98 HyperSym-SDM (2.658 BPB CPU-only beating RTX 4090 Transformer), N90 Ring -1 RTL + Ring 0 BuildOS, N91 Math-Physics (398x FWHT / 346x Tropical), N92/N97 Fused GPU Ozaki-II (8.29x over RTX 4090 FP64, 120x more accurate), N93/N95 Debuild (192,797 funcs/s + debuild.exe), N96 Distillation &amp; TopK SAE (116x), N99 8-Strip Octahedral Impostors (70.17% overdraw collapse); Superframe Wave 2 DAW (254/254 tests); raw-rt9 Wave 1 (583/583 runtime checks) + RAW DX12 96/96 live moving-camera pass; and ecosystem_atlas.sqlite (287,847 lossless docs).
+P|The Playground unifies Superframe and RAW DX12 into one deterministic rendering engine and multi-medium creative suite. One seed produces images, living type, plotter lines, sound, and 3D worlds, while the native C++ Direct3D 12, Vulkan, and WebGPU renderer checks real-time lighting passes against ray-traced and path-traced references.
+P|Verified: 2 December 2026: BuildLang v2.1.0 self-hosted (GAPS=0) with N127 Sovereign Megastack &amp; Open API (BuildOS 6 HAL, Triple-Hybrid ML-KEM-1024 + ML-DSA-87 + SLH-DSA, BuildShield hot-patching, --airgap-lock with 0 ~ Network, 0 RWX JIT pages, BuildSheets 100K-cell DAG in 0.341 ms, 9-language 1-click migration in 0.195 ms at $0.00 tokens), N88 Daybreak Universal MCP, N89/N98/N104 HyperSym-SDM (1.799 BPB CPU-only), N90 Ring -1 RTL + Ring 0 BuildOS, N92/N97 Fused GPU Ozaki-II (8.29x over RTX 4090 FP64, 120x more accurate), N93/N95 Debuild (192,797 funcs/s), N99 8-Strip Octahedral Impostors (70.17% overdraw collapse), Superframe Wave 2 DAW (254/254 tests), and RAW DX12 v7.1.0 (583/583 runtime checks).
 P|Standalone tools and experiments have been consolidated into five super-project homes so shared checks, kernels, and releases stay in one tree.
-P|A deterministic rendering engine and multi-medium creative suite. One seed produces images, living type, plotter lines, sound, and 3D worlds, while the native C++ Direct3D 12, Vulkan, and WebGPU renderer checks real-time lighting passes against ray-traced and path-traced references.
 ITEM|Superframe|canonical record|Core multi-medium engine, marbled surfaces, Estuary Lantern, and consolidated colour, signal, and archive packages.
 ITEM|RAW DX12 &amp; Native|canonical record|Direct3D 12, Vulkan, and WebGPU renderer with RayQuery GI/RTAO, volumetric clouds, fluid fire/water, and 36 debug views.
 ITEM|Low Water|canonical record|Five-era narrative game built as the engine's full-scale world and lighting proof.
@@ -60,5 +59,6 @@ ITEM|Ring 4 (Oct to Nov 2026)|First Super-Project Convergence|30+ standalone rep
 ITEM|Ring 5 (1 December 2026)|Five-Platform Verification &amp; Rendering Stack|Self-hosted Stage-2 zero-C BuildLang (GAPS=0, beating gcc/rustc), N97 Ozaki-II GPU FP64, N104 CPU HyperSym-SDM (1.799 BPB), N105-N110 (stdlib, Shader IR, Art-into-Code, Control &amp; Sim2Real Robotics, 4-substrate BuildSDK, Rosetta-Iso specialist models), 31-package Flywheel, and BuildUI 4.0 across 40 canonical pages.
 VERIFIED|1 December 2026: all 8 pipelines (WF-01 to WF-08) and 6 evolutionary generations mapped directly from verified repository commits, SHA-256 receipts, and capability-public security boundaries.
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/architecture.css?v=world-01cfa6e772">
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v10-specimen.css?v=world-20261202-v2">
 EXTRA_HEAD|<script type="module" src="/world/site/architecture.js?v=world-01cfa6e772"></script>
 ANCHOR|datasets

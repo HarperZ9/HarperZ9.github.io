@@ -1,7 +1,8 @@
-// v9_shader_ir.bld: Pure BuildLang 2.1.0 Dual-Target GPU Fragment IR
+// v9_shader_ir.bld: Pure BuildLang 2.1.0 Dual-Target GPU Fragment IR (v10 Skydiving Overhaul)
 // Compiles cleanly via `buildc system/bld/v9_shader_ir.bld --target glsl -o system/bld/v9_shader_ir.glsl`
 // Branchless closed-form Kubelka-Munk pigment mixing, Cauchy 7-band dispersion,
-// Navajo sandstone cross-bedded lamina strata, and AgX soft-shoulder highlight ceiling.
+// Navajo sandstone cross-bedded lamina strata, directional hog-bristle relief,
+// Eulerian vorticity confinement, Everyday Practice B-Rep edge witness, and AgX shoulder.
 
 #[fragment]
 fn km_ratio_f32(r: f32) -> f32 {
@@ -46,6 +47,18 @@ fn cauchy_glass_ior_f32(wavelength_um: f32) -> f32 {
 fn sandstone_lamina_f32(x: f32, y: f32, z: f32) -> f32 {
     let warp: f32 = 0.18 * x + 0.11 * z;
     return y * 4.5 + warp;
+}
+
+#[fragment]
+fn hog_bristle_ridge_f32(along: f32, across: f32, load: f32) -> f32 {
+    let lip: f32 = 1.0 - (along * along);
+    let groove: f32 = 0.5 + 0.5 * (across * 0.72);
+    return (groove * 0.65 + lip * 0.35) * load;
+}
+
+#[fragment]
+fn vorticity_confinement_f32(curl_val: f32, grad_mag: f32, eps: f32) -> f32 {
+    return (curl_val * eps) / (grad_mag + 0.0005);
 }
 
 #[fragment]

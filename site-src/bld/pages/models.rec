@@ -7,4 +7,6 @@ GROUND|ocean
 HUE|rsrch
 BODY_CLASS|reading landmark
 MAIN_CLASS|
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v10-specimen.css?v=world-20261202-v2">
+EXTRA_HEAD|<script type="module" src="/world/site/v10-specimen-plates.js?v=world-20261202-v2"></script>
 RAW_BODY_FILE|site-src/bld/bodies/models.htm
