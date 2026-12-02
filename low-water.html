@@ -6,19 +6,19 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Low Water / Zain Dana Harper</title>
-<meta name="description" content="3D narrative civilization and moral-settlement game powered by deterministic BuildLang rules, spectral atmospheric lighting, and reproducible world state.">
+<meta name="description" content="3D narrative civilization and moral-settlement world powered by deterministic BuildLang simulation rules and Superframe spectral atmospheric lighting.">
 <link rel="canonical" href="https://harperz9.github.io/low-water.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zain Dana Harper">
 <meta property="og:title" content="Low Water / Zain Dana Harper">
-<meta property="og:description" content="3D narrative civilization and moral-settlement game powered by deterministic BuildLang rules, spectral atmospheric lighting, and reproducible world state.">
+<meta property="og:description" content="3D narrative civilization and moral-settlement world powered by deterministic BuildLang simulation rules and Superframe spectral atmospheric lighting.">
 <meta property="og:url" content="https://harperz9.github.io/low-water.html">
 <meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Low Water / Zain Dana Harper">
-<meta name="twitter:description" content="3D narrative civilization and moral-settlement game powered by deterministic BuildLang rules, spectral atmospheric lighting, and reproducible world state.">
+<meta name="twitter:description" content="3D narrative civilization and moral-settlement world powered by deterministic BuildLang simulation rules and Superframe spectral atmospheric lighting.">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
 <link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,8 +37,9 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 </style>
 <script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
 <script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/site/home-field.js?v=world-01cfa6e772"></script>
 </head>
-<body class="path world-home" data-hue="game" data-compiled-by="buildlang-2.0.0">
+<body class="reading landmark" data-hue="game" data-compiled-by="buildlang-2.0.0">
 <header class="o-hand o-said" aria-label="Site">
   <a class="skip" href="#main">Skip to the page</a>
   <a class="o-home" href="/">Zain Dana Harper</a>
@@ -84,39 +85,34 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 <main id="main" tabindex="-1">
 <article class="st" id="low-water">
 <header class="ds-sheet-head">
-  <p class="ds-kicker">Open Ocean / 3D Narrative Game</p>
   <h1 class="d-3d" data-hue="game">Low Water</h1>
-  <p class="ds-lede">3D narrative civilization and moral-settlement game powered by deterministic BuildLang rules, spectral atmospheric lighting, and reproducible world state.</p>
-  <p class="ds-meta"><span>3D Narrative Game</span><span>Civ & Moral-Settlement</span><span>Deterministic BuildLang Rules</span><span>Spectral Lighting</span></p>
-  <nav class="ds-ways" aria-label="On this page">
-    <a href="#world">World & Premise</a>
-    <a href="#mechanics">Civ & Moral-Settlement Simulation</a>
-    <a href="#tech">BuildLang & Rendering Stack</a>
+  <p class="ds-lede">3D narrative civilization and moral-settlement world built on deterministic BuildLang simulation rules and Superframe spectral atmospheric lighting.</p>
+  <nav class="ds-ways" aria-label="Interactive launchers">
+    <a href="/playground/#low-water">Walk Low Water Live in Playground</a>
+    <a href="/superframe.html">Superframe 40/40 &amp; RAW v7.0</a>
+    <a href="/studio.html">Open Studio</a>
   </nav>
 </header>
 
-<section class="ds-sec" id="world" aria-labelledby="h-world">
-  <h2 id="h-world">Low Water: 3D Narrative Civilization &amp; Moral-Settlement</h2>
-  <p>Low Water is a 3D narrative game and moral-settlement simulation set along a receding tidal basin. Every settlement decision alters physical infrastructure, ecological scarcity, and civic trust under deterministic simulation rules.</p>
+<section class="ds-sec" id="lw-viewer" aria-labelledby="h-lw-viewer">
+  <h2 id="h-lw-viewer">Interactive World Stills &amp; Biome Switcher</h2>
+  <div data-lw-controls style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--bld-rule);">
+    <button type="button" data-lw-src="/media/low-water/walk-island-1600.webp" data-lw-cap="Island approach under coastal haze." style="background:none;border:0;border-bottom:2px solid #D97706;padding:4px 0;color:inherit;cursor:pointer;font:600 0.92rem/1.3 inherit;">Island</button>
+    <button type="button" data-lw-src="/media/low-water/walk-forest-1600.webp" data-lw-cap="Fog forest canopy and terrain scattering." style="background:none;border:0;border-bottom:2px solid transparent;padding:4px 0;color:inherit;cursor:pointer;font:500 0.92rem/1.3 inherit;">Fog Forest</button>
+    <button type="button" data-lw-src="/media/low-water/walk-town-1600.webp" data-lw-cap="Low Water harbor settlement and water reflections." style="background:none;border:0;border-bottom:2px solid transparent;padding:4px 0;color:inherit;cursor:pointer;font:500 0.92rem/1.3 inherit;">Harbor Town</button>
+    <button type="button" data-lw-src="/media/low-water/plate-20261118-1500.webp" data-lw-cap="Full atmospheric study plate (November 2026)." style="background:none;border:0;border-bottom:2px solid transparent;padding:4px 0;color:inherit;cursor:pointer;font:500 0.92rem/1.3 inherit;">Atmosphere Plate</button>
+    <button type="button" data-lw-src="/media/low-water/stills/02-uplands-cloud-sea-640.webp" data-lw-cap="Uplands cloud sea over basalt ridge." style="background:none;border:0;border-bottom:2px solid transparent;padding:4px 0;color:inherit;cursor:pointer;font:500 0.92rem/1.3 inherit;">Uplands Cloud Sea</button>
+    <button type="button" data-lw-src="/media/low-water/stills/07-city-across-water-640.webp" data-lw-cap="City across water at dusk." style="background:none;border:0;border-bottom:2px solid transparent;padding:4px 0;color:inherit;cursor:pointer;font:500 0.92rem/1.3 inherit;">City Across Water</button>
+  </div>
+  <figure style="margin:0 0 20px;">
+    <img data-lw-img src="/media/low-water/walk-island-1600.webp" alt="Low Water interactive biome view" style="width:100%;max-width:960px;height:auto;border:1px solid var(--bld-rule);">
+    <figcaption data-lw-cap-el style="font-size:0.9rem;opacity:0.84;margin-top:8px;">Island approach under coastal haze.</figcaption>
+  </figure>
+  <script>(function(){var box=document.querySelector("[data-lw-controls]"),img=document.querySelector("[data-lw-img]"),cap=document.querySelector("[data-lw-cap-el]");if(!box||!img)return;box.addEventListener("click",function(e){var b=e.target.closest("button[data-lw-src]");if(!b)return;img.src=b.dataset.lwSrc;if(cap)cap.textContent=b.dataset.lwCap||"";box.querySelectorAll("button").forEach(function(x){x.style.borderBottomColor=x===b?"#D97706":"transparent";x.style.fontWeight=x===b?"600":"500";});});})();</script>
 </section>
-
-<section class="ds-sec" id="mechanics" aria-labelledby="h-mechanics">
-  <h2 id="h-mechanics">Civ &amp; Moral-Settlement Simulation</h2>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Moral-Settlement State Machine<span class="ds-sub">Deterministic BuildLang rules</span></span><span class="ds-gloss">Settlement compacts, resource rationing, and civic accountability rules are authored in BuildLang so every playthrough state is replayable and inspectable.</span></li>
-  </ul>
-</section>
-
-<section class="ds-sec" id="tech" aria-labelledby="h-tech">
-  <h2 id="h-tech">BuildLang &amp; Rendering Stack</h2>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Atmospheric &amp; Audio Pipeline<span class="ds-sub">Spectral water &amp; field sound</span></span><span class="ds-gloss">Built on the shared Playground/Superframe optics and offline-verified procedural sound layer.</span></li>
-  </ul>
-  <p class="verified"><b>Verified</b> 1 December 2026: Low Water ruleset and world walk assets verified under SHA256SUMS.</p>
-</section>
-
-<footer class="ds-prov"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </article>
+
+<footer class="ds-prov" style="max-width:72rem;margin:32px auto;padding:16px 24px;"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </main>
 </body>
 </html>

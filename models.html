@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>Local Frontier Model Lab / Zain Dana Harper</title>
-<meta name="description" content="Local GPU reinforcement learning (RLVR v14), Reverse-KL distillation, quantization benchmarks, and frontier safety evaluation.">
+<title>Models & Datasets / Zain Dana Harper</title>
+<meta name="description" content="Open-weights verification models, JFC3P-7B-Oracle-v1, RLVR v14 datasets, and deterministic evaluation harnesses.">
 <link rel="canonical" href="https://harperz9.github.io/models.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zain Dana Harper">
-<meta property="og:title" content="Local Frontier Model Lab / Zain Dana Harper">
-<meta property="og:description" content="Local GPU reinforcement learning (RLVR v14), Reverse-KL distillation, quantization benchmarks, and frontier safety evaluation.">
+<meta property="og:title" content="Models & Datasets / Zain Dana Harper">
+<meta property="og:description" content="Open-weights verification models, JFC3P-7B-Oracle-v1, RLVR v14 datasets, and deterministic evaluation harnesses.">
 <meta property="og:url" content="https://harperz9.github.io/models.html">
 <meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Local Frontier Model Lab / Zain Dana Harper">
-<meta name="twitter:description" content="Local GPU reinforcement learning (RLVR v14), Reverse-KL distillation, quantization benchmarks, and frontier safety evaluation.">
+<meta name="twitter:title" content="Models & Datasets / Zain Dana Harper">
+<meta name="twitter:description" content="Open-weights verification models, JFC3P-7B-Oracle-v1, RLVR v14 datasets, and deterministic evaluation harnesses.">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
 <link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,8 +37,9 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 </style>
 <script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
 <script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/site/home-field.js?v=world-01cfa6e772"></script>
 </head>
-<body class="path world-home" data-hue="rsrch" data-compiled-by="buildlang-2.0.0">
+<body class="reading landmark" data-hue="rsrch" data-compiled-by="buildlang-2.0.0">
 <header class="o-hand o-said" aria-label="Site">
   <a class="skip" href="#main">Skip to the page</a>
   <a class="o-home" href="/">Zain Dana Harper</a>
@@ -82,40 +83,70 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 </div>
 <script>(function(){var r=document.documentElement;function s(){var t=r.dataset.theme;if(!t)return;var d=t==="dark",p=document.querySelector(".gw-backdrop picture");if(!p)return;p.querySelectorAll("source[data-s]").forEach(function(x){var on=x.dataset.s===(d?"night":"day");x.media=on?"all":"not all";});}new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]});s();})();</script>
 <main id="main" tabindex="-1">
-<article class="st" id="models">
-<header class="ds-sheet-head">
-  <p class="ds-kicker">Open Ocean / Local Frontier Model Lab</p>
-  <h1 class="d-3d" data-hue="rsrch">Local Frontier Model Lab</h1>
-  <p class="ds-lede">Local GPU reinforcement learning (RLVR v14), Reverse-KL distillation, quantization benchmarks, and frontier safety evaluation.</p>
-  <p class="ds-meta"><span>Canonical Page|Hosted Directly in BuildLang 2.0.0</span></p>
-  <nav class="ds-ways" aria-label="On this page">
-    <a href="#overview">Overview</a>
+<article class="lp" data-landmark="models" data-hue="rsrch">
+<header class="lp-head">
+  <h1><span class="d-3d">Local Frontier Model Lab</span> <span class="pf-mark">RSRCH</span></h1>
+  <p class="lp-lede lp-lede-1">Compact local models trained and evaluated on one workstation against external compilers, physics solvers, and planted-fault oracles. Models propose; independent checkers dispose.</p>
+  <p class="lp-rel">Every model below runs locally under a strict Tier-A evidence firewall: no benchmark number is accepted without an offline replay script, an honest null policy, and zero secret or private-data leakage. Try the live interactive demo on <a href="https://huggingface.co/spaces/zaindanaharper/jfc3p-oracle-demo" rel="noopener">Hugging Face Spaces (zaindanaharper/jfc3p-oracle-demo)</a>.</p>
+  <nav class="lp-ways" aria-label="On this page">
+    <a href="#evolution">Evolution &amp; honest nulls</a>
+    <a href="#families">Model families</a>
+    <a href="#firewall">Tier-A firewall</a>
+    <a href="#datasets">Open datasets</a>
+    <a href="https://huggingface.co/spaces/zaindanaharper/jfc3p-oracle-demo" rel="noopener">Live HF Space</a>
+    <a href="/flywheel.html">Flywheel</a>
+    <a href="/buildlang.html">BuildLang</a>
+    <a href="/research.html#src-experiments">SHA-256 Receipt Ledger</a>
+    <a href="/architecture.html">Architecture</a>
   </nav>
 </header>
 
-<section class="ds-sec" id="overview" aria-labelledby="h-overview">
-  <h2 id="h-overview">Local Frontier Model Lab / Zain Dana Harper</h2>
-  <p>Every iteration stays on the same hairline ledger, including the caught v2 attention-drift regression that motivated freezing Q/K/V/O attention heads for v3, scaling live tool calls in v4 (63/84), and advancing to JFC3P-14B-Oracle v5 at 66/84 Arm C (78.57%, live HF Space demo ).</p>
-  <p>Local research lines built to test whether small, verifiable models paired with real execution checks can close the reliability gap without opaque cloud dependencies.</p>
-  <p>Latest 14B checkpoint coupled to live buildc, numeric f64, and Three-Plate verification oracles on one RTX 4090, improving over JFC3P-7B-Oracle v4 (63/84 Arm C = 75.0%, 31 tool calls, 22.2 ms / 16.47 MiB 151k Reverse-KL). v2's caught attention-layer drift (40/84, 10/15 longppl) remains published in the evolution table above. Interactive Space: huggingface.co/spaces/zaindanaharper/jfc3p-oracle-demo.</p>
-  <p>One-million-token architecture paired with native BuildLang SOTA kernels: 194.59 M loops/s K=32 symplectic recurrence (2,893.98x lower energy drift than explicit Euler), 0.0812 ms 1M-token PLATO/NSA + MoltKV FNV-1a query (3/3 hits, 0.0 err), 5/5 planted fail-closed controls (390-step causal d_beta pre-alarm), 291.69x KV compression, and 99.85 tok/s decode.</p>
-  <p>Air-gapped, oracle-verified distillation pipeline sealing every emitted corpus row behind fail-closed sanitization (HIPAA Safe Harbor + Scientific SI + Search-From-The-Start), planted-fault trapping, and offline-verifiable RFC 6962 Merkle Dataset Cards.</p>
-  <p>Execution-Oracle-Guided PUCT Verification Tree Search with hard Q_oracle pruning (beating planted high-prior wrong branches) paired with fail-closed Merkle trace compression that rejects any dropped witness or forged root.</p>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Data Forge (Proof-Carrying Distillation) 283,687<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Data Forge (Proof-Carrying Distillation) 283,687.3 rows/s native BuildLang (158.2x Python 1,792.8 rows/s), bit-exact FIPS 180-4 SHA-256 + RFC 6962 Merkle, 6/6 native + 9/9 pipeline controls caught Air-gapped, oracle-verified distillation pipeline sealing every emitted corpus row behind fail-closed sanitization (HIPAA Safe Harbor + Scientific SI + Search-From-The-Start), planted-fault trapping, and offline-verifiable RFC 6962 Merkle Dataset Cards.</span></li>
-    <li><span class="ds-term">PUCT Oracle Search &amp; Merkle Trace (flywheel#566)<span class="ds-sub">canonical record</span></span><span class="ds-gloss">PUCT Oracle Search &amp; Merkle Trace (flywheel#566) 6/6 adversarial fault catch + 34.99x RFC 6962 proof-carrying trace compression (0 soundness loss) Execution-Oracle-Guided PUCT Verification Tree Search with hard Q_oracle pruning (beating planted high-prior wrong branches) paired with fail-closed Merkle trace compression that rejects any dropped witness or forged root.</span></li>
-    <li><span class="ds-term">J13 Model Epigenetics &amp; J8 Persistent Memory 100<span class="ds-sub">canonical record</span></span><span class="ds-gloss">J13 Model Epigenetics &amp; J8 Persistent Memory 100% weights-only incentive detection + restart-persistent fast-weight memory (catalogue #68474) Reads training-incentive signatures directly from weight spectra without inference prompts and verifies restart-persistent fast-weight memory against planted random-weight and tampered-checkpoint controls.</span></li>
-    <li><span class="ds-term">NOH-4 78.0x lower MSE against baseline neural op<span class="ds-sub">canonical record</span></span><span class="ds-gloss">NOH-4 78.0x lower MSE against baseline neural operator surrogates Compact spectral neural operator trained on deterministic fluid, optical, and structural PDE trajectories for real-time physical surrogates inside The Playground.</span></li>
-    <li><span class="ds-term">Plato-Key Deterministic geometric representation<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Plato-Key Deterministic geometric representation &amp; symmetry-manifold lookup Separates invariant geometric primitives from rendering skins, enabling continuous metamer detection across visual, structural, and acoustic projections.</span></li>
-    <li><span class="ds-term">AVTR-4R 4-stage recurrent reasoning &amp; rollback w<span class="ds-sub">canonical record</span></span><span class="ds-gloss">AVTR-4R 4-stage recurrent reasoning &amp; rollback witness Explicit state-hash checkpoints across reasoning steps with zero silent drift; any falsified intermediate assertion rolls back to the last verified witness.</span></li>
-    <li><span class="ds-term">FRESCO / MoLT / LoopCD Looped compute, stress-re<span class="ds-sub">canonical record</span></span><span class="ds-gloss">FRESCO / MoLT / LoopCD Looped compute, stress-rest scheduling &amp; distillation kernels Tests recursive depth vs parameter count on commodity single-GPU hardware (RTX 4090 / 24 GB VRAM), publishing null results whenever recursive scaling stalls.</span></li>
-    <li><span class="ds-term">BuildLang 1.18M-Record Corpus Engine 1.18M struc<span class="ds-sub">canonical record</span></span><span class="ds-gloss">BuildLang 1.18M-Record Corpus Engine 1.18M structured syntax, effect-row, and proof records Self-verifying compiler training corpus generated and checked directly by buildc so every training pair is type-checked and effect-verified before fine-tuning.</span></li>
-  </ul>
-  <p class="verified"><b>Verified</b> 27 November 2026: JFC3P-14B-Oracle v5 (66/84 Arm C = 78.57%, +21.43 pp vs Base 14B 48/84, 15/15 longppl zero drift, 21/24 traps, 6/6 A1..A6 PASS, live HF Space zaindanaharper/jfc3p-oracle-demo), JFC3P-7B-Oracle v4 (63/84 Arm C 75.0%, 31 tool calls), caught v2 DRIFT (40/84, 10/15 longppl), INV-01 Symplectic Loom-Titan-1M (194.59 M loops/s native BuildLang, 2.22e-16 parity vs C++23 AVX2+FMA, 0.0812 ms 1M-token PLATO/NSA + MoltKV query, 5/5 controls, 10.331 GB RTX 4090 / 5.747 GB Edge VRAM), Data Forge native BuildLang (283,687.3 rows/s = 158.2x Python 1,792.8 rows/s, bit-exact SHA-256 + RFC 6962 Merkle, 6/6 native + 9/9 pipeline controls), Flywheel #566 PUCT + 34.99x Merkle trace compressor, and Three-Plate Oracle (115/115 recall, 0 false accepts). Every live benchmark links to a committed SHA-256 JSON receipt on Experiments (G9) .</p>
+<section class="lp-sec" id="evolution" aria-labelledby="h-evolution">
+  <h2 id="h-evolution"><span class="d-3d">Honest-nulls model evolution specimen</span></h2>
+  <p class="lp-lede">Every iteration stays on the same hairline ledger, including the caught v2 attention-drift regression that motivated freezing Q/K/V/O attention heads for v3, scaling live tool calls in v4 (63/84), and advancing to JFC3P-14B-Oracle v5 at 66/84 Arm C (78.57%, <a href="https://huggingface.co/spaces/zaindanaharper/jfc3p-oracle-demo" rel="noopener">live HF Space demo</a>).</p>
+  <div class="rn-wrap"><table class="rn-table">
+    <caption>Sealed 84-item holdout evolution from unadapted Base through v1, caught v2 DRIFT, v3 PASS, v4 PASS (63/84 Arm C), v5 PASS (66/84 Arm C, 78.57%), and Flywheel #566 inference-time search &amp; trace compression.</caption>
+    <thead><tr><th scope="col">Checkpoint / Stage</th><th scope="col" class="num">Verified Score</th><th scope="col" class="num">longppl</th><th scope="col">Gate</th><th scope="col">Observed Mechanism</th></tr></thead>
+    <tbody><tr><th scope="row">Base (Qwen2.5-Coder-7B)</th><td class="num">49/84 Raw / 51/84 Arm C</td><td class="num">15/15</td><td>Anchor</td><td>Unadapted 7B base checkpoint on the sealed 84-item holdout (prior harness baseline 43/84 Raw / 51.2%).</td></tr>
+<tr><th scope="row">JFC3P-7B-Oracle v1</th><td class="num">95.83% buildc Arm C</td><td class="num">n/a (buildc)</td><td class="verdict-pass">PASS</td><td>Live buildc compile-test-repair lift from 16.67% baseline (p=4e-6); Three-Plate Oracle 115/115 recall, 0 false accepts.</td></tr>
+<tr><th scope="row">JFC3P-7B-Oracle v2</th><td class="num">40/84 (47.6%)</td><td class="num">10/15</td><td class="verdict-drift">DRIFT (caught)</td><td>Full-layer LoRA degraded long-context attention (-5 on longppl); caught fail-closed and published as an honest negative result.</td></tr>
+<tr><th scope="row">JFC3P-7B-Oracle v3</th><td class="num">48/84 Raw / 49/84 Arm C</td><td class="num">15/15</td><td class="verdict-pass">PASS (+6)</td><td>MLP-only LoRA (Q/K/V/O attention frozen) + FRESCO orthogonal projection + 32.72 ms CUDA 151k Reverse-KL; A1..A5 all PASS (1 tool call bottleneck).</td></tr>
+<tr><th scope="row">JFC3P-7B-Oracle v4</th><td class="num">53/84 Raw / 63/84 Arm C (75.0%)</td><td class="num">15/15</td><td class="verdict-pass">PASS (+12)</td><td>31 live tool calls (+12 over Base 51/84, +14 over v3 49/84): 13/15 BuildLang, 8/15 numeric f64, 19/24 trap resistance, 15/15 longppl zero drift, A1..A6 PASS, 22.2 ms / 16.47 MiB 151k Reverse-KL.</td></tr>
+<tr><th scope="row">JFC3P-14B-Oracle v5</th><td class="num">66/84 Arm C (78.57%)</td><td class="num">15/15</td><td class="verdict-pass">PASS (+21.43 pp)</td><td>+21.43 pp over Base 14B (48/84), 15/15 long-context zero drift, 21/24 trap resistance, 6/6 A1..A6 PASS; live demo on Hugging Face Spaces.</td></tr>
+<tr><th scope="row">Flywheel #566 Search &amp; Trace</th><td class="num">6/6 faults, 34.99x</td><td class="num">0 soundness loss</td><td class="verdict-pass">PASS</td><td>Execution-Oracle PUCT tree search (prunes planted high-prior wrong branch) + RFC 6962 Merkle trace compressor.</td></tr></tbody>
+  </table></div>
 </section>
 
-<footer class="ds-prov"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
+<section class="lp-sec" id="families" aria-labelledby="h-families">
+  <h2 id="h-families"><span class="d-3d">Model families &amp; verified runs</span></h2>
+  <p class="lp-lede">Local research lines built to test whether small, verifiable models paired with real execution checks can close the reliability gap without opaque cloud dependencies.</p>
+  <ul class="figs"><li class="fig"><details open><summary><b class="fig-n d-fine">JFC3P-14B-Oracle (v5 PASS)</b> 66/84 Arm C (78.57%, +21.43 pp over Base 14B 48/84), 15/15 long-context zero drift, 21/24 traps, 6/6 A1..A6 PASS</summary><p class="fig-src">Latest 14B checkpoint coupled to live buildc, numeric f64, and Three-Plate verification oracles on one RTX 4090, improving over JFC3P-7B-Oracle v4 (63/84 Arm C = 75.0%, 31 tool calls, 22.2 ms / 16.47 MiB 151k Reverse-KL). v2's caught attention-layer drift (40/84, 10/15 longppl) remains published in the evolution table above. Interactive Space: huggingface.co/spaces/zaindanaharper/jfc3p-oracle-demo.</p></details></li>
+<li class="fig"><details open><summary><b class="fig-n d-fine">JFC3P-Titan-1M v2 &amp; INV-01 Symplectic Loom-Titan-1M</b> 10.331 GB RTX 4090 / 5.747 GB Edge at 1,000,000 tokens; INV-01 194.59 M loops/s (2.22e-16 parity vs C++23 AVX2+FMA)</summary><p class="fig-src">One-million-token architecture paired with native BuildLang SOTA kernels: 194.59 M loops/s K=32 symplectic recurrence (2,893.98x lower energy drift than explicit Euler), 0.0812 ms 1M-token PLATO/NSA + MoltKV FNV-1a query (3/3 hits, 0.0 err), 5/5 planted fail-closed controls (390-step causal d_beta pre-alarm), 291.69x KV compression, and 99.85 tok/s decode.</p></details></li>
+<li class="fig"><details open><summary><b class="fig-n d-fine">Data Forge (Proof-Carrying Distillation)</b> 283,687.3 rows/s native BuildLang (158.2x Python 1,792.8 rows/s), bit-exact FIPS 180-4 SHA-256 + RFC 6962 Merkle, 6/6 native + 9/9 pipeline controls caught</summary><p class="fig-src">Air-gapped, oracle-verified distillation pipeline sealing every emitted corpus row behind fail-closed sanitization (HIPAA Safe Harbor + Scientific SI + Search-From-The-Start), planted-fault trapping, and offline-verifiable RFC 6962 Merkle Dataset Cards.</p></details></li>
+<li class="fig"><details open><summary><b class="fig-n d-fine">PUCT Oracle Search &amp; Merkle Trace (flywheel#566)</b> 6/6 adversarial fault catch + 34.99x RFC 6962 proof-carrying trace compression (0 soundness loss)</summary><p class="fig-src">Execution-Oracle-Guided PUCT Verification Tree Search with hard Q_oracle pruning (beating planted high-prior wrong branches) paired with fail-closed Merkle trace compression that rejects any dropped witness or forged root.</p></details></li>
+<li class="fig"><details open><summary><b class="fig-n d-fine">J13 Model Epigenetics &amp; J8 Persistent Memory</b> 100% weights-only incentive detection + restart-persistent fast-weight memory (catalogue #68474)</summary><p class="fig-src">Reads training-incentive signatures directly from weight spectra without inference prompts and verifies restart-persistent fast-weight memory against planted random-weight and tampered-checkpoint controls.</p></details></li>
+<li class="fig"><details open><summary><b class="fig-n d-fine">NOH-4</b> 78.0x lower MSE against baseline neural operator surrogates</summary><p class="fig-src">Compact spectral neural operator trained on deterministic fluid, optical, and structural PDE trajectories for real-time physical surrogates inside The Playground.</p></details></li>
+<li class="fig"><details open><summary><b class="fig-n d-fine">Plato-Key</b> Deterministic geometric representation &amp; symmetry-manifold lookup</summary><p class="fig-src">Separates invariant geometric primitives from rendering skins, enabling continuous metamer detection across visual, structural, and acoustic projections.</p></details></li>
+<li class="fig"><details open><summary><b class="fig-n d-fine">AVTR-4R</b> 4-stage recurrent reasoning &amp; rollback witness</summary><p class="fig-src">Explicit state-hash checkpoints across reasoning steps with zero silent drift; any falsified intermediate assertion rolls back to the last verified witness.</p></details></li>
+<li class="fig"><details open><summary><b class="fig-n d-fine">FRESCO / MoLT / LoopCD</b> Looped compute, stress-rest scheduling &amp; distillation kernels</summary><p class="fig-src">Tests recursive depth vs parameter count on commodity single-GPU hardware (RTX 4090 / 24 GB VRAM), publishing null results whenever recursive scaling stalls.</p></details></li>
+<li class="fig"><details open><summary><b class="fig-n d-fine">BuildLang 1.18M-Record Corpus Engine</b> 1.18M structured syntax, effect-row, and proof records</summary><p class="fig-src">Self-verifying compiler training corpus generated and checked directly by buildc so every training pair is type-checked and effect-verified before fine-tuning.</p></details></li></ul>
+</section>
+
+<section class="lp-sec" id="firewall" aria-labelledby="h-firewall">
+  <h2 id="h-firewall"><span class="d-3d">Tier-A evidence firewall</span></h2>
+  <p class="lp-lede">Nothing self-warrants. Every fine-tuned checkpoint is scored head-to-head against its unadapted base model on the same harness, with McNemar paired intervals and retired-null disclosures kept public.</p>
+  <p class="lp-limit">Example honest nulls kept public: (1) JFC3P-7B-Oracle v2 regressed to 40/84 (10/15 longppl) under full-layer LoRA before v3 froze attention heads (49/84 Arm C, 15/15 longppl), v4 closed the tool-invocation gap to 63/84 Arm C (75.0%, 31 tool calls), and JFC3P-14B-Oracle v5 reached 66/84 Arm C (78.57%, +21.43 pp vs Base 14B 48/84, 21/24 traps, 15/15 longppl); (2) Flywheel Local Coder 14B scored 136/164 (82.9%) vs Qwen 2.5 Coder 14B base at 141/164 (86.0%, p = 0.404) unguided, while coupling the same tier to live <code>buildc</code> lifted BuildLang pass rates from 16.67% to 95.83% (p = 4e-6).</p>
+</section>
+
+<section class="lp-sec" id="datasets" aria-labelledby="h-datasets">
+  <h2 id="h-datasets"><span class="d-3d">Open datasets &amp; replay</span></h2>
+  <p class="lp-lede">Seven open verifiable datasets (DS-01 through DS-07), 30 empirical studies (12 published nulls), and 13 DOI-indexed records anchor every model experiment.</p>
+  <p class="lp-ways-end"><a href="https://huggingface.co/spaces/zaindanaharper/jfc3p-oracle-demo" rel="noopener">Live HF Space (jfc3p-oracle-demo)</a> <a href="/research.html#src-experiments">Live SHA-256 Receipt Ledger (G9)</a> <a href="/architecture.html#datasets">Seven datasets</a> <a href="/findings/">30 Findings (12 nulls)</a> <a href="/analytics.html#src-analytics-flywheel-benchmark-record">Benchmark record</a> <a href="/tools.html">159 Public Repos</a></p>
+</section>
+
+<p class="lp-verified"><b>Verified</b> 27 November 2026: JFC3P-14B-Oracle v5 (66/84 Arm C = 78.57%, +21.43 pp vs Base 14B 48/84, 15/15 longppl zero drift, 21/24 traps, 6/6 A1..A6 PASS, live HF Space zaindanaharper/jfc3p-oracle-demo), JFC3P-7B-Oracle v4 (63/84 Arm C 75.0%, 31 tool calls), caught v2 DRIFT (40/84, 10/15 longppl), INV-01 Symplectic Loom-Titan-1M (194.59 M loops/s native BuildLang, 2.22e-16 parity vs C++23 AVX2+FMA, 0.0812 ms 1M-token PLATO/NSA + MoltKV query, 5/5 controls, 10.331 GB RTX 4090 / 5.747 GB Edge VRAM), Data Forge native BuildLang (283,687.3 rows/s = 158.2x Python 1,792.8 rows/s, bit-exact SHA-256 + RFC 6962 Merkle, 6/6 native + 9/9 pipeline controls), Flywheel #566 PUCT + 34.99x Merkle trace compressor, and Three-Plate Oracle (115/115 recall, 0 false accepts). Every live benchmark links to a committed SHA-256 JSON receipt on <a href="/research.html#src-experiments">Experiments (G9)</a>.</p>
 </article>
+<footer class="ds-prov" style="max-width:72rem;margin:32px auto;padding:16px 24px;"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </main>
 </body>
 </html>

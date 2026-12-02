@@ -122,7 +122,7 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
     let mut canon: str = "https://harperz9.github.io/";
     let mut ground: str = "sheet";
     let mut hue: str = "brass";
-    let mut kicker: str = "Measured Drafting Sheet";
+    let mut kicker: str = "";
     let mut h1: str = "Zain Dana Harper";
     let mut lede: str = "";
     let mut meta_html: str = "";
@@ -130,11 +130,13 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
     let mut extra_head: str = "";
     let mut raw_body_file: str = "";
     let mut raw_foot_file: str = "";
+    let mut html_attr: str = "";
     let mut body_class_override: str = "";
     let mut body_attr: str = "";
     let mut main_class: str = "";
     let mut og_image: str = "https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393";
     let mut no_shell_nav: bool = false;
+    let mut no_ocean_field: bool = false;
     let mut wasm_panel: bool = false;
     let mut sections_html: str = "";
     let mut in_section: bool = false;
@@ -186,6 +188,8 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
             raw_body_file = rest;
         } else if tag == "RAW_FOOT_FILE" {
             raw_foot_file = rest;
+        } else if tag == "HTML_ATTR" {
+            html_attr = html_attr + " " + rest;
         } else if tag == "BODY_CLASS" {
             body_class_override = rest;
         } else if tag == "BODY_ATTR" {
@@ -197,6 +201,10 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
         } else if tag == "NO_SHELL_NAV" {
             if rest == "1" {
                 no_shell_nav = true;
+            }
+        } else if tag == "NO_OCEAN_FIELD" {
+            if rest == "1" {
+                no_ocean_field = true;
             }
         } else if tag == "WASM_PANEL" {
             if rest == "1" {
@@ -293,6 +301,11 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
     } else {
         "<link rel=\"stylesheet\" href=\"/studies/studies.css?v=" + rev + "\">\n"
     };
+    let ocean_field_script: str = if is_ocean && !no_shell_nav && !no_ocean_field {
+        "<script type=\"module\" src=\"/world/site/home-field.js?v=" + rev + "\"></script>\n"
+    } else {
+        ""
+    };
     let shell_assets: str = if no_shell_nav {
         ""
     } else {
@@ -303,6 +316,7 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
             + render_inline_css()
             + "<script type=\"module\" src=\"/world/ui/shell/shell.js?v=" + rev + "\"></script>\n"
             + "<script type=\"module\" src=\"/world/site/hand-scroll.js?v=" + rev + "\"></script>\n"
+            + ocean_field_script
     };
 
     let wasm_script: str = if wasm_panel {
@@ -312,7 +326,7 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
     };
 
     let head: str = "<!doctype html>\n"
-        + "<html lang=\"en\" data-type=\"stock\">\n"
+        + "<html lang=\"en\" data-type=\"stock\"" + html_attr + ">\n"
         + "<head>\n"
         + "<meta charset=\"utf-8\">\n"
         + "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n"
@@ -358,9 +372,15 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
         if no_shell_nav {
             raw_body + "\n" + foot_raw
         } else {
+            let wasm_wrap: str = if wasm_panel {
+                "<div style=\"max-width:72rem;margin:24px auto 0;padding:0 24px;\">\n" + wasm_box + "</div>\n"
+            } else {
+                ""
+            };
             "<main id=\"main\"" + main_cls_attr + " tabindex=\"-1\">\n"
                 + raw_body + "\n"
                 + sections_html
+                + wasm_wrap
                 + "<footer class=\"ds-prov\" style=\"max-width:72rem;margin:32px auto;padding:16px 24px;\"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href=\"/site-index.html\">All 40 pages</a> &middot; <a href=\"/credits.html\">Credits &amp; Licenses</a></span></footer>\n"
                 + "</main>\n"
                 + foot_raw
@@ -370,6 +390,11 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
             "  <h1 class=\"d-3d\" data-hue=\"" + hue + "\">" + h1 + "</h1>\n"
         } else {
             "  <h1>" + h1 + "</h1>\n"
+        };
+        let kicker_p: str = if kicker.len() > 0 {
+            "  <p class=\"ds-kicker\">" + kicker + "</p>\n"
+        } else {
+            ""
         };
         let meta_p: str = if meta_html.len() > 0 {
             "  <p class=\"ds-meta\">" + meta_html + "</p>\n"
@@ -384,7 +409,7 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
         "<main id=\"main\" tabindex=\"-1\">\n"
             + "<article class=\"st\" id=\"" + page_id + "\">\n"
             + "<header class=\"ds-sheet-head\">\n"
-            + "  <p class=\"ds-kicker\">" + kicker + "</p>\n"
+            + kicker_p
             + h1_tag
             + "  <p class=\"ds-lede\">" + lede + "</p>\n"
             + meta_p

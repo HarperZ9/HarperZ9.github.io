@@ -1,0 +1,258 @@
+// Interactive Resume & Curriculum Vitae Track Switcher (DESIGN-RULES.md hairline ground).
+// Loads verified Markdown tracks from /career/ and /career/v2/ and exposes working PDF/ATS/DOCX/MD/TXT downloads.
+
+const TRACKS = [
+  {
+    id: "systems-director",
+    label: "Systems Director",
+    summary: "Independent systems architect and AI/tooling director: compilers, BuildDB, deterministic oracles, and 159 public repositories.",
+    md: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director.md",
+    downloads: [
+      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director_Designed.pdf" },
+      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director_ATS.pdf" },
+      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director.docx" },
+      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director.md" },
+      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director.txt" },
+      { label: "Cover Letter (PDF)", href: "/career/v2/Zain-Dana-Harper-Cover-Letter-AI-Eval-Systems-Direction_Designed.pdf" }
+    ]
+  },
+  {
+    id: "ai-eval-research",
+    label: "AI Eval & Research",
+    summary: "AI evaluation, verification architecture, Three-Plate Oracle (115/115 recall, 0 false accepts), and 30 empirical studies.",
+    md: "/career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research.md",
+    downloads: [
+      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research_Designed.pdf" },
+      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research_ATS.pdf" },
+      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research.docx" },
+      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research.md" },
+      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research.txt" },
+      { label: "Python Tooling PDF", href: "/career/Zain-Dana-Harper-Resume-Evaluation-Tooling-Python-Developer-Tools.pdf" }
+    ]
+  },
+  {
+    id: "graphics-creative-tech",
+    label: "Graphics & Creative Tech",
+    summary: "Real-time DX12/Vulkan/WebGPU rendering, RAW v7.0 4K, Superframe 40/40, Elder ENB (1,004,693 downloads), and audio DSP.",
+    md: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech.md",
+    downloads: [
+      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech_Designed.pdf" },
+      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech_ATS.pdf" },
+      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech.docx" },
+      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech.md" },
+      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech.txt" },
+      { label: "Graphics DevTools PDF", href: "/career/Zain-Dana-Harper-Resume-Graphics-Developer-Tools.pdf" }
+    ]
+  },
+  {
+    id: "support-devops-qa",
+    label: "Support, DevOps & QA",
+    summary: "Reproducible troubleshooting, 41 merged upstream PRs across 34 open-source repos, test harnesses, and customer communication.",
+    md: "/career/Zain-Dana-Harper-Resume-Support-Developer-Operations-QA.md",
+    downloads: [
+      { label: "Designed PDF", href: "/career/designed/Zain-Dana-Harper-Resume-Support-Developer-Operations-QA.pdf" },
+      { label: "Standard PDF", href: "/career/Zain-Dana-Harper-Resume-Support-Developer-Operations-QA.pdf" },
+      { label: "DOCX", href: "/career/Zain-Dana-Harper-Resume-Support-Developer-Operations-QA.docx" },
+      { label: "Markdown", href: "/career/Zain-Dana-Harper-Resume-Support-Developer-Operations-QA.md" },
+      { label: "Plain text", href: "/career/Zain-Dana-Harper-Resume-Support-Developer-Operations-QA.txt" }
+    ]
+  },
+  {
+    id: "government-policy",
+    label: "Government & Policy",
+    summary: "Public accountability research, municipal canopy stewardship, Who Knew First incident audits, and verifiable tech oversight.",
+    md: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy.md",
+    downloads: [
+      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy_Designed.pdf" },
+      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy_ATS.pdf" },
+      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy.docx" },
+      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy.md" },
+      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy.txt" },
+      { label: "Cover Letter (PDF)", href: "/career/v2/Zain-Dana-Harper-Cover-Letter-Government-Policy_Designed.pdf" }
+    ]
+  },
+  {
+    id: "academic-fellowship",
+    label: "Academic Fellowship",
+    summary: "Cross-disciplinary empirical researcher: 30 studies across 13 fields, 12 explicit null results, 13 Zenodo DOIs.",
+    md: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship.md",
+    downloads: [
+      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship_Designed.pdf" },
+      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship_ATS.pdf" },
+      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship.docx" },
+      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship.md" },
+      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship.txt" },
+      { label: "Statement (PDF)", href: "/career/v2/Zain-Dana-Harper-Cover-Letter-Academic-Fellowship_Designed.pdf" }
+    ]
+  },
+  {
+    id: "forestry-field-ops",
+    label: "Arboriculture & Field Ops",
+    summary: "11 years commercial Pacific Northwest tree care, rigging logistics, crew leadership, site assessment, and client education.",
+    md: "/career/v2/Zain-Dana-Harper-Resume-Forestry-Trades-Lead.md",
+    downloads: [
+      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Forestry-Trades-Lead_Designed.pdf" },
+      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Forestry-Trades-Lead_ATS.pdf" },
+      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-Forestry-Trades-Lead.docx" },
+      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-Forestry-Trades-Lead.md" },
+      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-Forestry-Trades-Lead.txt" },
+      { label: "Grounds PDF", href: "/career/Zain-Dana-Harper-Resume-Grounds.pdf" }
+    ]
+  },
+  {
+    id: "full-cv",
+    label: "Full CV",
+    summary: "Complete multi-domain Curriculum Vitae with full publication record, 41 merged upstream PRs, and shipped releases.",
+    md: "/career/v2/Zain-Dana-Harper-CV.md",
+    downloads: [
+      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-CV_Designed.pdf" },
+      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-CV_ATS.pdf" },
+      { label: "Classic PDF", href: "/career/Zain-Dana-Harper-CV.pdf" },
+      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-CV.docx" },
+      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-CV.md" },
+      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-CV.txt" }
+    ]
+  }
+];
+
+function escapeHtml(s) {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function formatInline(text) {
+  let out = escapeHtml(text);
+  out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
+  out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+  return out;
+}
+
+function renderMarkdown(md) {
+  const lines = md.replace(/\r\n/g, "\n").split("\n");
+  const out = [];
+  let inList = false;
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) {
+      if (inList) {
+        out.push("</ul>");
+        inList = false;
+      }
+      continue;
+    }
+    if (/^---+$/.test(line)) {
+      if (inList) {
+        out.push("</ul>");
+        inList = false;
+      }
+      out.push("<hr>");
+      continue;
+    }
+    if (line.startsWith("### ")) {
+      if (inList) { out.push("</ul>"); inList = false; }
+      out.push("<h4>" + formatInline(line.slice(4)) + "</h4>");
+    } else if (line.startsWith("## ")) {
+      if (inList) { out.push("</ul>"); inList = false; }
+      out.push("<h3>" + formatInline(line.slice(3)) + "</h3>");
+    } else if (line.startsWith("# ")) {
+      if (inList) { out.push("</ul>"); inList = false; }
+      out.push("<h2>" + formatInline(line.slice(2)) + "</h2>");
+    } else if (/^[-*]\s+/.test(line)) {
+      if (!inList) {
+        out.push("<ul>");
+        inList = true;
+      }
+      out.push("<li>" + formatInline(line.replace(/^[-*]\s+/, "")) + "</li>");
+    } else {
+      if (inList) { out.push("</ul>"); inList = false; }
+      out.push("<p>" + formatInline(line) + "</p>");
+    }
+  }
+  if (inList) out.push("</ul>");
+  return out.join("\n");
+}
+
+function mountSwitcher(root) {
+  const defaultId = root.dataset.defaultTrack || "systems-director";
+  const params = new URLSearchParams(window.location.search);
+  const requested = params.get("track");
+  let activeId = TRACKS.some((t) => t.id === requested) ? requested : defaultId;
+
+  const tabsEl = root.querySelector("[data-rs-tabs]");
+  const metaEl = root.querySelector("[data-rs-meta]");
+  const dlEl = root.querySelector("[data-rs-downloads]");
+  const bodyEl = root.querySelector("[data-rs-body]");
+  if (!tabsEl || !metaEl || !dlEl || !bodyEl) return;
+
+  const cache = new Map();
+
+  async function selectTrack(id, pushUrl) {
+    const track = TRACKS.find((t) => t.id === id) || TRACKS[0];
+    activeId = track.id;
+
+    tabsEl.querySelectorAll("button[data-track-id]").forEach((btn) => {
+      const on = btn.dataset.trackId === track.id;
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.classList.toggle("rs-active", on);
+    });
+
+    metaEl.textContent = track.summary;
+    dlEl.innerHTML = track.downloads
+      .map((d) => `<a href="${d.href}" download>${escapeHtml(d.label)}</a>`)
+      .join(" &middot; ");
+
+    bodyEl.setAttribute("aria-busy", "true");
+    bodyEl.dataset.loadedTrack = track.id;
+    try {
+      let text = cache.get(track.md);
+      if (!text) {
+        const resp = await fetch(track.md);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        text = await resp.text();
+        cache.set(track.md, text);
+      }
+      bodyEl.innerHTML = renderMarkdown(text);
+      bodyEl.dataset.loadedState = "ready";
+    } catch (err) {
+      bodyEl.innerHTML = `<p>Could not preview Markdown inline (${escapeHtml(err.message)}). Use the direct download links above.</p>`;
+      bodyEl.dataset.loadedState = "error";
+    } finally {
+      bodyEl.setAttribute("aria-busy", "false");
+    }
+
+    if (pushUrl && window.history && window.history.replaceState) {
+      const u = new URL(window.location.href);
+      u.searchParams.set("track", track.id);
+      window.history.replaceState(null, "", u.toString());
+    }
+  }
+
+  tabsEl.innerHTML = TRACKS.map(
+    (t) =>
+      `<button type="button" role="tab" data-track-id="${t.id}" aria-selected="${
+        t.id === activeId ? "true" : "false"
+      }" class="${t.id === activeId ? "rs-active" : ""}">${escapeHtml(t.label)}</button>`
+  ).join("");
+
+  tabsEl.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button[data-track-id]");
+    if (!btn) return;
+    selectTrack(btn.dataset.trackId, true);
+  });
+
+  selectTrack(activeId, false);
+}
+
+function initAll() {
+  document.querySelectorAll("[data-resume-switcher]").forEach(mountSwitcher);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initAll, { once: true });
+} else {
+  initAll();
+}
