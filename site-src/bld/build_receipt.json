@@ -1,9 +1,9 @@
 {
   "compiler": "BuildLang 2.0.0 (site-src/bld/site_compiler.bld)",
   "compiled_pages": 40,
-  "total_bytes": 1618136,
+  "total_bytes": 1618815,
   "pages": [
-    {"source": "site-src/bld/pages/index.rec", "bytes": 34982},
+    {"source": "site-src/bld/pages/index.rec", "bytes": 35464},
     {"source": "site-src/bld/pages/buildlang.rec", "bytes": 41458},
     {"source": "site-src/bld/pages/flywheel.rec", "bytes": 20025},
     {"source": "site-src/bld/pages/cmmns.rec", "bytes": 21814},
@@ -12,7 +12,7 @@
     {"source": "site-src/bld/pages/playground-omnistudio.rec", "bytes": 152013},
     {"source": "site-src/bld/pages/studio.rec", "bytes": 146370},
     {"source": "site-src/bld/pages/floor.rec", "bytes": 76717},
-    {"source": "site-src/bld/pages/architecture.rec", "bytes": 21451},
+    {"source": "site-src/bld/pages/architecture.rec", "bytes": 21648},
     {"source": "site-src/bld/pages/models.rec", "bytes": 21451},
     {"source": "site-src/bld/pages/tools.rec", "bytes": 68948},
     {"source": "site-src/bld/pages/research.rec", "bytes": 27044},
