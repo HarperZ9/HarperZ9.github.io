@@ -5,7 +5,6 @@ DESC|How BuildLang 2.0.0, The Flywheel, The Playground, The Commons, Articulate,
 CANON|https://harperz9.github.io/architecture.html
 GROUND|ocean
 HUE|brass
-KICKER|Open Ocean / Unified System Architecture
 H1|Platform Architecture
 LEDE|How BuildLang 2.0.0, The Flywheel, The Playground, The Commons, Articulate, and Research interlock into one deterministic, receipt-backed stack.
 META|Canonical Page|Hosted Directly in BuildLang 2.0.0
@@ -43,3 +42,6 @@ ITEM|tylerjrbuell/reactive-agents-ts (2026-09-05)|canonical record|feat(tools): 
 ITEM|dgenio/agentfence (2026-08-21)|canonical record|docs(aiuc-1): add AIUC-1 evidence mapping
 ITEM|dgenio/agentfence (2026-08-21)|canonical record|perf(engine): precompute lookupRule group and pattern order
 VERIFIED|25 November 2026: all 8 pipelines (WF-01 to WF-08) mapped directly from verified repository capabilities, Wave 3 live receipts (RAW Wave 70 96/96, JFC-3P 14B 70.83%, CMMNS#125, BuildLang#329/#330, Superframe#144, Flywheel#548), and capability-public security boundaries.
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/architecture.css?v=world-01cfa6e772">
+EXTRA_HEAD|<script type="module" src="/world/site/architecture.js?v=world-01cfa6e772"></script>
+ANCHOR|datasets

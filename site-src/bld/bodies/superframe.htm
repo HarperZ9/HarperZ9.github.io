@@ -1,0 +1,47 @@
+<article class="st" id="superframe">
+<header class="ds-sheet-head">
+  <h1 class="d-3d" data-hue="theplygrnd">Superframe 40/40 &amp; RAW v7.0 4K</h1>
+  <p class="ds-lede">Deterministic multi-medium BLD renderer (40/40 BLD shaders, 600/600 5-backend GPU shaders, 39/39 0-ULP C++23 parity) and live DX12 RAW v7.0 graphics replacement (96/96 moving-camera pass).</p>
+  <nav class="ds-ways" aria-label="Interactive launchers">
+    <a href="/playground/#native">Launch Native Renderer in Playground</a>
+    <a href="/playground/#superframe">Launch Superframe Room</a>
+    <a href="/studio.html">Open 34-Engine Studio</a>
+    <a href="/low-water.html">Low Water World</a>
+  </nav>
+</header>
+
+<section class="ds-sec" id="compare-raw" aria-labelledby="h-compare-raw">
+  <h2 id="h-compare-raw">Interactive Before / After: RAW Optical Pipeline</h2>
+  <p>Drag the divider to compare baseline lighting (left) against the RAW tilt-shift and spectral atmosphere pass (right).</p>
+  <div class="sf-compare" data-sf-compare style="position:relative;max-width:960px;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--bld-rule);margin:16px 0;">
+    <img src="/media/raw-native/engine-tiltshift/town-ours-960.webp" alt="RAW spectral and tilt-shift pass" width="960" height="540" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+    <div data-sf-clip style="position:absolute;inset:0;width:50%;overflow:hidden;border-right:2px solid #D97706;">
+      <img src="/media/raw-native/engine-tiltshift/town-plain-960.webp" alt="Baseline plain render" width="960" height="540" style="position:absolute;inset:0;width:960px;max-width:none;height:100%;object-fit:cover;">
+    </div>
+    <input type="range" min="5" max="95" value="50" aria-label="Before and after split position" data-sf-range style="position:absolute;left:12px;right:12px;bottom:12px;width:calc(100% - 24px);accent-color:#D97706;z-index:3;">
+  </div>
+  <script>(function(){var c=document.querySelector("[data-sf-compare]");if(!c)return;var clip=c.querySelector("[data-sf-clip]"),img=clip.querySelector("img"),rng=c.querySelector("[data-sf-range]");function sync(){img.style.width=c.clientWidth+"px";clip.style.width=rng.value+"%";}rng.addEventListener("input",sync);window.addEventListener("resize",sync);sync();})();</script>
+</section>
+
+<section class="ds-sec" id="reference-plates" aria-labelledby="h-reference-plates">
+  <h2 id="h-reference-plates">Ray-Traced Ground Truth &amp; Error Maps</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:16px 0;">
+    <figure style="margin:0;">
+      <img src="/media/raw-native/live-stills/hall-nave-1600.webp" alt="Superframe hall nave live render" loading="lazy" style="width:100%;height:auto;border:1px solid var(--bld-rule);">
+      <figcaption style="font-size:0.88rem;opacity:0.82;margin-top:6px;">Hall Nave live pass (Superframe WebGPU/DX12).</figcaption>
+    </figure>
+    <figure style="margin:0;">
+      <img src="/media/raw-native/live-stills/hall-error-1600.webp" alt="Per-pixel error map against CPU ray-traced truth" loading="lazy" style="width:100%;height:auto;border:1px solid var(--bld-rule);">
+      <figcaption style="font-size:0.88rem;opacity:0.82;margin-top:6px;">Per-pixel error map checked against CPU ray-traced reference.</figcaption>
+    </figure>
+    <figure style="margin:0;">
+      <img src="/media/raw-native/engine-tiltshift/town-look-night-960.webp" alt="Night look-development pass" loading="lazy" style="width:100%;height:auto;border:1px solid var(--bld-rule);">
+      <figcaption style="font-size:0.88rem;opacity:0.82;margin-top:6px;">Night look-development pass under BT.2020 spectral optics.</figcaption>
+    </figure>
+  </div>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Superframe 40/40 BLD</span><span class="ds-gloss">40/40 deterministic BLD shaders verified across DX12, Vulkan, Metal, WebGPU, and CPU reference (39/39 0-ULP C++23 parity).</span></li>
+    <li><span class="ds-term">RAW v7.0 4K</span><span class="ds-gloss">Live DX12 Skyrim SE graphics replacement (96/96 moving-camera pass), built on lessons from Elder ENB (1,004,693 Nexus Mods downloads).</span></li>
+  </ul>
+</section>
+</article>

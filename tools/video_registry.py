@@ -83,7 +83,8 @@ def first_seen(path: Path) -> str | None:
 
 
 def absolute(page: Path, href: str) -> tuple[str, Path]:
-    target = (page.parent / href.split("?")[0]).resolve()
+    clean = href.split("?")[0]
+    target = (ROOT / clean.lstrip("/")).resolve() if clean.startswith("/") else (page.parent / clean).resolve()
     return f"{ORIGIN}/{target.relative_to(ROOT).as_posix()}", target
 
 

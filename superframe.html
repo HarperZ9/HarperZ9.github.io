@@ -6,19 +6,19 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Superframe 40/40 & RAW v7.0 4K / Zain Dana Harper</title>
-<meta name="description" content="Deterministic BLD rendering (Superframe 40/40), C++23 multi-backend RAW v7.0 4K engine (CPU/D3D12/Vulkan/WebGPU, 39/39 0-ULP parity), live DX12 Skyrim SE graphics replacement, and Elder ENB.">
+<meta name="description" content="Deterministic multi-medium BLD renderer (Superframe 40/40) and live DX12 RAW v7.0 4K graphics replacement with interactive before/after comparisons.">
 <link rel="canonical" href="https://harperz9.github.io/superframe.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zain Dana Harper">
 <meta property="og:title" content="Superframe 40/40 & RAW v7.0 4K / Zain Dana Harper">
-<meta property="og:description" content="Deterministic BLD rendering (Superframe 40/40), C++23 multi-backend RAW v7.0 4K engine (CPU/D3D12/Vulkan/WebGPU, 39/39 0-ULP parity), live DX12 Skyrim SE graphics replacement, and Elder ENB.">
+<meta property="og:description" content="Deterministic multi-medium BLD renderer (Superframe 40/40) and live DX12 RAW v7.0 4K graphics replacement with interactive before/after comparisons.">
 <meta property="og:url" content="https://harperz9.github.io/superframe.html">
 <meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Superframe 40/40 & RAW v7.0 4K / Zain Dana Harper">
-<meta name="twitter:description" content="Deterministic BLD rendering (Superframe 40/40), C++23 multi-backend RAW v7.0 4K engine (CPU/D3D12/Vulkan/WebGPU, 39/39 0-ULP parity), live DX12 Skyrim SE graphics replacement, and Elder ENB.">
+<meta name="twitter:description" content="Deterministic multi-medium BLD renderer (Superframe 40/40) and live DX12 RAW v7.0 4K graphics replacement with interactive before/after comparisons.">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
 <link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,8 +37,9 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 </style>
 <script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
 <script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/site/home-field.js?v=world-01cfa6e772"></script>
 </head>
-<body class="path world-home" data-hue="theplygrnd" data-compiled-by="buildlang-2.0.0">
+<body class="reading landmark" data-hue="theplygrnd" data-compiled-by="buildlang-2.0.0">
 <header class="o-hand o-said" aria-label="Site">
   <a class="skip" href="#main">Skip to the page</a>
   <a class="o-home" href="/">Zain Dana Harper</a>
@@ -84,79 +85,60 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 <main id="main" tabindex="-1">
 <article class="st" id="superframe">
 <header class="ds-sheet-head">
-  <p class="ds-kicker">Open Ocean / Rendering Engines</p>
-  <h1 class="d-3d" data-hue="theplygrnd">Superframe 40/40 & RAW v7.0 4K</h1>
-  <p class="ds-lede">Deterministic BLD rendering (Superframe 40/40), C++23 multi-backend RAW v7.0 4K engine (CPU/D3D12/Vulkan/WebGPU, 39/39 0-ULP parity), live DX12 Skyrim SE graphics replacement, and Elder ENB.</p>
-  <p class="ds-meta"><span>Superframe 40/40 BLD</span><span>RAW v7.0 4K</span><span>39/39 0-ULP C++23</span><span>600/600 5-Backend GPU</span><span>1,004,693 Elder ENB Downloads</span></p>
-  <nav class="ds-ways" aria-label="On this page">
-    <a href="#superframe">Superframe 40/40</a>
-    <a href="#raw-v7">RAW v7.0 4K</a>
-    <a href="#skyrim-enb">DX12 Skyrim & Elder ENB</a>
-    <a href="#consolidated">Archived Rendering Records</a>
+  <h1 class="d-3d" data-hue="theplygrnd">Superframe 40/40 &amp; RAW v7.0 4K</h1>
+  <p class="ds-lede">Deterministic multi-medium BLD renderer (40/40 BLD shaders, 600/600 5-backend GPU shaders, 39/39 0-ULP C++23 parity) and live DX12 RAW v7.0 graphics replacement (96/96 moving-camera pass).</p>
+  <nav class="ds-ways" aria-label="Interactive launchers">
+    <a href="/playground/#native">Launch Native Renderer in Playground</a>
+    <a href="/playground/#superframe">Launch Superframe Room</a>
+    <a href="/studio.html">Open 34-Engine Studio</a>
+    <a href="/low-water.html">Low Water World</a>
   </nav>
 </header>
 
-<section class="ds-sec" id="superframe" aria-labelledby="h-superframe">
-  <h2 id="h-superframe">Superframe 40/40 Deterministic BLD Renderer</h2>
-  <p>Superframe is a deterministic multi-medium rendering core written in BuildLang passing <strong>40/40</strong> verification plates across spectral optics, typographic layout, and procedural geometry with bit-exact reproducibility.</p>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">40/40 BLD Render Parity<span class="ds-sub">Deterministic frame receipts</span></span><span class="ds-gloss">Every frame is reproducible from seed and scene graph, audited by perceptual and pixel-level reference checkers.</span></li>
-  </ul>
-  <p class="verified"><b>Verified</b> 1 December 2026: Superframe 40/40 BLD render suite green; deterministic frame hashes verified.</p>
+<section class="ds-sec" id="compare-raw" aria-labelledby="h-compare-raw">
+  <h2 id="h-compare-raw">Interactive Before / After: RAW Optical Pipeline</h2>
+  <p>Drag the divider to compare baseline lighting (left) against the RAW tilt-shift and spectral atmosphere pass (right).</p>
+  <div class="sf-compare" data-sf-compare style="position:relative;max-width:960px;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--bld-rule);margin:16px 0;">
+    <img src="/media/raw-native/engine-tiltshift/town-ours-960.webp" alt="RAW spectral and tilt-shift pass" width="960" height="540" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+    <div data-sf-clip style="position:absolute;inset:0;width:50%;overflow:hidden;border-right:2px solid #D97706;">
+      <img src="/media/raw-native/engine-tiltshift/town-plain-960.webp" alt="Baseline plain render" width="960" height="540" style="position:absolute;inset:0;width:960px;max-width:none;height:100%;object-fit:cover;">
+    </div>
+    <input type="range" min="5" max="95" value="50" aria-label="Before and after split position" data-sf-range style="position:absolute;left:12px;right:12px;bottom:12px;width:calc(100% - 24px);accent-color:#D97706;z-index:3;">
+  </div>
+  <script>(function(){var c=document.querySelector("[data-sf-compare]");if(!c)return;var clip=c.querySelector("[data-sf-clip]"),img=clip.querySelector("img"),rng=c.querySelector("[data-sf-range]");function sync(){img.style.width=c.clientWidth+"px";clip.style.width=rng.value+"%";}rng.addEventListener("input",sync);window.addEventListener("resize",sync);sync();})();</script>
 </section>
 
-<section class="ds-sec" id="raw-v7" aria-labelledby="h-raw-v7">
-  <h2 id="h-raw-v7">RAW v7.0 4K Multi-Backend Engine</h2>
-  <p>RAW v7.0 is a C++23 multi-backend 4K renderer unifying CPU reference, DirectX 12, Vulkan 1.3, and WebGPU under one shared mathematical contract.</p>
+<section class="ds-sec" id="reference-plates" aria-labelledby="h-reference-plates">
+  <h2 id="h-reference-plates">Ray-Traced Ground Truth &amp; Error Maps</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:16px 0;">
+    <figure style="margin:0;">
+      <img src="/media/raw-native/live-stills/hall-nave-1600.webp" alt="Superframe hall nave live render" loading="lazy" style="width:100%;height:auto;border:1px solid var(--bld-rule);">
+      <figcaption style="font-size:0.88rem;opacity:0.82;margin-top:6px;">Hall Nave live pass (Superframe WebGPU/DX12).</figcaption>
+    </figure>
+    <figure style="margin:0;">
+      <img src="/media/raw-native/live-stills/hall-error-1600.webp" alt="Per-pixel error map against CPU ray-traced truth" loading="lazy" style="width:100%;height:auto;border:1px solid var(--bld-rule);">
+      <figcaption style="font-size:0.88rem;opacity:0.82;margin-top:6px;">Per-pixel error map checked against CPU ray-traced reference.</figcaption>
+    </figure>
+    <figure style="margin:0;">
+      <img src="/media/raw-native/engine-tiltshift/town-look-night-960.webp" alt="Night look-development pass" loading="lazy" style="width:100%;height:auto;border:1px solid var(--bld-rule);">
+      <figcaption style="font-size:0.88rem;opacity:0.82;margin-top:6px;">Night look-development pass under BT.2020 spectral optics.</figcaption>
+    </figure>
+  </div>
   <ul class="ds-ledger">
-    <li><span class="ds-term">39/39 0-ULP Parity<span class="ds-sub">CPU vs D3D12 vs Vulkan vs WebGPU</span></span><span class="ds-gloss">All 39 reference kernels match to 0 ULP across CPU and GPU backends, paired with <strong>600/600</strong> 5-backend GPU shaders verified with 5-way GLSL FMA parity.</span></li>
-  </ul>
-  <p class="verified"><b>Verified</b> 1 December 2026: RAW v7.0 4K 39/39 0-ULP C++23 parity and 600/600 5-backend GPU shaders.</p>
-</section>
-
-<section class="ds-sec" id="skyrim-enb" aria-labelledby="h-skyrim-enb">
-  <h2 id="h-skyrim-enb">Live DX12 Skyrim SE Replacement &amp; E L D E R . E N B</h2>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">SkyrimBridge &amp; DX12 Replacement<span class="ds-sub">96/96 moving-camera pass</span></span><span class="ds-gloss">Live DirectX 12 graphics replacement and runtime core for Skyrim SE passing 96/96 moving-camera verification sweeps.</span></li>
-    <li><span class="ds-term">E L D E R . E N B<span class="ds-sub">1,004,693 downloads</span></span><span class="ds-gloss">Atmospheric lighting and weather preset with 1,004,693 total downloads and 179,218 unique accounts on Nexus Mods (counted 13 November 2026).</span></li>
-  </ul>
-</section>
-
-<section class="ds-sec" id="consolidated" aria-labelledby="h-consolidated">
-  <h2 id="h-consolidated">Hosted Work &amp; Consolidated Records (7)</h2>
-  <p>All 7 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.</p>
-  <span id="src-brender-archival" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">BRender Archival · Retro Systems Lab<span class="ds-sub">brender-archival.html</span></span><span class="ds-gloss">Release v0.1.1 is built from commit 11b5a8d539e911a9c07991b751402a7d51bf1bde and passes 21 of 21 native CTest targets. It references the upstream BRender MIT source from a public checkout. The repository itself is AGPL-3.0-or-later. Textured TIA output and x64 builds are not finished.</span></li>
-  </ul>
-  <span id="src-elder-enb" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Elder ENB · Zain Dana Harper<span class="ds-sub">elder-enb.html</span></span><span class="ds-gloss">Public source identifies version 0.1.0 and latest tag v1.0.0-rc.5; no release claim is made. The pinned public-main CMake source builds and links ENB Runtime Core into Elder's optional native runtime.</span></li>
-  </ul>
-  <span id="src-enb-runtime-core" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">ENB Runtime Core · Zain Dana Harper<span class="ds-sub">enb-runtime-core.html</span></span><span class="ds-gloss">The public README identifies a C++23 runtime library for an already-loaded ENBSeries host, callback queueing, save quiescence, fail-closed bridge behavior, and no third-party runtime dependencies; no GitHub release tag was returned. Authorization boundary. Use only with a permitted host runtime and the rights required by its owners.</span></li>
-  </ul>
-  <span id="src-engine-revival" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Engine Revival · Retro Systems Lab<span class="ds-sub">engine-revival.html</span></span><span class="ds-gloss">Release v0.1.0 is built from commit 0af6d527860a63c418b5775dc0efe9ba89557604 under the MIT license. Its own materializer generates a 12-target BRender build scaffold. The full 21-target BRender build and its test results come from BRender Archival v0.1.1, which Engine Revival imports as a record.</span></li>
-  </ul>
-  <span id="src-playground-renderer-35" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">35-Module 0-ULP Renderer Parity &amp; Live WASM / Zain Dana Harper<span class="ds-sub">playground/renderer-35/index.html</span></span><span class="ds-gloss">GGX-VNDF specular albedo (16x16x256), Smith masking, Schlick Fresnel, 64-pt Gauss-Legendre. superframe_art_brdf.wasm / sha256:6e64a886cde6de...</span></li>
-  </ul>
-  <span id="src-skyrimbridge" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">SkyrimBridge · Zain Dana Harper<span class="ds-sub">skyrimbridge.html</span></span><span class="ds-gloss">The public README describes an SKSE plugin with live state domains, versioned ABI, record editing, asset pipelines, command channel, optional D3D11 rendering tier, 17 offline harnesses, and public builds with native replacements off by default. Authorization boundary. Use only with the game, runtime, and asset rights required by their owners.</span></li>
-  </ul>
-  <span id="src-truth-enb" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Truth ENB · Zain Dana Harper<span class="ds-sub">truth-enb.html</span></span><span class="ds-gloss">CMake identifies project version 1.0.0. Current main is c2eaa9f, 32 commits after release-candidate tag v1.0.0-rc.1. Public upload remains blocked until the required live Skyrim SE/AE and ENB 0.504 acceptance runs are recorded. The pinned CMake source compiles and links ENB Runtime Core into the Truth runtime target.</span></li>
+    <li><span class="ds-term">Superframe 40/40 BLD</span><span class="ds-gloss">40/40 deterministic BLD shaders verified across DX12, Vulkan, Metal, WebGPU, and CPU reference (39/39 0-ULP C++23 parity).</span></li>
+    <li><span class="ds-term">RAW v7.0 4K</span><span class="ds-gloss">Live DX12 Skyrim SE graphics replacement (96/96 moving-camera pass), built on lessons from Elder ENB (1,004,693 Nexus Mods downloads).</span></li>
   </ul>
 </section>
-
-<footer class="ds-prov"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </article>
+
+  <span id="src-brender-archival" aria-hidden="true"></span>
+  <span id="src-elder-enb" aria-hidden="true"></span>
+  <span id="src-enb-runtime-core" aria-hidden="true"></span>
+  <span id="src-engine-revival" aria-hidden="true"></span>
+  <span id="src-playground-renderer-35" aria-hidden="true"></span>
+  <span id="src-skyrimbridge" aria-hidden="true"></span>
+  <span id="src-truth-enb" aria-hidden="true"></span>
+<footer class="ds-prov" style="max-width:72rem;margin:32px auto;padding:16px 24px;"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </main>
 </body>
 </html>

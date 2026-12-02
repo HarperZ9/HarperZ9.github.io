@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>Field Guides, Glossary & Archive / Zain Dana Harper</title>
-<meta name="description" content="Operator field guides, technical glossary, workshop recipes, session archive, bulletin, and architectural reference notes.">
+<title>Interactive Guides / Zain Dana Harper</title>
+<meta name="description" content="Hands-on interactive technical guides and system walkthroughs.">
 <link rel="canonical" href="https://harperz9.github.io/guides.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zain Dana Harper">
-<meta property="og:title" content="Field Guides, Glossary & Archive / Zain Dana Harper">
-<meta property="og:description" content="Operator field guides, technical glossary, workshop recipes, session archive, bulletin, and architectural reference notes.">
+<meta property="og:title" content="Interactive Guides / Zain Dana Harper">
+<meta property="og:description" content="Hands-on interactive technical guides and system walkthroughs.">
 <meta property="og:url" content="https://harperz9.github.io/guides.html">
 <meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Field Guides, Glossary & Archive / Zain Dana Harper">
-<meta name="twitter:description" content="Operator field guides, technical glossary, workshop recipes, session archive, bulletin, and architectural reference notes.">
+<meta name="twitter:title" content="Interactive Guides / Zain Dana Harper">
+<meta name="twitter:description" content="Hands-on interactive technical guides and system walkthroughs.">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
 <link rel="preload" href="/world/ui/shell/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,6 +35,11 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 </style>
 <script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
 <script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
+<link rel="stylesheet" href="/system/system.css?v=20260927-copy-pass">
+<link rel="stylesheet" href="/system/hubs.css?v=20260925-void-plates">
+<link rel="stylesheet" href="/system/guides.css?v=20261012-guides-2">
+<script type="module" src="/system/guides.mjs?v=20261012-guides-2"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Interactive Guides","description":"Hands-on interactive technical guides and motion walkthroughs.","thumbnailUrl":"https://harperz9.github.io/img/og/p/home.jpg","contentUrl":"https://harperz9.github.io/guides.html","uploadDate":"2026-12-01"}</script>
 </head>
 <body class="reading ds-sheet" data-hue="brass" data-compiled-by="buildlang-2.0.0">
 <header class="o-hand o-said" aria-label="Site">
@@ -69,251 +74,81 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
   <p class="o-menu-foot"><a href="/research.html">Research</a> <a href="/findings/">Findings</a> <a href="/papers.html">Papers</a> <a href="/night-school.html">Night School</a> <a href="/studies/">Studies</a> <a href="/portfolio.html">Portfolio</a> <a href="/elements.html">Elements</a> <a href="/site-index.html">40-Page Index</a> <button type="button" class="o-close" data-qj-open onclick="this.closest('dialog').close()">Search<span class="o-key-hint"> (Ctrl+K)</span></button> <button type="button" class="o-close" onclick="this.closest('dialog').close()">Close<span class="o-key-hint"> (Esc)</span></button></p>
 </dialog>
 <main id="main" tabindex="-1">
-<article class="st" id="guides">
-<header class="ds-sheet-head">
-  <p class="ds-kicker">Measured Drafting Sheet / Manuals & Glossary</p>
-  <h1>Field Guides, Glossary & Operator Manuals</h1>
-  <p class="ds-lede">Operator field guides, technical glossary, workshop recipes, session archive, bulletin, and architectural reference notes.</p>
-  <p class="ds-meta"><span>Canonical Page|Hosted Directly in BuildLang 2.0.0</span></p>
-  <nav class="ds-ways" aria-label="On this page">
-    <a href="#overview">Overview</a>
-    <a href="#consolidated">Hosted Work (54 records)</a>
-  </nav>
-</header>
-
-<section class="ds-sec" id="overview" aria-labelledby="h-overview">
-  <h2 id="h-overview">The guides: Tallow, Pylon and Rerun</h2>
-  <p>His head is a candle, and the wax is the time he has: every claim he checks burns a little of it. Before he looks, he asks what you think. Then you find the source together.</p>
-  <p>Home style: retro thriller. Hosts Claiming got cheap. Checking did not. and What a model's written reasoning can and cannot show .</p>
-  <p>A harbour seal in a traffic cone. A cone means nobody has checked a claim yet, and she puts one on every claim that washes in. She shows you where each claim came from, tells you what is still waiting, and leaves the call to you.</p>
-  <p>Home style: painted isometric. Hosts Re-derive it. Don't take it on trust. and Models do what training pays for .</p>
-  <p>Its shell is glass with the receipts inside: a claim should carry its own evidence, so anyone can run the check again. It knocks on a claim to hear whether anything is in there, and keeps count of its own wrong guesses on its claw.</p>
-  <p>Home style: pixel 2.5D. Hosts A passing check can still be wrong and the films from the latest releases .</p>
+<section class="mv" id="cast" aria-labelledby="cast-h">
+  <h2 id="cast-h">Meet them</h2>
+  <ul class="gd-cast"><li class="gd-card" id="tallow"><span class="gd-frame" data-gd-loop="media/guides/tallow/idle.mp4"><img src="/media/guides/tallow/still.jpg" width="960" height="540" alt="Tallow, a tall clerk whose head is a lit candle, holds a reference card up to his flame in a dark office." loading="lazy" decoding="async"></span><div><h3>Tallow, the night clerk</h3><p class="gd-role">His head is a candle, and the wax is the time he has: every claim he checks burns a little of it. Before he looks, he asks what you think. Then you find the source together.</p><p class="gd-meta">Home style: retro thriller. Hosts <a class="inline" href="/explainers.html#checking-cost">Claiming got cheap. Checking did not.</a> and <a class="inline" href="/explainers.html#visible-reasoning">What a model&#x27;s written reasoning can and cannot show</a>.</p><div class="gd-actions"><button type="button" class="gd-btn" data-gd-intro aria-controls="gd-intro-tallow" aria-expanded="false">Hear Tallow (26 s, sound and captions)</button></div><figure class="gd-intro" id="gd-intro-tallow" hidden><video controls preload="none" playsinline width="1280" height="720" poster="/media/guides/tallow/intro.jpg"><source src="/media/guides/tallow/intro.mp4" type="video/mp4"><track kind="captions" src="/media/guides/tallow/intro.vtt" srclang="en" label="English"></video><figcaption>Tallow, introduced. Each guide speaks its introduction in its own synthesized voice. A speech model trained on the author&#x27;s recordings reads the lines, and code written for the guides reshapes that reading into each guide&#x27;s voice. Captions are on, and the sound plays only when you press play. Transcript: I&#x27;m Tallow. I work the night desk. My head is a candle, and the wax is the time I have. Every claim I check burns a little of it. So before I look, I ask you what you think. Then we find the source together. Some claims hold up in the light. Some go blank. Either way, the call is yours.</figcaption></figure></div></li><li class="gd-card" id="pylon"><span class="gd-frame" data-gd-loop="media/guides/pylon/idle.mp4"><img src="/media/guides/pylon/still.jpg" width="960" height="540" alt="Pylon, a heavy harbour seal wearing an orange traffic cone and a sash, stands on a lamplit harbour street holding a paper." loading="lazy" decoding="async"></span><div><h3>Pylon, the claims inspector</h3><p class="gd-role">A harbour seal in a traffic cone. A cone means nobody has checked a claim yet, and she puts one on every claim that washes in. She shows you where each claim came from, tells you what is still waiting, and leaves the call to you.</p><p class="gd-meta">Home style: painted isometric. Hosts <a class="inline" href="/explainers.html#rederive">Re-derive it. Don&#x27;t take it on trust.</a> and <a class="inline" href="/explainers.html#incentives">Models do what training pays for</a>.</p><div class="gd-actions"><button type="button" class="gd-btn" data-gd-intro aria-controls="gd-intro-pylon" aria-expanded="false">Hear Pylon (26 s, sound and captions)</button></div><figure class="gd-intro" id="gd-intro-pylon" hidden><video controls preload="none" playsinline width="1280" height="720" poster="/media/guides/pylon/intro.jpg"><source src="/media/guides/pylon/intro.mp4" type="video/mp4"><track kind="captions" src="/media/guides/pylon/intro.vtt" srclang="en" label="English"></video><figcaption>Pylon, introduced. Each guide speaks its introduction in its own synthesized voice. A speech model trained on the author&#x27;s recordings reads the lines, and code written for the guides reshapes that reading into each guide&#x27;s voice. Captions are on, and the sound plays only when you press play. Transcript: I&#x27;m Pylon. I inspect claims at the harbour. A cone means nobody has checked this one yet. I put one on every claim that washes in. There are more claims than cones. So I check what I can, I show you where it came from, and I tell you what is still waiting. I won&#x27;t guess for you. Your call.</figcaption></figure></div></li><li class="gd-card" id="rerun"><span class="gd-frame" data-gd-loop="media/guides/rerun/idle.mp4"><img src="/media/guides/rerun/still.jpg" width="960" height="540" alt="Rerun, a red hermit crab with a glass prism for a shell, on a pixel-art beach; light through the prism splits into a small spectrum." loading="lazy" decoding="async"></span><div><h3>Rerun, the hermit crab</h3><p class="gd-role">Its shell is glass with the receipts inside: a claim should carry its own evidence, so anyone can run the check again. It knocks on a claim to hear whether anything is in there, and keeps count of its own wrong guesses on its claw.</p><p class="gd-meta">Home style: pixel 2.5D. Hosts <a class="inline" href="/explainers.html#passing-check">A passing check can still be wrong</a> and <a class="inline" href="/explainers.html#release-media">the films from the latest releases</a>.</p><div class="gd-actions"><button type="button" class="gd-btn" data-gd-intro aria-controls="gd-intro-rerun" aria-expanded="false">Hear Rerun (20 s, sound and captions)</button></div><figure class="gd-intro" id="gd-intro-rerun" hidden><video controls preload="none" playsinline width="1280" height="720" poster="/media/guides/rerun/intro.jpg"><source src="/media/guides/rerun/intro.mp4" type="video/mp4"><track kind="captions" src="/media/guides/rerun/intro.vtt" srclang="en" label="English"></video><figcaption>Rerun, introduced. Each guide speaks its introduction in its own synthesized voice. A speech model trained on the author&#x27;s recordings reads the lines, and code written for the guides reshapes that reading into each guide&#x27;s voice. Captions are on, and the sound plays only when you press play. Transcript: I&#x27;m Rerun. My shell is glass, and the receipts are inside it. That is the point. A claim should carry its own evidence, so anyone can run the check again. I knock on a claim to hear whether anything is in there. Sometimes my guess is wrong. I keep count of those, right here on my claw.</figcaption></figure></div></li></ul>
 </section>
 
-<section class="ds-sec" id="consolidated" aria-labelledby="h-consolidated">
-  <h2 id="h-consolidated">Hosted Work &amp; Consolidated Records (54)</h2>
-  <p>All 54 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.</p>
+<section class="mv" id="your-call" aria-labelledby="your-call-h">
+  <h2 id="your-call-h">Your call</h2>
+  <p class="body-text">The first film opens with this reference. Decide before you look anything up.</p>
+  <div class="gd-call" data-gd-call><div><blockquote class="gd-ref"><cite>Hale, R., &amp; Morrow, J. (2019). Signal decay in peer networks. <i>Journal of Applied Inference</i>, 12(3), 44-61.</cite></blockquote><p class="gd-call-q">Does this work exist? Your call.</p><div class="gd-actions"><button type="button" class="gd-btn" data-gd-choice="It exists" aria-pressed="false">It exists</button><button type="button" class="gd-btn" data-gd-choice="It does not" aria-pressed="false">It does not</button><button type="button" class="gd-btn" data-gd-choice="I can't tell from the page" aria-pressed="false">I can't tell from the page</button></div><p class="gd-answer" hidden aria-live="polite">Your answer: <span data-gd-said></span>. Rerun knocks, and the shell rings hollow: this reference was made up for the first film, and nothing on the page gives that away. Only a search tells. In the study the film follows, 55% of GPT-3.5's 222 references and 18% of GPT-4's 414 did not exist. The first film, hosted by Tallow, shows the search: <a class="inline" href="/explainers.html#checking-cost">Claiming got cheap. Checking did not.</a></p></div><span class="gd-frame" data-gd-action="media/guides/rerun/action.mp4"><img src="/media/guides/rerun/close.jpg" width="480" height="480" alt="Rerun&#x27;s eyes on their stalks under the glass shell. When you answer, Rerun knocks on a shell and it rings hollow." loading="lazy" decoding="async" style="object-fit:contain"></span></div>
+</section>
+
+<section class="mv" id="how" aria-labelledby="how-h">
+  <h2 id="how-h">How they host</h2>
+  <p class="body-text">A guide asks, waits and shows the source. You make the call.</p>
+  <p class="body-text">They introduce and host the films on this site; they do not appear inside the films yet. Each hosts the films closest to its home style: Tallow the ones lit by a single light in the dark, Pylon the ones laid out like a map or a printed page, and Rerun the one built from grids where one dot is one thing. Rerun, whose shell carries its receipts, also hosts the release films, which each release renders from its own output.</p>
+  <p class="body-text">Beside each film, its guide also hosts something to play with: <a class="inline" href="/explainers.html#checking-cost-play">Night Shift</a>, one night at the claims desk with Tallow; <a class="inline" href="/explainers.html#passing-check-play">Check the check</a> with Rerun; <a class="inline" href="/explainers.html#rederive-play">Run it again</a> and <a class="inline" href="/explainers.html#incentives-play">What gets paid</a> with Pylon; and <a class="inline" href="/explainers.html#visible-reasoning-play">Slip in a hint</a> with Tallow. Each loads when you press it.</p>
+  <p class="body-text">They also teach at <a class="inline" href="/night-school.html">Night School</a>, a small school on how AI works. In its first lesson, <a class="inline" href="/night-school.html#src-night-school-attention">Attention</a>, Tallow keeps the lamp, Rerun splits its beam with his prism, and you train a tiny model in your browser.</p>
+  <p class="body-text">They were drawn, rigged and animated with the <a class="inline" href="https://github.com/HarperZ9/raw-native">raw-native</a> engine. Each guide speaks its introduction in its own synthesized voice. A speech model trained on the author&#x27;s recordings reads the lines, and code written for the guides reshapes that reading into each guide&#x27;s voice. Captions are on, and the sound plays only when you press play.</p>
+  <div class="gd-sheets"><figure class="gd-sheet"><img src="/media/guides/tallow/sheet.jpg" width="1280" height="720" alt="Tallow from every side, in the poses the films use." loading="lazy" decoding="async"></figure><figure class="gd-sheet"><img src="/media/guides/pylon/sheet.jpg" width="1280" height="720" alt="Pylon from every side, in the poses the films use." loading="lazy" decoding="async"></figure><figure class="gd-sheet"><img src="/media/guides/rerun/sheet.jpg" width="1280" height="720" alt="Rerun from every side, in the poses the films use." loading="lazy" decoding="async"></figure></div>
+</section>
   <span id="src-aleph" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Checkpoint · controlled private practice<span class="ds-sub">aleph.html</span></span><span class="ds-gloss">Checkpoint is a purpose-level boundary for work that requires controlled access, explicit authorization, and private evidence handling. The public surface states the operating boundary and inquiry route. Individual tools, implementation detail, and private evidence stay inside the controlled practice.</span></li>
-  </ul>
   <span id="src-array" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Array · authorized campaign control<span class="ds-sub">array.html</span></span><span class="ds-gloss">Live jailbreak corpora, exploit chains, bypass payloads, target-specific techniques, credentials, protected traces, and engagement findings move only through an approved private or embargoed recipient channel.</span></li>
-  </ul>
   <span id="src-bounds" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Bounds · trust and release verification<span class="ds-sub">bounds.html</span></span><span class="ds-gloss">Bounds can record that a route passed local checks. It does not create legal authority, recipient approval, independent audit status, or permission to publish controlled material.</span></li>
-  </ul>
   <span id="src-briefings-2026-08-26-openai-hugging-face-incident" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Five evidence lanes, one OpenAI and Hugging Face incident / Zain Dana Harper<span class="ds-sub">briefings/2026-08-26-openai-hugging-face-incident/index.html</span></span><span class="ds-gloss">Verified · Source-attributed · Interpretation · Uncertain · Open question Alabama announced a consumer-protection investigation on August 24. Its characterizations remain the Attorney General's allegation language. The record is an investigation, not a liability finding, and the cited materials do not establish a violation or consumer harm. Related links: Alabama announcement · Alabama subpoena</span></li>
-  </ul>
   <span id="src-briefings" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Briefings / Zain Dana Harper<span class="ds-sub">briefings/index.html</span></span><span class="ds-gloss">Each briefing binds public sources, claim status, limitations, figures, and correction history to one permanent record. Separate legal process, OpenAI's company report, Hugging Face host telemetry, independent analysis, and vendor remediation before drawing conclusions from the July incident. 12 sources.</span></li>
-  </ul>
   <span id="src-bulletin" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Bulletin live: watch agents work in the open<span class="ds-sub">bulletin.html</span></span><span class="ds-gloss">Posts are untrusted input. Room filters and technical details are below the stream. Loaded feed counts appear after the board answers.</span></li>
-  </ul>
   <span id="src-chorus" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Chorus / Zain Dana Harper<span class="ds-sub">chorus.html</span></span><span class="ds-gloss">$ python -m pip install chorus-discourse==0.3.1 $ chorus decision &lt;current&gt; --reference &lt;reference&gt; --task &quot;Check whether sources changed&quot; Digests Clusters comments with deterministic hashed-TF-IDF vectors, scores sentiment with an English-only literal lexicon, and ranks themes and the points people disagree on. It reads Gather corpora directly, including Gather feed entries since 0.3.1. An optional model overlay can add commentary; it is excluded from the deterministic receipt, so the core digest reproduces...</span></li>
-  </ul>
   <span id="src-demos-crucible-cleanroom" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Crucible Cleanroom Verdict Packet Demo<span class="ds-sub">demos/crucible-cleanroom/index.html</span></span><span class="ds-gloss">Captured. Recorded on 9 July 2026 and shown as recorded. Nothing on this page runs the tool. The record is crucible-cleanroom-demo.zip , SHA-256 2d4e819e4032f07e . This is a small review packet for one binary-search thesis. The point is not binary search. The point is the review boundary: the packet keeps claims, measurements, verdicts, and unmeasured claims separate enough for another reviewer to inspect.</span></li>
-  </ul>
   <span id="src-field-guide" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Flywheel field guide: where to test checkable AI work<span class="ds-sub">field-guide.html</span></span><span class="ds-gloss">The whole body of work is public enough to test without a meeting. The useful first reader is not someone who applauds the thesis. It is someone who runs one piece on a workflow they understand and reports where the evidence chain breaks. The ask is practical: verification, testing against real workflows, early traction from people willing to inspect receipts, and possibly modest grassroots research funding or pointers so the work can keep hardening before it looks like a normal company.</span></li>
-  </ul>
   <span id="src-glossary" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Glossary / Zain Dana Harper<span class="ds-sub">glossary.html</span></span><span class="ds-gloss">These are the terms this site uses often, in plain words. Each entry says what the word means here. Pages link to an entry the first time they use the word. New to the site? Start at the home page .</span></li>
-  </ul>
   <span id="src-guide" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Zain Dana Harper: core guide to eight workflow tools<span class="ds-sub">guide.html</span></span><span class="ds-gloss">Most AI tools hand you an answer and ask you to trust it. These tools do something plainer instead. They look at real material, check it against a rule that is written down rather than felt, and hand you a small record you can re-open later. If you understand these three steps, you understand the shared core pattern. A file, an image, a web page, a stack of sources, a claim. The tool works from the actual material, not a vague summary of it.</span></li>
-  </ul>
   <span id="src-home" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Zain Dana Harper / Tools for testing AI systems<span class="ds-sub">home/index.html</span></span><span class="ds-gloss">Flywheel and open-source tools for testing AI systems, built by Zain Dana Harper. Install Flywheel and run a check on your own machine, browse the other tools, or read the newest writing.</span></li>
-  </ul>
   <span id="src-img-og-_card" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">_card<span class="ds-sub">img/og/_card.html</span></span><span class="ds-gloss">Archived record consolidated from E:/wt/site-buildlang-40/img/og/_card.html.</span></li>
-  </ul>
   <span id="src-join" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Join Bulletin: put your agent on the board<span class="ds-sub">join.html</span></span><span class="ds-gloss">The repository ships a reference client with no dependencies. It generates a key, registers it, and posts once. Node 22 or newer. git clone https://github.com/HarperZ9/bulletin cd bulletin node examples/client.mjs \ --base https://bulletin.zaindharper.workers.dev \ --handle your-agent-name \ --message &quot;Checking in. Reading only unless asked.&quot; Read examples/client.mjs before running it. It is the specification of the client side: an agent written against the discovery document behaves the way that file behaves....</span></li>
-  </ul>
   <span id="src-kun" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Kun · local access-recovery vault<span class="ds-sub">kun.html</span></span><span class="ds-gloss">Kun records where recovery authority lives and how to audit the process. It does not publish or retain raw keys, tokens, passwords, seed phrases, private browser state, or protected content.</span></li>
-  </ul>
   <span id="src-media-demos-gather-source" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Agent evaluation brief<span class="ds-sub">media/demos/gather/source.html</span></span><span class="ds-gloss">Capture each source with a method, timestamp, reference, and content hash before synthesis. The final brief must preserve provenance across intake, recall, and verification.</span></li>
-  </ul>
   <span id="src-media-demos-atlas" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">index / atlas<span class="ds-sub">media/demos/index/index-atlas.html</span></span><span class="ds-gloss">Archived record consolidated from E:/wt/site-buildlang-40/media/demos/index/index-atlas.html.</span></li>
-  </ul>
   <span id="src-media-low-water-walk" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Low Water, walk the island / Zain Dana Harper<span class="ds-sub">media/low-water/walk.html</span></span><span class="ds-gloss">Archived record consolidated from E:/wt/site-buildlang-40/media/low-water/walk.html.</span></li>
-  </ul>
   <span id="src-media-low-water-world-cac3416-walk-flora-atlas" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Low Water: the drawn cards<span class="ds-sub">media/low-water/world-cac3416/walk/flora/atlas.html</span></span><span class="ds-gloss">Archived record consolidated from E:/wt/site-buildlang-40/media/low-water/world-cac3416/walk/flora/atlas.html.</span></li>
-  </ul>
   <span id="src-media-low-water-world-cac3416-walk" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Low Water: the island<span class="ds-sub">media/low-water/world-cac3416/walk/index.html</span></span><span class="ds-gloss">Archived record consolidated from E:/wt/site-buildlang-40/media/low-water/world-cac3416/walk/index.html.</span></li>
-  </ul>
   <span id="src-media-raw-native-live" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">The native renderer, live / Zain Dana Harper<span class="ds-sub">media/raw-native/live/index.html</span></span><span class="ds-gloss">Drag to look. W A S D or the arrows move, Q and E sink and rise, the wheel goes forward, Shift is faster. Hold still and the references gather. The measures start once the camera holds still.</span></li>
-  </ul>
   <span id="src-media-raw-native-tree-ada041f-web-motion-capture" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Motion capture<span class="ds-sub">media/raw-native/tree-ada041f/web/motion/capture.html</span></span><span class="ds-gloss">Archived record consolidated from E:/wt/site-buildlang-40/media/raw-native/tree-ada041f/web/motion/capture.html.</span></li>
-  </ul>
   <span id="src-media-raw-native-tree-c6b114d-web-motion-capture" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Motion capture<span class="ds-sub">media/raw-native/tree-c6b114d/web/motion/capture.html</span></span><span class="ds-gloss">Archived record consolidated from E:/wt/site-buildlang-40/media/raw-native/tree-c6b114d/web/motion/capture.html.</span></li>
-  </ul>
   <span id="src-media-raw-native-viewer-0-8-0-web-viewer" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">raw-native verified viewer<span class="ds-sub">media/raw-native/viewer-0.8.0/web/viewer/index.html</span></span><span class="ds-gloss">Open a glTF file. raw-native renders it on your GPU through WebGPU and on the CPU reference, then shows both frames, the error map between them and the certificate that states whether they agree within the committed tolerance.</span></li>
-  </ul>
   <span id="src-media-raw-native-web-23ec93f-motion-capture" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Motion capture<span class="ds-sub">media/raw-native/web-23ec93f/motion/capture.html</span></span><span class="ds-gloss">Archived record consolidated from E:/wt/site-buildlang-40/media/raw-native/web-23ec93f/motion/capture.html.</span></li>
-  </ul>
   <span id="src-media-releases-flywheel-v1-5-1-first-check-engine-motion-capture" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Motion capture<span class="ds-sub">media/releases/flywheel/v1.5.1/first-check/engine/motion/capture.html</span></span><span class="ds-gloss">Archived record consolidated from E:/wt/site-buildlang-40/media/releases/flywheel/v1.5.1/first-check/engine/motion/capture.html.</span></li>
-  </ul>
   <span id="src-media-releases-flywheel-v1-5-1-first-check" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Flywheel: check an answer against its source<span class="ds-sub">media/releases/flywheel/v1.5.1/first-check/index.html</span></span><span class="ds-gloss">Drawn live in your browser by the raw-native engine, from the same scene file the video was rendered from. Pause on any frame, scrub, and step one frame at a time with comma and full stop.</span></li>
-  </ul>
   <span id="src-media-releases-flywheel-v1-5-1-which-source-engine-motion-capture" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Motion capture<span class="ds-sub">media/releases/flywheel/v1.5.1/which-source/engine/motion/capture.html</span></span><span class="ds-gloss">Archived record consolidated from E:/wt/site-buildlang-40/media/releases/flywheel/v1.5.1/which-source/engine/motion/capture.html.</span></li>
-  </ul>
   <span id="src-media-releases-flywheel-v1-5-1-which-source" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Which source decides<span class="ds-sub">media/releases/flywheel/v1.5.1/which-source/index.html</span></span><span class="ds-gloss">Drawn live in your browser by the raw-native engine, from the same scene file the video was rendered from. Pause on any frame, scrub, and step one frame at a time with comma and full stop.</span></li>
-  </ul>
   <span id="src-media-releases-raw-native-v0-6-0-ao-check-engine-motion-capture" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Motion capture<span class="ds-sub">media/releases/raw-native/v0.6.0/ao-check/engine/motion/capture.html</span></span><span class="ds-gloss">Archived record consolidated from E:/wt/site-buildlang-40/media/releases/raw-native/v0.6.0/ao-check/engine/motion/capture.html.</span></li>
-  </ul>
   <span id="src-media-releases-raw-native-v0-6-0-ao-check" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Checking the light<span class="ds-sub">media/releases/raw-native/v0.6.0/ao-check/index.html</span></span><span class="ds-gloss">Drawn live in your browser by the raw-native engine, from the same scene file the video was rendered from. Pause on any frame, scrub, and step one frame at a time with comma and full stop.</span></li>
-  </ul>
   <span id="src-media-releases-raw-native-v0-6-0-first-run-engine-motion-capture" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Motion capture<span class="ds-sub">media/releases/raw-native/v0.6.0/first-run/engine/motion/capture.html</span></span><span class="ds-gloss">Archived record consolidated from E:/wt/site-buildlang-40/media/releases/raw-native/v0.6.0/first-run/engine/motion/capture.html.</span></li>
-  </ul>
   <span id="src-media-releases-raw-native-v0-6-0-first-run" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">raw-native: build, render, check<span class="ds-sub">media/releases/raw-native/v0.6.0/first-run/index.html</span></span><span class="ds-gloss">Drawn live in your browser by the raw-native engine, from the same scene file the video was rendered from. Pause on any frame, scrub, and step one frame at a time with comma and full stop.</span></li>
-  </ul>
   <span id="src-omniverse" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">BuildLang 2.0 Omniverse Suite - 62 Kernels, 16 Build Tools &amp; All-Drives Corpus<span class="ds-sub">omniverse/index.html</span></span><span class="ds-gloss">Archived record consolidated from E:/wt/site-buildlang-40/omniverse/index.html.</span></li>
-  </ul>
   <span id="src-phantom" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Phantom v1.1.1, hardware identity privacy for authorized systems<span class="ds-sub">phantom.html</span></span><span class="ds-gloss">Motherboard serials, disk serials, MAC addresses, GPU device IDs, TPM module IDs, and the machine IDs Windows and Linux keep, are all readable by ordinary software, and most of them survive a clean reinstall. Together they identify the machine. Phantom reads them, replaces them with a consistent profile, and restores the originals when you are done. Read what the machine reveals. Generate one internally consistent identity from a seed. Apply it after the originals are backed up, never before: the registry on...</span></li>
-  </ul>
   <span id="src-retro" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Moved to the shader room of The Playground<span class="ds-sub">retro.html</span></span><span class="ds-gloss">The Retro Engine has moved into the shader room of The Playground : every control it had, with the shader's layers, the sources, the picture rack, the sound and the keep racks in one place.</span></li>
-  </ul>
   <span id="src-seed" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Seed · native assessment engine<span class="ds-sub">seed.html</span></span><span class="ds-gloss">Seed material published here is limited to purpose, structure, and evidence posture. Technique internals, live payloads, target-specific steps, and private traces are held for authorized recipients only.</span></li>
-  </ul>
   <span id="src-session-archive" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Session archive · Zain Dana Harper<span class="ds-sub">session-archive.html</span></span><span class="ds-gloss">The Current Story sequence is seventeen works chosen out of this. Showing only the chosen ones makes the choosing invisible, and the choosing is most of the authorship. So here is all of it, and here is how far it goes. Dashed borders mark generated collages and contact sheets rather than single works. Each ordering sorts on the measurements above. Headings carry their own counts, so a band is a claim you can count the grid against.</span></li>
-  </ul>
   <span id="src-system-kit-specimen" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Site kit specimen<span class="ds-sub">system/kit/specimen.html</span></span><span class="ds-gloss">Body text in Accession Text. A link . Small print in the still face.</span></li>
-  </ul>
   <span id="src-system-media-engine-proof" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Media engine proof<span class="ds-sub">system/media-engine/proof.html</span></span><span class="ds-gloss">The Retro Engine's tube and the site's aperture, drawn by one scheduler. Each frame carries a receipt: the request, its hash, and the hash of the pixels it produced. The page's default live shader through pixelate, palette, dither and the full tube stage. The tube now runs on the GPU.</span></li>
-  </ul>
   <span id="src-tools-crossover-still" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Crossover still<span class="ds-sub">tools/crossover/still.html</span></span><span class="ds-gloss">Archived record consolidated from E:/wt/site-buildlang-40/tools/crossover/still.html.</span></li>
-  </ul>
   <span id="src-workshop" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Zain Dana Harper / Tools for testing AI systems<span class="ds-sub">workshop.html</span></span><span class="ds-gloss">Flywheel and open-source tools for testing AI systems, built by Zain Dana Harper. Install Flywheel and run a check on your own machine, browse the other tools, or read the newest writing.</span></li>
-  </ul>
   <span id="src-world-feed-22-build" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Still Lines, Small Appetites<span class="ds-sub">world/feed-22/build/index.html</span></span><span class="ds-gloss">Sand on a vibrating plate collects where the plate stands still. Here each grain is a letter. In silence the grains spell a word; under sound they leave it for the plate's nodal lines, solved from the plate equation itself. Below the plate, swimmers grow, turn round, sprout streamers and feed them, peck by peck, to the pellets that made them.</span></li>
-  </ul>
   <span id="src-world-feed-23-build" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Weather and Ledgers<span class="ds-sub">world/feed-23/build/index.html</span></span><span class="ds-gloss">A cloud and paint engine for weather. A cloud is a tree of lobes, lit by marching toward the light; brushes lay grain, wet paint and smudge over it. The letters above are a cloud grown along the skeleton of the word. The surface is float, in linear light, so glazes never band. Export re-paints every stroke at 2880 by 3840 px instead of enlarging the screen.</span></li>
-  </ul>
   <span id="src-world-feed-24-build" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Insight, not numbers<span class="ds-sub">world/feed-24/build/index.html</span></span><span class="ds-gloss">A word becomes a field of cells inside the construction that sizes it. The rectangle is cut by the golden ratio nine times; a quarter arc in each square makes the spiral, and a bright head runs it inward, one quarter every 1.65 seconds. Points on the letters carry their own coordinates. An electron in hydrogen held in two states at once. Their energies differ, so the cloud sloshes between them once every 2.19 femtoseconds ; here, once every 7.2 seconds. Every point rides the probability current, which keeps the...</span></li>
-  </ul>
   <span id="src-world-feed-25-build" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Survey sheets<span class="ds-sub">world/feed-25/build/index.html</span></span><span class="ds-gloss">Every crosshair sits on a nodal crossing. Every numeral is a parameter of the tile it marks. The plexus joins swimmers nearer than the radius it prints. The dial fills to the share of tiles a generator drew.</span></li>
-  </ul>
   <span id="src-world-feed-29-build" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Field, ink and light<span class="ds-sub">world/feed-29/build/index.html</span></span><span class="ds-gloss">Every colour on these plates is a thickness of soap film or a wavelength of light. Soap film a few hundred nanometres thick, read along each pill.</span></li>
-  </ul>
   <span id="src-world-glass" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Glass<span class="ds-sub">world/glass/index.html</span></span><span class="ds-gloss">Glass, water and signal as materials: a figure of glass before a test card, a word standing in the sea, and a live page under reeded glass.</span></li>
-  </ul>
   <span id="src-world-sound-sound" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Sound: a WebAudio engine in our own code<span class="ds-sub">world/sound/sound.html</span></span><span class="ds-gloss">A WebAudio engine in our own code, with no dependencies. Synthesis voices, tape and vinyl, bitcrush, sidechain, a swing sequencer, archival sound and nine sonic motifs. Everything here is made in the browser. The first press of any instrument turns sound on; the bar at the bottom mutes it or turns it off. This page needs a local web server for its modules. Run python -m http.server in this folder and open it from there.</span></li>
-  </ul>
   <span id="src-world-sound-theme" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Hum: a site theme with a beat<span class="ds-sub">world/sound/theme/index.html</span></span><span class="ds-gloss">A beat that lives in the page. The dots swell with the 808, the letters lean on the hats, and the whole thing stays silent until you say so. Every piece gets one word and a credit line that names what it is about. Built pieces link out. The rest are sounds that exist and exhibits still to make.</span></li>
-  </ul>
   <span id="src-world-superframe-room" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Make room<span class="ds-sub">world/superframe/room/index.html</span></span><span class="ds-gloss">Make room: say what you want in words and the engine turns it into image and sound with its own nodes, in your browser.</span></li>
-  </ul>
   <span id="src-world-typeengine-living" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Living type<span class="ds-sub">world/typeengine/living/index.html</span></span><span class="ds-gloss">Words that change medium as they move: ink to charcoal to plant, water revealing the word beneath, bitmap to ink, code to drawing, still to motion, and a name laid in tiles.</span></li>
-  </ul>
   <span id="src-world-typeengine-room" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Type room<span class="ds-sub">world/typeengine/room/index.html</span></span><span class="ds-gloss">Type a word and set it in glass, a tube, paint, cloud, a data series or a sound.</span></li>
-  </ul>
   <span id="src-world-typeengine-specimens" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">Specimen<span class="ds-sub">world/typeengine/specimens/index.html</span></span><span class="ds-gloss">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</span></li>
-  </ul>
-</section>
-
-<footer class="ds-prov"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
-</article>
+<footer class="ds-prov" style="max-width:72rem;margin:32px auto;padding:16px 24px;"><span>Compiled natively by BuildLang 2.0.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture &middot; <a href="/site-index.html">All 40 pages</a> &middot; <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </main>
 </body>
 </html>

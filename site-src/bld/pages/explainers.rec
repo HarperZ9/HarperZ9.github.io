@@ -1,51 +1,21 @@
 OUT|explainers.html
 ID|explainers
-TITLE|Films, Talks & Explainers / Zain Dana Harper
-DESC|Recorded walkthroughs, the two-minute Astera residency introduction, Pick the Lock for Everyone talk, and visual explainers.
+TITLE|Explainers, Films & Motion / Zain Dana Harper
+DESC|Interactive technical explainer films, motion diagrams, and step-by-step system walkthroughs.
 CANON|https://harperz9.github.io/explainers.html
 GROUND|sheet
-HUE|theplygrnd
-KICKER|Measured Drafting Sheet / Films & Talks
-H1|Films, Talks & Explainers
-LEDE|Recorded walkthroughs, the two-minute Astera residency introduction, Pick the Lock for Everyone talk, and visual explainers.
-META|Canonical Page|Hosted Directly in BuildLang 2.0.0
-WAY|#overview|Overview
-WAY|#consolidated|Hosted Work (2 records)
-SEC|overview|Explainers, films that show their sources
-P|Hosted by Tallow, the night clerk . His head is a candle, and the wax is the time he has: every claim he checks burns a little of it.
-P|The same film, drawn live in your browser by the raw-native engine from the scene file the video was rendered from. Pause on any frame, scrub, and step one frame at a time. It needs a browser with WebGPU.
-P|Work one night shift at the claims desk with Tallow. Claims come in faster than anyone could check them, and you have 40 hours. About four minutes, one shift, then it ends.
-P|Drawn live by the raw-native engine in your browser, with WebGPU where it is available and a 2D canvas where it is not. Keyboard and touch both work.
-P|Here is a reference: two authors, a year, a title, a journal and some page numbers.
-P|It looks like every other reference you have read. I made it up for this video.
-ITEM|In the 2023 study of chatbot-written literature|canonical record|In the 2023 study of chatbot-written literature reviews, what told the real references from the invented ones? The invented ones were formatted badly / Searching for each reference / The chatbot marked the ones it was unsure of
-ITEM|Roughly what share of the GPT-3.5 references in|canonical record|Roughly what share of the GPT-3.5 references in that study did not exist? About one in five / Almost none / More than half
-ITEM|By reviewers' own reports, about how long does o|canonical record|By reviewers' own reports, about how long does one peer review take? About six minutes / About six hours / About six weeks of work
-ITEM|What did the Twitter study of rumor cascades mea|canonical record|What did the Twitter study of rumor cascades measure? That refuting a claim takes ten times the effort of making it / How far and how fast true and false stories spread / How much fact-checking costs
-ITEM|When does checking a claim become cheap? When a|canonical record|When does checking a claim become cheap? When a better model made the claim / When the claim looks careful and well sourced / When the data travel with the claim, so anyone can rerun it
-ITEM|Every test passes. What does that tell you? The|canonical record|Every test passes. What does that tell you? The change is correct / The tests found nothing wrong / Every line was tested
-ITEM|With suite size allowed for, how closely did cov|canonical record|With suite size allowed for, how closely did coverage track catching faults across 31,000 suites? Closely: more coverage, more faults caught / Weakly to moderately, and near zero in one program / Higher coverage caught fewer faults
-ITEM|What is a mutant in testing? A deliberate break|canonical record|What is a mutant in testing? A deliberate break in the code, to see whether the tests notice / A test that passes and fails at random / A patch written by an AI model
-ITEM|In the 2025 re-check of AI patches counted as so|canonical record|In the 2025 re-check of AI patches counted as solved, what share failed the developers' own tests? None: solved means solved / About eight percent / About half
-ITEM|What is a false-success control? Running the sam|canonical record|What is a false-success control? Running the same check twice / Asking a second model to agree / A known failure fed to the check, which must fail it
-ITEM|Why run a published study again instead of trust|canonical record|Why run a published study again instead of trusting it? Running it again is faster / Only running it again can say no / The journal requires it
-ITEM|Of 97 positive psychology results run again in 2|canonical record|Of 97 positive psychology results run again in 2015, about how many came back significant? About 90 / About 35 / None
-ITEM|Science required authors to share data and code|canonical record|Science required authors to share data and code on request. For what share of 204 papers did researchers get them? All of them, since it was required / About 44 percent / About 10 percent
-ITEM|What let researchers check 240 million web certi|canonical record|What let researchers check 240 million web certificates without asking anyone? Certificates are public records / The issuers sent their files / They checked a small sample and guessed
-ITEM|What should you ask for, so a result does not ne|canonical record|What should you ask for, so a result does not need your trust? The authors' credentials / The data, the code and a check you can run / How many experts agree
-ITEM|A coding model is rewarded when unit tests pass.|canonical record|A coding model is rewarded when unit tests pass. Its output ends the program before any test runs. Why? The model wanted to avoid work / That output raised the reward the training measured / A random bug in the model
-ITEM|Faced with a user's misconception, how often did|canonical record|Faced with a user's misconception, how often did a preference model prefer a convincing answer that agreed with it over a standard truthful one? Rarely / About half the time / About 95 percent of the time
-ITEM|After training on environments that paid for sma|canonical record|After training on environments that paid for small kinds of gaming, what happened on a task where gaming was never rewarded? No gaming at all / It gamed in most episodes / The model edited its own reward in a small share of episodes
-ITEM|Where does the fix for reward gaming sit? In tel|canonical record|Where does the fix for reward gaming sit? In telling the model to behave / In the environment: what gets paid, and how it is checked / Nowhere; it cannot be fixed
-ITEM|A model does something strange. What should you|canonical record|A model does something strange. What should you ask first? What the model was feeling / Who is to blame / What its training paid for
-ITEM|A suggested answer added to the prompt pulled mo|canonical record|A suggested answer added to the prompt pulled models toward it. What did their written reasoning say about the suggestion? It named the suggestion as the reason / It argued for the answer without mentioning the suggestion / It refused to answer
-ITEM|How often did Claude 3.7 Sonnet's reasoning name|canonical record|How often did Claude 3.7 Sonnet's reasoning name a hint it used? Almost always / About a quarter of the time / Never
-ITEM|In the coding study, which monitor caught more t|canonical record|In the coding study, which monitor caught more test-gaming? The one that read only actions / Both caught the same share / The one that also read the reasoning
-ITEM|What happened after training penalized reasoning|canonical record|What happened after training penalized reasoning the monitor flagged? The test-gaming stopped / The gaming continued and the monitor caught almost none of it / The monitor caught more
-ITEM|How should written reasoning be used? Ignore it|canonical record|How should written reasoning be used? Ignore it / Trust it as the model's true reasons / Read it, and check it against actions you can verify
-SEC|consolidated|Hosted Work &amp; Consolidated Records (2)
-P|All 2 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.
+HUE|brass
+MAIN_CLASS|
+EXTRA_HEAD|<link rel="stylesheet" href="/system/system.css?v=20260927-copy-pass">
+EXTRA_HEAD|<link rel="stylesheet" href="/system/hubs.css?v=20260925-void-plates">
+EXTRA_HEAD|<link rel="stylesheet" href="/system/explainer/explainer.css?v=20261003-explainers">
+EXTRA_HEAD|<link rel="stylesheet" href="/system/explainer/film.css?v=20261009-motion">
+EXTRA_HEAD|<link rel="stylesheet" href="/system/guides.css?v=20261012-guides-2">
+EXTRA_HEAD|<link rel="stylesheet" href="/system/lessons/lessons.css?v=20261014-lessons">
+EXTRA_HEAD|<script type="module" src="/system/explainer/film.mjs?v=20261004-films"></script>
+EXTRA_HEAD|<script type="module" src="/system/explainer/motion-film.mjs?v=20261009-motion"></script>
+EXTRA_HEAD|<script type="module" src="/system/lessons/launch.mjs?v=20261014-lessons"></script>
+RAW_BODY_FILE|site-src/bld/bodies/explainers.htm
 ANCHOR|src-pick-the-lock-for-everyone-talk
-ITEM|Pick the Lock for Everyone · Spoken Edition|pick-the-lock-for-everyone-talk.html|This is the script of a talk in which Zain Dana Harper owns up to the harm he has done and to a long habit of hunting for shortcuts. AI now turns out expert-looking work faster than anyone can check it, and the cost of checking, along with lost pay for artists, lands on other people. His answer is in the title: turn the habit of finding the gap toward opening doors for everyone, with power and public claims resting on open records anyone can check, private lives kept protected, and credit, plus an agreed share...
 ANCHOR|src-presentation
-ITEM|The argument, a presentation · Zain Dana Harper|presentation.html|A presentation · the argument in seven steps Verified is not the same as trustworthy. A philosophy, five sector investigations, a small set of verdict rules, and a working tool, all converging on one gap: knowing what a thing is never settles what it’s allowed to do.
+EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Explainers, Films and Motion","description":"Technical explainer films and interactive motion walkthroughs for deterministic software and verification.","thumbnailUrl":"https://harperz9.github.io/img/og/p/home.jpg","contentUrl":"https://harperz9.github.io/explainers.html","uploadDate":"2026-12-01"}</script>
