@@ -5,8 +5,11 @@ DESC|Local-first, account-free browser extension surfacing source provenance, C2
 CANON|https://harperz9.github.io/cmmns.html
 GROUND|ocean
 HUE|thecmmns
-BODY_CLASS|reading landmark
+BODY_CLASS|reading landmark v3-flagship-page
 MAIN_CLASS|
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v3-stage.css?v=world-20261202-v3">
+EXTRA_HEAD|<script type="module" src="/world/site/v3-stage.js?v=world-20261202-v3"></script>
+EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"The Commons (CMMNS) & Articulate","description":"Local-first source provenance, coordination cues, and C2PA Content Credentials at the edge.","thumbnailUrl":"https://harperz9.github.io/media/showcase-2026-12/explainer-cmmns-2026-12-poster.webp","contentUrl":"https://harperz9.github.io/media/showcase-2026-12/explainer-cmmns-2026-12.mp4","uploadDate":"2026-12-01"}</script>
 EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://harperz9.github.io/cmmns.html#application","name":"CMMNS","url":"https://harperz9.github.io/cmmns.html","softwareVersion":"3.11.0","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge, Brave, Firefox","downloadUrl":"https://github.com/HarperZ9/cmmns/releases/latest","license":"https://spdx.org/licenses/AGPL-3.0-only.html","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"isAccessibleForFree":true}]}</script>
 EXTRA_HEAD|<script type="module" src="/world/site/commons-try.js?v=world-01cfa6e772"></script>
 RAW_BODY_FILE|site-src/bld/bodies/cmmns.htm

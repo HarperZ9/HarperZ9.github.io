@@ -5,7 +5,9 @@ DESC|Deterministic multi-medium BLD renderer (Superframe 40/40) and live DX12 RA
 CANON|https://harperz9.github.io/superframe.html
 GROUND|ocean
 HUE|theplygrnd
-BODY_CLASS|reading landmark
+BODY_CLASS|reading landmark v3-flagship-page
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v3-stage.css?v=world-20261202-v3">
+EXTRA_HEAD|<script type="module" src="/world/site/v3-stage.js?v=world-20261202-v3"></script>
 RAW_BODY_FILE|site-src/bld/bodies/superframe.htm
 ANCHOR|src-brender-archival
 ANCHOR|src-elder-enb

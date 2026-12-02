@@ -42,7 +42,7 @@
 }
 
 :root {
-  /* Living Typeface Canon: Accession Variable Family */
+  /* Living Typeface Canon: Accession Variable Family (made dynamic via v3-stage) */
   --face-display: "Accession Display Var", "Accession Display", system-ui, sans-serif;
   --face-sans: "Accession Text Var", "Accession Text", system-ui, sans-serif;
   --face-body: "Accession Text Var", "Accession Text", system-ui, sans-serif;

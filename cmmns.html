@@ -23,12 +23,12 @@
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-20261202-v2">
-<link rel="stylesheet" href="/world/site/landmark.css?v=world-20261202-v2">
-<link rel="stylesheet" href="/world/site/field.css?v=world-20261202-v2">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-20261202-v2">
-<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-20261202-v2">
-<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-4fcff71e55">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-4fcff71e55">
+<link rel="stylesheet" href="/world/site/field.css?v=world-4fcff71e55">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-4fcff71e55">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-4fcff71e55">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-4fcff71e55">
 <style>
 :root{--bld-bone:#F6F5F0;--bld-ink:#111318;--bld-amber:#8A4405;--bld-rule:rgba(17,19,24,0.16);}
 html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F0E8;--bld-amber:#E5A93C;--bld-rule:rgba(244,240,232,0.16);}
@@ -37,14 +37,17 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
 .bld-code{margin:14px 0;padding:14px 18px;border:1px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
 .ds-prov{margin-top:48px;padding-top:18px;border-top:1px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-20261202-v2"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-20261202-v2"></script>
-<script type="module" src="/world/site/exhibit-hall.js?v=world-20261202-v2"></script>
-<script type="module" src="/world/buildui/buildui.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/ui/shell/shell.js?v=world-4fcff71e55"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-4fcff71e55"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-4fcff71e55"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-4fcff71e55"></script>
+<link rel="stylesheet" href="/world/site/v3-stage.css?v=world-4fcff71e55">
+<script type="module" src="/world/site/v3-stage.js?v=world-4fcff71e55"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"The Commons (CMMNS) & Articulate","description":"Local-first source provenance, coordination cues, and C2PA Content Credentials at the edge.","thumbnailUrl":"https://harperz9.github.io/media/showcase-2026-12/explainer-cmmns-2026-12-poster.webp","contentUrl":"https://harperz9.github.io/media/showcase-2026-12/explainer-cmmns-2026-12.mp4","uploadDate":"2026-12-01"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://harperz9.github.io/cmmns.html#application","name":"CMMNS","url":"https://harperz9.github.io/cmmns.html","softwareVersion":"3.11.0","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge, Brave, Firefox","downloadUrl":"https://github.com/HarperZ9/cmmns/releases/latest","license":"https://spdx.org/licenses/AGPL-3.0-only.html","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"isAccessibleForFree":true}]}</script>
-<script type="module" src="/world/site/commons-try.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/site/commons-try.js?v=world-4fcff71e55"></script>
 </head>
-<body class="reading landmark" data-hue="thecmmns" data-compiled-by="buildlang-2.0.0">
+<body class="reading landmark v3-flagship-page" data-hue="thecmmns" data-compiled-by="buildlang-2.0.0">
 <header class="o-hand o-said" aria-label="Site">
   <a class="skip" href="#main">Skip to the page</a>
   <a class="o-home" href="/">Zain Dana Harper</a>
@@ -89,52 +92,36 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
 <script>(function(){var r=document.documentElement;function s(){var t=r.dataset.theme;if(!t)return;var d=t==="dark",p=document.querySelector(".gw-backdrop picture");if(!p)return;p.querySelectorAll("source[data-s]").forEach(function(x){var on=x.dataset.s===(d?"night":"day");x.media=on?"all":"not all";});}new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]});s();})();</script>
 <main id="main" tabindex="-1">
 <article class="lp tool" data-landmark="cmmns" data-hue="thecmmns">
-<header class="lp-head">
-  <span class="bui-ug-banner" style="--ug-color:#a3e67a;--ug-light:#275813;">
-    <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle cx="-18" cy="-12" r="20" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="22" cy="-16" r="16" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="8" cy="22" r="15" fill="none" stroke="currentColor" stroke-width="7"/></svg>
-    THE COMMONS &middot; CMMNS 3.11.0 &middot; PROVENANCE &amp; C2PA
-  </span>
-  <h1><span class="d-3d" data-hue="thecmmns">CMMNS</span> <span class="pf-mark">THECMMNS</span></h1>
-<p class="lp-lede lp-lede-1">Rest the pointer on a reply and a window opens beside it: where the account is placed, signs of coordination, how it posts, how the reply argues, and whether a fact-checker has reviewed the claim. Works on X, YouTube, Reddit, Facebook, Instagram, Bluesky, Threads, TikTok and Mastodon.</p>
-<p class="lp-run"><code>irm https://raw.githubusercontent.com/HarperZ9/cmmns/main/install.ps1 | iex</code></p>
-<p class="lp-rel">Fail-closed <code>SHA256SUMS</code> installer (macOS/Linux: <code>curl -fsSL https://raw.githubusercontent.com/HarperZ9/cmmns/main/install.sh | sh</code>). CMMNS, spoken "commons", was formerly Daylight Commons and Radar; earlier installs update in place.</p>
-<dl class="facts"><dt>Version</dt><dd><a href="https://github.com/HarperZ9/cmmns/releases/tag/v3.11.0">3.11.0</a></dd><dt>Browsers</dt><dd>Chrome, Edge, Brave, Firefox</dd><dt>Licence</dt><dd><a href="https://spdx.org/licenses/AGPL-3.0-only.html">AGPL-3.0</a></dd><dt>Source</dt><dd><a href="https://github.com/HarperZ9/cmmns">HarperZ9/cmmns</a></dd></dl>
-<nav class="lp-ways" aria-label="On this page">
-  <a href="#try">Try in browser</a>
-  <a href="#provenance">Web/AI provenance CLI</a>
-  <a href="#install">Install</a>
-  <a href="#verify">Check download</a>
-  <a href="#window">What it shows</a>
-  <a href="#new">New in 3.11.0</a>
-</nav>
+<header class="v3-flagship" style="--v3-pigment:#a3e67a;">
+  <div class="v3-stage-media" aria-hidden="true">
+    <img class="v3-stage-plate is-primary" src="/media/showcase-2026-12/exhibit-cmmns-2026-12.png" width="1920" height="1080" decoding="async" fetchpriority="high" alt="">
+    <canvas class="v3-field" aria-hidden="true"></canvas>
+    <div class="v3-stage-scrim"></div>
+  </div>
+  <div class="v3-flagship-inner">
+    <h1 class="v3-title" data-v3-letter="engraved" data-v3-face="weather" data-v3-seed="31">The Commons</h1>
+    <p class="v3-voice">Source provenance, coordination cues, and Content Credentials at the edge.</p>
+    <nav class="v3-flagship-nav" aria-label="On this page">
+      <a href="#try">Try in Browser</a>
+      <a href="#provenance">Provenance CLI</a>
+      <a href="#install">Install</a>
+      <a href="#verify">Check Download</a>
+      <a href="#window">What It Shows</a>
+      <a href="#new">Release Notes</a>
+    </nav>
+  </div>
 </header>
 
-<figure style="margin:24px 0;">
-  <img class="xh-hero-plate" src="/media/showcase-2026-12/hero-cmmns-2026-12.png" width="1600" height="480" decoding="async" alt="The Commons archival gallery in board-formed concrete with recessed ivory slabs and burnished brass rails, rendered at 16x-SSAA on RTX 4090.">
-</figure>
 <div class="xh-grid">
   <figure class="xh-plate">
-    <video controls preload="none" playsinline width="1920" height="1080" poster="/media/showcase-2026-12/explainer-cmmns-2026-12-poster.webp" aria-label="The Commons CMMNS and Articulate Pass 2 Explainer"><source src="/media/showcase-2026-12/explainer-cmmns-2026-12.mp4" type="video/mp4"></video>
-    <figcaption><span class="xh-tag">Pass 2 &middot; Dec 2026 Explainer</span><strong>The Commons (CMMNS 3.11.0) &amp; Articulate (1080p)</strong>Source provenance, C2PA Content Credentials, and local prose craft over a 178K+ verified corpus.</figcaption>
+    <video controls preload="none" playsinline width="1920" height="1080" poster="/media/showcase-2026-12/explainer-cmmns-2026-12-poster.webp" aria-label="The Commons explainer"><source src="/media/showcase-2026-12/explainer-cmmns-2026-12.mp4" type="video/mp4"></video>
+    <figcaption><strong>The Commons &amp; Articulate</strong>Source provenance and Content Credentials at the edge.</figcaption>
   </figure>
   <figure class="xh-plate">
-    <img src="/media/showcase-2026-12/exhibit-cmmns-2026-12.png" width="1920" height="1080" decoding="async" alt="The Commons archive hall rendered at 16x-SSAA on RTX 4090.">
-    <figcaption><span class="xh-tag">Pass 2 &middot; 16x-SSAA RTX 4090</span><strong>Archive Hall &amp; Knowledge Commons</strong>Local-first inspection at the edge with zero account tracking and offline RFC 6962 proofs.</figcaption>
+    <img src="/media/showcase-2026-12/exhibit-cmmns-2026-12.png" width="1920" height="1080" decoding="async" alt="The Commons archive hall.">
+    <figcaption><strong>Archive Hall</strong>Local-first inspection with zero account tracking.</figcaption>
   </figure>
 </div>
-<nav class="bui-story-bar" aria-label="Cohesive ecosystem story">
-  <span class="bui-story-kicker">One Stack &middot; Full Story</span>
-  <div class="bui-story-links">
-    <a href="/">Front Door</a>
-    <a href="/architecture.html">Architecture</a>
-    <a href="/buildlang.html">BuildLang 2.0</a>
-    <a href="/flywheel.html">Flywheel 2.1</a>
-    <a href="/superframe.html">Superframe &amp; RAW</a>
-    <a href="/cmmns.html" aria-current="page">CMMNS</a>
-    <a href="/security.html">Security</a>
-    <a href="/portfolio.html">Portfolio</a>
-  </div>
-</nav>
 
 <section id="try" class="ct" data-commons-try aria-labelledby="h-try">
 <h2 id="h-try">Try it on your own words</h2>
@@ -150,7 +137,7 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
 <div class="ct-file-out" aria-live="polite"></div>
 <p class="ct-source">This panel runs the unmodified CMMNS core at commit 5f86ee7 (<a href="https://github.com/HarperZ9/cmmns/tree/5f86ee789c35a65d3043b4eb81ac0393ca751711/src/core">source</a>, AGPL-3.0-only): the 3.9.1 release plus the validation report from <a href="https://github.com/HarperZ9/cmmns/pull/112">pull request 112</a>. It loads only once you start.</p>
 </section>
-<script type="module" src="/world/site/commons-try.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/site/commons-try.js?v=world-4fcff71e55"></script>
 
 <h2 id="provenance">Web &amp; AI provenance verifier (CLI)</h2>
 <p>On main via <a href="https://github.com/HarperZ9/cmmns/pull/130">cmmns #130</a> (commit <code>bb63366e</code>), the CLI verifies any static site or local build folder offline for <code>.well-known/agent-card.json</code>, <code>llms.txt</code>, canonical JSON-LD consistency, hidden prompt-injection lures (4/4 adversarial catches), and <code>engine-receipt/1</code> chains. Live OSI/FSF AGPL-3.0-only <a href="https://raw.githubusercontent.com/HarperZ9/cmmns/main/funding.json">funding.json</a> shipped in <a href="https://github.com/HarperZ9/cmmns/pull/131">cmmns #131</a>, Schema.org <code>codemeta.json</code>, <code>llms.txt</code>, <code>CITATION.cff</code>, REUSE SPDX metadata, and store packaging checklists shipped in <a href="https://github.com/HarperZ9/cmmns/pull/132">cmmns #132</a> (commit <code>62cf5cf</code>, 9/9 CI pass), <a href="https://github.com/HarperZ9/cmmns/pull/133">cmmns #133</a> (commit <code>ffb56129</code>, 1,750/1,750 tests, 9/9 CI pass) added the lawful public-record CIB RFC 6962 Merkle provenance and PII firewall verifier (<code>28/28</code> bit-exact proofs against Flywheel, 5/5 planted fail-closed controls), and <a href="https://github.com/HarperZ9/cmmns/pull/134">cmmns #134</a> (<code>fdebc810</code>) + <a href="https://github.com/HarperZ9/cmmns/pull/135">cmmns #135</a> (<code>55ff87f3</code>) graduated 9 pure-OSI MIT BuildLang verification kernels into CMMNS (<a href="/experiments/receipts/cmmns-pr133-cib-merkle.json">SHA-256 JSON receipt</a> in the <a href="/research.html#src-experiments">G9 receipt ledger</a>).</p>

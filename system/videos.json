@@ -1,6 +1,24 @@
 {
   "videos": [
     {
+      "page": "buildlang.html",
+      "contentUrl": "https://harperz9.github.io/media/showcase-2026-12/explainer-buildlang-2026-12.mp4",
+      "name": "Native Milestones",
+      "description": "BuildLang explainer",
+      "thumbnailUrl": "https://harperz9.github.io/media/showcase-2026-12/explainer-buildlang-2026-12-poster.webp",
+      "uploadDate": "2026-12-01",
+      "duration": "PT24S"
+    },
+    {
+      "page": "cmmns.html",
+      "contentUrl": "https://harperz9.github.io/media/showcase-2026-12/explainer-cmmns-2026-12.mp4",
+      "name": "The Commons",
+      "description": "The Commons explainer",
+      "thumbnailUrl": "https://harperz9.github.io/media/showcase-2026-12/explainer-cmmns-2026-12-poster.webp",
+      "uploadDate": "2026-12-01",
+      "duration": "PT24S"
+    },
+    {
       "page": "explainers.html",
       "contentUrl": "https://harperz9.github.io/media/explainers/checking-cost/checking-cost.mp4",
       "name": "Claiming got cheap. Checking did not.",
@@ -101,93 +119,12 @@
     },
     {
       "page": "flywheel.html",
-      "contentUrl": "https://harperz9.github.io/media/flywheel-output-check-20260905/short.mp4",
-      "name": "Check one number against its record",
-      "description": "Flywheel checks a synthetic summary, 36 seconds",
-      "thumbnailUrl": "https://harperz9.github.io/media/flywheel-output-check-20260905/poster.png",
-      "uploadDate": "2026-09-05",
-      "duration": "PT36S"
-    },
-    {
-      "page": "flywheel.html",
-      "contentUrl": "https://harperz9.github.io/media/explainers/receipt-loop/receipt-loop.mp4",
-      "name": "Walk the loop yourself",
-      "description": "From a proposed answer to a kept receipt, a 65-second explainer",
-      "thumbnailUrl": "https://harperz9.github.io/media/explainers/receipt-loop/poster.png",
-      "uploadDate": "2026-10-03",
-      "duration": "PT65S"
-    },
-    {
-      "page": "demo-crucible.html",
-      "contentUrl": "https://harperz9.github.io/media/demos/crucible/crucible-workflow-short-30s.mp4",
-      "name": "Crucible demo: 30-second proof",
-      "description": "Thirty-second silent Crucible workflow with on-screen measurements and verdicts",
-      "thumbnailUrl": "https://harperz9.github.io/media/demos/crucible/crucible-workflow-short-poster.png",
-      "uploadDate": "2026-07-12",
-      "duration": "PT30S"
-    },
-    {
-      "page": "demo-crucible.html",
-      "contentUrl": "https://harperz9.github.io/media/demos/crucible/crucible-workflow-full-94s.mp4",
-      "name": "Crucible demo: full 94-second workflow",
-      "description": "Full silent Crucible workflow with on-screen commands and results",
-      "thumbnailUrl": "https://harperz9.github.io/media/demos/crucible/crucible-workflow-full-poster.png",
-      "uploadDate": "2026-07-12",
-      "duration": "PT94S"
-    },
-    {
-      "page": "demo-forum.html",
-      "contentUrl": "https://harperz9.github.io/media/demos/forum/forum-demo-short.mp4",
-      "name": "Forum demo: 27-second proof",
-      "description": "Twenty-seven-second silent Forum workflow with on-screen routing, plan, results, ledger, and verification",
-      "thumbnailUrl": "https://harperz9.github.io/media/demos/forum/forum-demo-short-poster.png",
-      "uploadDate": "2026-07-12",
-      "duration": "PT27S"
-    },
-    {
-      "page": "demo-forum.html",
-      "contentUrl": "https://harperz9.github.io/media/demos/forum/forum-demo-full.mp4",
-      "name": "Forum demo: full 105-second workflow",
-      "description": "Full silent Forum workflow with on-screen commands and results",
-      "thumbnailUrl": "https://harperz9.github.io/media/demos/forum/forum-demo-full-poster.png",
-      "uploadDate": "2026-07-12",
-      "duration": "PT105S"
-    },
-    {
-      "page": "demo-gather.html",
-      "contentUrl": "https://harperz9.github.io/media/demos/gather/gather-workflow-short.mp4",
-      "name": "Gather demo: 29-second proof",
-      "description": "Twenty-nine-second silent Gather workflow with on-screen commands and results",
-      "thumbnailUrl": "https://harperz9.github.io/media/demos/gather/gather-workflow-short-poster.png",
-      "uploadDate": "2026-07-12",
-      "duration": "PT29S"
-    },
-    {
-      "page": "demo-gather.html",
-      "contentUrl": "https://harperz9.github.io/media/demos/gather/gather-workflow-full.mp4",
-      "name": "Gather demo: full 116-second workflow",
-      "description": "Full silent Gather workflow with on-screen commands and results",
-      "thumbnailUrl": "https://harperz9.github.io/media/demos/gather/gather-workflow-full-poster.png",
-      "uploadDate": "2026-07-12",
-      "duration": "PT116S"
-    },
-    {
-      "page": "demo-index.html",
-      "contentUrl": "https://harperz9.github.io/media/demos/index/index-verified-workspace-short-30s.mp4",
-      "name": "Index demo: 30-second proof",
-      "description": "Thirty-second silent Index workflow with on-screen commands and results",
-      "thumbnailUrl": "https://harperz9.github.io/media/demos/index/index-demo-poster.png",
-      "uploadDate": "2026-07-12",
-      "duration": "PT30S"
-    },
-    {
-      "page": "demo-index.html",
-      "contentUrl": "https://harperz9.github.io/media/demos/index/index-verified-workspace-full-118s.mp4",
-      "name": "Index demo: full 118-second workflow",
-      "description": "Full silent Index workflow with on-screen commands and results",
-      "thumbnailUrl": "https://harperz9.github.io/media/demos/index/workbench-map-1920x1080.png",
-      "uploadDate": "2026-07-12",
-      "duration": "PT118S"
+      "contentUrl": "https://harperz9.github.io/media/showcase-2026-12/explainer-flywheel-2026-12.mp4",
+      "name": "Cryptographic Receipts & Three-Plate Oracle",
+      "description": "The Flywheel explainer",
+      "thumbnailUrl": "https://harperz9.github.io/media/showcase-2026-12/explainer-flywheel-2026-12-poster.webp",
+      "uploadDate": "2026-12-01",
+      "duration": "PT24S"
     },
     {
       "page": "guides.html",
@@ -217,28 +154,10 @@
       "duration": "PT20S"
     },
     {
-      "page": "index.html",
-      "contentUrl": "https://harperz9.github.io/media/front-door/heavenly-boat-480.mp4",
-      "name": "Low tide, from Heavenly Bodies (1920)",
-      "description": "Low tide, from the film Heavenly Bodies (1920). Public domain, Prelinger Archives.",
-      "thumbnailUrl": "https://harperz9.github.io/media/front-door/heavenly-boat-poster.jpg",
-      "uploadDate": "2026-10-28",
-      "duration": "PT7S"
-    },
-    {
-      "page": "explainers.html",
-      "contentUrl": "https://harperz9.github.io/media/explainers/checking-cost/checking-cost.mp4",
-      "name": "Claiming got cheap. Checking did not.",
-      "description": "Claiming got cheap. Checking did not. An explainer film by Zain Dana Harper.",
-      "thumbnailUrl": "https://harperz9.github.io/media/explainers/checking-cost/poster.jpg",
-      "uploadDate": "2026-10-08",
-      "duration": "PT177S"
-    },
-    {
-      "page": "index.html",
+      "page": "superframe.html",
       "contentUrl": "https://harperz9.github.io/media/showcase-2026-12/hero-engine-reel-2026-12.mp4",
-      "name": "Physical Light, Native Compilers & Proof Surfaces",
-      "description": "2026-12 60fps 1080p RTX 4090 hero engine reel",
+      "name": "Real-Time Engine Films & Camera Studies",
+      "description": "2026-12 60fps 1080p RTX 4090 Hero Engine Reel",
       "thumbnailUrl": "https://harperz9.github.io/media/showcase-2026-12/exhibit-ecosystem-2026-12.png",
       "duration": "PT10S"
     },
@@ -330,6 +249,15 @@
       "description": "2026-12 60fps 1080p RTX 4090 Hero Engine Reel",
       "thumbnailUrl": "https://harperz9.github.io/media/showcase-2026-12/exhibit-ecosystem-2026-12.png",
       "duration": "PT10S"
+    },
+    {
+      "page": "superframe.html",
+      "contentUrl": "https://harperz9.github.io/media/showcase-2026-12/explainer-playground-2026-12.mp4",
+      "name": "Engine Films & Camera Studies",
+      "description": "The Playground explainer",
+      "thumbnailUrl": "https://harperz9.github.io/media/showcase-2026-12/explainer-playground-2026-12-poster.webp",
+      "uploadDate": "2026-12-01",
+      "duration": "PT24S"
     },
     {
       "page": "floor.html",
