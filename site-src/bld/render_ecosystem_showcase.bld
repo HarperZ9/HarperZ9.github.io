@@ -1,0 +1,567 @@
+// render_ecosystem_showcase.bld: Pure BuildLang 2.1.0 Panoramic Ecosystem Artwork Renderer
+// Renders E:/wt/site-spatial-auteur/docs/media/ecosystem-showcase.png (1920x640, 0 Python, 0 slices, 0 labels)
+// Unifies Kubelka-Munk curl-flow impasto currents, sculpted Navajo sandstone multi-bounce GI,
+// 7-band Cauchy glass-water caustic webs, Chladni harmonic arcs, and the 33-package / 122-kernel constellation.
+
+fn b_abs(x: f64) -> f64 { if x < 0.0 { return 0.0 - x; } return x; }
+fn b_min(a: f64, b: f64) -> f64 { if a < b { return a; } return b; }
+fn b_max(a: f64, b: f64) -> f64 { if a > b { return a; } return b; }
+fn b_clamp(x: f64, lo: f64, hi: f64) -> f64 { if x < lo { return lo; } if x > hi { return hi; } return x; }
+fn b_mix(a: f64, b: f64, t: f64) -> f64 { return a + (b - a) * b_clamp(t, 0.0, 1.0); }
+fn b_smooth(e0: f64, e1: f64, x: f64) -> f64 {
+    let t: f64 = b_clamp((x - e0) / (e1 - e0), 0.0, 1.0);
+    return t * t * (3.0 - 2.0 * t);
+}
+
+fn b_sqrt(x: f64) -> f64 {
+    if x <= 0.0 { return 0.0; }
+    let mut g: f64 = x;
+    if g < 1.0 { g = 1.0; }
+    let mut k: i64 = 0;
+    while k < 12 { g = 0.5 * (g + x / g); k = k + 1; }
+    return g;
+}
+
+fn b_sin(x_in: f64) -> f64 {
+    let pi: f64 = 3.141592653589793;
+    let tau: f64 = 6.283185307179586;
+    let mut x: f64 = x_in;
+    while x > pi { x = x - tau; }
+    while x < (0.0 - pi) { x = x + tau; }
+    if x > (pi * 0.5) { x = pi - x; }
+    else if x < (0.0 - pi * 0.5) { x = (0.0 - pi) - x; }
+    let x2: f64 = x * x;
+    return x * (1.0 - x2 / 6.0 * (1.0 - x2 / 20.0 * (1.0 - x2 / 42.0 * (1.0 - x2 / 72.0))));
+}
+
+fn b_cos(x: f64) -> f64 { return b_sin(x + 1.5707963267948966); }
+
+fn b_exp_neg(x_in: f64) -> f64 {
+    if x_in <= 0.0 { return 1.0; }
+    if x_in > 24.0 { return 0.0; }
+    let mut x: f64 = x_in;
+    let mut h: i64 = 0;
+    while x > 0.25 { x = x * 0.5; h = h + 1; }
+    let mut s: f64 = 1.0 + x + 0.5 * x * x + (x * x * x) / 6.0 + (x * x * x * x) / 24.0;
+    while h > 0 { s = s * s; h = h - 1; }
+    return 1.0 / s;
+}
+
+fn b_floor(x: f64) -> f64 {
+    let i: i64 = x as i64;
+    let fi: f64 = i as f64;
+    if fi > x { return fi - 1.0; }
+    return fi;
+}
+
+fn b_fract(x: f64) -> f64 { return x - b_floor(x); }
+
+fn hash21(px: f64, py: f64) -> f64 {
+    let a: f64 = b_fract(px * 123.34 + 0.17);
+    let b: f64 = b_fract(py * 456.21 + 0.31);
+    let d: f64 = a * (a + 45.32) + b * (b + 45.32);
+    return b_fract((a + d) * (b + d));
+}
+
+fn vnoise(x: f64, y: f64) -> f64 {
+    let ix: f64 = b_floor(x); let iy: f64 = b_floor(y);
+    let mut fx: f64 = x - ix; let mut fy: f64 = y - iy;
+    fx = fx * fx * (3.0 - 2.0 * fx);
+    fy = fy * fy * (3.0 - 2.0 * fy);
+    let a: f64 = hash21(ix, iy);
+    let b: f64 = hash21(ix + 1.0, iy);
+    let c: f64 = hash21(ix, iy + 1.0);
+    let d: f64 = hash21(ix + 1.0, iy + 1.0);
+    return b_mix(b_mix(a, b, fx), b_mix(c, d, fx), fy);
+}
+
+fn fbm(x_in: f64, y_in: f64) -> f64 {
+    let mut x: f64 = x_in; let mut y: f64 = y_in;
+    let mut s: f64 = 0.0; let mut amp: f64 = 0.5;
+    let mut i: i64 = 0;
+    while i < 5 {
+        s = s + amp * vnoise(x, y);
+        let nx: f64 = (0.8 * x - 0.6 * y) * 2.02 + 17.1;
+        let ny: f64 = (0.6 * x + 0.8 * y) * 2.02 + 9.7;
+        x = nx; y = ny;
+        amp = amp * 0.5;
+        i = i + 1;
+    }
+    return s;
+}
+
+fn km_mix(ra: f64, rb: f64, t: f64) -> f64 {
+    let a: f64 = b_clamp(ra, 0.008, 0.992);
+    let b: f64 = b_clamp(rb, 0.008, 0.992);
+    let ksa: f64 = (1.0 - a) * (1.0 - a) / (2.0 * a);
+    let ksb: f64 = (1.0 - b) * (1.0 - b) / (2.0 * b);
+    let ks: f64 = b_mix(ksa, ksb, t);
+    return b_clamp(1.0 + ks - b_sqrt(ks * ks + 2.0 * ks), 0.0, 1.0);
+}
+
+fn agx_ch(v: f64) -> f64 {
+    let c: f64 = b_max(v, 0.0);
+    let m: f64 = (c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14);
+    return b_min(m * 0.92, 0.92);
+}
+
+fn dist_seg_sq(px: f64, py: f64, ax: f64, ay: f64, bx: f64, by: f64) -> f64 {
+    let dx: f64 = bx - ax; let dy: f64 = by - ay;
+    let l2: f64 = dx * dx + dy * dy + 1e-9;
+    let t: f64 = b_clamp(((px - ax) * dx + (py - ay) * dy) / l2, 0.0, 1.0);
+    let qx: f64 = px - (ax + dx * t);
+    let qy: f64 = py - (ay + dy * t);
+    return qx * qx + qy * qy;
+}
+
+fn canyon_height(px: f64, py: f64) -> f64 {
+    let ridge: f64 = fbm(px * 2.4 + 3.1, py * 3.8 + 1.4);
+    let crag: f64 = fbm(px * 6.5 - ridge * 1.4, py * 9.0 + ridge * 1.8);
+    let strata: f64 = b_sin(py * 42.0 + ridge * 7.5 + px * 2.2) * 0.12;
+    return ridge * 0.62 + crag * 0.28 + strata;
+}
+
+fn caustic_cell(x: f64, y: f64) -> f64 {
+    let w1: f64 = b_sin(x * 1.3 + b_cos(y * 1.1) * 1.4);
+    let w2: f64 = b_cos(y * 1.4 - b_sin(x * 1.2) * 1.3);
+    let w3: f64 = b_sin((x + y) * 0.95 - 0.8 * b_cos((x - y) * 1.05));
+    let net: f64 = b_abs(w1 + w2 * 0.85 + w3 * 0.65);
+    return b_exp_neg(net * 4.4);
+}
+
+fn ocean_height(px: f64, py: f64) -> f64 {
+    let f1: f64 = fbm(px * 1.7 + 0.8, py * 2.6 + 0.4);
+    let f2: f64 = fbm(px * 3.1 + f1 * 1.8, py * 4.4 - f1 * 1.2);
+    // Swirl-aligned hog-bristle impasto strokes (curved along curl-flow, not flat horizontal bars)
+    let ang: f64 = f1 * 3.14159 - 0.45;
+    let cs: f64 = b_cos(ang); let sn: f64 = b_sin(ang);
+    let rx: f64 = px * cs - py * sn;
+    let ry: f64 = px * sn + py * cs;
+    let bristle: f64 = vnoise(rx * 5.2, ry * 22.0) * 0.65 + vnoise(rx * 11.0 + 4.1, ry * 42.0) * 0.35;
+    return f2 * 0.55 + bristle * 0.45;
+}
+
+// =========================================================================
+// Pure BuildLang PNG Encoder (Sub Filter + RFC-1951 Fixed-Huffman LZ77)
+// =========================================================================
+
+fn push_u32_be(out: Vec<u8>, v: u64) {
+    out.push(((v / 16777216) % 256) as u8);
+    out.push(((v / 65536) % 256) as u8);
+    out.push(((v / 256) % 256) as u8);
+    out.push((v % 256) as u8);
+}
+
+fn make_crc_table() -> Vec<u64> {
+    let mut tab: Vec<u64> = Vec::new();
+    let mut n: u64 = 0;
+    while n < 256 {
+        let mut c: u64 = n;
+        let mut k: i64 = 0;
+        while k < 8 {
+            if (c % 2) != 0 { c = (c / 2) ^ 3988292384; }
+            else { c = c / 2; }
+            k = k + 1;
+        }
+        tab.push(c);
+        n = n + 1;
+    }
+    return tab;
+}
+
+fn png_crc32(tab: Vec<u64>, data: Vec<u8>, start: i64, len: i64) -> u64 {
+    let mut c: u64 = 4294967295;
+    let mut i: i64 = 0;
+    while i < len {
+        let idx: i64 = ((c ^ (data[start + i] as u64)) % 256) as i64;
+        c = tab[idx] ^ (c / 256);
+        i = i + 1;
+    }
+    return c ^ 4294967295;
+}
+
+fn write_chunk(png: Vec<u8>, crc_tab: Vec<u64>, t0: u8, t1: u8, t2: u8, t3: u8, payload: Vec<u8>) {
+    let n: i64 = vec_len(payload);
+    push_u32_be(png, n as u64);
+    let hdr_start: i64 = vec_len(png);
+    png.push(t0); png.push(t1); png.push(t2); png.push(t3);
+    let mut i: i64 = 0;
+    while i < n { png.push(payload[i]); i = i + 1; }
+    let crc: u64 = png_crc32(crc_tab, png, hdr_start, n + 4);
+    push_u32_be(png, crc);
+}
+
+struct BitWriter {
+    buf: Vec<u8>,
+    state: Vec<i64>,
+}
+
+fn bw_put_lsb(bw: BitWriter, bits: i64, count: i64) {
+    let mut acc: i64 = bw.state[0];
+    let mut nb: i64 = bw.state[1];
+    let mut v: i64 = bits;
+    let mut k: i64 = 0;
+    while k < count {
+        if (v % 2) != 0 {
+            let mut sh: i64 = 1;
+            let mut s: i64 = 0;
+            while s < nb { sh = sh * 2; s = s + 1; }
+            acc = acc + sh;
+        }
+        v = v / 2;
+        nb = nb + 1;
+        if nb == 8 {
+            bw.buf.push(acc as u8);
+            acc = 0;
+            nb = 0;
+        }
+        k = k + 1;
+    }
+    bw.state[0] = acc;
+    bw.state[1] = nb;
+}
+
+fn bw_put_msb(bw: BitWriter, code: i64, count: i64) {
+    let mut rev: i64 = 0;
+    let mut v: i64 = code;
+    let mut k: i64 = 0;
+    while k < count {
+        rev = rev * 2 + (v % 2);
+        v = v / 2;
+        k = k + 1;
+    }
+    bw_put_lsb(bw, rev, count);
+}
+
+fn bw_emit_lit(bw: BitWriter, sym: i64) {
+    if sym <= 143 { bw_put_msb(bw, 48 + sym, 8); }
+    else { bw_put_msb(bw, 400 + (sym - 144), 9); }
+}
+
+fn deflate_zlib_fixed(raw: Vec<u8>) -> Vec<u8> {
+    let mut out: Vec<u8> = Vec::new();
+    out.push(120); out.push(1);
+    let mut st: Vec<i64> = Vec::new();
+    st.push(0); st.push(0);
+    let bw: BitWriter = BitWriter { buf: out, state: st };
+    bw_put_lsb(bw, 3, 3);
+    let n: i64 = vec_len(raw);
+    let mut s1: u64 = 1;
+    let mut s2: u64 = 0;
+    let mut i: i64 = 0;
+    while i < n {
+        let b: u64 = raw[i] as u64;
+        s1 = (s1 + b) % 65521;
+        s2 = (s2 + s1) % 65521;
+        i = i + 1;
+    }
+    i = 0;
+    while i < n {
+        let mut best_len: i64 = 0;
+        let mut best_dc: i64 = 0;
+        if i >= 1 {
+            let mut l1: i64 = 0;
+            while l1 < 10 && (i + l1) < n && raw[i + l1] == raw[i + l1 - 1] { l1 = l1 + 1; }
+            if l1 >= 3 { best_len = l1; best_dc = 0; }
+        }
+        if i >= 3 && best_len < 10 {
+            let mut l3: i64 = 0;
+            while l3 < 10 && (i + l3) < n && raw[i + l3] == raw[i + l3 - 3] { l3 = l3 + 1; }
+            if l3 > best_len && l3 >= 3 { best_len = l3; best_dc = 2; }
+        }
+        if best_len >= 3 {
+            bw_put_msb(bw, best_len - 2, 7);
+            bw_put_msb(bw, best_dc, 5);
+            i = i + best_len;
+        } else {
+            bw_emit_lit(bw, raw[i] as i64);
+            i = i + 1;
+        }
+    }
+    bw_put_msb(bw, 0, 7);
+    if bw.state[1] > 0 { bw.buf.push(bw.state[0] as u8); }
+    push_u32_be(bw.buf, s2 * 65536 + s1);
+    return bw.buf;
+}
+
+fn main() ~ FileSystem + Console {
+    let w: i64 = 1920;
+    let h: i64 = 640;
+    let fw: f64 = 1920.0;
+    let fh: f64 = 640.0;
+
+    // 33 primary ecosystem package nodes arcing organically across the upper twilight sky
+    let mut sx: Vec<f64> = Vec::new();
+    let mut sy: Vec<f64> = Vec::new();
+    let mut skind: Vec<i64> = Vec::new();
+    let mut k: i64 = 0;
+    while k < 33 {
+        let fk: f64 = k as f64;
+        let t: f64 = (fk + 0.5) / 33.0;
+        let arch: f64 = 0.27 - 0.12 * b_sin(t * 3.14159265) + 0.065 * b_sin(fk * 2.39996);
+        let x: f64 = 0.045 + 0.91 * t + 0.015 * b_cos(fk * 3.7);
+        let y: f64 = b_clamp(arch + 0.04 * b_cos(fk * 1.9), 0.055, 0.44);
+        sx.push(x); sy.push(y); skind.push(k % 3);
+        k = k + 1;
+    }
+
+    // 122 certified omniverse kernel starfield scattered organically via independent 2D hashes
+    let mut kx: Vec<f64> = Vec::new();
+    let mut ky: Vec<f64> = Vec::new();
+    let mut kmag: Vec<f64> = Vec::new();
+    k = 0;
+    while k < 122 {
+        let fk: f64 = (k + 1) as f64;
+        let rx: f64 = hash21(fk * 1.73, 13.71);
+        let ry_raw: f64 = hash21(fk * 3.11, 71.37);
+        // Concentrate softly near the galactic arch without forming lines
+        let arch_y: f64 = 0.24 - 0.09 * b_sin(rx * 3.14159);
+        let ry: f64 = b_clamp(arch_y + (ry_raw - 0.5) * 0.36, 0.025, 0.45);
+        kx.push(0.015 + 0.97 * rx);
+        ky.push(ry);
+        kmag.push(0.35 + 0.65 * hash21(fk * 5.29, 37.9));
+        k = k + 1;
+    }
+
+    // 8 NVIDIA L4 GPU model forge nebulae hubs along the constellation spine
+    let mut nx: Vec<f64> = Vec::new();
+    let mut ny: Vec<f64> = Vec::new();
+    k = 0;
+    while k < 8 {
+        let idx: i64 = 2 + k * 4;
+        nx.push(sx[idx]); ny.push(sy[idx]);
+        k = k + 1;
+    }
+
+    // Delicate constellation filaments
+    let mut ea: Vec<i64> = Vec::new();
+    let mut eb: Vec<i64> = Vec::new();
+    k = 0;
+    while k < 32 {
+        ea.push(k); eb.push(k + 1);
+        if (k % 3 == 0) && (k + 3 < 33) { ea.push(k); eb.push(k + 3); }
+        k = k + 1;
+    }
+    let ne: i64 = vec_len(ea);
+
+    let mut raw: Vec<u8> = Vec::new();
+    let mut y: i64 = 0;
+    while y < h {
+        let fy: f64 = (y as f64) / fh;
+        raw.push(1);
+        let mut pr: i64 = 0; let mut pg: i64 = 0; let mut pb: i64 = 0;
+        let mut x: i64 = 0;
+        while x < w {
+            let fx: f64 = (x as f64) / fw;
+            let px: f64 = fx * 3.0;
+            let py: f64 = fy;
+
+            // 1. Marine twilight zenith -> warm brass-amber horizon glow
+            let horiz: f64 = 0.485 + 0.016 * b_sin(fx * 4.4 + 0.6) + 0.008 * b_cos(fx * 9.8);
+            let sky_t: f64 = b_smooth(0.0, horiz, fy);
+            let mut r: f64 = b_mix(0.014, 0.072, sky_t);
+            let mut g: f64 = b_mix(0.032, 0.158, sky_t);
+            let mut b: f64 = b_mix(0.064, 0.222, sky_t);
+
+            let sun_band: f64 = b_exp_neg((fx - 0.58) * (fx - 0.58) * 3.8);
+            let dusk: f64 = b_exp_neg(b_abs(fy - horiz) * 11.0) * (0.38 + 0.62 * sun_band);
+            r = r + 0.50 * dusk;
+            g = g + 0.34 * dusk;
+            b = b + 0.18 * dusk;
+
+            if fy < horiz + 0.05 {
+                let cn: f64 = fbm(px * 1.6 + 1.2, py * 3.4);
+                let mist: f64 = b_smooth(0.42, 0.84, cn) * b_smooth(0.03, 0.34, fy) * (1.0 - b_smooth(horiz - 0.02, horiz + 0.04, fy));
+                r = r + 0.09 * mist; g = g + 0.14 * mist; b = b + 0.16 * mist;
+            }
+
+            // 2. Sweeping architectural catenary span + delicate Chladni harmonic arcs
+            let cat_y1: f64 = 0.455 - 0.135 * b_sin(fx * 3.14159265);
+            let cat_y2: f64 = 0.475 - 0.070 * b_sin(fx * 6.2831853 + 0.35);
+            let arc1: f64 = b_exp_neg(b_abs(fy - cat_y1) * 230.0) * 0.26 * b_smooth(0.04, 0.22, fx) * b_smooth(0.96, 0.78, fx);
+            let arc2: f64 = b_exp_neg(b_abs(fy - cat_y2) * 260.0) * 0.15 * b_smooth(0.10, 0.30, fx) * b_smooth(0.90, 0.70, fx);
+            r = r + 0.92 * arc1 + 0.30 * arc2;
+            g = g + 0.74 * arc1 + 0.86 * arc2;
+            b = b + 0.38 * arc1 + 0.84 * arc2;
+
+            let ch_dx: f64 = px - 1.68; let ch_dy: f64 = py - 0.45;
+            let ch_r: f64 = b_sqrt(ch_dx * ch_dx + ch_dy * ch_dy);
+            if ch_r < 0.48 && fy < horiz + 0.02 {
+                let ch_ring: f64 = b_exp_neg(b_abs(b_sin(ch_r * 36.0)) * 28.0) * b_exp_neg(ch_r * ch_r * 9.5) * 0.11;
+                r = r + 0.38 * ch_ring; g = g + 0.88 * ch_ring; b = b + 0.82 * ch_ring;
+            }
+
+            // 3. Living Kubelka-Munk Curl-Flow Impasto Estuary + Cauchy Spectral Caustics + Sculpted Sandstone
+            let water_m: f64 = b_smooth(horiz - 0.018, horiz + 0.024, fy);
+            if water_m > 0.001 {
+                let depth_t: f64 = b_clamp((fy - horiz) / (1.0 - horiz + 0.001), 0.0, 1.0);
+                let persp: f64 = 1.0 / (0.28 + depth_t * 0.72);
+                let ox: f64 = (px - 1.5) * (0.72 + 0.28 * persp * 0.45) + 1.5;
+                let oy: f64 = depth_t * 1.45;
+
+                // Impasto height field + 2-tap gradient normal for crisp grazing oil-ridge lighting
+                let oh0: f64 = ocean_height(ox, oy);
+                let ohx: f64 = ocean_height(ox + 0.014, oy);
+                let ohy: f64 = ocean_height(ox, oy + 0.014);
+                let gx: f64 = (ohx - oh0) * 18.0;
+                let gy: f64 = (ohy - oh0) * 18.0;
+                let inv_n: f64 = 1.0 / b_sqrt(gx * gx + gy * gy + 1.0);
+                let nx_v: f64 = (0.0 - gx) * inv_n;
+                let ny_v: f64 = (0.0 - gy) * inv_n;
+                let nz_v: f64 = inv_n;
+
+                // Physical Kubelka-Munk Prussian blue + Cadmium ochre -> rich luminous emerald marbling
+                let flow_n: f64 = fbm(ox * 1.35 + 2.1, oy * 1.85);
+                let mix_t: f64 = b_clamp(flow_n * 0.92 + oh0 * 0.28 - 0.18, 0.0, 1.0);
+                let km_r: f64 = km_mix(0.048, 0.88, mix_t * 0.64);
+                let km_g: f64 = km_mix(0.220, 0.72, mix_t * 0.64);
+                let km_b: f64 = km_mix(0.500, 0.17, mix_t * 0.64);
+
+                // Deep pelagic base + directional grazing key light from warm dusk sun
+                let ndl: f64 = b_max(0.0, nx_v * 0.35 + ny_v * -0.58 + nz_v * 0.74);
+                let spec_g: f64 = b_max(0.0, nx_v * 0.25 + ny_v * -0.42 + nz_v * 0.87);
+                let spec_p: f64 = spec_g * spec_g * spec_g * spec_g * spec_g * spec_g * spec_g * spec_g;
+
+                let mut wr: f64 = b_mix(0.032, km_r, 0.58) * (0.44 + 0.82 * ndl) + 0.52 * spec_p * (0.35 + 0.65 * sun_band);
+                let mut wg: f64 = b_mix(0.095, km_g, 0.64) * (0.48 + 0.78 * ndl) + 0.44 * spec_p * (0.35 + 0.65 * sun_band);
+                let mut wb: f64 = b_mix(0.148, km_b, 0.66) * (0.52 + 0.74 * ndl) + 0.28 * spec_p * (0.35 + 0.65 * sun_band);
+
+                // Seven-wavelength Cauchy glass-water caustic interference web across center-right estuary
+                let c_env: f64 = b_smooth(0.28, 0.50, fx) * b_smooth(0.99, 0.76, fx) * b_smooth(0.06, 0.36, depth_t);
+                if c_env > 0.004 {
+                    let cx: f64 = ox * 3.8 + flow_n * 2.2;
+                    let cy: f64 = oy * 4.4 - flow_n * 1.8;
+                    let cb: f64 = caustic_cell(cx + 0.18, cy - 0.14);
+                    let cc: f64 = caustic_cell(cx + 0.08, cy - 0.06);
+                    let cg_c: f64 = caustic_cell(cx, cy);
+                    let cy_c: f64 = caustic_cell(cx - 0.10, cy + 0.08);
+                    let cr_c: f64 = caustic_cell(cx - 0.20, cy + 0.16);
+                    let web_r: f64 = (cr_c * 0.58 + cy_c * 0.52 + cg_c * 0.10) * 0.55;
+                    let web_g: f64 = (cy_c * 0.44 + cg_c * 0.68 + cc * 0.52) * 0.55;
+                    let web_b: f64 = (cc * 0.58 + cb * 0.72 + cg_c * 0.18) * 0.55;
+                    let focus_gl: f64 = 0.55 + 0.85 * b_exp_neg(((fx - 0.66) * (fx - 0.66) * 14.0) + ((depth_t - 0.54) * (depth_t - 0.54) * 6.5));
+                    wr = wr + web_r * c_env * focus_gl;
+                    wg = wg + web_g * c_env * focus_gl;
+                    wb = wb + web_b * c_env * focus_gl;
+                }
+
+                // Horizon atmospheric reflection haze so sea meets twilight sky seamlessly
+                let h_mist: f64 = b_exp_neg(depth_t * 9.5);
+                wr = b_mix(wr, 0.08 + 0.36 * sun_band, h_mist * 0.62);
+                wg = b_mix(wg, 0.15 + 0.24 * sun_band, h_mist * 0.62);
+                wb = b_mix(wb, 0.20 + 0.13 * sun_band, h_mist * 0.62);
+
+                // Sculpted Manning-eroded Navajo sandstone promontory (lower-left) with 3D cliff relief + 3-bounce red GI
+                let coast: f64 = horiz + 0.05 + 0.40 * b_smooth(0.02, 0.42, fx) - 0.075 * fbm(px * 3.8, py * 4.2);
+                let rock_m: f64 = b_smooth(coast - 0.014, coast + 0.016, fy) * (1.0 - b_smooth(0.32, 0.45, fx));
+                let foam_m: f64 = b_exp_neg(b_abs(fy - coast) * 105.0) * (1.0 - b_smooth(0.30, 0.45, fx)) * (0.45 + 0.55 * vnoise(px * 22.0, py * 28.0));
+                if rock_m > 0.002 {
+                    let ch0: f64 = canyon_height(px, py);
+                    let chx: f64 = canyon_height(px + 0.008, py);
+                    let chy: f64 = canyon_height(px, py + 0.008);
+                    let rgx: f64 = (chx - ch0) * 44.0;
+                    let rgy: f64 = (chy - ch0) * 44.0;
+                    let rinv: f64 = 1.0 / b_sqrt(rgx * rgx + rgy * rgy + 1.0);
+                    let rnx: f64 = (0.0 - rgx) * rinv;
+                    let rny: f64 = (0.0 - rgy) * rinv;
+                    let rnz: f64 = rinv;
+                    let rndl: f64 = b_max(0.0, rnx * 0.55 + rny * -0.58 + rnz * 0.60);
+                    let lam: f64 = 0.5 + 0.5 * b_sin(py * 62.0 + ch0 * 9.5 + px * 3.4);
+                    let grain: f64 = vnoise(px * 65.0, py * 65.0) * 0.16;
+                    let alb_r: f64 = b_mix(0.46, 0.86, lam) + grain * 0.2;
+                    let alb_g: f64 = b_mix(0.16, 0.46, lam) + grain * 0.1;
+                    let alb_b: f64 = b_mix(0.08, 0.21, lam) + grain * 0.06;
+                    // Direct sunlit ochre + 2nd/3rd bounce reddened sandstone radiosity in deep crevices
+                    let crev: f64 = 1.0 - b_clamp(rndl, 0.0, 1.0);
+                    let rr: f64 = alb_r * (0.28 + 0.92 * rndl) + alb_r * alb_r * 0.62 * (0.35 + 0.65 * crev);
+                    let rg: f64 = alb_g * (0.24 + 0.86 * rndl) + alb_g * alb_g * 0.34 * (0.35 + 0.65 * crev);
+                    let rb: f64 = alb_b * (0.26 + 0.78 * rndl) + alb_b * alb_b * 0.16 * (0.35 + 0.65 * crev);
+                    wr = b_mix(wr, rr, rock_m);
+                    wg = b_mix(wg, rg, rock_m);
+                    wb = b_mix(wb, rb, rock_m);
+                }
+                if foam_m > 0.002 {
+                    wr = wr + 0.36 * foam_m; wg = wg + 0.66 * foam_m; wb = wb + 0.62 * foam_m;
+                }
+
+                r = b_mix(r, wr, water_m);
+                g = b_mix(g, wg, water_m);
+                b = b_mix(b, wb, water_m);
+            }
+
+            // 4. Upper Twilight Constellation (8 L4 GPU Nebulae + 42 Filaments + 33 Package Stars + 122 Kernel Starfield)
+            if fy < 0.54 {
+                let mut ni: i64 = 0;
+                while ni < 8 {
+                    let dx: f64 = (fx - nx[ni]) * 3.0; let dy: f64 = fy - ny[ni];
+                    let d2: f64 = dx * dx + dy * dy;
+                    if d2 < 0.08 {
+                        let gl: f64 = b_exp_neg(d2 * 52.0) * 0.15;
+                        if (ni % 2) == 0 { r = r + 0.94 * gl; g = g + 0.68 * gl; b = b + 0.28 * gl; }
+                        else { r = r + 0.26 * gl; g = g + 0.88 * gl; b = b + 0.84 * gl; }
+                    }
+                    ni = ni + 1;
+                }
+                let mut ei: i64 = 0;
+                while ei < ne {
+                    let a: i64 = ea[ei]; let c: i64 = eb[ei];
+                    let d2: f64 = dist_seg_sq(px, py, sx[a] * 3.0, sy[a], sx[c] * 3.0, sy[c]);
+                    if d2 < 0.00007 {
+                        let fil: f64 = b_exp_neg(d2 * 105000.0) * 0.22;
+                        r = r + 0.58 * fil; g = g + 0.88 * fil; b = b + 0.82 * fil;
+                    }
+                    ei = ei + 1;
+                }
+                let mut si: i64 = 0;
+                while si < 33 {
+                    let dx: f64 = (fx - sx[si]) * 3.0; let dy: f64 = fy - sy[si];
+                    let d2: f64 = dx * dx + dy * dy;
+                    if d2 < 0.0028 {
+                        let core: f64 = b_exp_neg(d2 * 38000.0) * 0.96 + b_exp_neg(d2 * 3800.0) * 0.24;
+                        if skind[si] == 0 { r = r + 1.05 * core; g = g + 0.84 * core; b = b + 0.44 * core; }
+                        else if skind[si] == 1 { r = r + 0.44 * core; g = g + 0.98 * core; b = b + 0.94 * core; }
+                        else { r = r + 0.98 * core; g = g + 0.94 * core; b = b + 0.86 * core; }
+                    }
+                    si = si + 1;
+                }
+                let mut ki: i64 = 0;
+                while ki < 122 {
+                    let dx: f64 = (fx - kx[ki]) * 3.0; let dy: f64 = fy - ky[ki];
+                    let d2: f64 = dx * dx + dy * dy;
+                    if d2 < 0.00028 {
+                        let st: f64 = b_exp_neg(d2 * 110000.0) * 0.62 * kmag[ki];
+                        r = r + 0.88 * st; g = g + 0.93 * st; b = b + 0.96 * st;
+                    }
+                    ki = ki + 1;
+                }
+            }
+
+            let vx: f64 = (fx - 0.5) * 2.0; let vy: f64 = (fy - 0.5) * 2.0;
+            let vig: f64 = 1.0 - 0.14 * (vx * vx * 0.55 + vy * vy * 0.45);
+            let cr: i64 = (agx_ch(r * vig) * 255.0 + 0.5) as i64;
+            let cg: i64 = (agx_ch(g * vig) * 255.0 + 0.5) as i64;
+            let cb: i64 = (agx_ch(b * vig) * 255.0 + 0.5) as i64;
+            raw.push(((cr - pr + 256) % 256) as u8);
+            raw.push(((cg - pg + 256) % 256) as u8);
+            raw.push(((cb - pb + 256) % 256) as u8);
+            pr = cr; pg = cg; pb = cb;
+            x = x + 1;
+        }
+        y = y + 1;
+    }
+
+    let crc_tab: Vec<u64> = make_crc_table();
+    let mut png: Vec<u8> = Vec::new();
+    png.push(137); png.push(80); png.push(78); png.push(71);
+    png.push(13); png.push(10); png.push(26); png.push(10);
+    let mut ihdr: Vec<u8> = Vec::new();
+    push_u32_be(ihdr, w as u64); push_u32_be(ihdr, h as u64);
+    ihdr.push(8); ihdr.push(2); ihdr.push(0); ihdr.push(0); ihdr.push(0);
+    write_chunk(png, crc_tab, 73, 72, 68, 82, ihdr);
+    let zdata: Vec<u8> = deflate_zlib_fixed(raw);
+    write_chunk(png, crc_tab, 73, 68, 65, 84, zdata);
+    let iend: Vec<u8> = Vec::new();
+    write_chunk(png, crc_tab, 73, 69, 78, 68, iend);
+    let _ = write_file_bytes("E:/wt/site-spatial-auteur/docs/media/ecosystem-showcase.png", png);
+    println("Rendered v2 ecosystem-showcase.png ({}x{}, {} bytes)", w, h, vec_len(png));
+}

@@ -100,7 +100,7 @@
           <pre class="ae-ray-code"><code data-ray-code>fn alu_step(a: u32, b: u32) -> u32 ~ Clock + Pure {
   (a ^ b).rotate_left(7)
 } // buildc --emit=verilog -> synthesizable RTL</code></pre>
-          <p class="ae-ray-proof" data-ray-proof>Stage-2 self-hosted BuildLang v2.1.0 compiles Ring -1 Verilog RTL, Ring 0 BuildOS, 117 certified omniverse kernels, and native binaries with zero C toolchain dependencies and zero open language gaps.</p>
+          <p class="ae-ray-proof" data-ray-proof>Stage-2 self-hosted BuildLang v2.1.0 compiles Ring -1 Verilog RTL, Ring 0 BuildOS, 122 certified omniverse kernels, and browser WebAssembly plus GLSL apps with zero C toolchain dependencies and zero third-party JS libraries.</p>
           <nav class="ae-doors" aria-label="BuildLang doors">
             <a href="/buildlang.html">Explore BuildLang</a>
             <a href="/benchmarks.html">Verified Benchmarks</a>
@@ -255,6 +255,94 @@
         </div>
 
         <div class="ae-orbit-arc mp-subcontrols" data-mp-subcontrols></div>
+      </div>
+
+      <!-- PURE BUILDLANG 2.1.0 WASM: LIVING IMPASTO PAINT, SANDSTONE GI & CAUCHY GLASS CAUSTICS -->
+      <div class="v9-atmosphere" id="v9-atmosphere" data-bld-wasm-app="/system/wasm/v9_atmosphere_app.wasm" aria-labelledby="h-v9-atmosphere">
+        <header class="v9-head">
+          <h3 id="h-v9-atmosphere" class="ae-subhead ae-sculpt d-3d" data-hue="theplygrnd">Living Impasto, Sandstone Radiosity and Cauchy Caustics</h3>
+          <p class="v9-atmo-caption" data-v9-atmo-caption>Structure-tensor steered hog-bristle impasto with Kubelka-Munk emerald pigment mixing and grazing relief light.</p>
+          <div class="v9-orbit-row" role="group" aria-label="Choose live optical and paint atmosphere">
+            <button type="button" class="v9-orbit-btn" data-v9-mode="0" aria-pressed="true">Impasto</button>
+            <button type="button" class="v9-orbit-btn" data-v9-mode="1" aria-pressed="false">Oil</button>
+            <button type="button" class="v9-orbit-btn" data-v9-mode="2" aria-pressed="false">Watercolor</button>
+            <button type="button" class="v9-orbit-btn" data-v9-mode="3" aria-pressed="false">Sandstone GI</button>
+            <button type="button" class="v9-orbit-btn" data-v9-mode="4" aria-pressed="false">Glass Caustics</button>
+            <button type="button" class="v9-orbit-btn" data-v9-peel aria-pressed="false">RGBA Depth Peel</button>
+          </div>
+          <div class="v9-paint-swatches" role="group" aria-label="Physical Kubelka-Munk pigment pairs">
+            <button type="button" class="v9-swatch-btn" data-v9-pigment="0" aria-pressed="true"><span class="v9-swatch-dab" style="--swatch-col:#1c7a6c;" aria-hidden="true"></span><span>Cobalt and Ochre</span></button>
+            <button type="button" class="v9-swatch-btn" data-v9-pigment="1" aria-pressed="false"><span class="v9-swatch-dab" style="--swatch-col:#d68d2e;" aria-hidden="true"></span><span>Ochre and Sienna</span></button>
+            <button type="button" class="v9-swatch-btn" data-v9-pigment="2" aria-pressed="false"><span class="v9-swatch-dab" style="--swatch-col:#2a6596;" aria-hidden="true"></span><span>Prussian and Gold</span></button>
+            <button type="button" class="v9-swatch-btn" data-v9-pigment="3" aria-pressed="false"><span class="v9-swatch-dab" style="--swatch-col:#4fbda8;" aria-hidden="true"></span><span>Verdigris and Bone</span></button>
+          </div>
+        </header>
+        <div class="v9-stage-bleed">
+          <canvas class="v9-live-canvas" data-v9-atmo-canvas width="1280" height="580" aria-label="Interactive BuildLang WebAssembly optical and impasto paint canvas. Sweep pointer across canvas to steer brushstrokes, light grazing angles, and water caustic ripples."></canvas>
+        </div>
+      </div>
+
+      <!-- PURE BUILDLANG 2.1.0 WASM: BUILDSTUDIO-PIPE 3D MODELER & BUILDMOTION SHOWCASE -->
+      <div class="v9-studio-section" id="v9-buildstudio" data-bld-wasm-app="/system/wasm/v9_buildstudio_app.wasm" aria-labelledby="h-v9-studio">
+        <header class="v9-head">
+          <h3 id="h-v9-studio" class="ae-subhead ae-sculpt d-3d" data-hue="theplygrnd">BuildStudio-Pipe 3D Manifold and BuildMotion Studio</h3>
+          <p class="v9-atmo-caption">Edit compact pipe geometry, drag the perceptual spring curve, inspect watertight topology in under five milliseconds, compare versions A and B, and export binary GLB, SVG blueprints, or BuildLang v2.1.0 source with zero external libraries.</p>
+        </header>
+        <div class="v9-studio-wrap">
+          <div class="v9-studio-grid">
+            <div class="v9-gl-stage">
+              <div class="v9-gl-viewport">
+                <canvas class="v9-gl-canvas" data-bs-canvas width="760" height="460" aria-label="Interactive 3D watertight manifold B-rep studio viewport. Drag to orbit and scroll to zoom."></canvas>
+              </div>
+              <div class="v9-orbit-row" role="group" aria-label="Select studio camera angle">
+                <button type="button" class="v9-orbit-btn" data-bs-cam="0" aria-pressed="true">Hero 3/4</button>
+                <button type="button" class="v9-orbit-btn" data-bs-cam="1" aria-pressed="false">Top Blueprint</button>
+                <button type="button" class="v9-orbit-btn" data-bs-cam="2" aria-pressed="false">Front Elevation</button>
+                <button type="button" class="v9-orbit-btn" data-bs-cam="3" aria-pressed="false">Grazing Caustic</button>
+              </div>
+              <p class="v9-stats-line" data-bs-wt aria-live="polite">WT=OK  NM=0  V-E+F=-6</p>
+              <p class="v9-meta-line" data-bs-counts>160 verts  498 edges  332 tris</p>
+              <p class="v9-meta-line" data-bs-vol>Volume 3.61 u3</p>
+            </div>
+            <div class="v9-studio-panel">
+              <div class="v9-orbit-row" role="group" aria-label="Choose BuildPipe preset">
+                <button type="button" class="v9-orbit-btn" data-bs-preset="0" aria-pressed="true">Mounting Flange</button>
+                <button type="button" class="v9-orbit-btn" data-bs-preset="1" aria-pressed="false">Shelled Enclosure</button>
+                <button type="button" class="v9-orbit-btn" data-bs-preset="2" aria-pressed="false">Optical Vessel</button>
+                <button type="button" class="v9-orbit-btn" data-bs-preset="3" aria-pressed="false">Sandstone Torus</button>
+              </div>
+              <label class="v9-pipe-label">
+                <span>Live BuildPipe expression (compiled in BuildLang WASM)</span>
+                <textarea class="v9-pipe-editor" data-bs-pipe spellcheck="false" rows="4" aria-label="Edit BuildPipe 3D modeling expression"></textarea>
+              </label>
+              <div class="v9-motion-box">
+                <canvas class="v9-curve-canvas" data-bs-curve width="380" height="132" aria-label="Interactive perceptual spring response curve. Drag on the curve to tune duration and bounce live."></canvas>
+                <p class="v9-meta-line" data-bs-spring-readout>620 ms   bounce 0.35   k=102.70   d=13.17</p>
+                <div class="v9-range-row">
+                  <label class="v9-range-lbl"><span>Duration</span><input type="range" class="v9-scrub-range" data-bs-dur min="160" max="1800" step="20" value="620" aria-label="Spring duration in milliseconds"></label>
+                  <label class="v9-range-lbl"><span>Bounce</span><input type="range" class="v9-scrub-range" data-bs-bounce min="-0.6" max="0.8" step="0.05" value="0.35" aria-label="Spring perceptual bounce"></label>
+                </div>
+                <div class="v9-timeline-row">
+                  <button type="button" class="v9-orbit-btn" data-bs-play>Pause</button>
+                  <button type="button" class="v9-orbit-btn" data-bs-replay>Replay</button>
+                  <input type="range" class="v9-scrub-range" data-bs-scrub min="0" max="1" step="0.01" value="0.78" aria-label="Scrub BuildMotion spring timeline">
+                </div>
+              </div>
+              <div class="v9-export-row">
+                <button type="button" class="v9-orbit-btn" data-bs-pin>Pin Version A</button>
+                <button type="button" class="v9-orbit-btn" data-bs-compare aria-pressed="false">Compare A vs B</button>
+                <button type="button" class="v9-orbit-btn" data-bs-exp-glb>Export GLB</button>
+                <button type="button" class="v9-orbit-btn" data-bs-exp-svg>Export SVG</button>
+                <button type="button" class="v9-orbit-btn" data-bs-exp-bld>Export BLD</button>
+              </div>
+              <p class="v9-meta-line" data-bs-ab-readout>Pin Version A to compare edits side by side</p>
+              <nav class="ae-doors" aria-label="Full BuildStudio links">
+                <a href="/playground/#buildstudio">Open Full BuildStudio on Playground</a>
+                <a href="/models.html">8 NVIDIA L4 GPU Checkpoints</a>
+              </nav>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -514,7 +602,7 @@
               <h4>Systems, Bare-Metal OS, Compilers and Binary Tools</h4>
             </header>
             <div class="ae-stream-nodes">
-              <a class="ae-eco-node" href="/buildlang.html"><strong>BuildLang v2.1.0</strong><span>buildc, zero open gaps, 117 omniverse kernels</span></a>
+              <a class="ae-eco-node" href="/buildlang.html"><strong>BuildLang v2.1.0</strong><span>buildc, zero open gaps, 122 omniverse kernels</span></a>
               <a class="ae-eco-node" href="/buildlang.html#buildlang-2-1-0"><strong>BuildOS</strong><span>Ring -1 UEFI bare-metal OS</span></a>
               <a class="ae-eco-node" href="/guides.html"><strong>BuildSDK (N109)</strong><span>universal native build and port kit</span></a>
               <a class="ae-eco-node" href="/buildlang.html#superopt"><strong>Debuild (N93 and N95)</strong><span>PE64 and ELF64 cleanroom lifter</span></a>
@@ -535,6 +623,8 @@
               <a class="ae-eco-node" href="/superframe.html"><strong>RAW DX12 v7.1.0</strong><span>583/583 checks, DX12/DXR 1.2 temporal core</span></a>
               <a class="ae-eco-node" href="/low-water.html"><strong>Low Water (N67)</strong><span>5-Era civilization and inner arena</span></a>
               <a class="ae-eco-node" href="/studio.html"><strong>Wave 2 Physical-Model DAW</strong><span>superframe.clap and 34-Engine Studio</span></a>
+              <a class="ae-eco-node" href="#v9-atmosphere"><strong>Living Impasto and Optics (v9)</strong><span>pure BuildLang WASM Kubelka-Munk and Cauchy caustics</span></a>
+              <a class="ae-eco-node" href="/playground/#buildstudio"><strong>BuildStudio-Pipe and Motion (N121)</strong><span>zero-dep BuildLang WASM B-rep and spring studio</span></a>
               <a class="ae-eco-node" href="#ae-multiphysics"><strong>Multiphysics Engine (N116)</strong><span>liquid, snow, cloth, modal sound and 35 layers</span></a>
               <a class="ae-eco-node" href="/playground/#type"><strong>TypeEngine and Accession</strong><span>dynamic 3D light-coupled typography</span></a>
               <a class="ae-eco-node" href="/playground/"><strong>Distill</strong><span>deterministic media and reference analyzer</span></a>
@@ -552,6 +642,8 @@
               <h4>Frontier Native Models, Science, Finance and Hardware</h4>
             </header>
             <div class="ae-stream-nodes">
+              <a class="ae-eco-node" href="/models.html#l4-forge"><strong>Sovereign-SSA-16M (N119)</strong><span>16M context, 100% 3-hop RULER, 144 ms Merkle snap</span></a>
+              <a class="ae-eco-node" href="/models.html#l4-forge"><strong>NVIDIA L4 Model Forge (8/8)</strong><span>8 GPU-trained checkpoints across 1.85M verified params</span></a>
               <a class="ae-eco-node" href="/models.html"><strong>HyperSym-SDM (N98 and N104)</strong><span>1.799 BPB pure-CPU sequence model</span></a>
               <a class="ae-eco-node" href="/models.html#families"><strong>DyLoMo-LayerFlow</strong><span>4-step RGBA occlusion-layer diffusion</span></a>
               <a class="ae-eco-node" href="/models.html#families"><strong>ArcTactician</strong><span>real-time game AI decision planner</span></a>
@@ -562,7 +654,9 @@
               <a class="ae-eco-node" href="/models.html"><strong>Bio-Cybernetics MPC (N108)</strong><span>cellular perturbation and robotics control</span></a>
               <a class="ae-eco-node" href="/models.html"><strong>Omnidomain Polymath (N114)</strong><span>certified cross-domain scientific solver</span></a>
               <a class="ae-eco-node" href="/models.html"><strong>Corpus Ceiling Harness (N117)</strong><span>two-sieve gate, Merkle DAG, 37.5% carver</span></a>
-              <a class="ae-eco-node" href="/research.html"><strong>World-Distill R&amp;D Engine (N118)</strong><span>zero-token full-timeline distillation stack</span></a>
+              <a class="ae-eco-node" href="/research.html"><strong>World-Distill R&amp;D Engine (N118)</strong><span>31,688x zero-token compression, 0.67 ms recall</span></a>
+              <a class="ae-eco-node" href="/research.html"><strong>Twenty-Video Symphony (N120)</strong><span>20/20 timelines deconstructed to 6 BuildLang engines</span></a>
+              <a class="ae-eco-node" href="/research.html"><strong>Corpus Code Amalgamation (N122)</strong><span>458 repos, 395 papers, 20.32M LOC at 0 LLM tokens</span></a>
               <a class="ae-eco-node" href="/tools.html"><strong>BuildFinance</strong><span>deterministic portfolio and risk math</span></a>
               <a class="ae-eco-node" href="/tools.html"><strong>BuildOracle</strong><span>independent numerical verification bridge</span></a>
               <a class="ae-eco-node" href="/research.html"><strong>Bio-Research</strong><span>preregistered biological systems studies</span></a>

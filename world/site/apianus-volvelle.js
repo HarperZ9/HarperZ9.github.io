@@ -243,7 +243,7 @@ function createCatenaryAudioInstrument(canvas, btn, statusEl) {
       }
     }
     btn.setAttribute("aria-pressed", String(playing));
-    statusEl.textContent = playing ? "D Dorian · 120Hz" : "Pluck Score";
+    statusEl.textContent = playing ? "D Dorian 120Hz" : "Pluck Score";
     document.documentElement.classList.toggle("ae-score-playing", playing);
   }
 

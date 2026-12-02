@@ -1,0 +1,54 @@
+// v9_shader_ir.bld: Pure BuildLang 2.1.0 Dual-Target GPU Fragment IR
+// Compiles cleanly via `buildc system/bld/v9_shader_ir.bld --target glsl -o system/bld/v9_shader_ir.glsl`
+// Branchless closed-form Kubelka-Munk pigment mixing, Cauchy 7-band dispersion,
+// Navajo sandstone cross-bedded lamina strata, and AgX soft-shoulder highlight ceiling.
+
+#[fragment]
+fn km_ratio_f32(r: f32) -> f32 {
+    let c: f32 = r * 0.992 + 0.004;
+    let d: f32 = 1.0 - c;
+    return (d * d) / (2.0 * c);
+}
+
+#[fragment]
+fn km_reflect_f32(ks: f32) -> f32 {
+    let k: f32 = ks + 0.0001;
+    let rad: f32 = k * k + 2.0 * k;
+    let g0: f32 = 0.5 * (1.0 + rad);
+    let g1: f32 = 0.5 * (g0 + rad / g0);
+    let g2: f32 = 0.5 * (g1 + rad / g1);
+    let g3: f32 = 0.5 * (g2 + rad / g2);
+    let g4: f32 = 0.5 * (g3 + rad / g3);
+    return (1.0 + k) - g4;
+}
+
+#[fragment]
+fn km_mix_channel_f32(ra: f32, rb: f32, t: f32) -> f32 {
+    let ksa: f32 = km_ratio_f32(ra);
+    let ksb: f32 = km_ratio_f32(rb);
+    let ks: f32 = ksa * (1.0 - t) + ksb * t;
+    return km_reflect_f32(ks);
+}
+
+#[fragment]
+fn cauchy_water_ior_f32(wavelength_um: f32) -> f32 {
+    let inv2: f32 = 1.0 / (wavelength_um * wavelength_um);
+    return 1.324 + 0.003046 * inv2;
+}
+
+#[fragment]
+fn cauchy_glass_ior_f32(wavelength_um: f32) -> f32 {
+    let inv2: f32 = 1.0 / (wavelength_um * wavelength_um);
+    return 1.5046 + 0.00420 * inv2;
+}
+
+#[fragment]
+fn sandstone_lamina_f32(x: f32, y: f32, z: f32) -> f32 {
+    let warp: f32 = 0.18 * x + 0.11 * z;
+    return y * 4.5 + warp;
+}
+
+#[fragment]
+fn agx_soft_ceiling_f32(v: f32) -> f32 {
+    return (v / (1.0 + v * 0.42)) * 0.92;
+}

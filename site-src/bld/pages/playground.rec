@@ -11,6 +11,8 @@ EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","
 LEDE|Unified interactive workbench bringing together Estuary, Native DX12/Vulkan/WebGPU RAW DX12 v7.1.0 4K rendering, Superframe 40/40 BLD renderer, Low Water, Type Forge, Shaders, Sound, and 600/600 5-backend GPU shaders.
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/distill/distill.css?v=world-01cfa6e772">
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/surfaces/surface-page.css?v=world-01cfa6e772">
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v9-masterpiece.css?v=world-20261202-v9">
+EXTRA_HEAD|<script type="module" src="/system/wasm/bld-web-runtime.js?v=world-20261202-v9"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/explore/engine.js?v=world-01cfa6e772"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/explore/walk.js?v=world-01cfa6e772"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/explore/pair.js?v=world-01cfa6e772"></script>
