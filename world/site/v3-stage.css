@@ -161,51 +161,38 @@
   gap: clamp(18px, 2.6vh, 28px);
 }
 
-/* THIGMOMORPHOGENETIC LIVING 3D ACCESSION DISPLAY TYPOGRAPHY
-   - Viscoelastic wind/scroll/pointer strain thickens --v3-wght along grain lines
-   - Cauchy 3CCD dichroic edge refraction (--v3-disp-r 650nm, --v3-disp-b 450nm)
-   - Crisp 0-blur stepped 3D dimensional block extrusion + deep pigment shading */
+/* ARCHITECTURAL CRITERION / STUDIO DUMBAR ACCESSION DISPLAY TYPOGRAPHY
+   - Viscoelastic wind/scroll/pointer strain modulates variable "wght" subtly along wood grain
+   - Razor-sharp optical clarity, fine hairline architectural registration marks, zero chunky WordArt bevels
+   - Calibrated optical micro-contrast so display type sits inside the scene light rather than pasted on top */
 h1.v3-title,
 .lp .v3-flagship h1.v3-title {
   position: relative;
   margin: 0;
   max-width: 14ch;
   font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif !important;
-  font-size: clamp(3.1rem, 8.2vw, 7.2rem);
-  font-weight: 760;
+  font-size: clamp(3.1rem, 8.0vw, 6.9rem);
+  font-weight: 740;
   font-variation-settings: "wght" var(--v3-wght, 730);
   line-height: 0.94;
-  letter-spacing: -0.025em;
-  /* Measured VX2100 soft analog highlight knee (rolloff_softness = 0.932, zero harsh clipping) */
-  color: #fcf6ea;
+  letter-spacing: -0.024em;
+  color: #f8f3e9;
   text-wrap: balance;
   text-shadow:
-    0 -1px 0 rgba(6, 8, 13, 0.72),
-    -1px 0 0 rgba(6, 8, 13, 0.72),
-    calc(-0.95px * var(--v3-dx, 1) * var(--v3-disp-b, 0.85)) calc(-0.7px * var(--v3-dy, 1) * var(--v3-disp-b, 0.85)) 0 color-mix(in srgb, var(--v3-prism-cool) 46%, transparent),
-    calc(0.65px * var(--v3-dx, 1) * var(--v3-disp-r, 0.85)) calc(-0.35px * var(--v3-dy, 1) * var(--v3-disp-r, 0.85)) 0 color-mix(in srgb, var(--v3-prism-warm) 38%, transparent),
-    calc(1px * var(--v3-dx, 1)) calc(1px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-pigment) 94%, #fff5dc),
-    calc(2px * var(--v3-dx, 1)) calc(2px * var(--v3-dy, 1)) 0 var(--v3-pigment),
-    calc(3px * var(--v3-dx, 1)) calc(3px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-pigment) 84%, var(--v3-shade)),
-    calc(4px * var(--v3-dx, 1)) calc(4px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-pigment) 66%, var(--v3-shade)),
-    calc(5px * var(--v3-dx, 1)) calc(5px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-pigment) 48%, var(--v3-shade)),
-    calc(6px * var(--v3-dx, 1)) calc(6px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-shade) 88%, #090b12),
-    calc(7px * var(--v3-dx, 1)) calc(7px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-shade) 62%, #07090f),
-    calc(8px * var(--v3-dx, 1)) calc(8px * var(--v3-dy, 1)) 0 rgba(7, 9, 15, 0.94),
-    calc(10px * var(--v3-dx, 1)) calc(11px * var(--v3-dy, 1)) 18px rgba(4, 5, 10, 0.54) !important;
-  transition: color 320ms ease;
-  will-change: font-variation-settings, text-shadow;
+    0 1px 2px rgba(4, 6, 12, 0.55),
+    0 8px 32px rgba(4, 6, 12, 0.42),
+    calc(-0.35px * var(--v3-dx, 1)) 0 0 color-mix(in srgb, var(--v3-prism-cool) 28%, transparent),
+    calc(0.35px * var(--v3-dx, 1)) 0 0 color-mix(in srgb, var(--v3-prism-warm) 24%, transparent) !important;
+  will-change: font-variation-settings;
 }
 
-/* Apply crisp 3D Accession color-shaded depth + subtle thigmomorphogenetic grain to landmark headings */
+/* Clean editorial landmark headings without chunky stepped shadows */
 .lm-word,
 .xh-title {
   font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif !important;
-  font-variation-settings: "wght" calc(700 + 45 * var(--v3-thigmo, 0));
-  text-shadow:
-    calc(1px * var(--v3-dx, 1)) calc(1px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-pigment, var(--bui-accent)) 65%, transparent),
-    calc(2px * var(--v3-dx, 1)) calc(2px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-shade, #4a2308) 70%, transparent),
-    calc(3px * var(--v3-dx, 1)) calc(3px * var(--v3-dy, 1)) 0 rgba(7, 9, 15, 0.65) !important;
+  font-variation-settings: "wght" calc(700 + 36 * var(--v3-thigmo, 0));
+  letter-spacing: -0.022em;
+  text-shadow: 0 2px 18px rgba(4, 6, 12, 0.28) !important;
 }
 
 .v3-voice {
@@ -237,7 +224,6 @@ h1.v3-title,
   color: rgba(248, 242, 230, 0.88);
   text-decoration: none;
   padding: 6px 0;
-  transition: color 180ms ease;
 }
 
 .v3-quiet-nav a::after {
@@ -292,7 +278,7 @@ h1.v3-title,
   color: rgba(248, 242, 230, 0.82);
   background: transparent;
   border: 0;
-  transition: color 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .v3-world-link::before {
@@ -435,7 +421,7 @@ body.landmark.v3-flagship-page .lp > nav.bui-story-bar {
   font-weight: 500;
   padding: 4px 0;
   border-bottom: 1.5px solid transparent;
-  transition: color 180ms ease, border-color 180ms ease;
+  transition: border-color 180ms ease;
 }
 
 .v3-flagship .v3-flagship-nav a:hover,

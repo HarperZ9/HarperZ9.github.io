@@ -240,13 +240,13 @@ jobs:
   # (reference orbit, BLA, rebasing, against direct BigInt iteration), then the deep path in the
   # browser (SwiftShader here) and in the Studio. Its own step and port, so it reports alone.
   fractal:
-    name: fractal (${{ matrix.share }} of 2)
+    name: fractal (${{ matrix.share }} of 3)
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        share: [1, 2]
+        share: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
@@ -256,9 +256,9 @@ jobs:
         with:
           node-version: "24"
       - name: Install Playwright (the runner's own Chrome is the browser)
-        run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-save "playwright@$PLAYWRIGHT_VERSION"
+        run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-save --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION"
       - name: Run the suite and print its timing table
-        run: node tests/ci/run-suite.mjs fractal --shard ${{ matrix.share }}/2
+        run: node tests/ci/run-suite.mjs fractal --shard ${{ matrix.share }}/3
 
   # The one status for the whole site. It needs every job above and fails when any of them did not pass, so a
   # merge rule that reads "static-site" reads all of them. It also prints how long each job and the whole run took.

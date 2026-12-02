@@ -23,12 +23,12 @@
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-81cac89524">
-<link rel="stylesheet" href="/world/site/landmark.css?v=world-81cac89524">
-<link rel="stylesheet" href="/world/site/field.css?v=world-81cac89524">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-81cac89524">
-<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-81cac89524">
-<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-81cac89524">
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-56c8210bc3">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-56c8210bc3">
+<link rel="stylesheet" href="/world/site/field.css?v=world-56c8210bc3">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-56c8210bc3">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-56c8210bc3">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-56c8210bc3">
 <style>
 :root{--bld-bone:#F6F5F0;--bld-ink:#111318;--bld-amber:#8A4405;--bld-rule:rgba(17,19,24,0.16);}
 html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F0E8;--bld-amber:#E5A93C;--bld-rule:rgba(244,240,232,0.16);}
@@ -37,12 +37,16 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
 .bld-code{margin:14px 0;padding:14px 18px;border:1px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
 .ds-prov{margin-top:48px;padding-top:18px;border-top:1px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-81cac89524"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-81cac89524"></script>
-<script type="module" src="/world/site/exhibit-hall.js?v=world-81cac89524"></script>
-<script type="module" src="/world/buildui/buildui.js?v=world-81cac89524"></script>
+<script type="module" src="/world/ui/shell/shell.js?v=world-56c8210bc3"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-56c8210bc3"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-56c8210bc3"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-56c8210bc3"></script>
+<link rel="stylesheet" href="/world/site/v3-stage.css?v=world-56c8210bc3">
+<link rel="stylesheet" href="/world/site/live-3d-worlds.css?v=world-56c8210bc3">
+<script type="module" src="/world/site/v3-stage.js?v=world-56c8210bc3"></script>
+<script type="module" src="/world/site/live-3d-worlds.js?v=world-56c8210bc3"></script>
 </head>
-<body class="reading landmark" data-hue="game" data-compiled-by="buildlang-2.0.0">
+<body class="reading landmark v3-flagship-page" data-hue="game" data-compiled-by="buildlang-2.0.0">
 <header class="o-hand o-said" aria-label="Site">
   <a class="skip" href="#main">Skip to the page</a>
   <a class="o-home" href="/">Zain Dana Harper</a>
@@ -86,17 +90,24 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
 </div>
 <script>(function(){var r=document.documentElement;function s(){var t=r.dataset.theme;if(!t)return;var d=t==="dark",p=document.querySelector(".gw-backdrop picture");if(!p)return;p.querySelectorAll("source[data-s]").forEach(function(x){var on=x.dataset.s===(d?"night":"day");x.media=on?"all":"not all";});}new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]});s();})();</script>
 <main id="main" tabindex="-1">
-<article class="st" id="low-water">
-<header class="ds-sheet-head">
-  <h1 class="d-3d" data-hue="game">Low Water</h1>
-  <p class="ds-lede">A five-era 3D narrative world powered by deterministic BuildLang 2.0.0 simulation rules (40/40 verified combat traces), Superframe spectral atmospheric lighting, and N99 8-Strip Octahedral Impostors (70.17% overdraw collapse).</p>
-  <nav class="ds-ways" aria-label="Interactive launchers">
-    <a href="#lw-viewer">Interactive Biome Stage</a>
-    <a href="#lw-stills">World Contact Sheet</a>
-    <a href="/playground/#low-water">Walk Low Water Live in Playground</a>
-    <a href="/superframe.html">Superframe &amp; RAW Exhibit</a>
-    <a href="/studio.html">Open Studio</a>
-  </nav>
+<article class="lp" id="low-water" data-landmark="low-water" data-hue="game">
+<header class="v3-flagship" style="--v3-pigment:#5eead4;">
+  <div class="v3-stage-media" aria-hidden="true">
+    <img class="v3-stage-plate is-primary" src="/media/low-water/walk-town-1600.webp" width="1600" height="900" decoding="async" fetchpriority="high" alt="">
+    <canvas class="v3-field" aria-hidden="true"></canvas>
+    <div class="v3-stage-scrim"></div>
+  </div>
+  <div class="v3-flagship-inner">
+    <h1 class="v3-title" data-v3-letter="chladni" data-v3-face="weather" data-v3-seed="29">Low Water</h1>
+    <p class="v3-voice">One steady warm lantern held in cold harbor dark: five eras of civic and moral consequence built on deterministic BuildLang 2.0.0 rules (40/40 verified combat traces), Superframe spectral lighting, and N99 8-Strip Octahedral Impostors (70.17% overdraw cut).</p>
+    <nav class="v3-flagship-nav" aria-label="Interactive launchers">
+      <a href="#lw-viewer">Interactive Biome Stage</a>
+      <a href="#lw-stills">World Contact Sheet</a>
+      <a href="/playground/#low-water">Walk Low Water Live in Playground</a>
+      <a href="/superframe.html">Superframe &amp; RAW Exhibit</a>
+      <a href="/studio.html">Open Studio</a>
+    </nav>
+  </div>
 </header>
 
 <section class="xh-hall" id="lw-viewer" aria-labelledby="h-lw-viewer">
