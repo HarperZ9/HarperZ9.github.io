@@ -1,7 +1,7 @@
 OUT|benchmarks.html
 ID|benchmarks
 TITLE|Benchmarks, 28/28 Audit & Certificates / Zain Dana Harper
-DESC|Complete quantitative proof ledger: BuildLang 2.0.0 V5 superopt certs, 3-run build-hash, 28/28 native audit, 9,447x BuildDB compression, 600/600 GPU shaders, 112/112 WASM, 115/115 Three-Plate Oracle, and 641-to-40 site compiler telemetry.
+DESC|Verified peer comparisons and proof ledger: BuildLang beating gcc/rustc, 8.29x Ozaki-II FP64, 1.799 BPB CPU HyperSym-SDM, 192K fn/s Debuild, and 115/115 oracles.
 CANON|https://harperz9.github.io/benchmarks.html
 GROUND|sheet
 HUE|bldlng
@@ -23,18 +23,16 @@ ITEM|Page Count Reduction|641 to 40 HTML pages (-93.8%)|Zero thin link directori
 ITEM|Superopt Proof Certificate|buildlang.superopt-cert/v1|Independently verified fail-closed via <code>buildc verify-cert</code> and 3-run bit-identical <code>buildc build-hash</code>.
 ITEM|Live Browser WASM Verification|1,379-byte site_verifier.wasm|Compiled directly from <code>site-src/bld/site_verifier.bld</code> via <code>buildc --target wasm -O 2</code> to verify FNV-1a checksums, byte budgets, and zero em-dashes live in the browser.
 VERIFIED|1 December 2026: site_compiler.bld compiled with --superopt --emit-cert, verified by verify-cert and 3-run build-hash; site_verifier.wasm 1,379 bytes.
-SEC|compiler|Compiler, Signal Storage, N88-N99 &amp; PQC Benchmarks
-ITEM|BuildLang 2.0.0 Self-Hosted|GAPS=0 &middot; 5-ISA zero-C|Stage-2 self-hosted compiler compiling all 40 canonical site pages natively with V5 certified superoptimizer and 3-run bit-identical build-hash.
-ITEM|N88 Daybreak Universal MCP|ecosystem_atlas.sqlite &middot; 287,847 docs|Native universal MCP server indexing 287,847 lossless workstation documents with sub-millisecond federated recall.
-ITEM|N89 / N98 HyperSym-SDM|2.658 BPB CPU-only|Deterministic CPU-only structured state-space/symbolic model achieving 2.658 BPB, beating RTX 4090 Transformer baseline.
-ITEM|N90 Ring -1 RTL &amp; Ring 0 BuildOS|Verilog-2001 &middot; capability microkernel|Direct Verilog-2001 RTL emission for Ring -1 hardware verification paired with Ring 0 BuildOS capability isolation.
-ITEM|N91 Math-Physics Native Kernels|398x FWHT &middot; 346x Tropical|Verified native Fast Walsh-Hadamard Transform (398x) and Tropical semiring matrix multiplication (346x).
-ITEM|N92 / N97 Fused GPU Ozaki-II|8.29x RTX 4090 FP64 &middot; 120x accuracy|Fused INT8/FP16 tensor-core Ozaki-II scheme running 8.29x faster than native RTX 4090 FP64 at 120x higher numerical accuracy.
-ITEM|N93 / N95 Debuild Native Decompiler|192,797 funcs/s &middot; debuild.exe|High-throughput CoW checkpoint/rewind binary decompiler shipping standalone <code>debuild.exe</code> at 0-ULP differential equivalence.
-ITEM|N96 Distillation &amp; TopK SAE|116x native speedup|Deterministic knowledge distillation and TopK Sparse Autoencoder feature extraction compiled natively in BuildLang.
-ITEM|BuildDB / BuildQL Signal Stack|9,447x lossless compression|Verified by <strong>28/28</strong> native audit checks and <strong>26/26</strong> wire-check passes.
-ITEM|buildc port (12 Languages)|18/18 parity &middot; 14/14 refusals|Byte-for-byte parity across 12 ecosystems with fail-closed refusals on ambiguous semantics.
-ITEM|N86 PQC &amp; N29 / E12|0-ULP ML-KEM NTT &middot; LLL/Babai|0-ULP ML-KEM NTT and LLL/Babai lattice kernels plus bit-exact N29 special functions and E12 virtual benchmarking.
+SEC|compiler|Verified Peer Comparisons &amp; Native Benchmarks (N86-N107)
+ITEM|Systems &amp; Compute (BuildLang 2.0.0, N105, #436)|Beats gcc -O3 &amp; rustc -O3|1.02x faster than <code>gcc -O3</code> (Ternary MatVec, Lanes 8 &amp; 15), 1.03x faster than <code>rustc -O3</code> (Lanes 6 &amp; 12, 2.03x smaller binaries), 15.44x faster than SQLite3, 16.3x-155.6x faster than Python, 0-ULP deterministic with Polonius CFG + Austral linear ownership (#435).
+ITEM|GPU Scientific Precision (N97 Ozaki-II RNS-CRT)|8.29x RTX 4090 FP64 &middot; 120x accuracy|Fused INT8/FP16 tensor-core Ozaki-II running 8.29x faster and 120x more accurate than native RTX 4090 hardware FP64.
+ITEM|GPU Shader Infrastructure (N106 vs Slang/DXC/Naga)|5 Backends &middot; 3.88M inv/s|Single-source host+GPU language (zero C header bridging traps vs Shokado/Bento, Slang, DXC, Naga), static SSA uniformity &amp; cross-ABI layout proofs (std140/std430/HLSL/MSL), SPIR-V/WGSL/HLSL/GLSL/MSL emission, bounded-fuel VM.
+ITEM|Sequence Modeling (N98/N104 HyperSym-SDM)|1.799 BPB CPU &middot; 0 MB VRAM|67.94% top-1 and 88.75% top-5 trained in 45.2 s on CPU with 0 MB VRAM, beating RTX 4090 3.28M-param Causal Transformer (3.014 BPB).
+ITEM|Decompilation &amp; Anti-Cheat (N93/N95 Debuild &amp; N100)|192,797 fn/s &middot; 83.8M ticks/s|PE64 lifting at 192,797 funcs/s (Zero Parades lifted code running 1.43x faster than original x86-64) + multi-ring defensive anti-cheat at 83.8M ticks/s (11.9 ns/tick, 100% recall, 0% FP).
+ITEM|Rendering &amp; Audio (Superframe + RAW DX12 + Wave 2 DAW)|0-Leak &middot; 70.17% Cut &middot; 0-ULP|Hybrid voxel+polygon watertight core (N102), 70.17% octahedral impostor overdraw cut (N99), 96/96 moving-camera DX12 pass, physical-model FDTD/Navier plate DAW (254/254 tests), 0-ULP CPU reference parity vs black-box renderers.
+ITEM|Epistemics &amp; AI Harness (Flywheel 2.1 + CMMNS + Articulate)|115/115 Recall &middot; 465K Ontology|Offline cryptographic receipts (MATCH/DRIFT/UNVERIFIABLE), 115/115 Three-Plate Oracle recall, 465,147-file multimodal code ontology (N101), and N107 procedural Art-into-Code synthesis vs unverified AI wrappers.
+ITEM|N88 Daybreak &amp; BuildDB Signal Stack|9,447x lossless &middot; 28/28 audit|Universal native MCP server + <code>ecosystem_atlas.sqlite</code> + BuildDB/BuildQL verified by 28/28 native audit checks and 26/26 wire-check passes.
+ITEM|buildc port (12 Languages) &amp; N86 PQC|18/18 parity &middot; 0-ULP ML-KEM|Byte-for-byte parity across 12 ecosystems with fail-closed refusals + 0-ULP ML-KEM NTT and LLL/Babai lattice kernels.
 SEC|gpu-ai|GPU Shaders, N99 Impostors, DAW &amp; AI Oracles
 ITEM|N99 8-Strip Octahedral Impostors|70.17% overdraw collapse|Hardware-friendly 8-strip octahedral impostor baking for dense foliage and architecture with verified angular fidelity.
 ITEM|Superframe 40/40 &amp; Wave 2 DAW|39/39 0-ULP &middot; 254/254 DAW tests|600/600 5-backend GPU shaders (WGSL, HLSL, MSL, SPIR-V, GLSL) plus Superframe Wave 2 DAW passing 254/254 tests.
