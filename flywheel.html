@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
 <link rel="stylesheet" href="/world/site/field.css?v=world-01cfa6e772">
 <link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-01cfa6e772">
 <style>
 :root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
 html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
@@ -37,6 +38,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 </style>
 <script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
 <script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-01cfa6e772"></script>
 <script type="module" src="/world/site/home-field.js?v=world-01cfa6e772"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://harperz9.github.io/flywheel.html#application","name":"Flywheel","url":"https://harperz9.github.io/flywheel.html","softwareVersion":"2.1.0","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","downloadUrl":"https://pypi.org/project/flywheel-verify/","license":"https://github.com/HarperZ9/flywheel/blob/main/LICENSE","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"isAccessibleForFree":true}]}</script>
 <link rel="stylesheet" href="/system/notebook-sheet.css?v=20260925-void-sheets">
@@ -322,9 +324,69 @@ document.addEventListener("click", async (ev) => {
 });
 </script>
 
+<section class="xh-hall" id="flywheel-demo-exhibit" aria-labelledby="h-flywheel-demo-exhibit">
+  <header class="xh-head">
+    <div>
+      <p class="xh-kicker">Unified Media &amp; Demo Exhibit &middot; 1 December 2026</p>
+      <h2 class="xh-title" id="h-flywheel-demo-exhibit">Live Platform Walkthroughs &amp; Tool Lanes</h2>
+      <p class="xh-lede">Every Flywheel lane demo hosted directly in full playable substance: Crucible claim verification, Forum multi-agent deliberation, Gather evidence ingestion, Index verified workspace atlas, and the Flywheel workstation console. Backed by N88 Daybreak Universal MCP, N89/N98 HyperSym-SDM (2.658 BPB CPU-only beating RTX 4090 Transformer), N96 Distillation &amp; TopK SAE (116x), and ecosystem_atlas.sqlite (287,847 lossless docs).</p>
+    </div>
+    <span class="xh-num" aria-hidden="true">01</span>
+  </header>
+
+  <img class="xh-hero-plate" src="/media/showcase-2026-12/hero-flywheel-2026-12.png" width="1600" height="480" decoding="async" alt="Flywheel monumental gunmetal and aged-brass optical aperture casting dispersed spectral bands across dark basalt, rendered at 16x-SSAA on RTX 4090.">
+
+  <div class="xh-grid">
+    <figure class="xh-plate" id="src-demo-crucible">
+      <video controls preload="none" playsinline width="1280" height="720" poster="/media/demos/crucible/crucible-workflow-short-poster.png" aria-label="Crucible workflow short 30 second verification demo"><source src="/media/demos/crucible/crucible-workflow-short-30s.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">Crucible &middot; 30s Cut</span><strong>Crucible: Measure, Refine, Re-Check</strong>Tests thesis claims against external measurements and stamps MATCH, DRIFT, or UNVERIFIABLE. <a href="/media/demos/crucible/crucible-workflow-full-94s.mp4">Watch full 94s cut</a>.</figcaption>
+    </figure>
+
+    <figure class="xh-plate">
+      <video controls preload="none" playsinline width="1280" height="720" poster="/media/demos/crucible/crucible-workflow-full-poster.png" aria-label="Crucible workflow full 94 second verification demo"><source src="/media/demos/crucible/crucible-workflow-full-94s.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">Crucible &middot; 94s Full</span><strong>Crucible Full Cleanroom Run</strong>Complete draft-to-refined artifact evidence verification with receipt hash inspection.</figcaption>
+    </figure>
+
+    <figure class="xh-plate" id="src-demo-forum">
+      <video controls preload="none" playsinline width="1280" height="720" poster="/media/demos/forum/forum-demo-short-poster.png" aria-label="Forum multi-agent deliberation short demo"><source src="/media/demos/forum/forum-demo-short.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">Forum &middot; Short Cut</span><strong>Forum: Append-Only Deliberation Ledger</strong>Multi-agent structured critique where every dissent and verdict is hash-chained.</figcaption>
+    </figure>
+
+    <figure class="xh-plate">
+      <video controls preload="none" playsinline width="1280" height="720" poster="/media/demos/forum/forum-demo-full-poster.png" aria-label="Forum multi-agent deliberation full demo"><source src="/media/demos/forum/forum-demo-full.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">Forum &middot; Full Run</span><strong>Forum Full Session Walkthrough</strong>End-to-end ledger payloads, verification check, and audit replay.</figcaption>
+    </figure>
+
+    <figure class="xh-plate" id="src-demo-gather">
+      <video controls preload="none" playsinline width="1280" height="720" poster="/media/demos/gather/gather-workflow-short-poster.png" aria-label="Gather evidence ingestion short demo"><source src="/media/demos/gather/gather-workflow-short.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">Gather &middot; Short Cut</span><strong>Gather: Provenance-Preserving Ingestion</strong>Collects papers, scans, audio, and web records into content-addressed evidence trees.</figcaption>
+    </figure>
+
+    <figure class="xh-plate">
+      <video controls preload="none" playsinline width="1280" height="720" poster="/media/demos/gather/gather-workflow-full-poster.png" aria-label="Gather evidence ingestion full demo"><source src="/media/demos/gather/gather-workflow-full.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">Gather &middot; Full Run</span><strong>Gather Full Capture &amp; Tree Rebuild</strong>Byte-for-byte decomposition and verification of collected research sources.</figcaption>
+    </figure>
+
+    <figure class="xh-plate" id="src-demo-index">
+      <video controls preload="none" playsinline width="1280" height="720" poster="/media/demos/index/index-demo-poster.png" aria-label="Index verified workspace atlas short 30 second demo"><source src="/media/demos/index/index-verified-workspace-short-30s.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">Index &middot; 30s Cut</span><strong>Index: Verified Workspace Atlas</strong>Deterministic symbol, dependency, and provenance graph across local repositories.</figcaption>
+    </figure>
+
+    <figure class="xh-plate">
+      <video controls preload="none" playsinline width="1280" height="720" poster="/media/demos/index/workbench-map-1920x1080.png" aria-label="Index verified workspace atlas full 118 second demo"><source src="/media/demos/index/index-verified-workspace-full-118s.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">Index &middot; 118s Full</span><strong>Index Full Atlas &amp; Graph Query</strong>Complete workspace crawl, call-graph inspection, and receipt emission.</figcaption>
+    </figure>
+
+    <figure class="xh-plate" id="src-demo-flywheel">
+      <img src="/media/demos/flywheel/flywheel-app-console.png" width="1280" height="720" loading="lazy" decoding="async" alt="Flywheel workstation console showing Rowan task runner and sealed verification receipts.">
+      <figcaption><span class="xh-tag">Workstation Console</span><strong>Flywheel 2.1.0 + Daybreak Universal MCP</strong>Local-first orchestration console with Three-Plate Verification Oracle (115/115 recall, 0 false accepts), <code>durable_log_rag</code>, and <code>ecosystem_atlas.sqlite</code> (287,847 lossless docs).</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="ds-sec" id="flywheel-durable-rag" aria-labelledby="h-flywheel-durable-rag" style="max-width:72rem;margin:32px auto;padding:20px 24px;border-top:1px solid var(--line, rgba(255,255,255,0.18));">
-  <h2 id="h-flywheel-durable-rag">Flywheel 2.0.0 &amp; durable_log_rag</h2>
-  <p>31 packages with <code>durable_log_rag</code> deterministic retrieval, Three-Plate Verification Oracle (115/115 planted-defect recall, 0 false accepts), RLVR v14 (1,280 tasks), and EMET offline SHA-256 witnessing.</p>
+  <h2 id="h-flywheel-durable-rag">Flywheel 2.1.0, N88 Daybreak MCP &amp; durable_log_rag</h2>
+  <p>31 packages with <code>durable_log_rag</code> deterministic retrieval, <code>N88</code> Daybreak Universal MCP, <code>N89</code>/<code>N98</code> <code>HyperSym-SDM</code> (2.658 BPB CPU-only beating RTX 4090 Transformer), <code>N96</code> Distillation &amp; TopK SAE (116x), Three-Plate Verification Oracle (115/115 planted-defect recall, 0 false accepts), RLVR v14 (1,280 tasks), <code>ecosystem_atlas.sqlite</code> (287,847 lossless docs), and EMET offline SHA-256 witnessing.</p>
 </section>
 
   <span id="src-accountable-engine" aria-hidden="true"></span>
@@ -333,12 +395,7 @@ document.addEventListener("click", async (ev) => {
   <span id="src-canon" aria-hidden="true"></span>
   <span id="src-coherence-membrane" aria-hidden="true"></span>
   <span id="src-crucible" aria-hidden="true"></span>
-  <span id="src-demo-crucible" aria-hidden="true"></span>
   <span id="src-demo-emet" aria-hidden="true"></span>
-  <span id="src-demo-flywheel" aria-hidden="true"></span>
-  <span id="src-demo-forum" aria-hidden="true"></span>
-  <span id="src-demo-gather" aria-hidden="true"></span>
-  <span id="src-demo-index" aria-hidden="true"></span>
   <span id="src-emet-sample" aria-hidden="true"></span>
   <span id="src-emet" aria-hidden="true"></span>
   <span id="src-forum" aria-hidden="true"></span>

@@ -1,78 +1,6 @@
 {
   "videos": [
     {
-      "page": "demo-crucible.html",
-      "contentUrl": "https://harperz9.github.io/media/demos/crucible/crucible-workflow-short-30s.mp4",
-      "name": "Crucible demo: 30-second proof",
-      "description": "Thirty-second silent Crucible workflow with on-screen measurements and verdicts",
-      "thumbnailUrl": "https://harperz9.github.io/media/demos/crucible/crucible-workflow-short-poster.png",
-      "uploadDate": "2026-07-12",
-      "duration": "PT30S"
-    },
-    {
-      "page": "demo-crucible.html",
-      "contentUrl": "https://harperz9.github.io/media/demos/crucible/crucible-workflow-full-94s.mp4",
-      "name": "Crucible demo: full 94-second workflow",
-      "description": "Full silent Crucible workflow with on-screen commands and results",
-      "thumbnailUrl": "https://harperz9.github.io/media/demos/crucible/crucible-workflow-full-poster.png",
-      "uploadDate": "2026-07-12",
-      "duration": "PT94S"
-    },
-    {
-      "page": "demo-forum.html",
-      "contentUrl": "https://harperz9.github.io/media/demos/forum/forum-demo-short.mp4",
-      "name": "Forum demo: 27-second proof",
-      "description": "Twenty-seven-second silent Forum workflow with on-screen routing, plan, results, ledger, and verification",
-      "thumbnailUrl": "https://harperz9.github.io/media/demos/forum/forum-demo-short-poster.png",
-      "uploadDate": "2026-07-12",
-      "duration": "PT27S"
-    },
-    {
-      "page": "demo-forum.html",
-      "contentUrl": "https://harperz9.github.io/media/demos/forum/forum-demo-full.mp4",
-      "name": "Forum demo: full 105-second workflow",
-      "description": "Full silent Forum workflow with on-screen commands and results",
-      "thumbnailUrl": "https://harperz9.github.io/media/demos/forum/forum-demo-full-poster.png",
-      "uploadDate": "2026-07-12",
-      "duration": "PT105S"
-    },
-    {
-      "page": "demo-gather.html",
-      "contentUrl": "https://harperz9.github.io/media/demos/gather/gather-workflow-short.mp4",
-      "name": "Gather demo: 29-second proof",
-      "description": "Twenty-nine-second silent Gather workflow with on-screen commands and results",
-      "thumbnailUrl": "https://harperz9.github.io/media/demos/gather/gather-workflow-short-poster.png",
-      "uploadDate": "2026-07-12",
-      "duration": "PT29S"
-    },
-    {
-      "page": "demo-gather.html",
-      "contentUrl": "https://harperz9.github.io/media/demos/gather/gather-workflow-full.mp4",
-      "name": "Gather demo: full 116-second workflow",
-      "description": "Full silent Gather workflow with on-screen commands and results",
-      "thumbnailUrl": "https://harperz9.github.io/media/demos/gather/gather-workflow-full-poster.png",
-      "uploadDate": "2026-07-12",
-      "duration": "PT116S"
-    },
-    {
-      "page": "demo-index.html",
-      "contentUrl": "https://harperz9.github.io/media/demos/index/index-verified-workspace-short-30s.mp4",
-      "name": "Index demo: 30-second proof",
-      "description": "Thirty-second silent Index workflow with on-screen commands and results",
-      "thumbnailUrl": "https://harperz9.github.io/media/demos/index/index-demo-poster.png",
-      "uploadDate": "2026-07-12",
-      "duration": "PT30S"
-    },
-    {
-      "page": "demo-index.html",
-      "contentUrl": "https://harperz9.github.io/media/demos/index/index-verified-workspace-full-118s.mp4",
-      "name": "Index demo: full 118-second workflow",
-      "description": "Full silent Index workflow with on-screen commands and results",
-      "thumbnailUrl": "https://harperz9.github.io/media/demos/index/workbench-map-1920x1080.png",
-      "uploadDate": "2026-07-12",
-      "duration": "PT118S"
-    },
-    {
       "page": "explainers.html",
       "contentUrl": "https://harperz9.github.io/media/explainers/checking-cost/checking-cost.mp4",
       "name": "Claiming got cheap. Checking did not.",
@@ -154,49 +82,22 @@
       "duration": "PT38S"
     },
     {
-      "page": "floor.html",
-      "contentUrl": "https://harperz9.github.io/media/work/retro-room-dolly-1080.mp4",
-      "name": "raw-native: a dolly through the retro room",
-      "description": "The camera dollies through the brick room",
-      "thumbnailUrl": "https://harperz9.github.io/media/work/retro-room-dolly-poster.webp",
-      "duration": "PT10S",
-      "uploadDate": "2026-10-28"
+      "page": "no-receipt-no-accept.html",
+      "contentUrl": "https://harperz9.github.io/media/explainers/cost-to-verify/cost-to-verify.mp4",
+      "name": "The cost to verify",
+      "description": "The cost to verify, a 42-second explainer",
+      "thumbnailUrl": "https://harperz9.github.io/media/explainers/cost-to-verify/poster.png",
+      "uploadDate": "2026-10-03",
+      "duration": "PT42S"
     },
     {
-      "page": "floor.html",
-      "contentUrl": "https://harperz9.github.io/media/work/threads-bloom-1080.mp4",
-      "name": "raw-native: threads bloom",
-      "description": "A field of threads blooming into a cellular flower",
-      "thumbnailUrl": "https://harperz9.github.io/media/work/threads-bloom-poster.webp",
-      "duration": "PT10S",
-      "uploadDate": "2026-10-28"
-    },
-    {
-      "page": "floor.html",
-      "contentUrl": "https://harperz9.github.io/media/work/one-step-1080.mp4",
-      "name": "One Step",
-      "description": "One Step: a sphere of points where each new position draws lines to all that came before it",
-      "thumbnailUrl": "https://harperz9.github.io/media/work/one-step-poster.webp",
-      "duration": "PT108S",
-      "uploadDate": "2026-10-04"
-    },
-    {
-      "page": "floor.html",
-      "contentUrl": "https://harperz9.github.io/media/work/cathedral-1080.mp4",
-      "name": "One Step study: cathedral",
-      "description": "A study flying down a Menger-sponge nave",
-      "thumbnailUrl": "https://harperz9.github.io/media/work/cathedral-poster.webp",
-      "duration": "PT40S",
-      "uploadDate": "2026-10-04"
-    },
-    {
-      "page": "floor.html",
-      "contentUrl": "https://harperz9.github.io/media/work/droste-1080.mp4",
-      "name": "One Step study: Droste",
-      "description": "A study spiralling into a Droste tiling",
-      "thumbnailUrl": "https://harperz9.github.io/media/work/droste-poster.webp",
-      "duration": "PT40S",
-      "uploadDate": "2026-10-04"
+      "page": "no-receipt-no-accept.html",
+      "contentUrl": "https://harperz9.github.io/media/explainers/receipt-is-not-a-verdict/receipt-is-not-a-verdict.mp4",
+      "name": "A receipt is not a verdict",
+      "description": "A receipt is not a verdict, a 43-second explainer",
+      "thumbnailUrl": "https://harperz9.github.io/media/explainers/receipt-is-not-a-verdict/poster.png",
+      "uploadDate": "2026-10-03",
+      "duration": "PT43S"
     },
     {
       "page": "flywheel.html",
@@ -215,6 +116,78 @@
       "thumbnailUrl": "https://harperz9.github.io/media/explainers/receipt-loop/poster.png",
       "uploadDate": "2026-10-03",
       "duration": "PT65S"
+    },
+    {
+      "page": "demo-crucible.html",
+      "contentUrl": "https://harperz9.github.io/media/demos/crucible/crucible-workflow-short-30s.mp4",
+      "name": "Crucible demo: 30-second proof",
+      "description": "Thirty-second silent Crucible workflow with on-screen measurements and verdicts",
+      "thumbnailUrl": "https://harperz9.github.io/media/demos/crucible/crucible-workflow-short-poster.png",
+      "uploadDate": "2026-07-12",
+      "duration": "PT30S"
+    },
+    {
+      "page": "demo-crucible.html",
+      "contentUrl": "https://harperz9.github.io/media/demos/crucible/crucible-workflow-full-94s.mp4",
+      "name": "Crucible demo: full 94-second workflow",
+      "description": "Full silent Crucible workflow with on-screen commands and results",
+      "thumbnailUrl": "https://harperz9.github.io/media/demos/crucible/crucible-workflow-full-poster.png",
+      "uploadDate": "2026-07-12",
+      "duration": "PT94S"
+    },
+    {
+      "page": "demo-forum.html",
+      "contentUrl": "https://harperz9.github.io/media/demos/forum/forum-demo-short.mp4",
+      "name": "Forum demo: 27-second proof",
+      "description": "Twenty-seven-second silent Forum workflow with on-screen routing, plan, results, ledger, and verification",
+      "thumbnailUrl": "https://harperz9.github.io/media/demos/forum/forum-demo-short-poster.png",
+      "uploadDate": "2026-07-12",
+      "duration": "PT27S"
+    },
+    {
+      "page": "demo-forum.html",
+      "contentUrl": "https://harperz9.github.io/media/demos/forum/forum-demo-full.mp4",
+      "name": "Forum demo: full 105-second workflow",
+      "description": "Full silent Forum workflow with on-screen commands and results",
+      "thumbnailUrl": "https://harperz9.github.io/media/demos/forum/forum-demo-full-poster.png",
+      "uploadDate": "2026-07-12",
+      "duration": "PT105S"
+    },
+    {
+      "page": "demo-gather.html",
+      "contentUrl": "https://harperz9.github.io/media/demos/gather/gather-workflow-short.mp4",
+      "name": "Gather demo: 29-second proof",
+      "description": "Twenty-nine-second silent Gather workflow with on-screen commands and results",
+      "thumbnailUrl": "https://harperz9.github.io/media/demos/gather/gather-workflow-short-poster.png",
+      "uploadDate": "2026-07-12",
+      "duration": "PT29S"
+    },
+    {
+      "page": "demo-gather.html",
+      "contentUrl": "https://harperz9.github.io/media/demos/gather/gather-workflow-full.mp4",
+      "name": "Gather demo: full 116-second workflow",
+      "description": "Full silent Gather workflow with on-screen commands and results",
+      "thumbnailUrl": "https://harperz9.github.io/media/demos/gather/gather-workflow-full-poster.png",
+      "uploadDate": "2026-07-12",
+      "duration": "PT116S"
+    },
+    {
+      "page": "demo-index.html",
+      "contentUrl": "https://harperz9.github.io/media/demos/index/index-verified-workspace-short-30s.mp4",
+      "name": "Index demo: 30-second proof",
+      "description": "Thirty-second silent Index workflow with on-screen commands and results",
+      "thumbnailUrl": "https://harperz9.github.io/media/demos/index/index-demo-poster.png",
+      "uploadDate": "2026-07-12",
+      "duration": "PT30S"
+    },
+    {
+      "page": "demo-index.html",
+      "contentUrl": "https://harperz9.github.io/media/demos/index/index-verified-workspace-full-118s.mp4",
+      "name": "Index demo: full 118-second workflow",
+      "description": "Full silent Index workflow with on-screen commands and results",
+      "thumbnailUrl": "https://harperz9.github.io/media/demos/index/workbench-map-1920x1080.png",
+      "uploadDate": "2026-07-12",
+      "duration": "PT118S"
     },
     {
       "page": "guides.html",
@@ -262,85 +235,12 @@
       "duration": "PT177S"
     },
     {
-      "page": "night-school-attention.html",
-      "contentUrl": "https://harperz9.github.io/media/school/attention/narrated.mp4",
-      "name": "Night School: Attention: how a language model decides what matters",
-      "description": "A narrated film with captions. Attention: how a language model decides what matters.",
-      "thumbnailUrl": "https://harperz9.github.io/media/school/attention/narrated-poster.jpg",
-      "uploadDate": "2026-10-18",
-      "duration": "PT308S"
-    },
-    {
-      "page": "night-school-attention.html",
-      "contentUrl": "https://harperz9.github.io/media/school/attention/offers/explainer-kit/attention-explainer.mp4",
-      "name": "Night School: A circuit, switched off",
-      "description": "A 73-second narrated film: a small model's attention moves each character forward, then finds the earlier copy and reads what came next; switching heads off removes the effect",
-      "thumbnailUrl": "https://harperz9.github.io/media/school/attention/offers/explainer-kit/still-52.jpg",
-      "uploadDate": "2026-10-16",
-      "duration": "PT73S"
-    },
-    {
-      "page": "night-school-backprop.html",
-      "contentUrl": "https://harperz9.github.io/media/school/backprop/narrated.mp4",
-      "name": "Night School: Backpropagation: blame, passed backwards",
-      "description": "A narrated film with captions. Backpropagation: blame, passed backwards.",
-      "thumbnailUrl": "https://harperz9.github.io/media/school/backprop/narrated-poster.jpg",
-      "uploadDate": "2026-10-18",
-      "duration": "PT230S"
-    },
-    {
-      "page": "night-school-embeddings.html",
-      "contentUrl": "https://harperz9.github.io/media/school/embeddings/narrated.mp4",
-      "name": "Night School: Embeddings: every token gets coordinates",
-      "description": "A narrated film with captions. Embeddings: every token gets coordinates.",
-      "thumbnailUrl": "https://harperz9.github.io/media/school/embeddings/narrated-poster.jpg",
-      "uploadDate": "2026-10-18",
-      "duration": "PT173S"
-    },
-    {
-      "page": "night-school-gradients.html",
-      "contentUrl": "https://harperz9.github.io/media/school/gradients/narrated.mp4",
-      "name": "Night School: Gradients: which way is downhill",
-      "description": "A narrated film with captions. Gradients: which way is downhill.",
-      "thumbnailUrl": "https://harperz9.github.io/media/school/gradients/narrated-poster.jpg",
-      "uploadDate": "2026-10-18",
-      "duration": "PT273S"
-    },
-    {
-      "page": "night-school-heldout.html",
-      "contentUrl": "https://harperz9.github.io/media/school/heldout/narrated.mp4",
-      "name": "Night School: The held-out set: learning, or remembering?",
-      "description": "A narrated film with captions. The held-out set: learning, or remembering?.",
-      "thumbnailUrl": "https://harperz9.github.io/media/school/heldout/narrated-poster.jpg",
-      "uploadDate": "2026-10-18",
-      "duration": "PT247S"
-    },
-    {
-      "page": "night-school-matrices.html",
-      "contentUrl": "https://harperz9.github.io/media/school/matrices/narrated.mp4",
-      "name": "Night School: Matrices move space",
-      "description": "A narrated film with captions. Matrices move space.",
-      "thumbnailUrl": "https://harperz9.github.io/media/school/matrices/narrated-poster.jpg",
-      "uploadDate": "2026-10-18",
-      "duration": "PT269S"
-    },
-    {
-      "page": "night-school-optimisers.html",
-      "contentUrl": "https://harperz9.github.io/media/school/optimisers/narrated.mp4",
-      "name": "Night School: Optimisers: momentum, Adam and the step size",
-      "description": "A narrated film with captions. Optimisers: momentum, Adam and the step size.",
-      "thumbnailUrl": "https://harperz9.github.io/media/school/optimisers/narrated-poster.jpg",
-      "uploadDate": "2026-10-18",
-      "duration": "PT270S"
-    },
-    {
-      "page": "night-school-tokens.html",
-      "contentUrl": "https://harperz9.github.io/media/school/tokens/narrated.mp4",
-      "name": "Night School: Tokens: cutting text into crates",
-      "description": "A narrated film with captions. Tokens: cutting text into crates.",
-      "thumbnailUrl": "https://harperz9.github.io/media/school/tokens/narrated-poster.jpg",
-      "uploadDate": "2026-10-18",
-      "duration": "PT231S"
+      "page": "index.html",
+      "contentUrl": "https://harperz9.github.io/media/showcase-2026-12/hero-engine-reel-2026-12.mp4",
+      "name": "Physical Light, Native Compilers & Proof Surfaces",
+      "description": "2026-12 60fps 1080p RTX 4090 hero engine reel",
+      "thumbnailUrl": "https://harperz9.github.io/media/showcase-2026-12/exhibit-ecosystem-2026-12.png",
+      "duration": "PT10S"
     },
     {
       "page": "night-school-vectors.html",
@@ -352,22 +252,129 @@
       "duration": "PT290S"
     },
     {
-      "page": "no-receipt-no-accept.html",
-      "contentUrl": "https://harperz9.github.io/media/explainers/cost-to-verify/cost-to-verify.mp4",
-      "name": "The cost to verify",
-      "description": "The cost to verify, a 42-second explainer",
-      "thumbnailUrl": "https://harperz9.github.io/media/explainers/cost-to-verify/poster.png",
-      "uploadDate": "2026-10-03",
-      "duration": "PT42S"
+      "page": "night-school-matrices.html",
+      "contentUrl": "https://harperz9.github.io/media/school/matrices/narrated.mp4",
+      "name": "Night School: Matrices move space",
+      "description": "A narrated film with captions. Matrices move space.",
+      "thumbnailUrl": "https://harperz9.github.io/media/school/matrices/narrated-poster.jpg",
+      "uploadDate": "2026-10-18",
+      "duration": "PT269S"
     },
     {
-      "page": "no-receipt-no-accept.html",
-      "contentUrl": "https://harperz9.github.io/media/explainers/receipt-is-not-a-verdict/receipt-is-not-a-verdict.mp4",
-      "name": "A receipt is not a verdict",
-      "description": "A receipt is not a verdict, a 43-second explainer",
-      "thumbnailUrl": "https://harperz9.github.io/media/explainers/receipt-is-not-a-verdict/poster.png",
-      "uploadDate": "2026-10-03",
-      "duration": "PT43S"
+      "page": "night-school-gradients.html",
+      "contentUrl": "https://harperz9.github.io/media/school/gradients/narrated.mp4",
+      "name": "Night School: Gradients: which way is downhill",
+      "description": "A narrated film with captions. Gradients: which way is downhill.",
+      "thumbnailUrl": "https://harperz9.github.io/media/school/gradients/narrated-poster.jpg",
+      "uploadDate": "2026-10-18",
+      "duration": "PT273S"
+    },
+    {
+      "page": "night-school-backprop.html",
+      "contentUrl": "https://harperz9.github.io/media/school/backprop/narrated.mp4",
+      "name": "Night School: Backpropagation: blame, passed backwards",
+      "description": "A narrated film with captions. Backpropagation: blame, passed backwards.",
+      "thumbnailUrl": "https://harperz9.github.io/media/school/backprop/narrated-poster.jpg",
+      "uploadDate": "2026-10-18",
+      "duration": "PT230S"
+    },
+    {
+      "page": "night-school-optimisers.html",
+      "contentUrl": "https://harperz9.github.io/media/school/optimisers/narrated.mp4",
+      "name": "Night School: Optimisers: momentum, Adam and the step size",
+      "description": "A narrated film with captions. Optimisers: momentum, Adam and the step size.",
+      "thumbnailUrl": "https://harperz9.github.io/media/school/optimisers/narrated-poster.jpg",
+      "uploadDate": "2026-10-18",
+      "duration": "PT270S"
+    },
+    {
+      "page": "night-school-heldout.html",
+      "contentUrl": "https://harperz9.github.io/media/school/heldout/narrated.mp4",
+      "name": "Night School: The held-out set: learning, or remembering?",
+      "description": "A narrated film with captions. The held-out set: learning, or remembering?.",
+      "thumbnailUrl": "https://harperz9.github.io/media/school/heldout/narrated-poster.jpg",
+      "uploadDate": "2026-10-18",
+      "duration": "PT247S"
+    },
+    {
+      "page": "night-school-tokens.html",
+      "contentUrl": "https://harperz9.github.io/media/school/tokens/narrated.mp4",
+      "name": "Night School: Tokens: cutting text into crates",
+      "description": "A narrated film with captions. Tokens: cutting text into crates.",
+      "thumbnailUrl": "https://harperz9.github.io/media/school/tokens/narrated-poster.jpg",
+      "uploadDate": "2026-10-18",
+      "duration": "PT231S"
+    },
+    {
+      "page": "night-school-embeddings.html",
+      "contentUrl": "https://harperz9.github.io/media/school/embeddings/narrated.mp4",
+      "name": "Night School: Embeddings: every token gets coordinates",
+      "description": "A narrated film with captions. Embeddings: every token gets coordinates.",
+      "thumbnailUrl": "https://harperz9.github.io/media/school/embeddings/narrated-poster.jpg",
+      "uploadDate": "2026-10-18",
+      "duration": "PT173S"
+    },
+    {
+      "page": "night-school-attention.html",
+      "contentUrl": "https://harperz9.github.io/media/school/attention/narrated.mp4",
+      "name": "Night School: Attention: how a language model decides what matters",
+      "description": "A narrated film with captions. Attention: how a language model decides what matters.",
+      "thumbnailUrl": "https://harperz9.github.io/media/school/attention/narrated-poster.jpg",
+      "uploadDate": "2026-10-18",
+      "duration": "PT308S"
+    },
+    {
+      "page": "superframe.html",
+      "contentUrl": "https://harperz9.github.io/media/showcase-2026-12/hero-engine-reel-2026-12.mp4",
+      "name": "Real-Time Engine Films & Camera Studies",
+      "description": "2026-12 60fps 1080p RTX 4090 Hero Engine Reel",
+      "thumbnailUrl": "https://harperz9.github.io/media/showcase-2026-12/exhibit-ecosystem-2026-12.png",
+      "duration": "PT10S"
+    },
+    {
+      "page": "floor.html",
+      "contentUrl": "https://harperz9.github.io/media/work/cathedral-1080.mp4",
+      "name": "One Step study: cathedral",
+      "description": "A study flying down a Menger-sponge nave",
+      "thumbnailUrl": "https://harperz9.github.io/media/work/cathedral-poster.webp",
+      "duration": "PT40S",
+      "uploadDate": "2026-10-04"
+    },
+    {
+      "page": "floor.html",
+      "contentUrl": "https://harperz9.github.io/media/work/droste-1080.mp4",
+      "name": "One Step study: Droste",
+      "description": "A study spiralling into a Droste tiling",
+      "thumbnailUrl": "https://harperz9.github.io/media/work/droste-poster.webp",
+      "duration": "PT40S",
+      "uploadDate": "2026-10-04"
+    },
+    {
+      "page": "floor.html",
+      "contentUrl": "https://harperz9.github.io/media/work/retro-room-dolly-1080.mp4",
+      "name": "raw-native: a dolly through the retro room",
+      "description": "The camera dollies through the brick room",
+      "thumbnailUrl": "https://harperz9.github.io/media/work/retro-room-dolly-poster.webp",
+      "duration": "PT10S",
+      "uploadDate": "2026-10-28"
+    },
+    {
+      "page": "floor.html",
+      "contentUrl": "https://harperz9.github.io/media/work/threads-bloom-1080.mp4",
+      "name": "raw-native: threads bloom",
+      "description": "A field of threads blooming into a cellular flower",
+      "thumbnailUrl": "https://harperz9.github.io/media/work/threads-bloom-poster.webp",
+      "duration": "PT10S",
+      "uploadDate": "2026-10-28"
+    },
+    {
+      "page": "floor.html",
+      "contentUrl": "https://harperz9.github.io/media/work/one-step-1080.mp4",
+      "name": "One Step",
+      "description": "One Step: a sphere of points where each new position draws lines to all that came before it",
+      "thumbnailUrl": "https://harperz9.github.io/media/work/one-step-poster.webp",
+      "duration": "PT108S",
+      "uploadDate": "2026-10-04"
     }
   ]
 }

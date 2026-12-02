@@ -1,47 +1,146 @@
 <article class="st" id="superframe">
 <header class="ds-sheet-head">
-  <h1 class="d-3d" data-hue="theplygrnd">Superframe 40/40 &amp; RAW v7.0 4K</h1>
-  <p class="ds-lede">Deterministic multi-medium BLD renderer (40/40 BLD shaders, 600/600 5-backend GPU shaders, 39/39 0-ULP C++23 parity) and live DX12 RAW v7.0 graphics replacement (96/96 moving-camera pass).</p>
+  <h1 class="d-3d" data-hue="theplygrnd">Superframe 40/40 &amp; RAW DX12</h1>
+  <p class="ds-lede">Deterministic multi-medium BLD renderer (40/40 BLD shaders, 600/600 5-backend GPU shaders, 39/39 0-ULP C++23 parity), Superframe Wave 2 DAW (254/254 tests), raw-rt9 Wave 1 (583/583 runtime checks), N99 8-Strip Octahedral Impostors (70.17% overdraw collapse), and live DX12 RAW v7.0 graphics replacement (96/96 moving-camera pass).</p>
   <nav class="ds-ways" aria-label="Interactive launchers">
-    <a href="/playground/#native">Launch Native Renderer in Playground</a>
-    <a href="/playground/#superframe">Launch Superframe Room</a>
+    <a href="#compare-raw">Optical Split</a>
+    <a href="#engine-films">Engine Films (5)</a>
+    <a href="#reference-plates">Render Plates</a>
+    <a href="/playground/#native">Launch Native Renderer</a>
     <a href="/studio.html">Open 34-Engine Studio</a>
     <a href="/low-water.html">Low Water World</a>
   </nav>
 </header>
 
-<section class="ds-sec" id="compare-raw" aria-labelledby="h-compare-raw">
-  <h2 id="h-compare-raw">Interactive Before / After: RAW Optical Pipeline</h2>
-  <p>Drag the divider to compare baseline lighting (left) against the RAW tilt-shift and spectral atmosphere pass (right).</p>
-  <div class="sf-compare" data-sf-compare style="position:relative;max-width:960px;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--bld-rule);margin:16px 0;">
-    <img src="/media/raw-native/engine-tiltshift/town-ours-960.webp" alt="RAW spectral and tilt-shift pass" width="960" height="540" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-    <div data-sf-clip style="position:absolute;inset:0;width:50%;overflow:hidden;border-right:2px solid #D97706;">
-      <img src="/media/raw-native/engine-tiltshift/town-plain-960.webp" alt="Baseline plain render" width="960" height="540" style="position:absolute;inset:0;width:960px;max-width:none;height:100%;object-fit:cover;">
+<section class="xh-hall" id="compare-raw" aria-labelledby="h-compare-raw">
+  <header class="xh-head">
+    <div>
+      <p class="xh-kicker">Interactive Optical Bench &middot; BT.2020 Spectral Pipeline</p>
+      <h2 class="xh-title" id="h-compare-raw">Before / After: RAW Optical &amp; Crossover Shaders</h2>
+      <p class="xh-lede">Drag the brass divider to compare baseline lighting (left) against the RAW tilt-shift and spectral atmosphere pass (right), or inspect the high-resolution render plates through our digital-to-analog crossover shaders.</p>
     </div>
-    <input type="range" min="5" max="95" value="50" aria-label="Before and after split position" data-sf-range style="position:absolute;left:12px;right:12px;bottom:12px;width:calc(100% - 24px);accent-color:#D97706;z-index:3;">
+    <span class="xh-num" aria-hidden="true">01</span>
+  </header>
+
+  <div class="xh-split" data-xh-split style="margin-bottom:24px;">
+    <span class="xh-split-badge is-left">Baseline Plain</span>
+    <span class="xh-split-badge is-right">RAW Spectral + Tilt-Shift</span>
+    <img src="/media/raw-native/engine-tiltshift/town-ours-960.webp" alt="RAW spectral and tilt-shift pass" width="960" height="540">
+    <div class="xh-split-clip" data-xh-clip>
+      <img src="/media/raw-native/engine-tiltshift/town-plain-960.webp" alt="Baseline plain render" width="960" height="540">
+    </div>
+    <input class="xh-split-range" type="range" min="5" max="95" value="50" aria-label="Before and after split position" data-xh-range>
   </div>
-  <script>(function(){var c=document.querySelector("[data-sf-compare]");if(!c)return;var clip=c.querySelector("[data-sf-clip]"),img=clip.querySelector("img"),rng=c.querySelector("[data-sf-range]");function sync(){img.style.width=c.clientWidth+"px";clip.style.width=rng.value+"%";}rng.addEventListener("input",sync);window.addEventListener("resize",sync);sync();})();</script>
+
+  <div class="xh-controls" data-xh-plate-bar="sf-hero-stage" role="group" aria-label="Select engine render plate">
+    <span class="xh-controls-label">16x-SSAA Plate</span>
+    <button type="button" class="xh-btn" aria-pressed="true" data-xh-src="/media/showcase-2026-12/exhibit-playground-2026-12.png" data-xh-alt="PNW basalt fjord with golden shafts and dark emerald reflections" data-xh-cap="PNW Basalt Fjord (16x-SSAA RTX 4090): ridged-multifractal alpine crags, crepuscular volumetric shafts, pure-specular emerald water.">PNW Fjord 16x</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/showcase-2026-12/exhibit-ecosystem-2026-12.png" data-xh-alt="Volcanic ziggurat and brass oculus over dark ocean" data-xh-cap="Ecosystem Oculus (16x-SSAA RTX 4090): brutalist architectural mass and stepped brass reflections.">Ecosystem 16x</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/work/raw-hall-nave-v2-1920.webp" data-xh-alt="RAW Hall Nave v2 render" data-xh-cap="RAW Hall Nave v2: volumetric stone nave verified against CPU ray-traced truth.">Hall Nave v2</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/work/retro-room-pathtraced-1920.webp" data-xh-alt="Retro Room path-traced interior" data-xh-cap="Retro Room Path-Traced: warm tungsten interior radiosity.">Retro Room PT</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/raw-native/live-stills/hall-split-1600.webp" data-xh-alt="Hall split GPU vs CPU reference" data-xh-cap="Hall Split: real-time GPU radiance cascades beside CPU ray-traced reference.">GPU vs CPU Split</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/raw-native/live-stills/hall-error-1600.webp" data-xh-alt="Per-pixel error map" data-xh-cap="Per-pixel error map measuring exact delta against CPU path-traced truth.">Error Map</button>
+  </div>
+
+  <div class="xh-controls" data-xh-modes="sf-hero-stage" role="group" aria-label="Crossover shader mode">
+    <span class="xh-controls-label">Crossover</span>
+    <button type="button" class="xh-btn" aria-pressed="true" data-xh-set-mode="optical">Optical Raw</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="film">35mm Film</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="crt">CRT Beam</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="halftone">Halftone</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="spectral">Spectral Grid</button>
+  </div>
+
+  <figure style="margin:0 0 20px;">
+    <div class="xh-stage" id="sf-hero-stage" data-xh-mode="optical">
+      <img src="/media/showcase-2026-12/exhibit-playground-2026-12.png" width="1920" height="1080" alt="PNW basalt fjord with golden shafts and dark emerald reflections">
+    </div>
+    <figcaption data-xh-plate-cap="sf-hero-stage" style="margin-top:10px;font-size:0.9rem;color:rgba(241,236,224,0.84);">PNW Basalt Fjord (16x-SSAA RTX 4090): ridged-multifractal alpine crags, crepuscular volumetric shafts, pure-specular emerald water.</figcaption>
+  </figure>
+
+  <div class="xh-audio-bar" aria-label="Superframe Wave 2 DAW mastered composition">
+    <div class="xh-audio-meta"><strong>Superframe Wave 2 DAW</strong>Mastered physical-model score (-14.0 LUFS, -3.36 dBTP, 0 clipped samples, 254/254 DAW tests)</div>
+    <audio controls preload="none" src="/media/showcase-2026-12/ambient-exhibit-2026-12.mp3" aria-label="Superframe Wave 2 DAW ambient exhibit composition"></audio>
+  </div>
+
+  <ul class="xh-metrics" aria-label="Superframe and RAW December 1, 2026 metrics">
+    <li><span class="xh-m-val">70.17% Cut</span><span class="xh-m-lbl">N99 8-Strip Octahedral Impostors overdraw collapse across dense scenes.</span></li>
+    <li><span class="xh-m-val">583 / 583</span><span class="xh-m-lbl">raw-rt9 Wave 1 runtime verification checks passing on live DX12 pipeline.</span></li>
+    <li><span class="xh-m-val">254 / 254</span><span class="xh-m-lbl">Superframe Wave 2 DAW tests passing with deterministic DSP synthesis.</span></li>
+    <li><span class="xh-m-val">600 / 600</span><span class="xh-m-lbl">5-backend GPU shaders (WGSL, HLSL, MSL, SPIR-V, GLSL) + 39/39 0-ULP C++23 parity.</span></li>
+  </ul>
+</section>
+
+<section class="xh-hall" id="engine-films" aria-labelledby="h-engine-films">
+  <header class="xh-head">
+    <div>
+      <p class="xh-kicker">Playable Engine Render Reel &middot; 1080p Deterministic Motion</p>
+      <h2 class="xh-title" id="h-engine-films">Real-Time Engine Films &amp; Camera Studies</h2>
+      <p class="xh-lede">Five full-resolution 1080p renders captured directly from Superframe and raw-native. Every frame is a pure function of seed and time.</p>
+    </div>
+    <span class="xh-num" aria-hidden="true">02</span>
+  </header>
+
+  <div class="xh-grid">
+    <figure class="xh-plate">
+      <video controls preload="none" playsinline width="1920" height="1080" poster="/media/showcase-2026-12/exhibit-ecosystem-2026-12.png" aria-label="2026-12 60fps 1080p RTX 4090 Hero Engine Reel"><source src="/media/showcase-2026-12/hero-engine-reel-2026-12.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">60fps 1080p RTX 4090</span><strong>Hero Engine Reel (2026-12)</strong>Volumetric atmosphere, refractive water, caustics, and mastered 48 kHz DAW score.</figcaption>
+    </figure>
+    <figure class="xh-plate">
+      <video controls preload="none" playsinline width="1920" height="1080" poster="/media/work/cathedral-poster-960.webp" aria-label="Cathedral 1080p lighting study"><source src="/media/work/cathedral-1080.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">1080p Render</span><strong>Cathedral Light Shafts</strong>Piranesi-scale vaulted nave with volumetric dust and directional sun rays.</figcaption>
+    </figure>
+    <figure class="xh-plate">
+      <video controls preload="none" playsinline width="1920" height="1080" poster="/media/work/droste-poster-960.webp" aria-label="Droste recursive optical study 1080p"><source src="/media/work/droste-1080.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">1080p Render</span><strong>Droste Recursive Geometry</strong>Conformal spiral transformation and stepped depth recursion.</figcaption>
+    </figure>
+    <figure class="xh-plate">
+      <video controls preload="none" playsinline width="1920" height="1080" poster="/media/work/retro-room-dolly-poster-960.webp" aria-label="Retro room path-traced dolly shot 1080p"><source src="/media/work/retro-room-dolly-1080.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">1080p Render</span><strong>Retro Room Path-Traced Dolly</strong>Continuous camera track through warm tungsten bounce illumination.</figcaption>
+    </figure>
+    <figure class="xh-plate">
+      <video controls preload="none" playsinline width="1920" height="1080" poster="/media/work/threads-bloom-poster-960.webp" aria-label="Threads Bloom optical study 1080p"><source src="/media/work/threads-bloom-1080.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">1080p Render</span><strong>Threads Bloom</strong>Spectral filament dispersion and physically calibrated optical bloom.</figcaption>
+    </figure>
+    <figure class="xh-plate">
+      <video controls preload="none" playsinline width="1920" height="1080" poster="/media/work/one-step-poster-960.webp" aria-label="One Step deterministic animation study 1080p"><source src="/media/work/one-step-1080.mp4" type="video/mp4"></video>
+      <figcaption><span class="xh-tag">1080p Render</span><strong>One Step</strong>Discrete-cadence motion study on architectural ink and paper ground.</figcaption>
+    </figure>
+  </div>
 </section>
 
 <section class="ds-sec" id="reference-plates" aria-labelledby="h-reference-plates">
-  <h2 id="h-reference-plates">Ray-Traced Ground Truth &amp; Error Maps</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:16px 0;">
-    <figure style="margin:0;">
-      <img src="/media/raw-native/live-stills/hall-nave-1600.webp" alt="Superframe hall nave live render" loading="lazy" style="width:100%;height:auto;border:1px solid var(--bld-rule);">
-      <figcaption style="font-size:0.88rem;opacity:0.82;margin-top:6px;">Hall Nave live pass (Superframe WebGPU/DX12).</figcaption>
+  <h2 id="h-reference-plates">Ray-Traced Ground Truth, Optical Passes &amp; Film Studies</h2>
+  <div class="xh-grid-3">
+    <figure class="xh-plate">
+      <img src="/media/raw-native/live-stills/hero-1600.webp" alt="Superframe hero geometry pass" loading="lazy">
+      <figcaption><strong>Hero Lighting Pass</strong>Superframe WebGPU/DX12 radiance cascades.</figcaption>
     </figure>
-    <figure style="margin:0;">
-      <img src="/media/raw-native/live-stills/hall-error-1600.webp" alt="Per-pixel error map against CPU ray-traced truth" loading="lazy" style="width:100%;height:auto;border:1px solid var(--bld-rule);">
-      <figcaption style="font-size:0.88rem;opacity:0.82;margin-top:6px;">Per-pixel error map checked against CPU ray-traced reference.</figcaption>
+    <figure class="xh-plate">
+      <img src="/media/raw-native/engine-tiltshift/town-look-night-960.webp" alt="Night look-development pass" loading="lazy">
+      <figcaption><strong>Night Look-Development</strong>BT.2020 spectral sodium-lamp optics.</figcaption>
     </figure>
-    <figure style="margin:0;">
-      <img src="/media/raw-native/engine-tiltshift/town-look-night-960.webp" alt="Night look-development pass" loading="lazy" style="width:100%;height:auto;border:1px solid var(--bld-rule);">
-      <figcaption style="font-size:0.88rem;opacity:0.82;margin-top:6px;">Night look-development pass under BT.2020 spectral optics.</figcaption>
+    <figure class="xh-plate">
+      <img src="/media/raw-native/engine-tiltshift/town-coc-960.webp" alt="Circle of confusion depth pass" loading="lazy">
+      <figcaption><strong>Circle-of-Confusion Map</strong>Physical aperture depth-of-field diagnostic.</figcaption>
+    </figure>
+    <figure class="xh-plate">
+      <img src="/media/films/study-cathedral.jpg" alt="Cathedral film study frame" loading="lazy">
+      <figcaption><strong>Film Study: Cathedral</strong>High-contrast shadow and light-cone study.</figcaption>
+    </figure>
+    <figure class="xh-plate">
+      <img src="/media/films/study-morphogen.jpg" alt="Morphogenesis reaction-diffusion film study" loading="lazy">
+      <figcaption><strong>Film Study: Morphogen</strong>Reaction-diffusion pattern growth on dark ground.</figcaption>
+    </figure>
+    <figure class="xh-plate">
+      <img src="/media/films/study-rorschach.jpg" alt="Symmetric ink study frame" loading="lazy">
+      <figcaption><strong>Film Study: Rorschach</strong>Mirror-axis ink bleed and surface grain study.</figcaption>
     </figure>
   </div>
   <ul class="ds-ledger">
-    <li><span class="ds-term">Superframe 40/40 BLD</span><span class="ds-gloss">40/40 deterministic BLD shaders verified across DX12, Vulkan, Metal, WebGPU, and CPU reference (39/39 0-ULP C++23 parity).</span></li>
-    <li><span class="ds-term">RAW v7.0 4K</span><span class="ds-gloss">Live DX12 Skyrim SE graphics replacement (96/96 moving-camera pass), built on lessons from Elder ENB (1,004,693 Nexus Mods downloads).</span></li>
+    <li><span class="ds-term">Superframe 40/40 BLD + Wave 2 DAW</span><span class="ds-gloss">40/40 deterministic BLD shaders verified across DX12, Vulkan, Metal, WebGPU, and CPU reference (39/39 0-ULP C++23 parity) plus Wave 2 DAW passing 254/254 tests.</span></li>
+    <li><span class="ds-term">RAW DX12 &amp; raw-rt9 Wave 1</span><span class="ds-gloss">Live DX12 Skyrim SE graphics replacement (96/96 moving-camera pass, 583/583 raw-rt9 Wave 1 runtime checks), built on lessons from Elder ENB (1,004,693 Nexus Mods downloads).</span></li>
+    <li><span class="ds-term">N99 8-Strip Octahedral Impostors</span><span class="ds-gloss">Hardware-friendly 8-strip octahedral impostor baking delivering 70.17% overdraw collapse with verified angular fidelity.</span></li>
   </ul>
 </section>
 </article>

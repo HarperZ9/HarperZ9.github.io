@@ -132,11 +132,15 @@ L1 MEDIUM worth-noting preamble</pre></div><div class="w-state" data-state="1"><
     <section class="w-panel" id="w-low-water" aria-labelledby="wh-low-water">
       <h2 id="wh-low-water" tabindex="-1">Low Water</h2>
       <figure class="w-demo">
+        <div class="w-pair">
+          <img src="/media/low-water/walk-town-1600.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Low Water harbor town rendered under spectral coastal dusk lighting.">
+          <img src="/media/low-water/walk-forest-1600.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Low Water fog forest canopy and volumetric atmospheric scattering.">
+        </div>
         <video class="w-loop" muted loop playsinline controls preload="none" width="480" height="360" poster="/media/front-door/heavenly-boat-poster.jpg"><source src="/media/front-door/heavenly-boat-480.mp4" type="video/mp4"></video>
-        <figcaption>Low tide, from the film Heavenly Bodies (1920). Public domain, Prelinger Archives.</figcaption>
+        <figcaption>Low Water live engine frames (Harbor Town and Fog Forest) paired with archival tide study from Heavenly Bodies (1920, Prelinger Archives).</figcaption>
       </figure>
-      <p class="w-io">A narrative game in development, painted and played on The Playground.</p>
-      <p class="w-go"><a class="w-try" href="/playground/#low-water">Low Water</a> <a href="#w-engine">The Playground, the engine it runs on</a></p>
+      <p class="w-io">A five-era narrative game powered by deterministic BuildLang 2.0.0 rules, Superframe spectral atmosphere, and N99 8-Strip Octahedral Impostors (70.17% overdraw collapse).</p>
+      <p class="w-go"><a class="w-try" href="/low-water.html">Low Water Exhibit</a> <a href="/playground/#low-water">Walk in Playground</a> <a href="/superframe.html">Superframe &amp; RAW</a></p>
     </section>
     <section class="w-panel" id="w-writing" aria-labelledby="wh-writing">
       <h2 id="wh-writing" tabindex="-1">Essays and films</h2>
@@ -165,16 +169,101 @@ L1 MEDIUM worth-noting preamble</pre></div><div class="w-state" data-state="1"><
     </section>
     </div>
   </section>
+  <section class="xh-hall" id="exhibit-hall" aria-labelledby="h-exhibit-hall">
+    <header class="xh-head">
+      <div>
+        <p class="xh-kicker">Exhibit Hall &middot; Real Engine Rendering &amp; Archival Collage &middot; 1 December 2026</p>
+        <h2 class="xh-title" id="h-exhibit-hall">Physical Light, Native Compilers &amp; Proof Surfaces</h2>
+        <p class="xh-lede">Every frame below is rendered by our own DX12, Vulkan, and WebGPU engines or drawn from public-domain scientific plates. Switch plates or pass them through our digital-to-analog crossover shaders (film stock, CRT scanline, halftone overprint, spectral metrology).</p>
+      </div>
+      <span class="xh-num" aria-hidden="true">01</span>
+    </header>
+
+    <div class="xh-controls" data-xh-plate-bar="home-engine-stage" role="group" aria-label="Select engine render plate">
+      <span class="xh-controls-label">16x-SSAA Plate</span>
+      <button type="button" class="xh-btn" aria-pressed="true" data-xh-src="/media/showcase-2026-12/exhibit-ecosystem-2026-12.png" data-xh-alt="Brutalist volcanic ziggurat and brass oculus over obsidian-teal ocean water under golden-hour volumetric shafts." data-xh-cap="Ecosystem Front Door (16x-SSAA RTX 4090): brutalist volcanic ziggurat, art-deco brass oculus, deep obsidian-teal ocean reflections, ACES filmic tone-mapping.">Ecosystem Oculus</button>
+      <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/showcase-2026-12/exhibit-buildlang-2026-12.png" data-xh-alt="Obsidian and brushed-copper optical prism bench with refractive crystal and caustic filaments." data-xh-cap="BuildLang 2.0.0 Optical Prism (16x-SSAA RTX 4090): 2-bounce refractive glass, amber-to-cobalt dispersion, grounded copper bench.">BuildLang Prism</button>
+      <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/showcase-2026-12/exhibit-playground-2026-12.png" data-xh-alt="Pacific Northwest basalt fjord with crepuscular golden shafts and brutalist tide pier." data-xh-cap="The Playground / Low Water (16x-SSAA RTX 4090): ridged-multifractal PNW basalt crags, volumetric shafts, dark emerald reflections.">PNW Fjord</button>
+      <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/showcase-2026-12/exhibit-flywheel-2026-12.png" data-xh-alt="Monumental gunmetal and aged-brass iris aperture with crystal witness lens and spectral dispersion." data-xh-cap="The Flywheel Witness Aperture (16x-SSAA RTX 4090): gunmetal iris blades, volumetric light cone, disciplined spectral bands on wet basalt.">Flywheel Iris</button>
+      <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/showcase-2026-12/exhibit-cmmns-2026-12.png" data-xh-alt="Board-formed concrete archival gallery with recessed ivory slabs and burnished brass rails." data-xh-cap="The Commons Archive Hall (16x-SSAA RTX 4090): board-formed architectural concrete, honed terrazzo reflections, brass rails.">Commons Hall</button>
+      <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/work/raw-hall-nave-v2-1920.webp" data-xh-alt="RAW Hall Nave v2 live engine render with shafts of light across stone arches." data-xh-cap="RAW Hall Nave v2: volumetric light shafts and ray-traced occlusion verified against CPU ground truth.">RAW Nave v2</button>
+    </div>
+
+    <div class="xh-controls" data-xh-modes="home-engine-stage" role="group" aria-label="Digital to analog crossover medium">
+      <span class="xh-controls-label">Crossover Shader</span>
+      <button type="button" class="xh-btn" aria-pressed="true" data-xh-set-mode="optical">Optical Raw</button>
+      <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="film">35mm Film Grain</button>
+      <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="crt">CRT Scanline</button>
+      <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="halftone">Halftone Print</button>
+      <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="spectral">Spectral Grid</button>
+    </div>
+
+    <figure style="margin:0 0 24px;">
+      <div class="xh-stage" id="home-engine-stage" data-xh-mode="optical">
+        <img src="/media/showcase-2026-12/exhibit-ecosystem-2026-12.png" width="1920" height="1080" decoding="async" alt="Brutalist volcanic ziggurat and brass oculus over obsidian-teal ocean water under golden-hour volumetric shafts.">
+      </div>
+      <figcaption data-xh-plate-cap="home-engine-stage" style="margin-top:10px;font-size:0.9rem;color:rgba(241,236,224,0.84);">Ecosystem Front Door (16x-SSAA RTX 4090): brutalist volcanic ziggurat, art-deco brass oculus, deep obsidian-teal ocean reflections, ACES filmic tone-mapping.</figcaption>
+    </figure>
+
+    <div class="xh-audio-bar" aria-label="Mastered exhibit gallery audio">
+      <div class="xh-audio-meta"><strong>Exhibit Score (DAW)</strong>D Dorian felt-damped waveguide piano, Rhodes tines &amp; Navier plates &middot; -14.0 LUFS, -3.36 dBTP, 0 clipped samples (opt-in)</div>
+      <audio controls preload="none" src="/media/showcase-2026-12/ambient-exhibit-2026-12.mp3" aria-label="Ambient Exhibit 2026-12 mastered physical-model DAW composition"></audio>
+    </div>
+
+    <div class="xh-grid">
+      <figure class="xh-plate">
+        <video controls preload="none" playsinline width="1920" height="1080" poster="/media/showcase-2026-12/exhibit-ecosystem-2026-12.png" aria-label="2026-12 60fps 1080p RTX 4090 hero engine reel"><source src="/media/showcase-2026-12/hero-engine-reel-2026-12.mp4" type="video/mp4"></video>
+        <figcaption><span class="xh-tag">60fps 1080p RTX 4090 Reel</span><strong>Live Volumetric, Water &amp; Caustics Engine Reel</strong>Rendered at 2400x1350 with 2x RGSS and Lanczos-4 downsample (H.264 High Profile, 48 kHz mastered score). <a href="/superframe.html#engine-films">Watch all 6 engine films</a>.</figcaption>
+      </figure>
+
+      <figure class="xh-plate">
+        <div class="xh-split" data-xh-split>
+          <span class="xh-split-badge is-left">Baseline</span>
+          <span class="xh-split-badge is-right">RAW Spectral</span>
+          <img src="/media/raw-native/engine-tiltshift/town-ours-960.webp" width="960" height="540" decoding="async" alt="RAW spectral and tilt-shift pass on coastal town.">
+          <div class="xh-split-clip" data-xh-clip>
+            <img src="/media/raw-native/engine-tiltshift/town-plain-960.webp" width="960" height="540" decoding="async" alt="Baseline plain render of coastal town.">
+          </div>
+          <input class="xh-split-range" type="range" min="5" max="95" value="50" aria-label="Split between baseline render and RAW spectral pass" data-xh-range>
+        </div>
+        <figcaption><span class="xh-tag">Interactive Optical Split</span><strong>RAW DX12 Spectral &amp; Tilt-Shift Pipeline</strong>Drag the brass divider to compare baseline lighting against our BT.2020 spectral atmosphere pass. <a href="/superframe.html">Open full Superframe &amp; RAW Exhibit</a>.</figcaption>
+      </figure>
+    </div>
+
+    <div class="xh-grid-3" aria-label="Archival instruments and physical texture plates">
+      <figure class="xh-plate is-square">
+        <img src="/media/front-door/astrolabe-met-1462-1200.webp" width="1200" height="900" decoding="async" alt="Brass astrolabe (1462), Metropolitan Museum of Art public domain archive.">
+        <figcaption><span class="xh-tag">Archive 1462</span><strong>Brass Astrolabe (Met Archive)</strong>Mechanical calculation inscribed in metal: lineage of deterministic instruments.</figcaption>
+      </figure>
+      <figure class="xh-plate is-square">
+        <img src="/media/front-door/volvelle-apianus-1540-1100.webp" width="1100" height="825" decoding="async" alt="Astronomicum Caesareum paper volvelle by Petrus Apianus (1540), public domain.">
+        <figcaption><span class="xh-tag">Archive 1540</span><strong>Apianus Volvelle (Astronomicum Caesareum)</strong>Layered paper dials computing planetary positions without hidden state.</figcaption>
+      </figure>
+      <figure class="xh-plate is-square">
+        <img src="/media/front-door/eclipse-nasa-2017-1200.webp" width="1200" height="900" decoding="async" alt="Total solar eclipse corona (2017), NASA public domain photograph.">
+        <figcaption><span class="xh-tag">Archive 2017</span><strong>Solar Corona (NASA)</strong>One bright ring held in deep dark: reference for dynamic range and bloom.</figcaption>
+      </figure>
+    </div>
+
+    <ul class="xh-metrics" aria-label="December 1, 2026 verified breakthroughs">
+      <li><span class="xh-m-val">BuildLang 2.0.0</span><span class="xh-m-lbl">Self-hosted Stage-2 zero-C 5-ISA compiler (GAPS=0) compiling all 40 pages natively.</span></li>
+      <li><span class="xh-m-val">2.658 BPB</span><span class="xh-m-lbl">N89/N98 HyperSym-SDM CPU-only beating RTX 4090 Transformer baseline.</span></li>
+      <li><span class="xh-m-val">8.29x FP64</span><span class="xh-m-lbl">N92/N97 Fused GPU Ozaki-II over RTX 4090 FP64 at 120x higher accuracy.</span></li>
+      <li><span class="xh-m-val">192,797 fn/s</span><span class="xh-m-lbl">N93/N95 Debuild native binary decompiler (debuild.exe) + N88 Daybreak MCP.</span></li>
+      <li><span class="xh-m-val">70.17% Cut</span><span class="xh-m-lbl">N99 8-Strip Octahedral Impostors overdraw collapse + raw-rt9 Wave 1 (583/583).</span></li>
+      <li><span class="xh-m-val">287,847 Docs</span><span class="xh-m-lbl">Lossless ecosystem_atlas.sqlite + N91 Math-Physics (398x FWHT / 346x Tropical) + N96 SAE (116x).</span></li>
+    </ul>
+  </section>
   <div class="landmarks" id="work" data-medium="viscous">
     <section class="lm" id="lm-buildlang" aria-labelledby="h-buildlang"><div class="lm-in">
       <h2 id="h-buildlang" class="lm-word"><span class="d-3d" data-hue="bldlng">BuildLang</span> <span class="pf-mark">BLDLNG</span></h2><p class="lm-def"><dfn class="term" data-hue="bldlng">BuildLang</dfn> means the language, its compiler buildc and its package registry; it is not a build system.</p>
       <div class="pf" id="pf-buildlang">
         <div class="pf-words">
-          <h3 id="hpf-buildlang"><span class="pf-product">BuildLang <a class="pf-ver" href="https://github.com/HarperZ9/buildlang/releases/tag/v1.15.0">1.15.0</a></span></h3>
-          <p class="pf-what">A compiled language where a function's type lists what it may touch. The compiler proves the laws you write beside the code, ships 8 verified 2026 SOTA native kernels (FA4 2.05x, H_64 NVFP4 +19.66 dB, 0.140 ms 1M PLATO/NSA, 608 B Titans/KDA), burns universe CHECK-FAILS down to 150, and builds native programs through C (AGPL-3.0-only core; MIT universe and suite).</p>
-          <p class="pf-run"><code>cargo install buildlang --version 1.15.0 --locked</code></p>
-          <nav class="pf-ways" aria-labelledby="hpf-buildlang"><a class="pf-go" href="#w-buildlang">See it work</a><a href="/buildlang.html">The registry, laws and the C path</a><a href="https://github.com/HarperZ9/buildlang">Source</a></nav>
-          <p class="pf-verified"><b>Verified</b> 27 November 2026: version 1.15.0 is the latest GitHub release of HarperZ9/buildlang (14 November 2026) and the current crates.io version of buildlang.</p>
+          <h3 id="hpf-buildlang"><span class="pf-product">BuildLang <a class="pf-ver" href="https://github.com/HarperZ9/buildlang">2.0.0</a></span></h3>
+          <p class="pf-what">A self-hosted compiled language (GAPS=0) where a function's type lists what it may touch. Ships N88 Daybreak Universal MCP, N89/N98 HyperSym-SDM (2.658 BPB CPU-only beating RTX 4090 Transformer), N90 Ring -1 RTL + Ring 0 BuildOS, N91 Math-Physics (398x FWHT / 346x Tropical), N92/N97 Fused GPU Ozaki-II (8.29x over RTX 4090 FP64, 120x more accurate), N93/N95 Debuild (192,797 funcs/s + debuild.exe), N96 Distillation &amp; TopK SAE (116x), and N99 8-Strip Octahedral Impostors (70.17% overdraw collapse).</p>
+          <p class="pf-run"><code>cargo install buildlang --locked</code></p>
+          <nav class="pf-ways" aria-labelledby="hpf-buildlang"><a class="pf-go" href="#w-buildlang">See it work</a><a href="/buildlang.html">BuildLang 2.0.0 architecture &amp; proofs</a><a href="https://github.com/HarperZ9/buildlang">Source</a></nav>
+          <p class="pf-verified"><b>Verified</b> 1 December 2026: BuildLang 2.0.0 self-hosted (GAPS=0) compiles all 40 canonical pages natively via site-src/bld/site_compiler.bld; latest crates.io release 1.15.0, N88-N99 merged on main.</p>
         </div>
       </div>
     </div></section>
@@ -236,7 +325,7 @@ L1 MEDIUM worth-noting preamble</pre></div><div class="w-state" data-state="1"><
           <h3 id="hpf-low-water"><span class="pf-product">Low Water</span></h3>
           <p class="pf-what">A narrative game in five eras, made with The Playground as its full-scale demonstration.</p>
           
-          <nav class="pf-ways" aria-labelledby="hpf-low-water"><a class="pf-go" href="#w-low-water">See it work</a><a href="/playground/#low-water">Low Water</a></nav>
+          <nav class="pf-ways" aria-labelledby="hpf-low-water"><a class="pf-go" href="#w-low-water">See it work</a><a href="/low-water.html">Low Water Exhibit</a><a href="/playground/#low-water">Walk in Playground</a></nav>
           <p class="pf-verified"><b>Verified</b> 27 November 2026: 4 pull requests are merged on main: raw-native #239 adds the fight timeline and its match against the game's JavaScript engine; raw-native #242 adds hit volumes and the timing of telegraphed strikes; buildlang #135 adds the game's rules module, written in BuildLang; buildlang #158 records 40 of 40 combat traces matching the game's own corpus.</p>
         </div>
       </div>
@@ -273,7 +362,7 @@ L1 MEDIUM worth-noting preamble</pre></div><div class="w-state" data-state="1"><
       <div class="place-words">
         <h3 id="hp-type">Type and lettering</h3>
         <ul class="laws"><li>In intaglio, tone comes from line density and width under a raking light, never from flat fill; the edge exists where cuts end.</li></ul>
-        <nav class="ways" aria-label="Type and lettering"><a href="/elements.html">Living type</a><a href="/elements.html">The type room</a><a href="/elements.html">Families</a><a href="/elements.html#src-accession">Accession</a></nav>
+        <nav class="ways" aria-label="Type and lettering"><a href="/guides.html#src-world-typeengine-living">Living type</a><a href="/guides.html#src-world-typeengine-room">The type room</a><a href="/elements.html">Element table</a><a href="/elements.html#src-accession">Accession</a></nav>
       </div>
     </div>
   </article>
@@ -352,7 +441,7 @@ L1 MEDIUM worth-noting preamble</pre></div><div class="w-state" data-state="1"><
       <div class="place-words">
         <h3 id="hp-engine">The engine</h3>
         <ul class="laws"><li>Break every reference into parts and recombine them into our own system; never copy piecewise.</li></ul>
-        <nav class="ways" aria-label="The engine"><a href="/superframe.html">The assistive room</a><a href="/playground/">Chladni sand</a><a href="/playground/">Brush</a><a href="/playground/">Print and spot</a></nav>
+        <nav class="ways" aria-label="The engine"><a href="/superframe.html">Superframe &amp; RAW Exhibit</a><a href="/superframe.html#engine-films">Engine Films</a><a href="/studio.html">34-Engine Studio</a><a href="/playground/">The Playground</a></nav>
       </div>
     </div>
   </article>
@@ -391,5 +480,5 @@ L1 MEDIUM worth-noting preamble</pre></div><div class="w-state" data-state="1"><
 <section class="w-sec" id="lm-security" aria-labelledby="h-lm-security" style="max-width:72rem;margin:48px auto 0;padding:24px;border-top:1px solid var(--line, rgba(255,255,255,0.18));">
   <h2 id="h-lm-security">Security &amp; Defensive Assurance</h2>
   <p>Defensive and purple-team assurance tools verified against formal references and fail-closed contracts: <a href="/security.html">Security &amp; Defensive Assurance</a> (<code>N86</code> ML-KEM NTT and LLL/Babai post-quantum kernels, BuildLang Pillars 1-5 MIR verifiers with <code>--no-ub-arith</code>, <code>phantom</code>, <code>emet</code>, and <code>Accountable Surface</code> RFC 9421).</p>
-  <p>BuildLang 2.0.0 compiles all 40 canonical pages natively (<code>buildc port</code>, <code>Debuild</code>, <code>N29</code>, <code>E12</code>, <code>BuildDB</code> 9,447x lossless, 28/28 native audit, <code>Superframe 40/40</code>, <code>RAW v7.0</code>, <code>Low Water</code>, <code>durable_log_rag</code>, <code>178K+</code> CMMNS corpus). <a href="/hire.html">Resumes &amp; Work</a> &middot; <a href="/cv.html">Full CV</a> &middot; <a href="/portfolio.html">Portfolio &amp; Projects</a> &middot; <a href="/studio.html">Studio</a> &middot; <a href="/playground/">The Playground</a></p>
+  <p>BuildLang 2.0.0 self-hosted (<code>GAPS=0</code>) compiles all 40 canonical pages natively alongside <code>N88</code> Daybreak Universal MCP, <code>N89</code>/<code>N98</code> <code>HyperSym-SDM</code> (2.658 BPB CPU-only), <code>N90</code> Ring -1 RTL + Ring 0 BuildOS, <code>N91</code> Math-Physics (398x FWHT / 346x Tropical), <code>N92</code>/<code>N97</code> Fused GPU Ozaki-II (8.29x FP64, 120x accuracy), <code>N93</code>/<code>N95</code> Debuild (192,797 funcs/s + <code>debuild.exe</code>), <code>N96</code> TopK SAE (116x), <code>N99</code> 8-Strip Octahedral Impostors (70.17% overdraw collapse), <code>superframe</code> Wave 2 DAW (254/254 tests), <code>raw-rt9</code> Wave 1 (583/583 checks), and <code>ecosystem_atlas.sqlite</code> (287,847 lossless docs). <a href="/benchmarks.html">Benchmarks</a> &middot; <a href="/hire.html">Resumes &amp; Work</a> &middot; <a href="/cv.html">Full CV</a> &middot; <a href="/portfolio.html">Portfolio</a> &middot; <a href="/studio.html">Studio</a> &middot; <a href="/playground/">The Playground</a></p>
 </section>

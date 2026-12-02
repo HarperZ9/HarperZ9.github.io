@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-01cfa6e772">
 <link rel="stylesheet" href="/studies/studies.css?v=world-01cfa6e772">
 <link rel="stylesheet" href="/world/site/depth.css?v=world-01cfa6e772">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-01cfa6e772">
 <style>
 :root{--bld-bone:#F4F1EA;--bld-ink:#13161B;--bld-amber:#D97706;--bld-rule:rgba(19,22,27,0.18);}
 html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b;--bld-rule:rgba(236,229,214,0.18);}
@@ -35,6 +36,7 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 </style>
 <script type="module" src="/world/ui/shell/shell.js?v=world-01cfa6e772"></script>
 <script type="module" src="/world/site/hand-scroll.js?v=world-01cfa6e772"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-01cfa6e772"></script>
 <script type="module" src="/world/site/buildlang-site-verifier.js?v=world-01cfa6e772"></script>
 </head>
 <body class="reading ds-sheet" data-hue="bldlng" data-compiled-by="buildlang-2.0.0">
@@ -96,19 +98,28 @@ html[data-theme="dark"]{--bld-bone:#0a0a0c;--bld-ink:#ece5d6;--bld-amber:#f59e0b
 </section>
 
 <section class="ds-sec" id="compiler" aria-labelledby="h-compiler">
-  <h2 id="h-compiler">Compiler, Signal Storage &amp; PQC Benchmarks</h2>
+  <h2 id="h-compiler">Compiler, Signal Storage, N88-N99 &amp; PQC Benchmarks</h2>
   <ul class="ds-ledger">
+    <li><span class="ds-term">BuildLang 2.0.0 Self-Hosted<span class="ds-sub">GAPS=0 &middot; 5-ISA zero-C</span></span><span class="ds-gloss">Stage-2 self-hosted compiler compiling all 40 canonical site pages natively with V5 certified superoptimizer and 3-run bit-identical build-hash.</span></li>
+    <li><span class="ds-term">N88 Daybreak Universal MCP<span class="ds-sub">ecosystem_atlas.sqlite &middot; 287,847 docs</span></span><span class="ds-gloss">Native universal MCP server indexing 287,847 lossless workstation documents with sub-millisecond federated recall.</span></li>
+    <li><span class="ds-term">N89 / N98 HyperSym-SDM<span class="ds-sub">2.658 BPB CPU-only</span></span><span class="ds-gloss">Deterministic CPU-only structured state-space/symbolic model achieving 2.658 BPB, beating RTX 4090 Transformer baseline.</span></li>
+    <li><span class="ds-term">N90 Ring -1 RTL &amp; Ring 0 BuildOS<span class="ds-sub">Verilog-2001 &middot; capability microkernel</span></span><span class="ds-gloss">Direct Verilog-2001 RTL emission for Ring -1 hardware verification paired with Ring 0 BuildOS capability isolation.</span></li>
+    <li><span class="ds-term">N91 Math-Physics Native Kernels<span class="ds-sub">398x FWHT &middot; 346x Tropical</span></span><span class="ds-gloss">Verified native Fast Walsh-Hadamard Transform (398x) and Tropical semiring matrix multiplication (346x).</span></li>
+    <li><span class="ds-term">N92 / N97 Fused GPU Ozaki-II<span class="ds-sub">8.29x RTX 4090 FP64 &middot; 120x accuracy</span></span><span class="ds-gloss">Fused INT8/FP16 tensor-core Ozaki-II scheme running 8.29x faster than native RTX 4090 FP64 at 120x higher numerical accuracy.</span></li>
+    <li><span class="ds-term">N93 / N95 Debuild Native Decompiler<span class="ds-sub">192,797 funcs/s &middot; debuild.exe</span></span><span class="ds-gloss">High-throughput CoW checkpoint/rewind binary decompiler shipping standalone <code>debuild.exe</code> at 0-ULP differential equivalence.</span></li>
+    <li><span class="ds-term">N96 Distillation &amp; TopK SAE<span class="ds-sub">116x native speedup</span></span><span class="ds-gloss">Deterministic knowledge distillation and TopK Sparse Autoencoder feature extraction compiled natively in BuildLang.</span></li>
     <li><span class="ds-term">BuildDB / BuildQL Signal Stack<span class="ds-sub">9,447x lossless compression</span></span><span class="ds-gloss">Verified by <strong>28/28</strong> native audit checks and <strong>26/26</strong> wire-check passes.</span></li>
     <li><span class="ds-term">buildc port (12 Languages)<span class="ds-sub">18/18 parity &middot; 14/14 refusals</span></span><span class="ds-gloss">Byte-for-byte parity across 12 ecosystems with fail-closed refusals on ambiguous semantics.</span></li>
-    <li><span class="ds-term">Debuild (N87) &amp; PQC (N86)<span class="ds-sub">0-ULP differential &amp; ML-KEM NTT</span></span><span class="ds-gloss">CoW checkpoint/rewind decompilation at 0-ULP equivalence; 0-ULP ML-KEM NTT and LLL/Babai lattice kernels.</span></li>
-    <li><span class="ds-term">N29 Special Functions &amp; E12 Virtual Bench<span class="ds-sub">bit-exact math &amp; deterministic bench</span></span><span class="ds-gloss">Reproducible special-function accuracy and virtual instruction benchmarking.</span></li>
+    <li><span class="ds-term">N86 PQC &amp; N29 / E12<span class="ds-sub">0-ULP ML-KEM NTT &middot; LLL/Babai</span></span><span class="ds-gloss">0-ULP ML-KEM NTT and LLL/Babai lattice kernels plus bit-exact N29 special functions and E12 virtual benchmarking.</span></li>
   </ul>
 </section>
 
 <section class="ds-sec" id="gpu-ai" aria-labelledby="h-gpu-ai">
-  <h2 id="h-gpu-ai">GPU Shaders, WASM &amp; AI Verification Oracles</h2>
+  <h2 id="h-gpu-ai">GPU Shaders, N99 Impostors, DAW &amp; AI Oracles</h2>
   <ul class="ds-ledger">
-    <li><span class="ds-term">Superframe 40/40 &amp; RAW v7.0 4K<span class="ds-sub">39/39 0-ULP &middot; 600/600 GPU shaders</span></span><span class="ds-gloss">5-way GLSL FMA parity across 5 GPU backends plus 96/96 moving-camera DX12 Skyrim passes.</span></li>
+    <li><span class="ds-term">N99 8-Strip Octahedral Impostors<span class="ds-sub">70.17% overdraw collapse</span></span><span class="ds-gloss">Hardware-friendly 8-strip octahedral impostor baking for dense foliage and architecture with verified angular fidelity.</span></li>
+    <li><span class="ds-term">Superframe 40/40 &amp; Wave 2 DAW<span class="ds-sub">39/39 0-ULP &middot; 254/254 DAW tests</span></span><span class="ds-gloss">600/600 5-backend GPU shaders (WGSL, HLSL, MSL, SPIR-V, GLSL) plus Superframe Wave 2 DAW passing 254/254 tests.</span></li>
+    <li><span class="ds-term">RAW DX12 &amp; raw-rt9 Wave 1<span class="ds-sub">96/96 moving-camera &middot; 583/583 checks</span></span><span class="ds-gloss">Live DX12 Skyrim SE graphics replacement verified by 583/583 raw-rt9 Wave 1 runtime checks.</span></li>
     <li><span class="ds-term">Three-Plate Oracle &amp; RLVR v14<span class="ds-sub">115/115 recall &middot; 1,280 tasks</span></span><span class="ds-gloss">Zero false accepts on planted faults; 112/112 BuildLang MIT WASM + 32 CMMNS MIT WASM modules.</span></li>
   </ul>
 </section>

@@ -1,0 +1,21 @@
+{
+  "wav": "C:\\dev\\public\\portfolio-site\\media\\showcase-2026-12\\ambient-exhibit-2026-12.wav",
+  "mp3": "C:\\dev\\public\\portfolio-site\\media\\showcase-2026-12\\ambient-exhibit-2026-12.mp3",
+  "duration_s": 52.0,
+  "sample_rate_hz": 48000,
+  "clipped_samples": 0,
+  "r128_metrics": {
+    "integrated_lufs": -14.0,
+    "short_term_max_lufs": -11.99,
+    "momentary_max_lufs": -10.7,
+    "lra_lu": 4.48,
+    "true_peak_dbtp": -3.36,
+    "sample_peak_dbfs": -3.36
+  },
+  "spectral_balance": {
+    "warm_60_2000hz_pct": 97.55,
+    "presence_2000_6000hz_pct": 0.0,
+    "above_6000hz_pct": 0.0
+  },
+  "elapsed_s": 22.56
+}

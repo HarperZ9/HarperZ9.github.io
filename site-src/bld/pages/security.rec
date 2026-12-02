@@ -17,6 +17,8 @@ P|Across 18 repositories totaling 2.62M+ measured lines of code, 2,347 test file
 P|Inspect the complete 16-system breakdown with maturity tags and authorization boundaries below, or trace how this lineage feeds into the unified stack on <a href="/architecture.html">Platform Architecture</a>.
 SEC|defensive-assurance|Verified Defensive &amp; Purple-Team Assurance Tools
 P|Defensive and purple-team assurance only: classifier-evasion and inference-boundary concepts are analyzed at the measurement and control-stability level without shipping evasion tooling or live bypass payloads.
+ITEM|N90 Ring -1 RTL &amp; Ring 0 BuildOS|hardware + microkernel isolation|Formal Ring -1 Verilog-2001 RTL emission paired with Ring 0 BuildOS capability-row microkernel containment.
+ITEM|N93 / N95 Debuild Binary Auditor|192,797 funcs/s &middot; debuild.exe|High-throughput deterministic binary decompilation and CoW checkpoint/rewind auditing at 0-ULP differential equivalence.
 ITEM|N86 Defensive Post-Quantum Kernels|ML-KEM NTT &middot; LLL/Babai|Open mathematical benchmarks for 0-ULP <code>ML-KEM</code> Number Theoretic Transform (NTT) and <code>LLL/Babai</code> lattice reduction kernels evaluated against practical galactic-algorithm crossover thresholds.
 ITEM|BuildLang Pillars 1-5 MIR Verifiers|--no-ub-arith &middot; constant-time|Compile-time MIR verification passes enforcing <code>--no-ub-arith</code> overflow and undefined-behavior rejection, constant-time cryptographic branch/memory checks, and static capability-row sandboxing.
 ITEM|phantom Hardware ID Auditor|deterministic host attestation|Read-only hardware identifier and environment-boundary auditor surfacing platform identity drift without altering host firmware or OS state.

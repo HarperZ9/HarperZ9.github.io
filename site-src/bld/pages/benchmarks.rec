@@ -23,13 +23,22 @@ ITEM|Page Count Reduction|641 to 40 HTML pages (-93.8%)|Zero thin link directori
 ITEM|Superopt Proof Certificate|buildlang.superopt-cert/v1|Independently verified fail-closed via <code>buildc verify-cert</code> and 3-run bit-identical <code>buildc build-hash</code>.
 ITEM|Live Browser WASM Verification|1,379-byte site_verifier.wasm|Compiled directly from <code>site-src/bld/site_verifier.bld</code> via <code>buildc --target wasm -O 2</code> to verify FNV-1a checksums, byte budgets, and zero em-dashes live in the browser.
 VERIFIED|1 December 2026: site_compiler.bld compiled with --superopt --emit-cert, verified by verify-cert and 3-run build-hash; site_verifier.wasm 1,379 bytes.
-SEC|compiler|Compiler, Signal Storage &amp; PQC Benchmarks
+SEC|compiler|Compiler, Signal Storage, N88-N99 &amp; PQC Benchmarks
+ITEM|BuildLang 2.0.0 Self-Hosted|GAPS=0 &middot; 5-ISA zero-C|Stage-2 self-hosted compiler compiling all 40 canonical site pages natively with V5 certified superoptimizer and 3-run bit-identical build-hash.
+ITEM|N88 Daybreak Universal MCP|ecosystem_atlas.sqlite &middot; 287,847 docs|Native universal MCP server indexing 287,847 lossless workstation documents with sub-millisecond federated recall.
+ITEM|N89 / N98 HyperSym-SDM|2.658 BPB CPU-only|Deterministic CPU-only structured state-space/symbolic model achieving 2.658 BPB, beating RTX 4090 Transformer baseline.
+ITEM|N90 Ring -1 RTL &amp; Ring 0 BuildOS|Verilog-2001 &middot; capability microkernel|Direct Verilog-2001 RTL emission for Ring -1 hardware verification paired with Ring 0 BuildOS capability isolation.
+ITEM|N91 Math-Physics Native Kernels|398x FWHT &middot; 346x Tropical|Verified native Fast Walsh-Hadamard Transform (398x) and Tropical semiring matrix multiplication (346x).
+ITEM|N92 / N97 Fused GPU Ozaki-II|8.29x RTX 4090 FP64 &middot; 120x accuracy|Fused INT8/FP16 tensor-core Ozaki-II scheme running 8.29x faster than native RTX 4090 FP64 at 120x higher numerical accuracy.
+ITEM|N93 / N95 Debuild Native Decompiler|192,797 funcs/s &middot; debuild.exe|High-throughput CoW checkpoint/rewind binary decompiler shipping standalone <code>debuild.exe</code> at 0-ULP differential equivalence.
+ITEM|N96 Distillation &amp; TopK SAE|116x native speedup|Deterministic knowledge distillation and TopK Sparse Autoencoder feature extraction compiled natively in BuildLang.
 ITEM|BuildDB / BuildQL Signal Stack|9,447x lossless compression|Verified by <strong>28/28</strong> native audit checks and <strong>26/26</strong> wire-check passes.
 ITEM|buildc port (12 Languages)|18/18 parity &middot; 14/14 refusals|Byte-for-byte parity across 12 ecosystems with fail-closed refusals on ambiguous semantics.
-ITEM|Debuild (N87) &amp; PQC (N86)|0-ULP differential &amp; ML-KEM NTT|CoW checkpoint/rewind decompilation at 0-ULP equivalence; 0-ULP ML-KEM NTT and LLL/Babai lattice kernels.
-ITEM|N29 Special Functions &amp; E12 Virtual Bench|bit-exact math &amp; deterministic bench|Reproducible special-function accuracy and virtual instruction benchmarking.
-SEC|gpu-ai|GPU Shaders, WASM &amp; AI Verification Oracles
-ITEM|Superframe 40/40 &amp; RAW v7.0 4K|39/39 0-ULP &middot; 600/600 GPU shaders|5-way GLSL FMA parity across 5 GPU backends plus 96/96 moving-camera DX12 Skyrim passes.
+ITEM|N86 PQC &amp; N29 / E12|0-ULP ML-KEM NTT &middot; LLL/Babai|0-ULP ML-KEM NTT and LLL/Babai lattice kernels plus bit-exact N29 special functions and E12 virtual benchmarking.
+SEC|gpu-ai|GPU Shaders, N99 Impostors, DAW &amp; AI Oracles
+ITEM|N99 8-Strip Octahedral Impostors|70.17% overdraw collapse|Hardware-friendly 8-strip octahedral impostor baking for dense foliage and architecture with verified angular fidelity.
+ITEM|Superframe 40/40 &amp; Wave 2 DAW|39/39 0-ULP &middot; 254/254 DAW tests|600/600 5-backend GPU shaders (WGSL, HLSL, MSL, SPIR-V, GLSL) plus Superframe Wave 2 DAW passing 254/254 tests.
+ITEM|RAW DX12 &amp; raw-rt9 Wave 1|96/96 moving-camera &middot; 583/583 checks|Live DX12 Skyrim SE graphics replacement verified by 583/583 raw-rt9 Wave 1 runtime checks.
 ITEM|Three-Plate Oracle &amp; RLVR v14|115/115 recall &middot; 1,280 tasks|Zero false accepts on planted faults; 112/112 BuildLang MIT WASM + 32 CMMNS MIT WASM modules.
 SEC|consolidated|Hosted Work &amp; Consolidated Records (11)
 P|All 11 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.

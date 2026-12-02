@@ -1,28 +1,73 @@
 <article class="st" id="low-water">
 <header class="ds-sheet-head">
   <h1 class="d-3d" data-hue="game">Low Water</h1>
-  <p class="ds-lede">3D narrative civilization and moral-settlement world built on deterministic BuildLang simulation rules and Superframe spectral atmospheric lighting.</p>
+  <p class="ds-lede">A five-era 3D narrative world powered by deterministic BuildLang 2.0.0 simulation rules (40/40 verified combat traces), Superframe spectral atmospheric lighting, and N99 8-Strip Octahedral Impostors (70.17% overdraw collapse).</p>
   <nav class="ds-ways" aria-label="Interactive launchers">
+    <a href="#lw-viewer">Interactive Biome Stage</a>
+    <a href="#lw-stills">World Contact Sheet</a>
     <a href="/playground/#low-water">Walk Low Water Live in Playground</a>
-    <a href="/superframe.html">Superframe 40/40 &amp; RAW v7.0</a>
+    <a href="/superframe.html">Superframe &amp; RAW Exhibit</a>
     <a href="/studio.html">Open Studio</a>
   </nav>
 </header>
 
-<section class="ds-sec" id="lw-viewer" aria-labelledby="h-lw-viewer">
-  <h2 id="h-lw-viewer">Interactive World Stills &amp; Biome Switcher</h2>
-  <div data-lw-controls style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--bld-rule);">
-    <button type="button" data-lw-src="/media/low-water/walk-island-1600.webp" data-lw-cap="Island approach under coastal haze." style="background:none;border:0;border-bottom:2px solid #D97706;padding:4px 0;color:inherit;cursor:pointer;font:600 0.92rem/1.3 inherit;">Island</button>
-    <button type="button" data-lw-src="/media/low-water/walk-forest-1600.webp" data-lw-cap="Fog forest canopy and terrain scattering." style="background:none;border:0;border-bottom:2px solid transparent;padding:4px 0;color:inherit;cursor:pointer;font:500 0.92rem/1.3 inherit;">Fog Forest</button>
-    <button type="button" data-lw-src="/media/low-water/walk-town-1600.webp" data-lw-cap="Low Water harbor settlement and water reflections." style="background:none;border:0;border-bottom:2px solid transparent;padding:4px 0;color:inherit;cursor:pointer;font:500 0.92rem/1.3 inherit;">Harbor Town</button>
-    <button type="button" data-lw-src="/media/low-water/plate-20261118-1500.webp" data-lw-cap="Full atmospheric study plate (November 2026)." style="background:none;border:0;border-bottom:2px solid transparent;padding:4px 0;color:inherit;cursor:pointer;font:500 0.92rem/1.3 inherit;">Atmosphere Plate</button>
-    <button type="button" data-lw-src="/media/low-water/stills/02-uplands-cloud-sea-640.webp" data-lw-cap="Uplands cloud sea over basalt ridge." style="background:none;border:0;border-bottom:2px solid transparent;padding:4px 0;color:inherit;cursor:pointer;font:500 0.92rem/1.3 inherit;">Uplands Cloud Sea</button>
-    <button type="button" data-lw-src="/media/low-water/stills/07-city-across-water-640.webp" data-lw-cap="City across water at dusk." style="background:none;border:0;border-bottom:2px solid transparent;padding:4px 0;color:inherit;cursor:pointer;font:500 0.92rem/1.3 inherit;">City Across Water</button>
+<section class="xh-hall" id="lw-viewer" aria-labelledby="h-lw-viewer">
+  <header class="xh-head">
+    <div>
+      <p class="xh-kicker">World Exhibit &middot; Five Eras Under Coastal Light</p>
+      <h2 class="xh-title" id="h-lw-viewer">Interactive Biome Switcher &amp; Analog Crossover</h2>
+      <p class="xh-lede">Switch across Low Water's rendered locations and inspect each frame through our film-stock, CRT, halftone, and spectral crossover shaders.</p>
+    </div>
+    <span class="xh-num" aria-hidden="true">01</span>
+  </header>
+
+  <div class="xh-controls" data-xh-plate-bar="lw-main-stage" role="group" aria-label="Select Low Water biome">
+    <span class="xh-controls-label">Biome</span>
+    <button type="button" class="xh-btn" aria-pressed="true" data-xh-src="/media/showcase-2026-12/exhibit-playground-2026-12.png" data-xh-alt="Low Water PNW basalt fjord under golden volumetric shafts" data-xh-cap="PNW Basalt Fjord (16x-SSAA RTX 4090): crepuscular shafts, volcanic ridges, dark emerald water reflections, brutalist tide pier.">Basalt Fjord 16x</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/low-water/walk-island-1600.webp" data-xh-alt="Low Water island approach under coastal haze" data-xh-cap="Island approach under coastal haze and atmospheric Rayleigh scattering.">Island</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/low-water/walk-forest-1600.webp" data-xh-alt="Low Water fog forest canopy" data-xh-cap="Fog forest canopy with volumetric light cones and N99 octahedral foliage impostors.">Fog Forest</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/low-water/walk-town-1600.webp" data-xh-alt="Low Water harbor settlement" data-xh-cap="Harbor town settlement and wet-stone water reflections at low tide.">Harbor Town</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/low-water/plate-20261118-1500.webp" data-xh-alt="Low Water full atmospheric study plate" data-xh-cap="Full atmospheric study plate calibrated against BT.2020 spectral transmittance.">Atmosphere Plate</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/low-water/stills/02-uplands-cloud-sea-640.webp" data-xh-alt="Uplands cloud sea over basalt ridge" data-xh-cap="Uplands cloud sea rolling over basalt ridge.">Uplands Cloud Sea</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-src="/media/low-water/stills/07-city-across-water-640.webp" data-xh-alt="City across water at dusk" data-xh-cap="City across water at dusk under sodium-warm horizon haze.">City Across Water</button>
   </div>
-  <figure style="margin:0 0 20px;">
-    <img data-lw-img src="/media/low-water/walk-island-1600.webp" alt="Low Water interactive biome view" style="width:100%;max-width:960px;height:auto;border:1px solid var(--bld-rule);">
-    <figcaption data-lw-cap-el style="font-size:0.9rem;opacity:0.84;margin-top:8px;">Island approach under coastal haze.</figcaption>
+
+  <div class="xh-controls" data-xh-modes="lw-main-stage" role="group" aria-label="Crossover shader mode">
+    <span class="xh-controls-label">Crossover</span>
+    <button type="button" class="xh-btn" aria-pressed="true" data-xh-set-mode="optical">Optical Raw</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="film">35mm Film</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="crt">CRT Beam</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="halftone">Halftone</button>
+    <button type="button" class="xh-btn" aria-pressed="false" data-xh-set-mode="spectral">Spectral Grid</button>
+  </div>
+
+  <figure style="margin:0;">
+    <div class="xh-stage" id="lw-main-stage" data-xh-mode="optical">
+      <img src="/media/showcase-2026-12/exhibit-playground-2026-12.png" width="1920" height="1080" alt="Low Water PNW basalt fjord under golden volumetric shafts">
+    </div>
+    <figcaption data-xh-plate-cap="lw-main-stage" style="margin-top:10px;font-size:0.9rem;color:rgba(241,236,224,0.84);">PNW Basalt Fjord (16x-SSAA RTX 4090): crepuscular shafts, volcanic ridges, dark emerald water reflections, brutalist tide pier.</figcaption>
   </figure>
-  <script>(function(){var box=document.querySelector("[data-lw-controls]"),img=document.querySelector("[data-lw-img]"),cap=document.querySelector("[data-lw-cap-el]");if(!box||!img)return;box.addEventListener("click",function(e){var b=e.target.closest("button[data-lw-src]");if(!b)return;img.src=b.dataset.lwSrc;if(cap)cap.textContent=b.dataset.lwCap||"";box.querySelectorAll("button").forEach(function(x){x.style.borderBottomColor=x===b?"#D97706":"transparent";x.style.fontWeight=x===b?"600":"500";});});})();</script>
+</section>
+
+<section class="ds-sec" id="lw-stills" aria-labelledby="h-lw-stills">
+  <h2 id="h-lw-stills">World Stills &amp; Deterministic Engine Proof</h2>
+  <div class="xh-grid-3">
+    <figure class="xh-plate">
+      <img src="/media/low-water/walk-town-1600.webp" alt="Low Water harbor town render" loading="lazy">
+      <figcaption><strong>Harbor Settlement</strong>Waterline optics and warm lantern bounce.</figcaption>
+    </figure>
+    <figure class="xh-plate">
+      <img src="/media/low-water/walk-forest-1600.webp" alt="Low Water fog forest render" loading="lazy">
+      <figcaption><strong>Fog Forest</strong>Volumetric scattering and N99 8-strip impostor canopy.</figcaption>
+    </figure>
+    <figure class="xh-plate">
+      <img src="/media/low-water/plate-20261118-1500.webp" alt="Low Water full study plate" loading="lazy">
+      <figcaption><strong>Study Plate</strong>Colorimetry and lighting calibration frame.</figcaption>
+    </figure>
+  </div>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">BuildLang 2.0.0 Rules</span><span class="ds-gloss">Game simulation rules compiled in BuildLang and linked into the native C++ host with 40/40 combat traces matching byte-for-byte.</span></li>
+    <li><span class="ds-term">N99 Octahedral Impostors</span><span class="ds-gloss">8-strip octahedral foliage and terrain impostors cutting overdraw by 70.17% across dense coastal scenes.</span></li>
+  </ul>
 </section>
 </article>
