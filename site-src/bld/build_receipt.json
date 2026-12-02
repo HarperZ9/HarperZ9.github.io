@@ -1,9 +1,9 @@
 {
   "compiler": "BuildLang 2.1.0 (site-src/bld/site_compiler.bld)",
   "compiled_pages": 40,
-  "total_bytes": 1651088,
+  "total_bytes": 1668437,
   "pages": [
-    {"source": "site-src/bld/pages/index.rec", "bytes": 48889},
+    {"source": "site-src/bld/pages/index.rec", "bytes": 64341},
     {"source": "site-src/bld/pages/buildlang.rec", "bytes": 40395},
     {"source": "site-src/bld/pages/flywheel.rec", "bytes": 20182},
     {"source": "site-src/bld/pages/cmmns.rec", "bytes": 21968},
@@ -13,7 +13,7 @@
     {"source": "site-src/bld/pages/studio.rec", "bytes": 146370},
     {"source": "site-src/bld/pages/floor.rec", "bytes": 77440},
     {"source": "site-src/bld/pages/architecture.rec", "bytes": 24610},
-    {"source": "site-src/bld/pages/models.rec", "bytes": 24059},
+    {"source": "site-src/bld/pages/models.rec", "bytes": 25956},
     {"source": "site-src/bld/pages/tools.rec", "bytes": 71830},
     {"source": "site-src/bld/pages/research.rec", "bytes": 27028},
     {"source": "site-src/bld/pages/findings.rec", "bytes": 141100},

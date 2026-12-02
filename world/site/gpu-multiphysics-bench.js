@@ -318,7 +318,8 @@ void main() {
     col = mix(col, waterCol, wMask);
   }
 
-  // Volumetric poured liquid jet column descending cleanly into uJetPos
+  // Volumetric poured liquid jet column descending cleanly from coastal mist into uJetPos
+  float jetAlpha = 0.0;
   if (uJetOn > 0.5) {
     // Map uJetPos back into screen coordinates
     float invPersp = mix(0.76, 0.96, pow(clamp((uJetPos.y - 0.08) / 0.86, 0.0, 1.0), 1.08));
@@ -331,10 +332,10 @@ void main() {
     float tAlong = dot(rel, segDir) / segLen;
     if (tAlong >= -0.02 && tAlong <= 1.05) {
       float perp = dot(rel, vec2(-segDir.y, segDir.x));
-      float jetRad = mix(0.036, 0.046, clamp(tAlong, 0.0, 1.0));
-      float wobble = sin(tAlong * 26.0 + uTime * 16.0) * 0.0022;
+      float jetRad = mix(0.030, 0.040, clamp(tAlong, 0.0, 1.0));
+      float wobble = sin(tAlong * 26.0 + uTime * 16.0) * 0.0020;
       float dPerp = abs(perp + wobble);
-      float mask = 1.0 - smoothstep(jetRad * 0.78, jetRad * 1.05, dPerp);
+      float mask = 1.0 - smoothstep(jetRad * 0.76, jetRad * 1.06, dPerp);
       if (mask > 0.001) {
         float cylX = clamp((perp + wobble) / max(0.001, jetRad), -1.0, 1.0);
         float cylZ = sqrt(max(0.0, 1.0 - cylX * cylX));
@@ -342,22 +343,37 @@ void main() {
         float flowStreak = fbm(vec2(cylX * 5.0, tAlong * 16.0 + uTime * 6.5));
         float cNdl = clamp(dot(nCyl, lightDir), 0.0, 1.0);
         float cFres = pow(1.0 - cylZ, 2.6);
-        vec3 jetCol = mix(vec3(0.46, 0.52, 0.53), vec3(0.72, 0.77, 0.75), cNdl * 0.78 + flowStreak * 0.22);
-        jetCol += vec3(0.32, 0.38, 0.42) * cFres;
-        // Soft splash mist at base of column
+        vec3 jetCol = mix(vec3(0.42, 0.50, 0.54), vec3(0.72, 0.78, 0.79), cNdl * 0.78 + flowStreak * 0.22);
+        jetCol += vec3(0.30, 0.38, 0.44) * cFres;
         float baseSoft = smoothstep(-0.02, 0.045, tAlong);
-        col = mix(col, jetCol, mask * baseSoft * 0.90);
+        float topMist = smoothstep(0.99, 0.76, vUv.y);
+        float jm = mask * baseSoft * topMist * 0.90;
+        col = mix(col, jetCol, jm);
+        jetAlpha = max(jetAlpha, jm);
       }
     }
     // Impact aerated spray collar
     float splashD = length((suv - impactScreen) * vec2(1.0, 1.75));
     float spray = exp(-splashD * splashD * 580.0) * (0.45 + 0.55 * vnoise(suv * 80.0 + uTime * 9.0));
-    col = mix(col, vec3(0.80, 0.85, 0.88), clamp(spray * 0.62, 0.0, 0.65));
+    col = mix(col, vec3(0.78, 0.84, 0.88), clamp(spray * 0.62, 0.0, 0.65));
+    jetAlpha = max(jetAlpha, clamp(spray * 0.72, 0.0, 0.72));
   }
+
+  // Borderless brackish estuary shoreline SDF: melts snow bank organically into live storm ocean (ZERO hard box edges!)
+  vec2 estP = (vUv - vec2(0.50, 0.46)) * vec2(1.88, 2.12);
+  float shoreWarp = (fbm(vUv * 4.4 + vec2(0.7, 1.3)) - 0.5) * 0.26 + (vnoise(vUv * 13.0) - 0.5) * 0.07;
+  float shoreDist = length(estP) + shoreWarp;
+  float bankAlpha = 1.0 - smoothstep(0.48, 0.92, shoreDist);
+  float estAlpha = clamp(max(bankAlpha, jetAlpha), 0.0, 1.0);
+
+  // Cool coastal mist blend near feathered shoreline so zero bright halo meets dark swell
+  vec3 mistRim = vec3(0.18, 0.24, 0.29);
+  col = mix(mistRim, col, smoothstep(0.04, 0.46, max(bankAlpha, jetAlpha)));
 
   col = agxTonemap(col);
   float dither = (hash21(gl_FragCoord.xy + fract(uTime) * 31.0) - 0.5) / 255.0;
-  fragColor = vec4(pow(col, vec3(1.0 / 2.2)) + dither, 1.0);
+  vec3 srgb = clamp(pow(col, vec3(1.0 / 2.2)) + dither, vec3(0.0), vec3(0.945));
+  fragColor = vec4(srgb * estAlpha, estAlpha);
 }
 `;
 
@@ -531,13 +547,29 @@ uniform sampler2D uVel;
 uniform sampler2D uCurl;
 uniform vec2 uRes;
 uniform float uTime;
-uniform int uLook; // 0 = Streamline -> Ink -> Pigment progression; 1 = Full Iridescent Curl
+uniform int uLook; // 0 = Translucent Streamline -> Silver Ink -> Electric Pigment; 1 = Full Iridescent Curl
 out vec4 fragColor;
 
 float hash21(vec2 p) {
   p = fract(p * vec2(234.34, 435.345));
   p += dot(p, p + 34.23);
   return fract(p.x * p.y);
+}
+float vnoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x),
+             mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+float fbm(vec2 p) {
+  float s = 0.0, a = 0.5;
+  for (int i = 0; i < 4; i++) {
+    s += a * vnoise(p);
+    p = p * 2.09 + vec2(4.7, 3.3);
+    a *= 0.5;
+  }
+  return s;
 }
 vec3 agxTonemap(vec3 c) {
   c = max(c, vec3(0.0));
@@ -560,8 +592,12 @@ void main() {
   float dB = length(texture(uDye, vUv - vec2(0.0, tx.y * 2.0)).rgb);
   float edge = length(vec2(dR - dL, dT - dB));
 
-  // Smooth activity gate keeps dark quiet regions silky obsidian (zero background noise)
-  float activeMask = smoothstep(0.04, 0.34, dyeL + speed * 0.14);
+  // Organic radial/elliptical estuary feathering so fluid currents dissolve straight into open sea (ZERO box edges!)
+  vec2 estP = (vUv - vec2(0.50, 0.50)) * vec2(1.88, 2.02);
+  float estWarp = (fbm(vUv * 3.6 + vec2(uTime * 0.03, -uTime * 0.02)) - 0.5) * 0.22;
+  float edgeEnv = 1.0 - smoothstep(0.56, 0.98, length(estP) + estWarp);
+
+  float activeMask = smoothstep(0.025, 0.28, dyeL + speed * 0.14);
 
   // Crisp sub-pixel circular tracer sparks strictly inside active vortex shear
   float asp = uRes.x / max(1.0, uRes.y);
@@ -571,47 +607,55 @@ void main() {
   float h = hash21(sCell);
   vec2 jitter = (vec2(h, fract(h * 19.7)) - 0.5) * 0.52;
   float mote = smoothstep(0.095, 0.015, length(sLoc - jitter));
-  mote *= step(0.88, h) * smoothstep(0.35, 1.15, speed + abs(curl) * 0.52) * activeMask;
+  mote *= step(0.87, h) * smoothstep(0.30, 1.10, speed + abs(curl) * 0.55) * activeMask;
 
   vec3 col;
+  float alpha;
   if (uLook == 0) {
-    // VL_Shch progression: Left drafting-paper streamlines -> Center obsidian monochrome ink curl -> Right vivid cobalt/amber/vermilion spirals
-    float splitInk = smoothstep(0.29, 0.40, vUv.x);
-    float splitColor = smoothstep(0.58, 0.70, vUv.x);
+    // Borderless atmospheric progression: Left translucent ivory drafting streamlines -> Center silver-obsidian ink curl -> Right vivid electric pigment spirals
+    float splitInk = smoothstep(0.27, 0.42, vUv.x);
+    float splitColor = smoothstep(0.54, 0.68, vUv.x);
 
-    // Drafting paper grid & crisp graphite streamlines
-    vec2 g = abs(fract(vUv * vec2(32.0, 18.0)) - 0.5);
-    float gridLine = smoothstep(0.47, 0.495, max(g.x, g.y));
-    vec3 paper = mix(vec3(0.92, 0.90, 0.86), vec3(0.83, 0.81, 0.77), gridLine * 0.52);
-    float filament = smoothstep(0.03, 0.44, edge * 2.9 + dyeL * 1.15 + abs(curl) * 0.08 * activeMask);
-    vec3 stagePaper = mix(paper, vec3(0.12, 0.14, 0.18), filament * 0.86);
+    // Translucent fine contour streamline zone (delicate crisp vortex ribbons, zero solid white blob!)
+    float streamFilament = clamp(pow(clamp(edge * 3.8 + abs(curl) * 0.24 * activeMask, 0.0, 1.0), 1.15), 0.0, 1.0);
+    float streamMist = smoothstep(0.08, 0.85, dyeL) * 0.24;
+    vec3 stageStream = mix(vec3(0.08, 0.14, 0.20), vec3(0.88, 0.90, 0.86), clamp(streamFilament * 0.96 + streamMist, 0.0, 0.94));
+    stageStream += vec3(0.32, 0.68, 0.74) * streamFilament * 0.36;
 
-    // Monochrome obsidian ink-curl stage (deep velvet black lit strictly by silky curl & filament gradients)
-    float inkRidge = clamp((edge * 3.4 + abs(curl) * 0.24) * activeMask, 0.0, 1.0);
-    float inkVeil = smoothstep(0.08, 0.85, dyeL) * 0.16;
-    vec3 stageInk = mix(vec3(0.018, 0.022, 0.032), vec3(0.92, 0.94, 0.98), clamp(pow(inkRidge, 1.38) * 0.95 + inkVeil, 0.0, 0.96));
-    stageInk += vec3(0.14, 0.18, 0.24) * smoothstep(0.65, 2.2, speed) * activeMask * 0.28;
+    // Silky silver-ink curl zone floating over coastal mist
+    float inkRidge = clamp((edge * 3.8 + abs(curl) * 0.28) * activeMask, 0.0, 1.0);
+    vec3 stageInk = mix(vec3(0.05, 0.07, 0.10), vec3(0.93, 0.95, 0.98), clamp(pow(inkRidge, 1.25) * 0.96 + smoothstep(0.06, 0.75, dyeL) * 0.24, 0.0, 0.96));
+    stageInk += vec3(0.22, 0.38, 0.48) * smoothstep(0.50, 2.0, speed) * activeMask * 0.34;
 
-    // Rich electric pigment vortices over deep obsidian (cobalt, cyan, amber gold, vermilion)
-    vec3 satDye = pow(clamp(dye * 1.16, 0.0, 1.55), vec3(1.18)) * 1.36;
-    vec3 pigment = vec3(0.018, 0.024, 0.042) + satDye + vec3(0.24, 0.56, 0.94) * pow(clamp(edge * 2.0, 0.0, 1.0), 1.32) * 0.72 * activeMask;
-    pigment += mix(vec3(0.08, 0.74, 0.98), vec3(0.98, 0.54, 0.14), smoothstep(-1.4, 1.4, curl)) * clamp(abs(curl) * 0.16, 0.0, 0.52) * activeMask;
-    pigment += vec3(0.95, 0.97, 1.0) * mote * 0.85;
+    // Vivid electric pigment vortices (cobalt, turquoise, amber gold, vermilion)
+    vec3 satDye = pow(clamp(dye * 1.28, 0.0, 1.65), vec3(1.12)) * 1.48;
+    vec3 pigment = vec3(0.04, 0.06, 0.10) + satDye + vec3(0.28, 0.66, 0.96) * pow(clamp(edge * 2.2, 0.0, 1.0), 1.24) * 0.82 * activeMask;
+    pigment += mix(vec3(0.10, 0.80, 0.98), vec3(0.98, 0.56, 0.16), smoothstep(-1.3, 1.3, curl)) * clamp(abs(curl) * 0.22, 0.0, 0.62) * activeMask;
+    pigment += vec3(0.95, 0.97, 1.0) * mote * 0.90;
 
-    col = mix(stagePaper, stageInk, splitInk);
+    col = mix(stageStream, stageInk, splitInk);
     col = mix(col, pigment, splitColor);
+
+    float streamDensity = clamp(streamFilament * 1.15 + streamMist * 0.85 + abs(curl) * 0.24 + mote, 0.0, 1.0);
+    float fullDensity = clamp(dyeL * 1.35 + edge * 2.4 + abs(curl) * 0.26 + speed * 0.18 + mote, 0.0, 1.0);
+    float density = mix(streamDensity, fullDensity, splitInk);
+    float ambientVeil = smoothstep(0.04, 0.52, density) * 0.90 + smoothstep(0.0, 0.16, density) * 0.10;
+    alpha = clamp(ambientVeil * edgeEnv, 0.0, 0.96);
   } else {
-    // Full-bleed iridescent curl field over obsidian with crisp circular tracer sparks
-    vec3 base = vec3(0.020, 0.023, 0.052);
-    vec3 satDye = pow(clamp(dye * 1.12, 0.0, 1.50), vec3(1.18)) * 1.28;
+    // Full-bleed translucent iridescent curl field floating directly in open coastal water
+    vec3 satDye = pow(clamp(dye * 1.24, 0.0, 1.60), vec3(1.14)) * 1.38;
     vec3 iri = 0.5 + 0.5 * cos(vec3(0.0, 2.05, 4.10) + curl * 0.95 + dyeL * 2.2 + uTime * 0.15);
-    col = base + satDye + iri * (pow(clamp(edge * 2.2, 0.0, 1.0), 1.3) * 0.90 + clamp(abs(curl) * 0.14, 0.0, 0.45)) * activeMask;
-    col += vec3(0.96, 0.92, 1.0) * mote * 0.92;
+    col = vec3(0.04, 0.05, 0.11) + satDye + iri * (pow(clamp(edge * 2.4, 0.0, 1.0), 1.22) * 0.95 + clamp(abs(curl) * 0.18, 0.0, 0.52)) * activeMask;
+    col += vec3(0.96, 0.92, 1.0) * mote * 0.95;
+
+    float density = clamp(dyeL * 1.45 + edge * 2.5 + abs(curl) * 0.30 + speed * 0.20 + mote, 0.0, 1.0);
+    alpha = clamp(smoothstep(0.03, 0.50, density) * 0.95 * edgeEnv, 0.0, 0.96);
   }
 
   col = agxTonemap(col);
   float dither = (hash21(gl_FragCoord.xy + fract(uTime) * 19.0) - 0.5) / 255.0;
-  fragColor = vec4(pow(col, vec3(1.0 / 2.2)) + dither, 1.0);
+  vec3 srgb = clamp(pow(col, vec3(1.0 / 2.2)) + dither, vec3(0.0), vec3(0.945));
+  fragColor = vec4(srgb * alpha, alpha);
 }
 `;
 
@@ -741,21 +785,29 @@ function initClothBench(canvas2d, canvas3d) {
     const h = Math.max(200, Math.round(canvas2d.clientHeight * dpr));
     if (canvas2d.width !== w || canvas2d.height !== h) { canvas2d.width = w; canvas2d.height = h; }
 
-    // Drafting grid paper (#f3efe6 cotton rag)
-    ctx2.fillStyle = "#f3efe6";
+    // Transparent atmospheric drafting space (ZERO opaque white paper box!)
+    ctx2.clearRect(0, 0, w, h);
+
+    // Soft gossamer radial vellum mist halo fading smoothly to 0 before touching any edge
+    const mist = ctx2.createRadialGradient(w * 0.50, h * 0.50, w * 0.04, w * 0.50, h * 0.50, Math.min(w, h) * 0.48);
+    mist.addColorStop(0, "rgba(243, 239, 230, 0.14)");
+    mist.addColorStop(0.62, "rgba(229, 183, 98, 0.05)");
+    mist.addColorStop(1, "rgba(243, 239, 230, 0.0)");
+    ctx2.fillStyle = mist;
     ctx2.fillRect(0, 0, w, h);
 
-    ctx2.strokeStyle = "rgba(20, 18, 16, 0.09)";
-    ctx2.lineWidth = 1;
-    const step = Math.max(14, Math.round(w / 18));
-    for (let gx = step; gx < w; gx += step) {
-      ctx2.beginPath(); ctx2.moveTo(gx + 0.5, 0); ctx2.lineTo(gx + 0.5, h); ctx2.stroke();
+    // Delicate orbital drafting arcs (organic astrolabe-tailor guides, zero square grid!)
+    ctx2.save();
+    ctx2.strokeStyle = "rgba(252, 246, 234, 0.10)";
+    ctx2.lineWidth = 1 * dpr;
+    for (let rIdx = 1; rIdx <= 3; rIdx++) {
+      ctx2.beginPath();
+      ctx2.arc(w * 0.50, h * 0.50, Math.min(w, h) * (0.14 * rIdx), 0, Math.PI * 2);
+      ctx2.stroke();
     }
-    for (let gy = step; gy < h; gy += step) {
-      ctx2.beginPath(); ctx2.moveTo(0, gy + 0.5); ctx2.lineTo(w, gy + 0.5); ctx2.stroke();
-    }
+    ctx2.restore();
 
-    // Draw Front & Back flat sewing pattern panels
+    // Draw Front & Back flat sewing pattern panels as luminous chalk/vellum contours in open air
     const panelCenters = [w * 0.30, w * 0.70];
     const topY = h * 0.14;
     const botY = h * 0.86;
@@ -777,19 +829,19 @@ function initClothBench(canvas2d, canvas3d) {
         ctx2.lineTo(cx + halfW, yy);
       }
       ctx2.closePath();
-      ctx2.fillStyle = "rgba(255, 253, 248, 0.88)";
+      ctx2.fillStyle = "rgba(252, 247, 238, 0.12)";
       ctx2.fill();
-      ctx2.strokeStyle = "#141210";
+      ctx2.strokeStyle = "rgba(252, 246, 234, 0.88)";
       ctx2.lineWidth = 1.6 * dpr;
       ctx2.stroke();
 
-      // Waist dart & centerline grainline
+      // Waist dart & centerline grainline in warm brass
       const waistY = topY + 0.36 * (botY - topY);
       const waistW = targetRadius(0.36) * scaleX * (pIdx === 0 ? 1.0 : 0.96);
       ctx2.save();
       ctx2.setLineDash([4 * dpr, 4 * dpr]);
-      ctx2.strokeStyle = "rgba(138, 68, 5, 0.72)";
-      ctx2.lineWidth = 1.1 * dpr;
+      ctx2.strokeStyle = "rgba(229, 183, 98, 0.82)";
+      ctx2.lineWidth = 1.15 * dpr;
       ctx2.beginPath();
       ctx2.moveTo(cx - waistW, waistY);
       ctx2.lineTo(cx + waistW, waistY);
@@ -799,45 +851,53 @@ function initClothBench(canvas2d, canvas3d) {
       ctx2.restore();
     });
 
-    // Seam stitching links between Front & Back panels
+    // Luminous cyan seam stitching filaments linking Front & Back panels
     ctx2.save();
     ctx2.setLineDash([3 * dpr, 5 * dpr]);
-    ctx2.strokeStyle = "rgba(20, 128, 134, 0.65)";
-    ctx2.lineWidth = 1.2 * dpr;
+    ctx2.strokeStyle = "rgba(103, 232, 220, 0.72)";
+    ctx2.lineWidth = 1.25 * dpr;
     [0.14, 0.36, 0.66, 0.94].forEach((rf) => {
       const yy = topY + rf * (botY - topY);
       const w0 = targetRadius(rf) * scaleX;
       const w1 = targetRadius(rf) * scaleX * 0.96;
       ctx2.beginPath();
       ctx2.moveTo(panelCenters[0] + w0, yy);
-      ctx2.lineTo(panelCenters[1] - w1, yy);
+      ctx2.quadraticCurveTo(w * 0.50, yy - 6 * dpr, panelCenters[1] - w1, yy);
       ctx2.stroke();
     });
     ctx2.restore();
 
-    // Interactive brass seam control nodes (Waist Pinch & Hem Flare)
+    // Interactive glowing brass seam control nodes (Waist Pinch & Hem Flare)
     const wNodeX = panelCenters[0] + targetRadius(0.36) * scaleX;
     const wNodeY = topY + 0.36 * (botY - topY);
     const hNodeX = panelCenters[0] + targetRadius(1.0) * scaleX;
     const hNodeY = botY;
 
     [[wNodeX, wNodeY, "Waist"], [hNodeX, hNodeY, "Hem"]].forEach(([nx, ny, lbl]) => {
+      const glow = ctx2.createRadialGradient(nx, ny, 2 * dpr, nx, ny, 18 * dpr);
+      glow.addColorStop(0, "rgba(229, 183, 98, 0.68)");
+      glow.addColorStop(1, "rgba(229, 183, 98, 0)");
+      ctx2.fillStyle = glow;
       ctx2.beginPath();
-      ctx2.arc(nx, ny, 7 * dpr, 0, Math.PI * 2);
-      ctx2.fillStyle = "#b45309";
+      ctx2.arc(nx, ny, 18 * dpr, 0, Math.PI * 2);
+      ctx2.fill();
+
+      ctx2.beginPath();
+      ctx2.arc(nx, ny, 6.5 * dpr, 0, Math.PI * 2);
+      ctx2.fillStyle = "#e5b762";
       ctx2.fill();
       ctx2.strokeStyle = "#fcf7ee";
-      ctx2.lineWidth = 2 * dpr;
+      ctx2.lineWidth = 1.8 * dpr;
       ctx2.stroke();
-      ctx2.fillStyle = "#141210";
-      ctx2.font = `${Math.round(11 * dpr)}px ui-monospace, monospace`;
-      ctx2.fillText(lbl, nx + 10 * dpr, ny + 4 * dpr);
+      ctx2.fillStyle = "#fcf6ea";
+      ctx2.font = `600 ${Math.round(11 * dpr)}px ui-monospace, monospace`;
+      ctx2.fillText(lbl, nx + 11 * dpr, ny + 4 * dpr);
     });
 
-    ctx2.fillStyle = "#141210";
+    ctx2.fillStyle = "rgba(252, 246, 234, 0.88)";
     ctx2.font = `600 ${Math.round(11 * dpr)}px ui-monospace, monospace`;
-    ctx2.fillText("Front Panel", panelCenters[0] - 32 * dpr, topY - 8 * dpr);
-    ctx2.fillText("Back Panel", panelCenters[1] - 30 * dpr, topY - 8 * dpr);
+    ctx2.fillText("Front Panel", panelCenters[0] - 34 * dpr, topY - 10 * dpr);
+    ctx2.fillText("Back Panel", panelCenters[1] - 32 * dpr, topY - 10 * dpr);
   }
 
   function stepCloth(dt) {
@@ -939,15 +999,19 @@ function initClothBench(canvas2d, canvas3d) {
     const h = Math.max(200, Math.round(canvas3d.clientHeight * dpr));
     if (canvas3d.width !== w || canvas3d.height !== h) { canvas3d.width = w; canvas3d.height = h; }
 
-    // Studio seamless cyclorama backdrop
-    const bg = ctx3.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, "#101622");
-    bg.addColorStop(1, "#090d16");
-    ctx3.fillStyle = bg;
+    // Transparent atmospheric stage (ZERO dark rectangular box!)
+    ctx3.clearRect(0, 0, w, h);
+
+    // Soft coastal aura behind floating 3D draped garment
+    const aura = ctx3.createRadialGradient(w * 0.5, h * 0.48, w * 0.05, w * 0.5, h * 0.48, Math.min(w, h) * 0.48);
+    aura.addColorStop(0, "rgba(103, 232, 220, 0.14)");
+    aura.addColorStop(0.58, "rgba(229, 183, 98, 0.05)");
+    aura.addColorStop(1, "rgba(10, 14, 24, 0)");
+    ctx3.fillStyle = aura;
     ctx3.fillRect(0, 0, w, h);
 
     // Subtle studio floor shadow ellipse & matte atelier dress-form stand
-    ctx3.fillStyle = "rgba(0, 0, 0, 0.42)";
+    ctx3.fillStyle = "rgba(0, 0, 0, 0.34)";
     ctx3.beginPath();
     ctx3.ellipse(w * 0.5, h * 0.89, w * 0.25, h * 0.046, 0, 0, Math.PI * 2);
     ctx3.fill();
@@ -1162,7 +1226,10 @@ function initOcclusionLayerInspector(root) {
     `).join("");
 
     togglesEl.innerHTML = spec.layers.map((layer) => `
-      <button type="button" class="ae-hair-btn mp-layer-toggle" data-toggle-layer="${layer.id}" aria-pressed="true">${layer.label}</button>
+      <button type="button" class="ae-orbit-node is-compact mp-layer-toggle" data-toggle-layer="${layer.id}" aria-pressed="true">
+        <span class="ae-orbit-dot" aria-hidden="true"></span>
+        <span class="ae-orbit-lbl">${layer.label}</span>
+      </button>
     `).join("");
 
     togglesEl.querySelectorAll("[data-toggle-layer]").forEach((btn) => {
@@ -1224,7 +1291,8 @@ function bootMultiphysicsBench() {
   if (!glCanvas) return;
 
   const gl = glCanvas.getContext("webgl2", {
-    alpha: false,
+    alpha: true,
+    premultipliedAlpha: true,
     antialias: false,
     depth: false,
     stencil: false,
@@ -1441,22 +1509,22 @@ function bootMultiphysicsBench() {
       gl.clearColor(0, 0, 0, 1);
       gl.clear(gl.COLOR_BUFFER_BIT);
     });
-    // Seed crisp multi-band vortex dipoles across all three zones with balanced chroma over dark negative space
+    // Seed lush multi-band vortex dipoles well inside the feathered estuary envelope
     const dipoles = [
-      [0.12, 0.44,  3.6,  1.2, [0.16, 0.24, 0.34]],
-      [0.24, 0.58,  3.2, -1.5, [0.14, 0.22, 0.32]],
-      [0.42, 0.38,  3.4,  2.1, [0.14, 0.28, 0.38]],
-      [0.52, 0.62, -2.8, -2.2, [0.10, 0.22, 0.38]],
-      [0.68, 0.34,  3.1,  2.4, [0.06, 0.34, 0.46]],
-      [0.75, 0.68, -2.6, -2.3, [0.46, 0.28, 0.06]],
-      [0.86, 0.44, -2.9,  1.8, [0.45, 0.12, 0.09]],
-      [0.64, 0.54,  2.6, -1.9, [0.24, 0.11, 0.44]],
+      [0.20, 0.44,  3.8,  1.4, [0.22, 0.30, 0.40]],
+      [0.30, 0.58,  3.4, -1.7, [0.18, 0.28, 0.38]],
+      [0.44, 0.38,  3.6,  2.2, [0.18, 0.34, 0.44]],
+      [0.52, 0.62, -3.0, -2.3, [0.14, 0.28, 0.44]],
+      [0.64, 0.36,  3.3,  2.5, [0.08, 0.42, 0.56]],
+      [0.72, 0.64, -2.8, -2.4, [0.54, 0.34, 0.08]],
+      [0.80, 0.46, -3.1,  1.9, [0.54, 0.16, 0.12]],
+      [0.60, 0.54,  2.8, -2.0, [0.30, 0.14, 0.52]],
     ];
     for (let s = 0; s < 64; s++) {
       if (s === 0 || s === 18 || s === 36) {
         dipoles.forEach(([px, py, vx, vy, col], idx) => {
-          const wob = Math.sin(s * 0.17 + idx) * 0.032;
-          splatFluid(px, py + wob, vx * 1.18, vy * 1.18, col, 0.0016);
+          const wob = Math.sin(s * 0.17 + idx) * 0.030;
+          splatFluid(px, py + wob, vx * 1.20, vy * 1.20, col, 0.0018);
         });
       }
       stepFluid(0.016);
@@ -1527,18 +1595,36 @@ function bootMultiphysicsBench() {
 
   function renderSubcontrols() {
     if (!subBar) return;
-    const audioBtn = `<button type="button" class="ae-hair-btn" data-mp-act="toggle-audio" aria-pressed="${audioOn}">${audioOn ? "Modal Sound On" : "Enable Modal Collision Sound"}</button>`;
+    const audioBtn = `<button type="button" class="ae-orbit-node is-compact" data-mp-act="toggle-audio" aria-pressed="${audioOn}" style="--node-hue:#e5b762;">
+      <span class="ae-orbit-glyph" aria-hidden="true"><svg viewBox="-12 -12 24 24"><circle cx="-3" cy="0" r="2.2" fill="currentColor"/><path d="M1 -4 A5 5 0 0 1 1 4 M4 -7 A9 9 0 0 1 4 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      <span class="ae-orbit-lbl">${audioOn ? "Modal Sound On" : "Enable Modal Collision Sound"}</span>
+    </button>`;
     if (mode === "erosion") {
       subBar.innerHTML = `
-        <button type="button" class="ae-hair-btn" data-mp-act="toggle-jet" aria-pressed="${jetOn}">${jetOn ? "Pouring Stream Active" : "Resume Stream"}</button>
-        <button type="button" class="ae-hair-btn" data-mp-act="reset-snow">Fresh Snow Bed</button>
+        <button type="button" class="ae-orbit-node is-compact" data-mp-act="toggle-jet" aria-pressed="${jetOn}" style="--node-hue:#67e8dc;">
+          <span class="ae-orbit-dot" aria-hidden="true"></span>
+          <span class="ae-orbit-lbl">${jetOn ? "Pouring Stream Active" : "Resume Stream"}</span>
+        </button>
+        <button type="button" class="ae-orbit-node is-compact" data-mp-act="reset-snow" style="--node-hue:#f8f2e6;">
+          <span class="ae-orbit-dot" aria-hidden="true"></span>
+          <span class="ae-orbit-lbl">Fresh Snow Bed</span>
+        </button>
         ${audioBtn}
       `;
     } else if (mode === "vortices") {
       subBar.innerHTML = `
-        <button type="button" class="ae-hair-btn" data-mp-act="look-0" aria-pressed="${vortexLook === 0}">Streamline to Pigment</button>
-        <button type="button" class="ae-hair-btn" data-mp-act="look-1" aria-pressed="${vortexLook === 1}">Iridescent Curl Field</button>
-        <button type="button" class="ae-hair-btn" data-mp-act="reset-fluid">Seed Fresh Vortices</button>
+        <button type="button" class="ae-orbit-node is-compact" data-mp-act="look-0" aria-pressed="${vortexLook === 0}" style="--node-hue:#67e8dc;">
+          <span class="ae-orbit-dot" aria-hidden="true"></span>
+          <span class="ae-orbit-lbl">Streamline to Pigment</span>
+        </button>
+        <button type="button" class="ae-orbit-node is-compact" data-mp-act="look-1" aria-pressed="${vortexLook === 1}" style="--node-hue:#f5b95b;">
+          <span class="ae-orbit-dot" aria-hidden="true"></span>
+          <span class="ae-orbit-lbl">Iridescent Curl Field</span>
+        </button>
+        <button type="button" class="ae-orbit-node is-compact" data-mp-act="reset-fluid" style="--node-hue:#c4b5fd;">
+          <span class="ae-orbit-dot" aria-hidden="true"></span>
+          <span class="ae-orbit-lbl">Seed Fresh Vortices</span>
+        </button>
         ${audioBtn}
       `;
     } else {
@@ -1661,6 +1747,9 @@ function bootMultiphysicsBench() {
     if (!gpuReady || glCanvas.hidden) return;
     resizeGl();
     const w = glCanvas.width, h = glCanvas.height;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
     if (mode === "erosion") {
       drawPass(erRen, null, w, h, (u) => {
         bindTex(0, erState.read.tex, u.uState);

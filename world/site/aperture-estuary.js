@@ -380,6 +380,14 @@ const LOW_WATER_ERAS = [
   },
 ];
 
+const LOW_WATER_TIDE_PTS = [
+  { x: 14, y: 14 },
+  { x: 118, y: 28 },
+  { x: 210, y: 39 },
+  { x: 314, y: 50 },
+  { x: 406, y: 34 },
+];
+
 function initLowWaterTideline() {
   const wrap = document.querySelector("[data-ae-tideline]");
   if (!wrap) return;
@@ -388,15 +396,21 @@ function initLowWaterTideline() {
   const datumEl = document.querySelector("[data-era-datum]");
   const titleEl = wrap.querySelector("[data-era-title]");
   const bodyEl = wrap.querySelector("[data-era-body]");
+  const marker = wrap.querySelector("[data-tide-marker]");
 
   function setEra(idx) {
     const clamped = Math.max(0, Math.min(LOW_WATER_ERAS.length - 1, idx));
     const era = LOW_WATER_ERAS[clamped];
+    const pt = LOW_WATER_TIDE_PTS[clamped] || LOW_WATER_TIDE_PTS[0];
     if (range) range.value = String(clamped);
     btns.forEach((b, i) => b.setAttribute("aria-pressed", i === clamped ? "true" : "false"));
     if (datumEl) datumEl.textContent = era.datum;
     if (titleEl) titleEl.textContent = era.title;
     if (bodyEl) bodyEl.textContent = era.body;
+    if (marker) {
+      marker.setAttribute("cx", String(pt.x));
+      marker.setAttribute("cy", String(pt.y));
+    }
   }
 
   range?.addEventListener("input", () => setEra(Number.parseInt(range.value, 10) || 0));
@@ -837,24 +851,190 @@ function initOverheadCatenaryHarp() {
   requestAnimationFrame(draw);
 }
 
+const RIVER_NODES = [
+  { id: "buildos",    label: "BuildOS",                x: 96,   y: 72,  cat: "systems",  color: "#c4b5fd", note: "Ring -1 UEFI bare-metal kernel feeding native memory, interrupts, and hardware isolation into BuildLang v2.1.0." },
+  { id: "buildlang",  label: "BuildLang 2.1.0",        x: 266,  y: 158, cat: "systems",  color: "#a78bfa", note: "Self-hosted effect-typed compiler compiling Debuild, Superframe, RAW DX12, frontier model kernels, and all 40 pages." },
+  { id: "debuild",    label: "Debuild N93",            x: 118,  y: 252, cat: "systems",  color: "#d8b4fe", note: "Cleanroom PE64 and ELF64 binary lifter feeding verified intermediate representations back into BuildLang and WARDEN." },
+  { id: "superframe", label: "Superframe 2.1.0",       x: 468,  y: 66,  cat: "graphics", color: "#67e8dc", note: "Multi-medium studio uniting one deterministic material recipe across RAW DX12, Wave 2 DAW, and RGBA layer models." },
+  { id: "raw",        label: "RAW DX12 7.1.0",         x: 496,  y: 162, cat: "graphics", color: "#38bdf8", note: "583/583 verified D3D12+DXR temporal renderer driving Low Water lighting and deterministic frame oracle checks." },
+  { id: "wave2",      label: "Wave 2 DAW & N116",      x: 454,  y: 258, cat: "graphics", color: "#5eead4", note: "Physical-model acoustics and MLS-MPM/VBD multiphysics coupling modal sound into Low Water and Gather/Distill." },
+  { id: "lowwater",   label: "Low Water N67",          x: 664,  y: 204, cat: "graphics", color: "#2dd4bf", note: "Five-era deterministic harbour simulation driven by RAW DX12 optics, Wave 2 sound, and ArcTactician game AI." },
+  { id: "models",     label: "Frontier Model Lab",     x: 706,  y: 84,  cat: "models",   color: "#f5b95b", note: "HyperSym-SDM, DyLoMo-LayerFlow, ArcTactician, KleeneOracle-3V, and BuildCost-HilbNet verified by Flywheel oracles." },
+  { id: "gather",     label: "Gather, Distill & N118", x: 848,  y: 258, cat: "commons",  color: "#a3e67a", note: "Zero-token deterministic full-timeline capture and distillation feeding CMMNS 3.12.0 and local model training." },
+  { id: "flywheel",   label: "Flywheel 2.2.0",         x: 904,  y: 126, cat: "commons",  color: "#facc15", note: "33 verification packages sealing offline SHA-256 receipts from compilers, models, and renderers into CMMNS and WARDEN." },
+  { id: "cmmns",      label: "CMMNS 3.12.0",           x: 1056, y: 214, cat: "commons",  color: "#86efac", note: "1,800-test local-first archival commons and 53,000+ Daylight captures preserving signed provenance across every tool." },
+  { id: "warden",     label: "WARDEN & Phantom",       x: 1046, y: 78,  cat: "security", color: "#fb7185", note: "59-module anti-cheat, N100 Sentinel, and formal binary assurance closing the defensive loop back into BuildLang." },
+];
+
+const RIVER_EDGES = [
+  ["buildos", "buildlang"],
+  ["debuild", "buildlang"],
+  ["debuild", "warden"],
+  ["buildlang", "superframe"],
+  ["buildlang", "raw"],
+  ["buildlang", "wave2"],
+  ["buildlang", "models"],
+  ["buildlang", "flywheel"],
+  ["superframe", "raw"],
+  ["superframe", "models"],
+  ["raw", "lowwater"],
+  ["raw", "flywheel"],
+  ["wave2", "lowwater"],
+  ["wave2", "gather"],
+  ["lowwater", "models"],
+  ["models", "flywheel"],
+  ["models", "gather"],
+  ["gather", "cmmns"],
+  ["flywheel", "cmmns"],
+  ["flywheel", "warden"],
+  ["cmmns", "warden"],
+];
+
 function initEcosystemDirectory() {
   const root = document.querySelector("[data-ae-ecosystem]");
   if (!root) return;
   const filterBtns = [...root.querySelectorAll("[data-eco-cat]")];
-  const rows = [...root.querySelectorAll("[data-eco-group]")];
+  const streams = [...root.querySelectorAll("[data-eco-group]")];
   const searchInput = root.querySelector("[data-eco-search]");
   const resultsList = root.querySelector("[data-eco-results]");
+  const riverSvg = root.querySelector("[data-river-svg]");
+  const riverNodesWrap = root.querySelector("[data-river-nodes]");
+  const riverReadout = root.querySelector("[data-river-readout]");
   let catalogCache = null;
+  let activeCat = "all";
+  let focusedStarId = null;
+
+  // Build interactive curved Bezier relational filament river (inspired by Superframe Sankey fiber plate)
+  const nodeById = new Map(RIVER_NODES.map((n) => [n.id, n]));
+  let edgeEls = [];
+  let starEls = [];
+
+  if (riverSvg && riverNodesWrap) {
+    const ns = "http://www.w3.org/2000/svg";
+    const mk = (tag, attrs = {}) => {
+      const el = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+      return el;
+    };
+    const defs = mk("defs");
+    riverSvg.innerHTML = "";
+    riverSvg.appendChild(defs);
+
+    RIVER_EDGES.forEach(([fromId, toId], idx) => {
+      const a = nodeById.get(fromId);
+      const b = nodeById.get(toId);
+      if (!a || !b) return;
+      const gid = `ae-rgrad-${idx}`;
+      const lg = mk("linearGradient", {
+        id: gid,
+        gradientUnits: "userSpaceOnUse",
+        x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+      });
+      lg.appendChild(mk("stop", { offset: "0%", "stop-color": a.color, "stop-opacity": "0.92" }));
+      lg.appendChild(mk("stop", { offset: "100%", "stop-color": b.color, "stop-opacity": "0.92" }));
+      defs.appendChild(lg);
+
+      const dx = Math.abs(b.x - a.x);
+      const cOff = Math.max(68, dx * 0.46);
+      const bow = ((idx % 3) - 1) * 18;
+      const d = `M ${a.x} ${a.y} C ${a.x + cOff} ${a.y + bow}, ${b.x - cOff} ${b.y - bow}, ${b.x} ${b.y}`;
+      const path = mk("path", {
+        class: "ae-river-filament",
+        d,
+        stroke: `url(#${gid})`,
+        fill: "none",
+        "data-from": fromId,
+        "data-to": toId,
+      });
+      riverSvg.appendChild(path);
+      edgeEls.push(path);
+    });
+
+    riverNodesWrap.innerHTML = RIVER_NODES.map((n) => `
+      <button type="button" class="ae-river-star" data-star-id="${n.id}" data-star-cat="${n.cat}" style="left:${((n.x / 1160) * 100).toFixed(2)}%;top:${((n.y / 320) * 100).toFixed(2)}%;--star-hue:${n.color};">
+        <span class="ae-star-orb" aria-hidden="true"></span>
+        <span class="ae-star-lbl">${esc(n.label)}</span>
+      </button>
+    `).join("");
+
+    starEls = [...riverNodesWrap.querySelectorAll("[data-star-id]")];
+  }
+
+  function syncRiverHighlight() {
+    if (!starEls.length) return;
+    if (focusedStarId) {
+      const connected = new Set([focusedStarId]);
+      edgeEls.forEach((p) => {
+        const hit = p.dataset.from === focusedStarId || p.dataset.to === focusedStarId;
+        p.classList.toggle("is-lit", hit);
+        p.classList.toggle("is-dim", !hit);
+        if (hit) {
+          connected.add(p.dataset.from);
+          connected.add(p.dataset.to);
+        }
+      });
+      starEls.forEach((s) => {
+        const id = s.dataset.starId;
+        s.classList.toggle("is-active", id === focusedStarId);
+        s.classList.toggle("is-linked", connected.has(id));
+        s.classList.toggle("is-dim", !connected.has(id));
+      });
+      const node = nodeById.get(focusedStarId);
+      if (riverReadout && node) riverReadout.textContent = `${node.label}: ${node.note}`;
+      return;
+    }
+
+    if (activeCat !== "all") {
+      const inCat = new Set(RIVER_NODES.filter((n) => n.cat === activeCat).map((n) => n.id));
+      edgeEls.forEach((p) => {
+        const hit = inCat.has(p.dataset.from) || inCat.has(p.dataset.to);
+        p.classList.toggle("is-lit", hit);
+        p.classList.toggle("is-dim", !hit);
+      });
+      starEls.forEach((s) => {
+        const hit = inCat.has(s.dataset.starId);
+        s.classList.toggle("is-active", hit);
+        s.classList.toggle("is-linked", hit);
+        s.classList.toggle("is-dim", !hit);
+      });
+      return;
+    }
+
+    edgeEls.forEach((p) => { p.classList.remove("is-lit", "is-dim"); });
+    starEls.forEach((s) => { s.classList.remove("is-active", "is-linked", "is-dim"); });
+    if (riverReadout) {
+      riverReadout.textContent = "Hover or focus any star along the river to trace how silicon, optics, frontier models, verification, and assurance feed one another.";
+    }
+  }
+
+  starEls.forEach((star) => {
+    const id = star.dataset.starId;
+    const enter = () => { focusedStarId = id; syncRiverHighlight(); };
+    const leave = () => { if (focusedStarId === id) { focusedStarId = null; syncRiverHighlight(); } };
+    star.addEventListener("pointerenter", enter);
+    star.addEventListener("focus", enter);
+    star.addEventListener("pointerleave", leave);
+    star.addEventListener("blur", leave);
+    star.addEventListener("click", () => {
+      const cat = star.dataset.starCat;
+      const targetBtn = filterBtns.find((b) => b.dataset.ecoCat === cat);
+      if (targetBtn) targetBtn.click();
+      focusedStarId = id;
+      syncRiverHighlight();
+    });
+  });
 
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const cat = btn.dataset.ecoCat;
+      activeCat = btn.dataset.ecoCat || "all";
+      focusedStarId = null;
       filterBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
-      rows.forEach((r) => { r.hidden = cat !== "all" && r.dataset.ecoGroup !== cat; });
+      streams.forEach((r) => { r.hidden = activeCat !== "all" && r.dataset.ecoGroup !== activeCat; });
       if (searchInput && searchInput.value.trim()) {
         searchInput.value = "";
         if (resultsList) { resultsList.innerHTML = ""; resultsList.hidden = true; }
       }
+      syncRiverHighlight();
     });
   });
 
@@ -877,12 +1057,17 @@ function initEcosystemDirectory() {
     if (!q) {
       resultsList.hidden = true;
       resultsList.innerHTML = "";
-      rows.forEach((r) => { r.hidden = false; });
+      streams.forEach((r) => { r.hidden = activeCat !== "all" && r.dataset.ecoGroup !== activeCat; });
+      syncRiverHighlight();
       return;
     }
-    rows.forEach((r) => {
+    streams.forEach((r) => {
       r.hidden = !r.textContent.toLowerCase().includes(q);
     });
+    const matchedStar = RIVER_NODES.find((n) => `${n.label} ${n.note}`.toLowerCase().includes(q));
+    focusedStarId = matchedStar ? matchedStar.id : null;
+    syncRiverHighlight();
+
     const repos = await ensureCatalog();
     const matches = repos.filter((item) => {
       const blob = `${item.name || ""} ${item.description || ""} ${item.domain || ""} ${item.category || ""}`.toLowerCase();
@@ -899,6 +1084,8 @@ function initEcosystemDirectory() {
     }).join("");
     resultsList.hidden = false;
   });
+
+  syncRiverHighlight();
 }
 
 function bootApertureEstuary() {
