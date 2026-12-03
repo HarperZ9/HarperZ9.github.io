@@ -241,7 +241,7 @@ html[data-v5-scheme="rag-light"] .v3-world-mark {
 .v5-sheet-stage h1 {
   margin: 0;
   max-width: 18ch;
-  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif;
+  font-family: "Accession Display Var", "Accession Display", sans-serif;
   font-size: clamp(2.5rem, 6.2vw, 5.2rem);
   font-weight: 740;
   line-height: 0.96;
@@ -298,7 +298,7 @@ html[data-v5-scheme="rag-light"] .v3-world-mark {
   padding: 4px 0;
   margin: 0;
   cursor: pointer;
-  font-family: var(--face-text, "Accession Text Var", system-ui, sans-serif);
+  font-family: var(--face-text, "Accession Text Var", sans-serif);
   font-size: 0.88rem;
   font-weight: 500;
   letter-spacing: -0.005em;
@@ -321,7 +321,7 @@ html[data-v5-scheme="rag-light"] .v3-world-mark {
 
 .v5-dial-caption {
   margin: 0;
-  font-family: var(--face-text, "Accession Text Var", system-ui, sans-serif);
+  font-family: var(--face-text, "Accession Text Var", sans-serif);
   font-size: 0.85rem;
   line-height: 1.4;
   color: var(--v5-stage-muted);

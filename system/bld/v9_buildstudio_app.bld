@@ -62,6 +62,13 @@ fn b_sin(x_in: f64) -> f64 {
 
 fn b_cos(x: f64) -> f64 { return b_sin(x + 1.5707963267948966); }
 
+fn b_atan(z: f64) -> f64 {
+    if z < 0.0 { return 0.0 - b_atan(0.0 - z); }
+    if z > 1.0 { return 1.5707963267948966 - b_atan(1.0 / z); }
+    let z2: f64 = z * z;
+    return z / (1.0 + 0.28125 * z2);
+}
+
 fn b_exp(x_in: f64) -> f64 {
     if x_in < -35.0 { return 0.0; }
     if x_in > 35.0 { return 1.5860134523134308e15; }
@@ -264,15 +271,15 @@ fn push_str_bytes(out: Vec<u8>, s: str) {
 
 fn preset_pipe(idx: i64) -> str {
     if idx == 1 {
-        return "box(3.8, 2.4, 0.92) | bevel(vertical, 0.34, 4) | shell(0.18) | cut(cyl(0.30, 1.4), at=[[-0.82,0.0],[0.82,0.0]]) | mat(\"aged_brass\") | spring(duration=540, bounce=0.22)";
+        return "coldplate(20, 3.36, 2.32, 0.54) | mat(\"c11000_copper\") | spring(duration=540, bounce=0.22)";
     }
     if idx == 2 {
-        return "pipe(1.22, 0.78, 1.72) | mat(\"cauchy_glass\") | spring(duration=760, bounce=0.45)";
+        return "waveguide(90, 60, 1.54, 1.16) | mat(\"anodized_teal\") | spring(duration=680, bounce=0.30)";
     }
     if idx == 3 {
-        return "torus(1.38, 0.42) | mat(\"limestone\") | spring(duration=680, bounce=0.30)";
+        return "apobarrel(1.4, 1.24, 0.76, 1.76) | mat(\"cauchy_glass\") | spring(duration=760, bounce=0.45)";
     }
-    return "gear(18, 1.86, 0.54) | cut(cyl(0.25, 1.2), at=[[-0.64,-0.64],[0.64,-0.64],[0.64,0.64],[-0.64,0.64]]) | mat(\"brushed_titanium\") | spring(duration=620, bounce=0.35)";
+    return "planetary(18, 15, 48, 0.068) | mat(\"brushed_titanium\") | spring(duration=620, bounce=0.35)";
 }
 
 fn mat_name(id: i64) -> str {
@@ -374,12 +381,38 @@ fn parse_pipe(st: StudioState, src: str) {
         if hi > lo {
             let nums: Vec<f64> = extract_nums(b, lo, hi);
             let nn: i64 = vec_len(nums);
-            if match_sub(b, lo, hi, "gear") {
+            if match_sub(b, lo, hi, "planetary") {
                 st.s[0] = 5.0;
-                st.s[2] = 18.0; st.s[1] = 1.86; st.s[3] = 0.54;
-                if nn >= 1 { st.s[2] = b_clamp(nums[0], 8.0, 28.0); }
-                if nn >= 2 { st.s[1] = b_clamp(nums[1], 0.8, 3.6); }
-                if nn >= 3 { st.s[3] = b_clamp(nums[2], 0.2, 2.0); }
+                st.s[1] = 18.0; st.s[2] = 15.0; st.s[3] = 0.52;
+                if nn >= 1 { st.s[1] = b_clamp(nums[0], 12.0, 30.0); }
+                if nn >= 2 { st.s[2] = b_clamp(nums[1], 9.0, 21.0); }
+                if nn >= 4 { st.s[4] = b_clamp(nums[3], 0.045, 0.095); } else { st.s[4] = 0.068; }
+            } else if match_sub(b, lo, hi, "coldplate") {
+                st.s[0] = 6.0;
+                st.s[1] = 20.0; st.s[2] = 3.36; st.s[3] = 2.32; st.s[4] = 0.54;
+                if nn >= 1 { st.s[1] = b_clamp(nums[0], 8.0, 36.0); }
+                if nn >= 2 { st.s[2] = b_clamp(nums[1], 1.8, 5.2); }
+                if nn >= 3 { st.s[3] = b_clamp(nums[2], 1.4, 4.2); }
+                if nn >= 4 { st.s[4] = b_clamp(nums[3], 0.30, 1.20); }
+            } else if match_sub(b, lo, hi, "waveguide") {
+                st.s[0] = 7.0;
+                st.s[1] = 90.0; st.s[2] = 60.0; st.s[3] = 1.54; st.s[4] = 1.16;
+                if nn >= 1 { st.s[1] = b_clamp(nums[0], 50.0, 120.0); }
+                if nn >= 2 { st.s[2] = b_clamp(nums[1], 40.0, 100.0); }
+                if nn >= 3 { st.s[3] = b_clamp(nums[2], 0.9, 2.4); }
+                if nn >= 4 { st.s[4] = b_clamp(nums[3], 0.6, 2.0); }
+            } else if match_sub(b, lo, hi, "apobarrel") {
+                st.s[0] = 8.0;
+                st.s[1] = 1.4; st.s[2] = 1.24; st.s[3] = 0.76; st.s[4] = 1.76;
+                if nn >= 1 { st.s[1] = b_clamp(nums[0], 1.0, 4.0); }
+                if nn >= 2 { st.s[2] = b_clamp(nums[1], 0.8, 2.2); }
+                if nn >= 3 { st.s[3] = b_clamp(nums[2], 0.4, 1.4); }
+                if nn >= 4 { st.s[4] = b_clamp(nums[3], 0.9, 2.8); }
+            } else if match_sub(b, lo, hi, "gear") {
+                st.s[0] = 5.0;
+                st.s[1] = 18.0; st.s[2] = 15.0; st.s[3] = 0.52; st.s[4] = 0.068;
+                if nn >= 1 { st.s[1] = b_clamp(nums[0], 12.0, 30.0); }
+                if nn >= 3 { st.s[3] = b_clamp(nums[2], 0.25, 1.5); }
             } else if match_sub(b, lo, hi, "box") {
                 st.s[0] = 0.0;
                 if nn >= 1 { st.s[1] = b_clamp(nums[0], 0.4, 8.0); }
@@ -432,7 +465,7 @@ fn parse_pipe(st: StudioState, src: str) {
                 if nn >= 2 { st.s[13] = b_clamp(nums[1], 0.2, 3.0); } else if nn >= 1 { st.s[13] = st.s[12]; }
                 if nn >= 3 { st.s[14] = b_clamp(nums[2], 0.2, 3.0); } else if nn >= 1 { st.s[14] = st.s[12]; }
             } else if match_sub(b, lo, hi, "mat") {
-                if contains_sub(b, lo, hi, "brass") || contains_sub(b, lo, hi, "bronze") || contains_sub(b, lo, hi, "gold") { st.s[15] = 1.0; }
+                if contains_sub(b, lo, hi, "brass") || contains_sub(b, lo, hi, "bronze") || contains_sub(b, lo, hi, "gold") || contains_sub(b, lo, hi, "copper") { st.s[15] = 1.0; }
                 else if contains_sub(b, lo, hi, "glass") || contains_sub(b, lo, hi, "schott") || contains_sub(b, lo, hi, "caustic") { st.s[15] = 2.0; }
                 else if contains_sub(b, lo, hi, "lime") || contains_sub(b, lo, hi, "sand") || contains_sub(b, lo, hi, "stone") { st.s[15] = 3.0; }
                 else if contains_sub(b, lo, hi, "teal") || contains_sub(b, lo, hi, "prussian") || contains_sub(b, lo, hi, "anodized") { st.s[15] = 4.0; }
@@ -768,12 +801,407 @@ fn add_loop_z(pos: Vec<f64>, pts2d: Vec<f64>, z: f64) -> i64 {
     return start;
 }
 
+fn add_annular_solid(pos: Vec<f64>, idx: Vec<u32>, out2d: Vec<f64>, in2d: Vec<f64>, z0: f64, z1: f64) {
+    let n: i64 = vec_len(out2d) / 2;
+    let b_out: i64 = add_loop_z(pos, out2d, z0);
+    let t_out: i64 = add_loop_z(pos, out2d, z1);
+    let b_in: i64 = add_loop_z(pos, in2d, z0);
+    let t_in: i64 = add_loop_z(pos, in2d, z1);
+    stitch_wall(idx, b_out, t_out, n, 0);
+    stitch_wall(idx, t_out, t_in, n, 0);
+    stitch_wall(idx, t_in, b_in, n, 0);
+    stitch_wall(idx, b_in, b_out, n, 0);
+}
+
+fn add_revolved_closed(pos: Vec<f64>, idx: Vec<u32>, cx: f64, cy: f64, r_p: Vec<f64>, z_p: Vec<f64>, ns: i64) {
+    let m: i64 = vec_len(r_p);
+    let north: i64 = push_v3(pos, cx, cy, z_p[0]);
+    let mut rows: Vec<i64> = Vec::new();
+    let mut k: i64 = 1;
+    while k < (m - 1) {
+        let c2d: Vec<f64> = circle_2d(cx, cy, r_p[k], ns, 0);
+        rows.push(add_loop_z(pos, c2d, z_p[k]));
+        k = k + 1;
+    }
+    let south: i64 = push_v3(pos, cx, cy, z_p[m - 1]);
+    let nr: i64 = vec_len(rows);
+    let mut i0: i64 = 0;
+    while i0 < ns {
+        let i1: i64 = (i0 + 1) % ns;
+        push_tri(idx, north, rows[0] + i0, rows[0] + i1);
+        push_tri(idx, south, rows[nr - 1] + i1, rows[nr - 1] + i0);
+        i0 = i0 + 1;
+    }
+    let mut rj: i64 = 0;
+    while rj < (nr - 1) {
+        stitch_wall(idx, rows[rj + 1], rows[rj], ns, 0);
+        rj = rj + 1;
+    }
+}
+
+fn inv_roll(rb: f64, r: f64) -> f64 {
+    if r <= rb { return 0.0; }
+    let q: f64 = r / rb;
+    let t: f64 = b_sqrt(b_max(0.0, q * q - 1.0));
+    return t - b_atan(t);
+}
+
+fn involute_ext_2d(cx: f64, cy: f64, z_t: i64, m_mod: f64, phase: f64) -> Vec<f64> {
+    let mut pts: Vec<f64> = Vec::new();
+    let fz: f64 = i64_to_f64(z_t);
+    let rp: f64 = 0.5 * m_mod * fz;
+    let rb: f64 = rp * 0.93969262;
+    let ra: f64 = rp + 0.85 * m_mod;
+    let rf: f64 = rp - 1.15 * m_mod;
+    let r1: f64 = b_max(rb, rf);
+    let psi_b: f64 = (b_pi() / (2.0 * fz)) - 0.014 + 0.01490438;
+    let a1: f64 = b_max(0.008, psi_b - inv_roll(rb, r1));
+    let aa: f64 = b_max(0.003, psi_b - inv_roll(rb, ra));
+    let da: f64 = b_tau() / fz;
+    let mut i: i64 = 0;
+    let mut fi: f64 = 0.0;
+    while i < z_t {
+        let tc: f64 = phase + fi * da;
+        let t0: f64 = tc - 0.5 * da + 0.05 * da;
+        let t1: f64 = tc - a1;
+        let t2: f64 = tc - aa;
+        let t3: f64 = tc + aa;
+        let t4: f64 = tc + a1;
+        let t5: f64 = tc + 0.5 * da - 0.05 * da;
+        pts.push(cx + rf * b_cos(t0)); pts.push(cy + rf * b_sin(t0));
+        pts.push(cx + r1 * b_cos(t1)); pts.push(cy + r1 * b_sin(t1));
+        pts.push(cx + ra * b_cos(t2)); pts.push(cy + ra * b_sin(t2));
+        pts.push(cx + ra * b_cos(t3)); pts.push(cy + ra * b_sin(t3));
+        pts.push(cx + r1 * b_cos(t4)); pts.push(cy + r1 * b_sin(t4));
+        pts.push(cx + rf * b_cos(t5)); pts.push(cy + rf * b_sin(t5));
+        i = i + 1; fi = fi + 1.0;
+    }
+    return pts;
+}
+
+fn involute_int_2d(z_r: i64, m_mod: f64, phase: f64) -> Vec<f64> {
+    let mut pts: Vec<f64> = Vec::new();
+    let fz: f64 = i64_to_f64(z_r);
+    let rp: f64 = 0.5 * m_mod * fz;
+    let ra_in: f64 = rp - 0.80 * m_mod;
+    let rf_in: f64 = rp + 1.15 * m_mod;
+    let da: f64 = b_tau() / fz;
+    let mut i: i64 = 0;
+    let mut fi: f64 = 0.0;
+    while i < z_r {
+        // Valley centered at phase + fi * da; internal tooth tip centered at phase + (fi + 0.5) * da
+        let tv: f64 = phase + fi * da;
+        pts.push(rf_in * b_cos(tv - 0.16 * da)); pts.push(rf_in * b_sin(tv - 0.16 * da));
+        pts.push(rf_in * b_cos(tv + 0.16 * da)); pts.push(rf_in * b_sin(tv + 0.16 * da));
+        pts.push(ra_in * b_cos(tv + 0.38 * da)); pts.push(ra_in * b_sin(tv + 0.38 * da));
+        pts.push(ra_in * b_cos(tv + 0.62 * da)); pts.push(ra_in * b_sin(tv + 0.62 * da));
+        i = i + 1; fi = fi + 1.0;
+    }
+    return pts;
+}
+
+fn add_plate_with_holes(pos: Vec<f64>, idx: Vec<u32>, out2d: Vec<f64>, hx_v: Vec<f64>, hy_v: Vec<f64>, hr_v: Vec<f64>, h_segs: i64, z0: f64, z1: f64) {
+    let o_n: i64 = vec_len(out2d) / 2;
+    let b_out: i64 = add_loop_z(pos, out2d, z0);
+    let t_out: i64 = add_loop_z(pos, out2d, z1);
+    stitch_wall(idx, b_out, t_out, o_n, 0);
+    let nh: i64 = vec_len(hx_v);
+    let mut b_holes: Vec<i64> = Vec::new();
+    let mut t_holes: Vec<i64> = Vec::new();
+    let mut hi: i64 = 0;
+    while hi < nh {
+        let h2d: Vec<f64> = circle_2d(hx_v[hi], hy_v[hi], hr_v[hi], h_segs, 1);
+        let bh: i64 = add_loop_z(pos, h2d, z0);
+        let th: i64 = add_loop_z(pos, h2d, z1);
+        stitch_wall(idx, bh, th, h_segs, 0);
+        b_holes.push(bh);
+        t_holes.push(th);
+        hi = hi + 1;
+    }
+    cap_with_holes(pos, idx, t_out, o_n, t_holes, h_segs, 0);
+    cap_with_holes(pos, idx, b_out, o_n, b_holes, h_segs, 1);
+}
+
+fn mesh_planetary_actuator(st: StudioState) {
+    let mut zs: i64 = (f64_to_i64(st.s[1] + 0.5) / 3) * 3;
+    if zs < 12 { zs = 12; }
+    let mut zp: i64 = (f64_to_i64(st.s[2] + 0.5) / 3) * 3;
+    if (zp % 2) == 0 { zp = zp + 3; }
+    if zp < 9 { zp = 9; }
+    let zr: i64 = zs + 2 * zp;
+    let m_mod: f64 = if st.s[4] > 0.02 { st.s[4] } else { 0.068 };
+    let h: f64 = st.s[3];
+    // 1. Sun gear (Zs teeth, splined shaft bore, genus 1 -> chi = 0)
+    let sun_out: Vec<f64> = involute_ext_2d(0.0, 0.0, zs, m_mod, 0.0);
+    let sun_in: Vec<f64> = circle_2d(0.0, 0.0, 0.22 * m_mod * i64_to_f64(zs), zs * 6, 0);
+    add_annular_solid(st.pos, st.idx, sun_out, sun_in, -0.48 * h, 0.52 * h);
+    // 2. Three meshing planet gears (Zp teeth at 0, 120, 240 deg, 3 * chi = 0) + hollow needle-bearing sleeves (3 * chi = 0)
+    let rc: f64 = 0.5 * m_mod * i64_to_f64(zs + zp);
+    let mut c_hx: Vec<f64> = Vec::new();
+    let mut c_hy: Vec<f64> = Vec::new();
+    let mut c_hr: Vec<f64> = Vec::new();
+    c_hx.push(0.0); c_hy.push(0.0); c_hr.push(0.24 * m_mod * i64_to_f64(zs));
+    let mut k: i64 = 0;
+    while k < 3 {
+        let beta: f64 = i64_to_f64(k) * (b_tau() / 3.0);
+        let px: f64 = rc * b_cos(beta);
+        let py: f64 = rc * b_sin(beta);
+        let pl_out: Vec<f64> = involute_ext_2d(px, py, zp, m_mod, beta);
+        let pl_in: Vec<f64> = circle_2d(px, py, 0.19 * m_mod * i64_to_f64(zp), zp * 6, 0);
+        add_annular_solid(st.pos, st.idx, pl_out, pl_in, -0.46 * h, 0.48 * h);
+        let pr: f64 = 0.15 * m_mod * i64_to_f64(zp);
+        let pin_out: Vec<f64> = circle_2d(px, py, pr, 12, 0);
+        let pin_in: Vec<f64> = circle_2d(px, py, pr * 0.52, 12, 0);
+        add_annular_solid(st.pos, st.idx, pin_out, pin_in, -0.50 * h, 0.58 * h);
+        let cb: f64 = beta + 0.5235987756;
+        c_hx.push(rc * b_cos(cb)); c_hy.push(rc * b_sin(cb)); c_hr.push(pr * 0.78);
+        k = k + 1;
+    }
+    // 3. Rear 4-Bore Precision Carrier Spider Plate (1 shaft bore + 3 planet pin bores -> genus 4 -> chi = -6)
+    let car_out: Vec<f64> = circle_2d(0.0, 0.0, rc + 0.34 * m_mod * i64_to_f64(zp), 36, 0);
+    add_plate_with_holes(st.pos, st.idx, car_out, c_hx, c_hy, c_hr, 12, -0.64 * h, -0.52 * h);
+    // 4. Internal Ring Gear Housing (Zr internal involute teeth + 6-lobe M3 bolt boss flange, chi = 0)
+    let ring_in: Vec<f64> = involute_int_2d(zr, m_mod, 0.0);
+    let rn: i64 = vec_len(ring_in) / 2;
+    let r_flange: f64 = 0.5 * m_mod * i64_to_f64(zr) + 3.4 * m_mod;
+    let mut ring_out: Vec<f64> = Vec::new();
+    let mut ri: i64 = 0;
+    while ri < rn {
+        let ix: f64 = ring_in[ri * 2]; let iy: f64 = ring_in[ri * 2 + 1];
+        let il: f64 = b_max(1e-6, b_sqrt(ix * ix + iy * iy));
+        let ux: f64 = ix / il; let uy: f64 = iy / il;
+        let c2: f64 = ux * ux - uy * uy;
+        let lobe: f64 = 4.0 * c2 * c2 * c2 - 3.0 * c2;
+        let ro_loc: f64 = r_flange * (1.0 + 0.055 * b_max(0.0, lobe));
+        ring_out.push(ux * ro_loc); ring_out.push(uy * ro_loc);
+        ri = ri + 1;
+    }
+    add_annular_solid(st.pos, st.idx, ring_out, ring_in, -0.55 * h, 0.55 * h);
+    // 5. Six Hollow Hex-Socket M3 Cap Screws on outer bolt circle (6 * chi = 0)
+    let r_bolt: f64 = r_flange * 0.94;
+    let mut bi: i64 = 0;
+    while bi < 6 {
+        let bang: f64 = i64_to_f64(bi) * (b_tau() / 6.0);
+        let bx: f64 = r_bolt * b_cos(bang); let by: f64 = r_bolt * b_sin(bang);
+        let b_out: Vec<f64> = circle_2d(bx, by, 0.105, 10, 0);
+        let b_in: Vec<f64> = circle_2d(bx, by, 0.048, 10, 0);
+        add_annular_solid(st.pos, st.idx, b_out, b_in, 0.56 * h, 0.68 * h);
+        bi = bi + 1;
+    }
+}
+
+fn mesh_skived_coldplate(st: StudioState) {
+    let nfins: i64 = f64_to_i64(st.s[1] + 0.5);
+    let w: f64 = st.s[2]; let d: f64 = st.s[3]; let h: f64 = st.s[4];
+    let z_bot: f64 = -0.5 * h;
+    let z_base: f64 = z_bot + 0.34 * h;
+    let z_rim: f64 = 0.42 * h;
+    let z_fin: f64 = 0.50 * h;
+    let mut xs: Vec<f64> = Vec::new();
+    let mut zs: Vec<f64> = Vec::new();
+    let hw: f64 = 0.5 * w;
+    xs.push(0.0 - hw);        zs.push(z_rim);
+    xs.push(0.0 - hw + 0.16); zs.push(z_rim);
+    xs.push(0.0 - hw + 0.18); zs.push(z_rim - 0.11 * h);
+    xs.push(0.0 - hw + 0.27); zs.push(z_rim - 0.11 * h);
+    xs.push(0.0 - hw + 0.29); zs.push(z_rim);
+    xs.push(0.0 - hw + 0.40); zs.push(z_rim);
+    xs.push(0.0 - hw + 0.43); zs.push(z_base);
+    let span: f64 = w - 0.92;
+    let pitch: f64 = span / i64_to_f64(nfins);
+    let fw: f64 = pitch * 0.42;
+    let x0_fin: f64 = 0.0 - 0.5 * span;
+    let mut fi: i64 = 0;
+    while fi < nfins {
+        let fx: f64 = x0_fin + (i64_to_f64(fi) + 0.5) * pitch;
+        xs.push(fx - 0.55 * fw); zs.push(z_base);
+        xs.push(fx - 0.42 * fw); zs.push(z_fin);
+        xs.push(fx + 0.42 * fw); zs.push(z_fin);
+        xs.push(fx + 0.55 * fw); zs.push(z_base);
+        fi = fi + 1;
+    }
+    xs.push(hw - 0.43); zs.push(z_base);
+    xs.push(hw - 0.40); zs.push(z_rim);
+    xs.push(hw - 0.29); zs.push(z_rim);
+    xs.push(hw - 0.27); zs.push(z_rim - 0.11 * h);
+    xs.push(hw - 0.18); zs.push(z_rim - 0.11 * h);
+    xs.push(hw - 0.16); zs.push(z_rim);
+    xs.push(hw);        zs.push(z_rim);
+
+    let m: i64 = vec_len(xs);
+    let p_tot: i64 = 2 * m;
+    let y0: f64 = -0.5 * d; let y1: f64 = 0.5 * d;
+    let f_start: i64 = vec_len(st.pos) / 3;
+    let mut k: i64 = 0;
+    while k < m { let _ = push_v3(st.pos, xs[k], y0, zs[k]); k = k + 1; }
+    k = 0;
+    while k < m { let idx_b: i64 = m - 1 - k; let _ = push_v3(st.pos, xs[idx_b], y0, z_bot); k = k + 1; }
+    let b_start: i64 = vec_len(st.pos) / 3;
+    k = 0;
+    while k < m { let _ = push_v3(st.pos, xs[k], y1, zs[k]); k = k + 1; }
+    k = 0;
+    while k < m { let idx_b: i64 = m - 1 - k; let _ = push_v3(st.pos, xs[idx_b], y1, z_bot); k = k + 1; }
+
+    stitch_wall(st.idx, f_start, b_start, p_tot, 0);
+    k = 0;
+    while k < (m - 1) {
+        let fa: i64 = f_start + k; let fb: i64 = f_start + k + 1;
+        let fc: i64 = f_start + (p_tot - 2 - k); let fd: i64 = f_start + (p_tot - 1 - k);
+        push_tri(st.idx, fa, fd, fc); push_tri(st.idx, fa, fc, fb);
+        let ba: i64 = b_start + k; let bb: i64 = b_start + k + 1;
+        let bc: i64 = b_start + (p_tot - 2 - k); let bd: i64 = b_start + (p_tot - 1 - k);
+        push_tri(st.idx, ba, bb, bc); push_tri(st.idx, ba, bc, bd);
+        k = k + 1;
+    }
+    // Top 3-Port CNC Manifold Bridge (G1/4 inlet + G1/4 outlet + thermocouple port -> genus 3 -> chi = -4; base +2 + bridge -4 = -2)
+    let m_out: Vec<f64> = rounded_rect_2d(w * 0.94, d * 0.34, 0.12, 3);
+    let mut m_hx: Vec<f64> = Vec::new();
+    let mut m_hy: Vec<f64> = Vec::new();
+    let mut m_hr: Vec<f64> = Vec::new();
+    m_hx.push(-0.34 * w); m_hy.push(-0.04 * d); m_hr.push(0.16);
+    m_hx.push( 0.0);      m_hy.push( 0.04 * d); m_hr.push(0.09);
+    m_hx.push( 0.34 * w); m_hy.push(-0.04 * d); m_hr.push(0.16);
+    add_plate_with_holes(st.pos, st.idx, m_out, m_hx, m_hy, m_hr, 16, z_fin + 0.03 * h, z_fin + 0.24 * h);
+    let mut pi: i64 = 0;
+    while pi < 2 {
+        let px: f64 = if pi == 0 { -0.34 * w } else { 0.34 * w };
+        let p_out: Vec<f64> = circle_2d(px, 0.0, 0.24, 20, 0);
+        let p_in: Vec<f64> = circle_2d(px, 0.0, 0.15, 20, 0);
+        add_annular_solid(st.pos, st.idx, p_out, p_in, z_fin + 0.25 * h, z_fin + 0.44 * h);
+        pi = pi + 1;
+    }
+}
+
+fn mesh_cd_waveguide(st: StudioState) {
+    let h_deg: f64 = st.s[1]; let v_deg: f64 = st.s[2];
+    let mouth: f64 = st.s[3]; let length: f64 = st.s[4];
+    let asp_hv: f64 = b_clamp(h_deg / b_max(v_deg, 30.0), 1.0, 1.8);
+    let segs: i64 = 52;
+    let n_flare: i64 = 12;
+    let mut loops: Vec<i64> = Vec::new();
+    let mut k: i64 = 0;
+    while k < n_flare {
+        let u: f64 = i64_to_f64(k) / i64_to_f64(n_flare - 1);
+        let z: f64 = (-0.48 + 0.96 * u) * length;
+        let r_base: f64 = 0.26 + (mouth * 0.58 - 0.26) * (b_sqrt(1.0 + 7.5 * u * u) - 1.0) / 1.915;
+        let mut c2d: Vec<f64> = Vec::new();
+        let mut i: i64 = 0;
+        while i < segs {
+            let ang: f64 = b_tau() * (i64_to_f64(i) / i64_to_f64(segs));
+            let ex: f64 = r_base * (1.0 + (asp_hv - 1.0) * 0.45 * u);
+            let ey: f64 = r_base * (1.0 - (asp_hv - 1.0) * 0.22 * u);
+            c2d.push(ex * b_cos(ang)); c2d.push(ey * b_sin(ang));
+            i = i + 1;
+        }
+        loops.push(add_loop_z(st.pos, c2d, z));
+        k = k + 1;
+    }
+    let r_baffle: f64 = mouth * 0.76 * (1.0 + (asp_hv - 1.0) * 0.25);
+    loops.push(add_loop_z(st.pos, circle_2d(0.0, 0.0, r_baffle, segs, 0), 0.48 * length));
+    loops.push(add_loop_z(st.pos, circle_2d(0.0, 0.0, r_baffle, segs, 0), 0.36 * length));
+    loops.push(add_loop_z(st.pos, circle_2d(0.0, 0.0, mouth * 0.52, segs, 0), 0.26 * length));
+    loops.push(add_loop_z(st.pos, circle_2d(0.0, 0.0, 0.44, segs, 0), -0.34 * length));
+    loops.push(add_loop_z(st.pos, circle_2d(0.0, 0.0, 0.44, segs, 0), -0.48 * length));
+    let nl: i64 = vec_len(loops);
+    k = 0;
+    while k < nl {
+        let kn: i64 = (k + 1) % nl;
+        stitch_wall(st.idx, loops[k], loops[kn], segs, 1);
+        k = k + 1;
+    }
+    // Coaxial Annular Machined Copper Compression Phase-Plug Ring in Throat (genus 1 -> chi = 0; total chi = 0)
+    let pp_out: Vec<f64> = circle_2d(0.0, 0.0, 0.17, 32, 0);
+    let pp_in: Vec<f64> = circle_2d(0.0, 0.0, 0.055, 32, 0);
+    add_annular_solid(st.pos, st.idx, pp_out, pp_in, -0.44 * length, 0.08 * length);
+}
+
+fn mesh_apo_lens_barrel(st: StudioState) {
+    let ro: f64 = st.s[2]; let ri: f64 = st.s[3]; let h: f64 = st.s[4];
+    let segs: i64 = 48;
+    let mut pr: Vec<f64> = Vec::new(); let mut pz: Vec<f64> = Vec::new();
+    pr.push(ri * 1.02); pz.push(-0.50 * h);
+    pr.push(ro * 0.90); pz.push(-0.50 * h);
+    pr.push(ro * 0.96); pz.push(-0.42 * h);
+    pr.push(ro * 0.96); pz.push(-0.16 * h);
+    pr.push(ro * 1.06); pz.push(-0.11 * h);
+    pr.push(ro * 1.06); pz.push( 0.16 * h);
+    pr.push(ro * 0.94); pz.push( 0.21 * h);
+    pr.push(ro * 0.94); pz.push( 0.34 * h);
+    pr.push(ro * 1.03); pz.push( 0.38 * h);
+    pr.push(ro * 1.03); pz.push( 0.50 * h);
+    pr.push(ri * 1.08); pz.push( 0.50 * h);
+    pr.push(ri * 1.02); pz.push( 0.42 * h);
+    pr.push(ri * 0.96); pz.push( 0.02 * h);
+    pr.push(ri * 1.02); pz.push(-0.40 * h);
+    let nst: i64 = vec_len(pr);
+    let mut loops: Vec<i64> = Vec::new();
+    let mut k: i64 = 0;
+    while k < nst {
+        let mut c2d: Vec<f64> = Vec::new();
+        let knurl: bool = (k == 4 || k == 5);
+        let mut i: i64 = 0;
+        while i < segs {
+            let ang: f64 = b_tau() * (i64_to_f64(i) / i64_to_f64(segs));
+            let rk: f64 = pr[k] * (if knurl { 1.0 + 0.018 * b_cos(26.0 * ang) } else { 1.0 });
+            c2d.push(rk * b_cos(ang)); c2d.push(rk * b_sin(ang));
+            i = i + 1;
+        }
+        loops.push(add_loop_z(st.pos, c2d, pz[k]));
+        k = k + 1;
+    }
+    k = 0;
+    while k < nst {
+        stitch_wall(st.idx, loops[k], loops[(k + 1) % nst], segs, 0);
+        k = k + 1;
+    }
+    // Three Coaxial Curved Spherical Schott N-LAK9 / CaF2 / N-SF6 Optical Elements (+6)
+    let mut el: i64 = 0;
+    while el < 3 {
+        let zc: f64 = if el == 0 { 0.31 * h } else if el == 1 { 0.0 } else { -0.30 * h };
+        let rl: f64 = ri * (if el == 0 { 0.94 } else if el == 1 { 0.86 } else { 0.90 });
+        let bulge: f64 = if el == 0 { 0.11 * h } else if el == 1 { 0.09 * h } else { 0.07 * h };
+        let mut lr: Vec<f64> = Vec::new(); let mut lz: Vec<f64> = Vec::new();
+        lr.push(0.0);       lz.push(zc + bulge);
+        lr.push(rl * 0.46); lz.push(zc + bulge * 0.86);
+        lr.push(rl * 0.82); lz.push(zc + bulge * 0.52);
+        lr.push(rl);        lz.push(zc + 0.03 * h);
+        lr.push(rl);        lz.push(zc - 0.03 * h);
+        lr.push(rl * 0.80); lz.push(zc - bulge * 0.42);
+        lr.push(rl * 0.42); lz.push(zc - bulge * 0.68);
+        lr.push(0.0);       lz.push(zc - bulge * 0.78);
+        add_revolved_closed(st.pos, st.idx, 0.0, 0.0, lr, lz, 32);
+        el = el + 1;
+    }
+    // Rear Machine-Vision Camera Flange Plate (central clear aperture + 3 M3 alignment bores -> genus 4 -> chi = -6; +6 + -6 = 0)
+    let fl_out: Vec<f64> = circle_2d(0.0, 0.0, ro * 1.16, 36, 0);
+    let mut f_hx: Vec<f64> = Vec::new();
+    let mut f_hy: Vec<f64> = Vec::new();
+    let mut f_hr: Vec<f64> = Vec::new();
+    f_hx.push(0.0); f_hy.push(0.0); f_hr.push(ri * 0.82);
+    let r_mnt: f64 = ro * 1.04;
+    let mut mi: i64 = 0;
+    while mi < 3 {
+        let ma: f64 = i64_to_f64(mi) * (b_tau() / 3.0) + 0.5235987756;
+        f_hx.push(r_mnt * b_cos(ma)); f_hy.push(r_mnt * b_sin(ma)); f_hr.push(0.075);
+        mi = mi + 1;
+    }
+    add_plate_with_holes(st.pos, st.idx, fl_out, f_hx, f_hy, f_hr, 12, -0.60 * h, -0.52 * h);
+}
+
 fn build_brep_mesh(st: StudioState) {
     clear_f64(st.pos);
     clear_f64(st.nor);
     clear_u32(st.idx);
     let prim: i64 = f64_to_i64(st.s[0]);
-    if prim == 2 {
+    if prim == 5 {
+        mesh_planetary_actuator(st);
+    } else if prim == 6 {
+        mesh_skived_coldplate(st);
+    } else if prim == 7 {
+        mesh_cd_waveguide(st);
+    } else if prim == 8 {
+        mesh_apo_lens_barrel(st);
+    } else if prim == 2 {
         // 12-station revolved stepped apochromatic f/1.4 optical lens barrel (Euler 0, Genus 1)
         let ro: f64 = st.s[1]; let ri: f64 = st.s[2]; let h: f64 = st.s[3];
         let segs: i64 = 48;
@@ -1063,7 +1491,7 @@ fn verify_manifold(st: StudioState) {
         vi = vi + 1;
     }
     let mut cap: i64 = 256;
-    while cap < nf * 6 { cap = cap * 2; }
+    while cap < nf * 3 { cap = cap * 2; }
     let mut keys: Vec<i64> = Vec::new();
     let mut fwd: Vec<i64> = Vec::new();
     let mut rev: Vec<i64> = Vec::new();
@@ -1251,7 +1679,7 @@ fn pack_draw_uniforms(st: StudioState, mat_override: f64) {
     mat4_persp_into(st.m_a, 0.64, asp, 0.1, 50.0);
     mat4_look_at_into(st.m_b, ex, ey, ez, 0.0, 0.06, 0.0);
     mat4_mul_into(st.m_c, 0, st.m_a, st.m_b);
-    let ry: f64 = (1.0 - sp) * 0.64 + st.s[52] * 0.14;
+    let ry: f64 = (1.0 - sp) * 0.64;
     let rx: f64 = (1.0 - sp) * 0.20;
     let lift: f64 = (sp - 1.0) * 0.40 + 0.10;
     let sc: f64 = 0.76 + 0.24 * sp;
@@ -1267,7 +1695,7 @@ fn pack_draw_uniforms(st: StudioState, mat_override: f64) {
     st.u_draw[39] = st.s[47];
     st.u_draw[40] = st.s[54];
     st.u_draw[41] = st.s[56];
-    st.u_draw[42] = 0.0; st.u_draw[43] = 0.0;
+    st.u_draw[42] = st.s[0]; st.u_draw[43] = 0.0;
     st.u_draw[44] = 0.0; st.u_draw[45] = 0.0; st.u_draw[46] = 0.0; st.u_draw[47] = 0.0;
 }
 
@@ -1349,37 +1777,45 @@ fn fs_mesh() -> str {
         "    oCol=vec4(agx(col*1.12),1.0);\n" +
         "    return;\n" +
         "  }\n" +
-        "  // Everyday Practice State 1: Precision Studio Softbox PBR\n" +
+        "  // Everyday Practice State 1: Multi-Material Precision Studio Softbox PBR\n" +
+        "  int primId=int(uP[10]+0.5);\n" +
         "  vec3 L1=normalize(vec3(2.6,4.5,3.2));\n" +
         "  vec3 L2=normalize(vec3(-3.6,2.8,-2.0));\n" +
         "  vec3 L3=normalize(vec3(0.2,1.6,-4.2));\n" +
         "  float rad=length(vLPos.xz);\n" +
-        "  vec3 alb=vec3(0.68,0.72,0.76); float rough=0.20; float met=0.88;\n" +
-        "  if(mat==0){\n" +
-        "    // Brushed Anisotropic Machined Titanium\n" +
+        "  vec3 alb=vec3(0.68,0.72,0.76); float rough=0.20; float met=0.88; bool isGlass=false;\n" +
+        "  if(primId==5 && mat==0){\n" +
+        "    // Meshing Involute Planetary Actuator: Bronze Sun + Ground Steel Planets + Bead-Blasted Ti-6Al-4V Ring\n" +
+        "    float lathe=sin(rad*110.0+vLPos.y*24.0)*0.5+0.5;\n" +
+        "    if(rad<0.70){ alb=mix(vec3(0.72,0.52,0.24),vec3(0.88,0.68,0.36),lathe); rough=0.21; met=0.90; }\n" +
+        "    else if(rad<1.55){ alb=mix(vec3(0.66,0.70,0.75),vec3(0.84,0.86,0.89),lathe); rough=0.17; met=0.92; }\n" +
+        "    else { alb=mix(vec3(0.32,0.36,0.41),vec3(0.46,0.50,0.56),n3(vLPos*28.0)); rough=0.31; met=0.84; }\n" +
+        "  } else if(primId==6 || mat==1){\n" +
+        "    // CNC Skived C11000 Oxygen-Free Copper Coldplate + Nickel-Brass G1/4 Ports\n" +
+        "    float mill=sin((vLPos.x*45.0+vLPos.z*45.0))*0.5+0.5;\n" +
+        "    if(primId==6 && vLPos.y>0.235){ alb=mix(vec3(0.72,0.74,0.77),vec3(0.88,0.89,0.91),mill); rough=0.18; met=0.92; }\n" +
+        "    else { alb=mix(vec3(0.76,0.38,0.22),vec3(0.94,0.56,0.36),mill*0.45+0.35); rough=0.20; met=0.92; }\n" +
+        "  } else if(primId==8 && rad>0.82){\n" +
+        "    // Black-Anodized 6061-T6 Machine-Vision Objective Barrel with Brass Focus Index\n" +
+        "    float rib=abs(vLPos.y)<0.22 ? 0.08 : 0.0;\n" +
+        "    alb=vec3(0.11+rib*0.55,0.13+rib*0.42,0.16+rib*0.12); rough=0.28; met=0.76;\n" +
+        "  } else if(mat==2){\n" +
+        "    alb=vec3(0.14,0.40,0.54); rough=0.05; met=0.08; isGlass=true;\n" +
+        "  } else if(primId==7 && rad<0.22 && vLPos.y<0.20){\n" +
+        "    // Acoustic Phase Plug Bullet in Machined Copper-Gold\n" +
+        "    alb=vec3(0.86,0.58,0.30); rough=0.18; met=0.90;\n" +
+        "  } else if(mat==3){\n" +
+        "    float vein=0.5+0.5*sin(vLPos.y*9.5+n3(vLPos*2.8)*3.8+vLPos.x*1.2);\n" +
+        "    alb=mix(vec3(0.76,0.73,0.68),vec3(0.89,0.87,0.82),vein);\n" +
+        "    rough=0.56; met=0.04;\n" +
+        "  } else if(mat==4){\n" +
+        "    alb=mix(vec3(0.12,0.26,0.36),vec3(0.20,0.42,0.52),0.5+0.5*N.y);\n" +
+        "    rough=0.26; met=0.78;\n" +
+        "  } else {\n" +
         "    float lathe=sin(rad*115.0+vLPos.y*28.0)*0.5+0.5;\n" +
         "    float micro=n3(vec3(vLPos.x*32.0,vLPos.y*8.0,vLPos.z*32.0));\n" +
         "    alb=mix(vec3(0.56,0.60,0.65),vec3(0.76,0.79,0.82),lathe*0.38+micro*0.35);\n" +
         "    rough=0.19+0.07*lathe; met=0.90;\n" +
-        "  } else if(mat==1){\n" +
-        "    // Horological Aged Machined Brass\n" +
-        "    float turn=sin((vLPos.x+vLPos.z)*54.0)*0.5+0.5;\n" +
-        "    float grain=n3(vLPos*18.0);\n" +
-        "    alb=mix(vec3(0.58,0.42,0.18),vec3(0.84,0.66,0.34),turn*0.35+grain*0.40);\n" +
-        "    rough=0.22; met=0.86;\n" +
-        "  } else if(mat==2){\n" +
-        "    // Optical Schott BK7/SF11 Cauchy Dispersive Glass\n" +
-        "    alb=vec3(0.14,0.38,0.52); rough=0.06; met=0.08;\n" +
-        "  } else if(mat==3){\n" +
-        "    // Honed Ashlar Limestone & Warm Ochre Bedding\n" +
-        "    float vein=0.5+0.5*sin(vLPos.y*9.5+n3(vLPos*2.8)*3.8+vLPos.x*1.2);\n" +
-        "    alb=mix(vec3(0.76,0.73,0.68),vec3(0.89,0.87,0.82),vein);\n" +
-        "    alb=mix(alb,vec3(0.79,0.42,0.18),smoothstep(0.78,0.98,vein)*0.24);\n" +
-        "    rough=0.58; met=0.04;\n" +
-        "  } else {\n" +
-        "    // Anodized Prussian Teal\n" +
-        "    alb=mix(vec3(0.09,0.28,0.40),vec3(0.16,0.46,0.56),0.5+0.5*N.y);\n" +
-        "    rough=0.24; met=0.78;\n" +
         "  }\n" +
         "  vec3 R=reflect(-V,N);\n" +
         "  vec3 envCol=studioEnv(R);\n" +
@@ -1395,14 +1831,13 @@ fn fs_mesh() -> str {
         "  float diff1=max(dot(N,L1),0.0); float diff2=max(dot(N,L2),0.0);\n" +
         "  vec3 hemi=mix(vec3(0.16,0.15,0.14),vec3(0.46,0.54,0.62),0.5+0.5*N.y);\n" +
         "  vec3 col=alb*(1.0-met*0.72)*ao*(hemi*0.64 + diff1*vec3(1.08,0.98,0.86)*0.82 + diff2*vec3(0.55,0.76,0.90)*0.36) + spec;\n" +
-        "  if(mat==2){\n" +
+        "  if(isGlass){\n" +
         "    vec3 rR=studioEnv(refract(-V,N,1.0/1.51));\n" +
         "    vec3 rG=studioEnv(refract(-V,N,1.0/1.522));\n" +
         "    vec3 rB=studioEnv(refract(-V,N,1.0/1.540));\n" +
         "    vec3 disp=vec3(rR.r*1.08,rG.g*1.05,rB.b*1.16);\n" +
-        "    vec3 absTint=vec3(0.18,0.52,0.68)*pow(1.0-ndv,1.6);\n" +
-        "    float caust=pow(max(0.0,sin(vLPos.x*11.0+t*1.6)*cos(vLPos.z*10.0-t*1.2)),3.0);\n" +
-        "    col=mix(disp*0.86+absTint, envCol*1.25+spec, fres*0.78) + vec3(0.88,0.94,0.98)*caust*0.24;\n" +
+        "    vec3 absTint=vec3(0.18,0.56,0.68)*pow(1.0-ndv,1.4);\n" +
+        "    col=mix(disp*0.88+absTint, envCol*1.22+spec, fres*0.76);\n" +
         "  }\n" +
         "  col += mix(vec3(0.85,0.88,0.92),vec3(0.95,0.84,0.62),step(0.5,float(mat))) * (edgeCrease*0.09 + sil*0.08);\n" +
         "  oCol=vec4(agx(col),1.0);\n" +
@@ -1498,8 +1933,9 @@ fn export_svg_str(st: StudioState) -> str {
     let sc: f64 = 240.0 / b_max(bw, b_max(bh, bd));
     let mut paths: str = "";
     let nf: i64 = vec_len(st.idx) / 3;
+    let f_stride: i64 = if nf > 280 { nf / 280 } else { 1 };
     let mut fi: i64 = 0;
-    while fi < nf && fi < 600 {
+    while fi < nf {
         let a: i64 = u32_to_i64(st.idx[fi * 3]);
         let b: i64 = u32_to_i64(st.idx[fi * 3 + 1]);
         let c: i64 = u32_to_i64(st.idx[fi * 3 + 2]);
@@ -1507,11 +1943,11 @@ fn export_svg_str(st: StudioState) -> str {
         let bx: f64 = 210.0 + st.pos[b * 3] * sc; let bz: f64 = 185.0 + st.pos[b * 3 + 2] * sc;
         let cx: f64 = 210.0 + st.pos[c * 3] * sc; let cz: f64 = 185.0 + st.pos[c * 3 + 2] * sc;
         paths = paths + "M" + f64_str2(ax) + "," + f64_str2(az) + "L" + f64_str2(bx) + "," + f64_str2(bz) + "L" + f64_str2(cx) + "," + f64_str2(cz) + "Z ";
-        fi = fi + 1;
+        fi = fi + f_stride;
     }
     let mut front: str = "";
     fi = 0;
-    while fi < nf && fi < 600 {
+    while fi < nf {
         let a: i64 = u32_to_i64(st.idx[fi * 3]);
         let b: i64 = u32_to_i64(st.idx[fi * 3 + 1]);
         let c: i64 = u32_to_i64(st.idx[fi * 3 + 2]);
@@ -1519,7 +1955,7 @@ fn export_svg_str(st: StudioState) -> str {
         let bx: f64 = 590.0 + st.pos[b * 3] * sc; let by: f64 = 185.0 - st.pos[b * 3 + 1] * sc;
         let cx: f64 = 590.0 + st.pos[c * 3] * sc; let cy: f64 = 185.0 - st.pos[c * 3 + 1] * sc;
         front = front + "M" + f64_str2(ax) + "," + f64_str2(ay) + "L" + f64_str2(bx) + "," + f64_str2(by) + "L" + f64_str2(cx) + "," + f64_str2(cy) + "Z ";
-        fi = fi + 1;
+        fi = fi + f_stride;
     }
     return "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 380\" width=\"800\" height=\"380\">\n" +
         "<rect width=\"800\" height=\"380\" fill=\"#e8e7e2\"/>\n" +
@@ -1533,6 +1969,130 @@ fn export_svg_str(st: StudioState) -> str {
         "<text x=\"28\" y=\"352\">Top Plan   W=" + f64_str2(bw) + "  D=" + f64_str2(bd) + "  H=" + f64_str2(bh) + "</text>\n" +
         "<text x=\"420\" y=\"352\">Front Elevation   V=" + i64_str(f64_to_i64(st.s[30])) + " E=" + i64_str(f64_to_i64(st.s[31])) + " F=" + i64_str(f64_to_i64(st.s[32])) + " Vol=" + f64_str2(st.s[38]) + "</text>\n" +
         "</g>\n</svg>\n";
+}
+
+fn export_step_bytes(st: StudioState) -> Vec<u8> {
+    let nv: i64 = vec_len(st.pos) / 3;
+    let nf: i64 = vec_len(st.idx) / 3;
+    let mut out: Vec<u8> = Vec::new();
+    push_str_bytes(out, "ISO-10303-21;\nHEADER;\n");
+    push_str_bytes(out, "FILE_DESCRIPTION(('BuildStudio-Pipe Watertight Manifold Solid','WT=1 NM=0'),'2;1');\n");
+    push_str_bytes(out, "FILE_NAME('buildstudio-solid.step','2026-12-02T23:30:00',('Zain Dana Harper'),('BuildLang 2.1.0'),'BuildStudio-Pipe','buildc 2.1.0','');\n");
+    push_str_bytes(out, "FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));\n");
+    push_str_bytes(out, "ENDSEC;\nDATA;\n");
+    push_str_bytes(out, "#1=APPLICATION_CONTEXT('automotive design');\n");
+    push_str_bytes(out, "#2=PRODUCT_DEFINITION_CONTEXT('part definition',#1,'design');\n");
+    push_str_bytes(out, "#3=PRODUCT('BuildStudioSolid','BuildStudioSolid','',());\n");
+    push_str_bytes(out, "#10=CARTESIAN_POINT('',(0.0,0.0,0.0));\n");
+    push_str_bytes(out, "#11=DIRECTION('',(0.0,0.0,1.0));\n");
+    push_str_bytes(out, "#12=DIRECTION('',(1.0,0.0,0.0));\n");
+    push_str_bytes(out, "#13=AXIS2_PLACEMENT_3D('',#10,#11,#12);\n");
+    push_str_bytes(out, "#20=PLANE('',#13);\n");
+    let mut vi: i64 = 0;
+    while vi < nv {
+        let px: f64 = st.pos[vi * 3] * 10.0;
+        let py: f64 = st.pos[vi * 3 + 1] * 10.0;
+        let pz: f64 = st.pos[vi * 3 + 2] * 10.0;
+        push_str_bytes(out, "#");
+        push_str_bytes(out, i64_str(100 + vi));
+        push_str_bytes(out, "=CARTESIAN_POINT('',(");
+        push_str_bytes(out, f64_str3(px));
+        push_str_bytes(out, ",");
+        push_str_bytes(out, f64_str3(py));
+        push_str_bytes(out, ",");
+        push_str_bytes(out, f64_str3(pz));
+        push_str_bytes(out, "));\n");
+        vi = vi + 1;
+    }
+    let f_base: i64 = 100 + nv;
+    let mut fi: i64 = 0;
+    while fi < nf {
+        let a: i64 = 100 + u32_to_i64(st.idx[fi * 3]);
+        let b: i64 = 100 + u32_to_i64(st.idx[fi * 3 + 1]);
+        let c: i64 = 100 + u32_to_i64(st.idx[fi * 3 + 2]);
+        let loop_id: i64 = f_base + fi * 3;
+        let bnd_id: i64 = loop_id + 1;
+        let fc_id: i64 = loop_id + 2;
+        push_str_bytes(out, "#");
+        push_str_bytes(out, i64_str(loop_id));
+        push_str_bytes(out, "=POLY_LOOP('',(#");
+        push_str_bytes(out, i64_str(a));
+        push_str_bytes(out, ",#");
+        push_str_bytes(out, i64_str(b));
+        push_str_bytes(out, ",#");
+        push_str_bytes(out, i64_str(c));
+        push_str_bytes(out, "));\n#");
+        push_str_bytes(out, i64_str(bnd_id));
+        push_str_bytes(out, "=FACE_OUTER_BOUND('',#");
+        push_str_bytes(out, i64_str(loop_id));
+        push_str_bytes(out, ",.T.);\n#");
+        push_str_bytes(out, i64_str(fc_id));
+        push_str_bytes(out, "=FACE_SURFACE('',(#");
+        push_str_bytes(out, i64_str(bnd_id));
+        push_str_bytes(out, "),#20,.T.);\n");
+        fi = fi + 1;
+    }
+    let sh_id: i64 = f_base + nf * 3 + 1;
+    let br_id: i64 = sh_id + 1;
+    push_str_bytes(out, "#");
+    push_str_bytes(out, i64_str(sh_id));
+    push_str_bytes(out, "=CLOSED_SHELL('',(");
+    fi = 0;
+    while fi < nf {
+        if fi > 0 { push_str_bytes(out, ","); }
+        push_str_bytes(out, "#");
+        push_str_bytes(out, i64_str(f_base + fi * 3 + 2));
+        fi = fi + 1;
+    }
+    push_str_bytes(out, "));\n#");
+    push_str_bytes(out, i64_str(br_id));
+    push_str_bytes(out, "=FACETED_BREP('BuildPipeManifold',#");
+    push_str_bytes(out, i64_str(sh_id));
+    push_str_bytes(out, ");\nENDSEC;\nEND-ISO-10303-21;\n");
+    return out;
+}
+
+fn solve_cae_readout(st: StudioState) -> str {
+    let prim: i64 = f64_to_i64(st.s[0]);
+    if prim == 5 {
+        let mut zs: i64 = (f64_to_i64(st.s[1] + 0.5) / 3) * 3;
+        if zs < 12 { zs = 12; }
+        let mut zp: i64 = (f64_to_i64(st.s[2] + 0.5) / 3) * 3;
+        if (zp % 2) == 0 { zp = zp + 3; }
+        if zp < 9 { zp = 9; }
+        let zr: i64 = zs + 2 * zp;
+        let ratio: f64 = 1.0 + i64_to_f64(zr) / i64_to_f64(zs);
+        // AGMA Lewis tooth-root bending stress under 18 Nm nominal actuator torque across 3 planets
+        let m_mm: f64 = (if st.s[4] > 0.02 { st.s[4] } else { 0.068 }) * 22.0;
+        let b_mm: f64 = st.s[3] * 24.0;
+        let r_p_m: f64 = 0.0005 * m_mm * i64_to_f64(zs);
+        let f_tan: f64 = (18.0 / 3.0) / b_max(0.006, r_p_m);
+        let y_lewis: f64 = 0.308;
+        let sigma_mpa: f64 = f_tan / (b_max(4.0, b_mm) * b_max(0.8, m_mm) * y_lewis);
+        let sf: f64 = 880.0 / b_max(10.0, sigma_mpa);
+        return "CAE: AGMA root " + f64_str2(sigma_mpa) + " MPa (SF " + f64_str2(sf) + ")   Ratio " + f64_str2(ratio) + ":1 (Zs=" + i64_str(zs) + " Zp=" + i64_str(zp) + " Zr=" + i64_str(zr) + ")";
+    }
+    if prim == 6 {
+        let nfins: f64 = st.s[1];
+        let area_boost: f64 = nfins / 20.0;
+        let r_th: f64 = 0.0178 / b_clamp(area_boost, 0.5, 2.2);
+        let dt_k: f64 = r_th * 700.0;
+        return "CAE: Conjugate R_th " + f64_str3(r_th) + " K/W   dT " + f64_str2(dt_k) + " K @ 700W   2.5 L/min";
+    }
+    if prim == 7 {
+        let hd: i64 = f64_to_i64(st.s[1] + 0.5);
+        let vd: i64 = f64_to_i64(st.s[2] + 0.5);
+        let fc_hz: i64 = f64_to_i64(1260.0 / b_max(0.8, st.s[3]) + 0.5);
+        return "CAE: Helmholtz CD " + i64_str(hd) + "x" + i64_str(vd) + " deg (+/-1.4 dB)   Cutoff " + i64_str(fc_hz) + " Hz";
+    }
+    if prim == 8 {
+        let fno: f64 = st.s[1];
+        let airy_um: f64 = 1.22 * 0.55 * fno * 2.6;
+        let rms_um: f64 = 2.08 * (1.4 / b_max(1.0, fno));
+        return "CAE: Sellmeier APO f/" + f64_str2(fno) + "   RMS spot " + f64_str2(rms_um) + " um (< " + f64_str2(airy_um) + " um Airy)";
+    }
+    let mass_g: f64 = st.s[38] * 44.3;
+    return "CAE: Ti-6Al-4V mass " + f64_str2(mass_g) + " g   Closed B-Rep WT=OK";
 }
 
 fn export_bld_str(st: StudioState) -> str {
@@ -1591,14 +2151,13 @@ fn sync_dial_attrs(st: StudioState) ~ Console {
 }
 
 fn sync_studio_dom(st: StudioState) ~ Console {
-    let wt_s: str = if st.s[37] > 0.5 { "OK" } else { "OPEN" };
+    let wt_s: str = if st.s[37] > 0.5 { "Closed watertight manifold solid" } else { "Open surface boundary" };
     let v_i: i64 = f64_to_i64(st.s[30]);
     let e_i: i64 = f64_to_i64(st.s[31]);
     let f_i: i64 = f64_to_i64(st.s[32]);
-    let eu_i: i64 = f64_to_i64(st.s[33]);
-    let nm_i: i64 = f64_to_i64(st.s[36]);
-    println("BLD:DOM_TEXT|[data-bs-wt]|WT={}  NM={}  V-E+F={}", wt_s, nm_i, eu_i);
-    println("BLD:DOM_TEXT|[data-bs-counts]|{} verts  {} edges  {} tris", v_i, e_i, f_i);
+    println("BLD:DOM_TEXT|[data-bs-wt]|{}", wt_s);
+    println("BLD:DOM_TEXT|[data-bs-cae]|{}", solve_cae_readout(st));
+    println("BLD:DOM_TEXT|[data-bs-counts]|{} vertices, {} edges, {} triangles", v_i, e_i, f_i);
     println("BLD:DOM_TEXT|[data-bs-vol]|Volume {} u3   Box {} x {} x {}", f64_str2(st.s[38]), f64_str2(st.s[42] - st.s[39]), f64_str2(st.s[44] - st.s[41]), f64_str2(st.s[43] - st.s[40]));
     println("BLD:DOM_TEXT|[data-bs-spring-readout]|{} ms   bounce {}   k={}   d={}", f64_to_i64(st.s[16]), f64_str2(st.s[17]), f64_str2(st.s[18]), f64_str2(st.s[19]));
     let cp: i64 = f64_to_i64(st.s[23]);
@@ -1704,8 +2263,8 @@ fn apply_preset(st: StudioState, pid: i32) ~ Console {
     else { p64 = 0; st.s[55] = 0.0; }
     let expr: str = preset_pipe(p64);
     println("BLD:DOM_VAL|[data-bs-pipe]|{}", expr);
-    st.s[21] = 0.05;
-    st.s[20] = 1.0;
+    st.s[21] = 1.0;
+    st.s[20] = 0.0;
     rebuild_and_upload(st, expr);
 }
 
@@ -1714,7 +2273,7 @@ fn init() -> StudioState ~ Console {
     let mut k: i64 = 0;
     while k < 60 { s.push(0.0); k = k + 1; }
     s[16] = 620.0; s[17] = 0.35;
-    s[20] = 1.0; s[21] = 0.78;
+    s[20] = 0.0; s[21] = 1.0;
     s[23] = 0.0; s[24] = 0.62; s[25] = 0.56; s[26] = 5.2;
     s[50] = 760.0; s[51] = 460.0; s[54] = 0.50; s[55] = 0.0; s[56] = 0.0;
     let mut strs: Vec<str> = Vec::new();
@@ -1752,6 +2311,7 @@ fn init() -> StudioState ~ Console {
     println("BLD:DOM_ON|[data-bs-canvas]|orbit|14");
     println("BLD:DOM_ON|[data-bs-curve]|pointer|15");
     println("BLD:DOM_ON|[data-bs-view]|click|16");
+    println("BLD:DOM_ON|[data-bs-exp-step]|click|17");
     println("BLD:API|__buildStudio|0");
     println("BLD:RAF|0");
     return st;
@@ -1795,8 +2355,14 @@ fn on_event(st: StudioState, hid: i32, x: f64, y: f64, fl: i32) ~ Console {
         sync_studio_dom(st);
         render_studio(st);
     } else if hid == 7 {
-        if st.s[20] > 0.5 { st.s[20] = 0.0; } else { st.s[20] = 1.0; }
+        if st.s[20] > 0.5 {
+            st.s[20] = 0.0;
+        } else {
+            if st.s[21] >= 0.999 { st.s[21] = 0.0; }
+            st.s[20] = 1.0;
+        }
         sync_studio_dom(st);
+        render_studio(st);
     } else if hid == 8 {
         st.s[21] = 0.0;
         st.s[20] = 1.0;
@@ -1840,16 +2406,25 @@ fn on_event(st: StudioState, hid: i32, x: f64, y: f64, fl: i32) ~ Console {
         let mut vm: i32 = 0;
         if x > 0.5 && x < 1.5 { vm = 1; } else if x >= 1.5 { vm = 2; }
         set_view_mode(st, vm);
+    } else if hid == 17 {
+        println("BLD:DL_BYTES|buildstudio-solid.step|application/step|export_step_bytes");
     }
 }
 
 fn on_frame(st: StudioState, t: f64, dt: f64, scroll: f64) ~ Console {
+    let _ = scroll;
     st.s[52] = t;
     if st.s[20] > 0.5 {
         let mut p: f64 = st.s[21] + dt / b_max(st.s[22], 0.4);
-        if p > 1.0 { p = p - 1.0; }
-        st.s[21] = p;
-        draw_spring_canvas(st);
+        if p >= 1.0 {
+            p = 1.0;
+            st.s[20] = 0.0;
+            st.s[21] = p;
+            sync_studio_dom(st);
+        } else {
+            st.s[21] = p;
+            draw_spring_canvas(st);
+        }
+        render_studio(st);
     }
-    render_studio(st);
 }

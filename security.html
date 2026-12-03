@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en" data-type="stock">
+<html lang="en" data-type="house">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=20261203-v13" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261203-v13">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261203-v13">
 <title>Security & Purple-Team Hierarchy - Zain Dana Harper</title>
 <meta name="description" content="Capability-public security posture, purple-team verification hierarchy, security toolkit, frontier safety incident analysis, and disclosure policy.">
 <link rel="canonical" href="https://harperz9.github.io/security.html">
@@ -13,37 +15,41 @@
 <meta property="og:title" content="Security & Purple-Team Hierarchy - Zain Dana Harper">
 <meta property="og:description" content="Capability-public security posture, purple-team verification hierarchy, security toolkit, frontier safety incident analysis, and disclosure policy.">
 <meta property="og:url" content="https://harperz9.github.io/security.html">
-<meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393">
+<meta property="og:image" content="https://harperz9.github.io/img/og/p/security.jpg?v=20261203-v13">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Security & Purple-Team Hierarchy - Zain Dana Harper">
 <meta name="twitter:description" content="Capability-public security posture, purple-team verification hierarchy, security toolkit, frontier safety incident analysis, and disclosure policy.">
+<meta name="twitter:image" content="https://harperz9.github.io/img/og/p/security.jpg?v=20261203-v13">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-41a809c85f">
-<link rel="stylesheet" href="/world/site/landmark.css?v=world-41a809c85f">
-<link rel="stylesheet" href="/world/site/field.css?v=world-41a809c85f">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-41a809c85f">
-<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-41a809c85f">
-<link rel="stylesheet" href="/world/site/corpus-exhibit.css?v=world-41a809c85f">
-<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-41a809c85f">
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionMono[wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-20261203-v13">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-20261203-v13">
+<link rel="stylesheet" href="/world/site/field.css?v=world-20261203-v13">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-20261203-v13">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-20261203-v13">
+<link rel="stylesheet" href="/world/site/corpus-exhibit.css?v=world-20261203-v13">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-20261203-v13">
 <style>
 :root{--bld-bone:#F6F3EC;--bld-ink:#15181E;--bld-amber:#8A4B08;--bld-rule:rgba(21,24,30,0.20);}
 html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4EFE6;--bld-amber:#E5B342;--bld-rule:rgba(244,239,230,0.18);}
-.bld-wasm-strip{margin:24px 0 0;padding:14px 0;border-top:0.5px solid var(--bld-rule);border-bottom:0.5px solid var(--bld-rule);font:500 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);color:var(--bld-ink);}
+.bld-wasm-strip{margin:24px 0 0;padding:14px 0;border-top:0.5px solid var(--bld-rule);border-bottom:0.5px solid var(--bld-rule);font:500 0.88rem/1.55 var(--face-mono,"Accession Mono",monospace);color:var(--bld-ink);}
 .bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;margin-right:10px;}
-.bld-code{margin:14px 0;padding:14px 18px;border:0.5px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
+.bld-code{margin:14px 0;padding:14px 18px;border:0.5px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,"Accession Mono",monospace);overflow-x:auto;}
 .ds-prov{margin-top:48px;padding-top:18px;border-top:0.5px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-41a809c85f"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-41a809c85f"></script>
-<script type="module" src="/world/site/exhibit-hall.js?v=world-41a809c85f"></script>
-<script type="module" src="/world/site/corpus-exhibit.js?v=world-41a809c85f"></script>
-<script type="module" src="/world/buildui/buildui.js?v=world-41a809c85f"></script>
-<link rel="stylesheet" href="/world/site/v10-specimen.css?v=world-41a809c85f">
+<script type="module" src="/world/ui/shell/shell.js?v=world-20261203-v13"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-20261203-v13"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-20261203-v13"></script>
+<script type="module" src="/world/site/corpus-exhibit.js?v=world-20261203-v13"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-20261203-v13"></script>
+<link rel="stylesheet" href="/world/site/v10-specimen.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/site/v13-enterprise.css?v=world-20261203-v13">
+<script type="module" src="/system/wasm/bld-web-runtime.js?v=world-20261203-v13"></script>
 </head>
 <body class="reading landmark" data-hue="theflywheel" data-compiled-by="buildlang-2.1.0">
 <header class="o-hand o-said" aria-label="Site">
@@ -92,9 +98,10 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4E
 <article class="st" id="security">
 <header class="ds-sheet-head">
   <h1 class="d-3d" data-hue="theflywheel">Security &amp; Post-Quantum Air-Gap Architecture</h1>
-  <p class="ds-lede">Triple-Hybrid Post-Quantum Cryptography (ML-KEM-1024, ML-DSA-87, SLH-DSA), compiler-enforced sovereign air-gapping (--airgap-lock), anti-VM-escape zero-JIT W^X isolation, and purple-team verification hierarchy.</p>
+  <p class="ds-lede">Unified protective endpoint, linear-time O(N) web shielding, clean-room IP provenance, Triple-Hybrid Post-Quantum Cryptography (ML-KEM-1024, ML-DSA-87, SLH-DSA), and compiler-enforced sovereign air-gapping (--airgap-lock).</p>
   <p class="ds-meta"><span>Compiled natively in BuildLang v2.1.0</span></p>
   <nav class="ds-ways" aria-label="On this page">
+    <a href="#buildaegis">BuildAegis Workbench</a>
     <a href="#pq-airgap">Post-Quantum &amp; Air-Gap</a>
     <a href="#overview">Overview</a>
     <a href="#defensive-assurance">Defensive Assurance Tools</a>
@@ -102,6 +109,56 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4E
     <a href="#consolidated">Hosted Work (12 records)</a>
   </nav>
 </header>
+
+<section class="ds-sec" id="buildaegis" aria-labelledby="h-buildaegis">
+  <h2 id="h-buildaegis">BuildAegis Unified Protective, Web &amp; Clean-Room IP Security (N139)</h2>
+  <p>BuildAegis unifies 11 defensive tools across endpoint privacy clamping, zero-ReDoS web application shielding, and clean-room intellectual-property provenance into one deterministic BuildLang engine (28/28 adversarial vectors caught, 0/20 benign false positives, 10/10 fail-closed controls). Inspect or edit any payload below inside pure BuildLang WebAssembly.</p>
+<div class="v13-aegis" data-bld-wasm-app="/system/wasm/v13_buildaegis_app.wasm" role="region" aria-label="BuildAegis Unified Protective, Web and Clean-Room IP Security Workbench">
+  <div class="v13-aegis-head">
+    <div>
+      <h3 class="v13-aegis-title">BuildAegis Security &amp; Policy Synthesizer</h3>
+      <p class="v13-aegis-sub">Compiled natively to BuildLang WebAssembly (<code>v13_buildaegis_app.wasm</code>) with zero regex backtracking and zero cloud egress across endpoint privacy clamping, linear-time web shielding, and clean-room IP provenance.</p>
+    </div>
+    <div class="v13-aegis-actions">
+      <button type="button" class="v13-btn" data-aegis-dl-policy>Download Policy</button>
+      <button type="button" class="v13-btn" data-aegis-dl-receipt>Download Audit JSON</button>
+    </div>
+  </div>
+  <div class="v13-aegis-pillars" role="toolbar" aria-label="Security assurance pillars">
+    <button type="button" class="v13-tab" data-aegis-pillar="0" aria-pressed="false">Endpoint &amp; Privacy (Phantom + WARDEN + Orca)</button>
+    <button type="button" class="v13-tab" data-aegis-pillar="1" aria-pressed="true">Linear Web Shield &amp; CSP (Aleph + BuildShield)</button>
+    <button type="button" class="v13-tab" data-aegis-pillar="2" aria-pressed="false">Clean-Room IP &amp; Provenance (Isomorph + Sofer)</button>
+  </div>
+  <div class="v13-aegis-presets" role="toolbar" aria-label="Inspection presets">
+    <button type="button" class="v13-chip" data-aegis-preset="0" aria-pressed="false">Unhardened Endpoint</button>
+    <button type="button" class="v13-chip" data-aegis-preset="1" aria-pressed="false">Air-Gapped W^X Host</button>
+    <button type="button" class="v13-chip" data-aegis-preset="2" aria-pressed="true">SQLi + XSS + IPv6 SSRF</button>
+    <button type="button" class="v13-chip" data-aegis-preset="3" aria-pressed="false">ReDoS Stress + Clean API</button>
+    <button type="button" class="v13-chip" data-aegis-preset="4" aria-pressed="false">Clean-Room Spec</button>
+    <button type="button" class="v13-chip" data-aegis-preset="5" aria-pressed="false">Contaminated Clone + Key</button>
+  </div>
+  <div class="v13-aegis-status">
+    <p class="v13-aegis-verdict" data-aegis-verdict aria-live="polite">Request blocked (6 vectors): SQLi 1, XSS 1, SSRF 2, Prototype 1, Secret 1</p>
+    <p class="v13-aegis-metrics" data-aegis-metrics>Linear O(N) automaton: zero backtracking across arbitrary request payloads</p>
+  </div>
+  <div class="v13-aegis-panes">
+    <label class="v13-aegis-pane">
+      <span class="v13-pane-lbl">Surface Manifest, HTTP Payload, or Source (Editable)</span>
+      <textarea class="v13-aegis-ta" data-aegis-input rows="7" spellcheck="false" aria-label="Security inspection input"></textarea>
+    </label>
+    <div class="v13-aegis-pane">
+      <span class="v13-pane-lbl">Synthesized Hardened Policy, CSP Level 3 + RFC 9421 Header, or Provenance Manifest</span>
+      <pre class="v13-aegis-pre"><code data-aegis-out></code></pre>
+    </div>
+  </div>
+</div>
+
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Protective Endpoint &amp; Privacy Entropy (Phantom, WARDEN, Orca)<span class="ds-sub">46.0 -&gt; 12.0 bits cohort clamping</span></span><span class="ds-gloss">Enforces strict W^X memory invariants (0 RWX JIT pages), clamps browser and host surface fingerprinting entropy into k-anonymous cohorts (&gt;= 2,048), and verifies tick-stream integrity at 462.96M ticks/s native (140.79M ticks/s in WASM).</span></li>
+    <li><span class="ds-term">Zero-ReDoS O(N) Web Shield &amp; Policy Synthesizer (Aleph, BuildShield)<span class="ds-sub">464.82 MB/s linear DFA scan</span></span><span class="ds-gloss">Eliminates exponential PCRE2/ModSecurity regex backtracking with a strictly linear 1-transition-per-byte automaton catching SQLi, DOM XSS, IPv4/octal/IPv6-mapped SSRF, and prototype pollution (37.5x lower p99 tail latency on 50 KB inputs) while synthesizing minimal-privilege CSP Level 3, Trusted Types, SRI, and RFC 9421 ML-DSA-87 headers.</span></li>
+    <li><span class="ds-term">Clean-Room IP &amp; Post-Quantum Provenance (Isomorph, Sofer, Secret-Redact-IO)<span class="ds-sub">Winnowing AST + FIPS 204 ML-DSA-87</span></span><span class="ds-gloss">Verifies zero proprietary source overlap via alpha-renamed AST Winnowing (k=5, w=4), scrubs high-entropy credentials before egress via Secret-Redact-IO, embeds 64-sample QIM ownership watermarks, and seals RFC-6962 SHA-256 Merkle roots under ML-DSA-87.</span></li>
+  </ul>
+</section>
 
 <section class="ds-sec" id="pq-airgap" aria-labelledby="h-pq-airgap">
   <h2 id="h-pq-airgap">Post-Quantum Cryptography, Zero-Egress &amp; Sovereign Air-Gap Architecture</h2>

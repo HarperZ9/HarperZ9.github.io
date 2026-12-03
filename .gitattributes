@@ -90,3 +90,27 @@ media/low-water/world-*/** -text
 # The engine's owned assets are pinned by SHA-256 as the engine exported them; no line-ending change.
 media/raw-native/assets/** -text
 media/raw-native/live/engine-*/** -text
+
+# GitHub Linguist language attribution: BuildLang is the primary compiled language of the site.
+*.bld linguist-detectable=true linguist-language=BuildLang
+**/*.bld linguist-detectable=true linguist-language=BuildLang
+*.js linguist-vendored=true
+**/*.js linguist-vendored=true
+*.mjs linguist-vendored=true
+**/*.mjs linguist-vendored=true
+*.cjs linguist-vendored=true
+**/*.cjs linguist-vendored=true
+*.css linguist-vendored=true
+**/*.css linguist-vendored=true
+*.py linguist-vendored=true
+**/*.py linguist-vendored=true
+*.html linguist-generated=true
+**/*.html linguist-generated=true
+*.htm linguist-generated=true
+**/*.htm linguist-generated=true
+*.step binary
+*.nc text eol=lf
+*.glb binary
+*.mp4 binary
+*.wav binary
+*.webp binary

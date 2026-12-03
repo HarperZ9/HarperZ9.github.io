@@ -20,6 +20,7 @@ WAY|/portfolio.html#src-private-practice|Private systems
 SEC|contract|What it takes and returns
 ITEM|Inputs|Authorized workflow objective|Admitted specialist agents and model backends; approved probes, intelligence, and scheduling inputs. Boundary: No hidden authorization assumptions.
 ITEM|Outputs|Multi-stage workflow decisions|Tool-execution and admission records; receipt-backed specialist handoffs. Boundary: No public operational transcript.
+ITEM|Provenance Seal|RFC-6962 Merkle + FIPS 204 ML-DSA-87|Integrates with BuildAegis to seal artifact lineages, C2PA-compatible provenance manifests, and 64-sample spread-spectrum QIM ownership watermarks at 31.9 us p50 verification latency without cloud key escrow.
 SEC|boundary|Release boundary
 P|Coordination does not broaden authority. Sofer can route work only inside an approved scope. Public copy excludes private counterparty data, environment facts, controlled corpora, and target-specific techniques.
 P|Primary routes: <a href="/hire.html">Discuss authorized work</a> &middot; <a href="/security.html">Security work</a> &middot; <a href="/portfolio.html#src-private-practice">Private systems</a> &middot; <a href="/isomorph.html">Isomorph</a>.

@@ -67,7 +67,7 @@ body.sx-body {
   border-top: 0.5px solid var(--bldm-rule-strong);
   border-bottom: 0.5px solid var(--bldm-rule);
   color: var(--bldm-ink);
-  font-family: var(--face-text, "Hanken Grotesk", system-ui, sans-serif);
+  font-family: var(--face-text, "Accession Text", Georgia, serif);
 }
 
 body:has(.gw-backdrop) .bldm-studio,
@@ -91,7 +91,7 @@ body.sx-body .bldm-studio {
 
 .bldm-title {
   margin: 0;
-  font: 700 clamp(1.32rem, 2.2vw, 1.78rem)/1.18 var(--face-display, "Hanken Grotesk", sans-serif);
+  font: 700 clamp(1.32rem, 2.2vw, 1.78rem)/1.18 var(--face-display, "Accession Display", Georgia, serif);
   letter-spacing: -0.02em;
   text-wrap: balance;
   color: var(--bldm-ink);
@@ -100,14 +100,14 @@ body.sx-body .bldm-studio {
 .bldm-caption {
   margin: 6px 0 0;
   max-width: 72ch;
-  font: 400 0.94rem/1.52 var(--face-text, "Hanken Grotesk", sans-serif);
+  font: 400 0.94rem/1.52 var(--face-text, "Accession Text", Georgia, serif);
   color: var(--bldm-muted);
   text-wrap: pretty;
 }
 
 .bldm-wasm-badge {
   margin: 0;
-  font: 500 0.79rem/1.4 var(--face-mono, ui-monospace, monospace);
+  font: 500 0.79rem/1.4 var(--face-mono, "Accession Mono", monospace);
   color: var(--bldm-prussian);
   font-variant-numeric: tabular-nums;
 }

@@ -13,8 +13,8 @@
   --qj-accent: #8ee3f2;
   --qj-accent-ink: #0c1218;
   --qj-backdrop: rgba(8, 7, 12, 0.76);
-  --qj-font: var(--font-sans, "Accession Text", "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
-  --qj-mono: var(--font-mono, "Accession Mono", "Conso", ui-monospace, "SFMono-Regular", monospace);
+  --qj-font: var(--font-sans, "Accession Text", Georgia, serif);
+  --qj-mono: var(--font-mono, "Accession Mono", monospace);
 }
 
 :root[data-theme="light"],

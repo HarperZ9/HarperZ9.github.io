@@ -100,7 +100,7 @@
 .theme-control {
   display:flex;align-items:center;justify-content:space-between;gap:1rem;
   margin:.65rem 0 0;padding:.7rem .6rem .3rem;border-top:1px solid var(--line,#ccd3d3);
-  font:500 .9375rem/1.4 var(--font-sans,"Hanken Grotesk",system-ui,sans-serif);
+  font:500 .9375rem/1.4 var(--font-sans,"Accession Text",sans-serif);
   letter-spacing:normal;text-transform:none;color:var(--ink,inherit);
 }
 .theme-control select {

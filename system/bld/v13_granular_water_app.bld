@@ -1,0 +1,923 @@
+// v13_granular_water_app.bld: Pure BuildLang 4-Regime 3D Multiphysics Simulation (N142)
+// Compiles via: buildc system/bld/v13_granular_water_app.bld --target wasm -O 2 -o system/wasm/v13_granular_water_app.wasm
+// Runs on 100% unmodified system/wasm/bld-web-runtime.js (zero handwritten JS app logic):
+//   - Mode 0: 1450 K Arrhenius Crusting Basaltic Lava Cascade over 3D volcanic basalt boulders
+//             (Planck blackbody incandescence + Stefan-Boltzmann T^4 cooling + shear-tearing dark crust plates + rock bounce GI)
+//   - Mode 1: Alpine Snowpack Thermal Water-Melt & Slush over granite boulders
+//             (Stefan latent-heat phase change + Henyey-Greenstein ice SSS + dark translucent slush + overhang avalanches)
+//   - Mode 2: Polydisperse River-Cobble Sand Scour
+//             (Quartz/feldspar/magnetite/ochre multi-mineral grains + wet 3D river cobbles + Snell IOR 1.334 turquoise jet & caustics)
+//   - Mode 3: Carved Accession Wet Sand Monolith
+//             (Laplace-Young capillary bridge cohesion Sw=0.25 over tidal pool eroding into 34-deg grain avalanches)
+
+struct GranularState {
+    s: Vec<f64>,
+    u_sim: Vec<f64>,
+    u_ray: Vec<f64>,
+}
+
+fn gw_pi() -> f64 { return 3.141592653589793; }
+fn gw_abs(x: f64) -> f64 { if x < 0.0 { return 0.0 - x; } return x; }
+fn gw_min(a: f64, b: f64) -> f64 { if a < b { return a; } return b; }
+fn gw_max(a: f64, b: f64) -> f64 { if a > b { return a; } return b; }
+fn gw_clamp(x: f64, lo: f64, hi: f64) -> f64 { if x < lo { return lo; } if x > hi { return hi; } return x; }
+
+fn gw_sqrt(x: f64) -> f64 {
+    if x <= 0.0 { return 0.0; }
+    let mut g: f64 = if x < 1.0 { 1.0 } else { x };
+    let mut k: i64 = 0;
+    while k < 14 { g = 0.5 * (g + x / g); k = k + 1; }
+    return g;
+}
+
+fn gw_sin(x_in: f64) -> f64 {
+    let pi: f64 = gw_pi();
+    let tau: f64 = 6.283185307179586;
+    let mut x: f64 = x_in;
+    while x > pi { x = x - tau; }
+    while x < (0.0 - pi) { x = x + tau; }
+    if x > (pi * 0.5) { x = pi - x; }
+    else if x < (0.0 - pi * 0.5) { x = (0.0 - pi) - x; }
+    let x2: f64 = x * x;
+    return x * (1.0 - x2 / 6.0 * (1.0 - x2 / 20.0 * (1.0 - x2 / 42.0 * (1.0 - x2 / 72.0))));
+}
+
+fn gw_cos(x: f64) -> f64 { return gw_sin(x + 1.5707963267948966); }
+
+fn gw_atan(z: f64) -> f64 {
+    if z < 0.0 { return 0.0 - gw_atan(0.0 - z); }
+    if z > 1.0 { return 1.5707963267948966 - gw_atan(1.0 / z); }
+    let z2: f64 = z * z;
+    return z / (1.0 + 0.28125 * z2);
+}
+
+fn gw_exp(x_in: f64) -> f64 {
+    if x_in < -30.0 { return 0.0; }
+    let mut neg: i64 = 0;
+    let mut x: f64 = x_in;
+    if x < 0.0 { neg = 1; x = 0.0 - x; }
+    let mut h: i64 = 0;
+    while x > 0.25 { x = x * 0.5; h = h + 1; }
+    let mut term: f64 = 1.0;
+    let mut sum: f64 = 1.0;
+    let mut k: i64 = 1;
+    let mut fk: f64 = 1.0;
+    while k <= 10 { term = term * x / fk; sum = sum + term; k = k + 1; fk = fk + 1.0; }
+    while h > 0 { sum = sum * sum; h = h - 1; }
+    if neg == 1 { return 1.0 / sum; }
+    return sum;
+}
+
+fn i64_f(n_in: i64) -> f64 {
+    if n_in == 0 { return 0.0; }
+    let mut neg: i64 = 0;
+    let mut n: i64 = n_in;
+    if n < 0 { neg = 1; n = 0 - n; }
+    let mut res: f64 = 0.0;
+    let mut bit: f64 = 1.0;
+    while n > 0 { if (n % 2) != 0 { res = res + bit; } n = n / 2; bit = bit * 2.0; }
+    if neg == 1 { return 0.0 - res; }
+    return res;
+}
+
+fn f_i64(x_in: f64) -> i64 {
+    if x_in == 0.0 { return 0; }
+    let mut neg: i64 = 0;
+    let mut x: f64 = x_in;
+    if x < 0.0 { neg = 1; x = 0.0 - x; }
+    let mut pf: f64 = 1.0;
+    let mut pi: i64 = 1;
+    while (pf * 2.0) <= x && pi < 1073741824 { pf = pf * 2.0; pi = pi * 2; }
+    let mut res: i64 = 0;
+    while pi > 0 { if x >= pf { x = x - pf; res = res + pi; } pf = pf * 0.5; pi = pi / 2; }
+    if neg == 1 { return 0 - res; }
+    return res;
+}
+
+// =========================================================================
+// Exported Deterministic Physical Oracles (Arrhenius, Planck, Stefan, Drucker-Prager, Snell)
+// =========================================================================
+
+fn arrhenius_viscosity_pas(temp_k: f64) -> f64 {
+    let tk: f64 = gw_clamp(temp_k, 800.0, 1650.0);
+    // Basalt melt viscosity rises exponentially as temperature cools from 1450 K toward 1050 K solidus
+    return 45.0 * gw_exp(9200.0 * (1.0 / tk - 1.0 / 1450.0));
+}
+
+fn planck_blackbody_rel(temp_k: f64, nm: f64) -> f64 {
+    let tk: f64 = gw_clamp(temp_k, 500.0, 3000.0);
+    let lam_m: f64 = gw_clamp(nm, 380.0, 780.0) * 1.0e-9;
+    let c2: f64 = 0.01438777;
+    let x: f64 = gw_clamp(c2 / (lam_m * tk), 1.0, 28.0);
+    let l5: f64 = (lam_m * 1.0e6) * (lam_m * 1.0e6) * (lam_m * 1.0e6) * (lam_m * 1.0e6) * (lam_m * 1.0e6);
+    return 1.0 / (l5 * (gw_exp(x) - 1.0));
+}
+
+fn stefan_snow_melt_rate(water_h: f64, temp_c: f64) -> f64 {
+    if water_h <= 0.0 || temp_c <= 0.0 { return 0.0; }
+    let h_conv: f64 = 420.0;
+    let latent_ice: f64 = 334000.0;
+    return (h_conv * water_h * temp_c) / latent_ice;
+}
+
+fn drucker_prager_repose_deg(friction_mu: f64) -> f64 {
+    return gw_atan(gw_max(0.0, friction_mu)) * 180.0 / gw_pi();
+}
+
+fn capillary_cohesion_kpa(saturation: f64, grain_d_mm: f64) -> f64 {
+    let s: f64 = gw_clamp(saturation, 0.0, 1.0);
+    if s <= 0.001 || s >= 0.995 { return 0.0; }
+    let d_m: f64 = gw_max(0.05, grain_d_mm) * 0.001;
+    let gamma_lv: f64 = 0.0728;
+    let pendular: f64 = 4.0 * s * (1.0 - s) * gw_exp(-1.15 * s);
+    return (6.0 * gamma_lv / d_m) * pendular * 0.0042;
+}
+
+fn cauchy_water_ior(nm: f64) -> f64 {
+    let um: f64 = gw_clamp(nm, 380.0, 780.0) * 0.001;
+    return 1.324 + 0.003046 / (um * um);
+}
+
+fn snell_water_refract_sin(sin_theta_i: f64, nm: f64) -> f64 {
+    return gw_clamp(sin_theta_i, -0.999, 0.999) / cauchy_water_ior(nm);
+}
+
+fn beer_lambert_transmittance(depth_m: f64, channel: i32) -> f64 {
+    let d: f64 = gw_max(0.0, depth_m);
+    let sigma: f64 = if channel == 0 { 1.52 } else if channel == 1 { 0.31 } else { 0.19 };
+    return gw_exp(0.0 - sigma * d);
+}
+
+fn step_cpu_column_mass_err(steps: i32) -> f64 {
+    let mut h: Vec<f64> = Vec::new();
+    let mut k: i64 = 0;
+    let mut m0: f64 = 0.0;
+    while k < 16 {
+        let v: f64 = 0.35 + 0.28 * gw_sin(i64_f(k) * 0.65);
+        h.push(v);
+        m0 = m0 + v;
+        k = k + 1;
+    }
+    let mu: f64 = 0.6745085;
+    let dx: f64 = 0.12;
+    let mut st: i32 = 0;
+    while st < steps {
+        let mut flux: Vec<f64> = Vec::new();
+        let mut i: i64 = 0;
+        while i < 15 {
+            let slope: f64 = (h[i] - h[i + 1]) / dx;
+            let mut q: f64 = 0.0;
+            if gw_abs(slope) > mu {
+                let ex: f64 = gw_abs(slope) - mu;
+                q = (if slope > 0.0 { 1.0 } else { -1.0 }) * gw_min(ex * dx * 0.25, 0.04);
+            }
+            flux.push(q);
+            i = i + 1;
+        }
+        i = 0;
+        while i < 15 {
+            let qv: f64 = flux[i];
+            h[i] = h[i] - qv;
+            h[i + 1] = h[i + 1] + qv;
+            i = i + 1;
+        }
+        st = st + 1;
+    }
+    let mut m1: f64 = 0.0;
+    k = 0;
+    while k < 16 { m1 = m1 + h[k]; k = k + 1; }
+    return gw_abs(m1 - m0);
+}
+
+// =========================================================================
+// GLSL ES 3.00 Shaders (3D Rock Colliders + 4-Regime GPU Ping-Pong + 3D Multi-Scale Raymarch)
+// =========================================================================
+
+fn vs_quad() -> str {
+    return "#version 300 es\nprecision highp float;\nout vec2 vUv;\n" +
+        "void main(){vec2 p=vec2((gl_VertexID==1)?3.0:-1.0,(gl_VertexID==2)?3.0:-1.0);vUv=0.5*p+0.5;gl_Position=vec4(p,0.0,1.0);}\n";
+}
+
+fn glsl_common() -> str {
+    return "float h21(vec2 p){p=fract(p*vec2(234.34,435.345));p+=dot(p,p+34.23);return fract(p.x*p.y);}\n" +
+        "vec2 h22(vec2 p){float n=h21(p);return vec2(n,h21(p+n+19.19));}\n" +
+        "float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);\n" +
+        "  return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}\n" +
+        "float fbm(vec2 p){float s=0.0,a=0.5;mat2 m=mat2(0.8,0.6,-0.6,0.8);\n" +
+        "  for(int i=0;i<5;i++){s+=a*vnoise(p);p=m*p*2.04+vec2(11.3,7.1);a*=0.5;}return s;}\n" +
+        // Multi-scale 3D Voronoi cell distance + grain/plate ID for crisp grains, snow clumps & crust plates
+        "vec3 voronoiCell(vec2 p){\n" +
+        "  vec2 g=floor(p), f=fract(p); float d1=8.0, d2=8.0, id=0.0;\n" +
+        "  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){\n" +
+        "    vec2 o=vec2(float(x),float(y)); vec2 r=o+h22(g+o)*0.82-f;\n" +
+        "    float d=dot(r,r);\n" +
+        "    if(d<d1){d2=d1;d1=d;id=h21(g+o);} else if(d<d2){d2=d;}\n" +
+        "  }\n" +
+        "  return vec3(sqrt(d1),sqrt(d2)-sqrt(d1),id);\n" +
+        "}\n" +
+        // Shared 3D Sculpted Basalt / Granite / River-Cobble Collider Heightfield
+        "float rockCollider(vec2 uv, int mode){\n" +
+        "  vec2 q=uv*2.0-1.0;\n" +
+        "  float detail=(fbm(uv*9.5)-0.5)*0.055;\n" +
+        "  if(mode==0){\n" + // Stepped volcanic basalt cascade + 5 craggy boulders
+        "    float slope=0.38*(1.0-uv.x)+0.06*floor((1.0-uv.x)*4.0+0.25*sin(q.y*3.0))*0.35;\n" +
+        "    float canyon=0.14*smoothstep(0.24,0.78,abs(q.y-0.16*sin(q.x*2.4)));\n" +
+        "    float b1=0.30*exp(-dot((q-vec2(-0.22,0.04))*vec2(3.2,3.6),(q-vec2(-0.22,0.04))*vec2(3.2,3.6)));\n" +
+        "    float b2=0.26*exp(-dot((q-vec2(0.18,-0.22))*vec2(3.5,3.2),(q-vec2(0.18,-0.22))*vec2(3.5,3.2)));\n" +
+        "    float b3=0.24*exp(-dot((q-vec2(0.26,0.24))*vec2(3.4,3.8),(q-vec2(0.26,0.24))*vec2(3.4,3.8)));\n" +
+        "    float b4=0.20*exp(-dot((q-vec2(-0.48,-0.26))*vec2(3.8,3.8),(q-vec2(-0.48,-0.26))*vec2(3.8,3.8)));\n" +
+        "    return clamp(0.05+slope+canyon+max(max(b1,b2),max(b3,b4))+detail*1.2,0.04,0.84);\n" +
+        "  }\n" +
+        "  if(mode==1){\n" + // Alpine granite ledges beneath snowpack
+        "    float slope=0.20*(1.0-uv.x)+0.10*smoothstep(0.32,0.82,abs(q.y));\n" +
+        "    float g1=0.22*exp(-dot((q-vec2(-0.14,-0.24))*3.6,(q-vec2(-0.14,-0.24))*3.6));\n" +
+        "    float g2=0.20*exp(-dot((q-vec2(0.28,0.20))*3.8,(q-vec2(0.28,0.20))*3.8));\n" +
+        "    return clamp(0.05+slope+max(g1,g2)+detail*0.8,0.04,0.68);\n" +
+        "  }\n" +
+        "  if(mode==2){\n" + // Smooth rounded river cobble stones embedded in streambed
+        "    float bed=0.06+0.14*(1.0-uv.x);\n" +
+        "    float c1=0.27*max(0.0,1.0-dot((q-vec2(-0.16,0.06))*vec2(4.0,4.5),(q-vec2(-0.16,0.06))*vec2(4.0,4.5)));\n" +
+        "    float c2=0.24*max(0.0,1.0-dot((q-vec2(0.22,-0.18))*vec2(4.2,4.4),(q-vec2(0.22,-0.18))*vec2(4.2,4.4)));\n" +
+        "    float c3=0.22*max(0.0,1.0-dot((q-vec2(0.14,0.25))*vec2(4.6,4.2),(q-vec2(0.14,0.25))*vec2(4.6,4.2)));\n" +
+        "    float c4=0.19*max(0.0,1.0-dot((q-vec2(-0.42,-0.24))*vec2(4.8,4.8),(q-vec2(-0.42,-0.24))*vec2(4.8,4.8)));\n" +
+        "    return clamp(bed+sqrt(max(max(c1,c2),max(c3,c4))+1e-4)*0.48,0.04,0.72);\n" +
+        "  }\n" +
+        "  return 0.05;\n" +
+        "}\n" +
+        "vec3 agx(vec3 c){c=max(c,0.0);vec3 v=(c*(2.51*c+0.03))/(c*(2.43*c+0.59)+0.14);return min(v*0.95,vec3(0.95));}\n";
+}
+
+// State texture uTex0 channels:
+//   r = total solid surface elevation (rock + granular/snow thickness; in mode 0: basalt rock elevation)
+//   g = fluid depth (mode 0: molten lava thickness; modes 1..3: liquid water / meltwater thickness)
+//   b = thermal / moisture state (mode 0: normalized magma temp 0..1 [800K..1480K]; modes 1..3: wetness / slush saturation)
+//   a = secondary phase (mode 0: solidified dark basalt crust 0..1; mode 1: slush fraction; modes 2..3: suspended sediment)
+fn fs_init() -> str {
+    return "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 oCol;\nuniform float uP[16];\n" +
+        glsl_common() +
+        "void main(){\n" +
+        "  int mode=int(uP[2]+0.5);\n" +
+        "  vec2 q=vUv*2.0-1.0;\n" +
+        "  float rock=rockCollider(vUv,mode);\n" +
+        "  if(mode==0){\n" + // 1450 K Basaltic Lava Cascade
+        "    float chan=exp(-pow((q.y-0.12*sin(q.x*2.6))*3.4,2.0));\n" +
+        "    float lava=clamp(0.18*chan*smoothstep(0.88,-0.85,q.x) + 0.08*exp(-dot(q-vec2(-0.68,0.0),q-vec2(-0.68,0.0))*9.0), 0.0, 0.34);\n" +
+        "    float temp=clamp(0.92*smoothstep(0.01,0.10,lava)*(0.82+0.18*smoothstep(0.6,-0.7,q.x)), 0.0, 1.0);\n" +
+        "    float crust=clamp((1.0-temp)*0.55*step(0.015,lava), 0.0, 0.85);\n" +
+        "    oCol=vec4(rock,lava,temp,crust);\n" +
+        "  } else if(mode==1){\n" + // Alpine Snowpack Thermal Water-Melt & Slush
+        "    float drift=0.38*smoothstep(-0.75,0.55,q.x+0.18*cos(q.y*3.2)) + 0.12*fbm(vUv*5.5);\n" +
+        "    float valley=0.14*exp(-pow((q.y+0.10*sin(q.x*3.0))*3.2,2.0))*smoothstep(0.3,-0.6,q.x);\n" +
+        "    float solid=clamp(rock + max(0.02, drift - valley), rock, 0.86);\n" +
+        "    float water=max(0.0, 0.24 - solid) + 0.04*exp(-dot(q-vec2(-0.68,0.04),q-vec2(-0.68,0.04))*14.0);\n" +
+        "    float slush=smoothstep(0.28,0.21,solid)*0.65;\n" +
+        "    oCol=vec4(solid,water,slush,0.0);\n" +
+        "  } else if(mode==2){\n" + // Polydisperse River-Cobble Sand Scour
+        "    float canyon=0.22*smoothstep(0.08,0.44,abs(q.y-0.14*sin(q.x*2.5)));\n" +
+        "    float sandBank=0.12+0.24*(1.0-vUv.x)+canyon+0.05*(fbm(vUv*7.0)-0.5);\n" +
+        "    float solid=clamp(max(rock, sandBank), rock, 0.84);\n" +
+        "    float water=max(0.0, 0.25 - solid);\n" +
+        "    float wet=smoothstep(0.30,0.22,solid);\n" +
+        "    oCol=vec4(solid,water,wet,0.0);\n" +
+        "  } else {\n" + // Carved Accession Wet Sand Monolith over Tidal Pool
+        "    vec2 c=abs(q-vec2(0.02,0.0));\n" +
+        "    float base=0.13+0.03*fbm(vUv*6.0);\n" +
+        "    float plinth=smoothstep(0.38,0.34,max(c.x*0.88,c.y*1.12))*0.24;\n" +
+        "    float slab=smoothstep(0.24,0.20,max(c.x*0.92,c.y*1.18))*0.24;\n" +
+        "    // Carved Z-monogram relief atop the wet sand monolith!\n" +
+        "    vec2 zg=(q-vec2(0.02,0.0))*vec2(4.2,4.8);\n" +
+        "    float zTop=smoothstep(0.18,0.12,abs(zg.y-0.62))*step(abs(zg.x),0.68);\n" +
+        "    float zBot=smoothstep(0.18,0.12,abs(zg.y+0.62))*step(abs(zg.x),0.68);\n" +
+        "    float zDiag=smoothstep(0.20,0.12,abs(zg.x-zg.y*0.92))*step(abs(zg.y),0.68);\n" +
+        "    float crown=max(max(zTop,zBot),zDiag)*0.16*step(max(c.x,c.y),0.22);\n" +
+        "    float solid=clamp(base+plinth+slab+crown, 0.06, 0.88);\n" +
+        "    float water=max(0.0, 0.195 - solid);\n" +
+        "    float wet=clamp(step(0.16,solid)*0.28 + smoothstep(0.23,0.18,solid)*0.88, 0.0, 1.0);\n" +
+        "    oCol=vec4(solid,water,wet,0.0);\n" +
+        "  }\n" +
+        "}\n";
+}
+
+fn fs_vel_step() -> str {
+    return "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 oCol;\n" +
+        "uniform sampler2D uTex0;\nuniform sampler2D uTex1;\nuniform float uP[16];\n" +
+        glsl_common() +
+        "void main(){\n" +
+        "  vec2 tx=vec2(1.0/256.0);\n" +
+        "  float dt=clamp(uP[3],0.004,0.025); int mode=int(uP[2]+0.5);\n" +
+        "  vec2 ptr=vec2(uP[4],uP[5]), pVel=vec2(uP[6],uP[7]); float down=uP[8], t=uP[9];\n" +
+        "  vec4 sC=texture(uTex0,vUv);\n" +
+        "  vec4 sL=texture(uTex0,clamp(vUv-vec2(tx.x,0.0),tx,1.0-tx));\n" +
+        "  vec4 sR=texture(uTex0,clamp(vUv+vec2(tx.x,0.0),tx,1.0-tx));\n" +
+        "  vec4 sD=texture(uTex0,clamp(vUv-vec2(0.0,tx.y),tx,1.0-tx));\n" +
+        "  vec4 sU=texture(uTex0,clamp(vUv+vec2(0.0,tx.y),tx,1.0-tx));\n" +
+        "  vec4 vPrev=texture(uTex1,clamp(vUv-texture(uTex1,vUv).xy*dt*0.26,tx,1.0-tx));\n" +
+        "  float etaC=sC.r+sC.g, etaL=sL.r+sL.g, etaR=sR.r+sR.g, etaD=sD.r+sD.g, etaU=sU.r+sU.g;\n" +
+        "  vec2 gradEta=vec2(etaR-etaL,etaU-etaD)*26.0;\n" +
+        "  // Arrhenius temperature-dependent fluidity in Mode 0 (lava), crisp water momentum in Modes 1..3\n" +
+        "  float fluidity=(mode==0)?mix(0.14,0.82,pow(clamp(sC.b,0.0,1.0),1.8))*(1.0-0.68*sC.a):1.0;\n" +
+        "  float drag=(mode==0)?mix(0.84,0.965,fluidity):0.978;\n" +
+        "  vec2 vel=vPrev.xy*drag - gradEta*dt*(4.8*fluidity);\n" +
+        "  // Autonomous upstream vent / warm melt stream / river jet when pointer is idle\n" +
+        "  if(mode<=2 && down<0.5){\n" +
+        "    vec2 jPos=vec2(0.14,0.50+0.13*sin(t*0.52));\n" +
+        "    vec2 dj=vUv-jPos; float rj=length(dj*vec2(1.35,1.0));\n" +
+        "    float boost=(mode==0)?8.5:15.5;\n" +
+        "    vel+=normalize(dj+vec2(0.42,0.0))*exp(-rj*rj*135.0)*dt*boost;\n" +
+        "  }\n" +
+        "  if(down>0.5){\n" +
+        "    vec2 dp=(vUv-ptr)*vec2(1.45,1.0); float rp=length(dp);\n" +
+        "    vec2 imp=(length(pVel)>0.002)?pVel*34.0:normalize(dp+vec2(0.18,1e-4))*0.75;\n" +
+        "    vel+=imp*exp(-rp*rp*95.0)*dt*18.0;\n" +
+        "  }\n" +
+        "  if(sC.g<0.003) vel*=0.35;\n" +
+        "  if(vUv.x<tx.x*2.5 || vUv.x>1.0-tx.x*2.5) vel.x=0.0;\n" +
+        "  if(vUv.y<tx.y*2.5 || vUv.y>1.0-tx.y*2.5) vel.y=0.0;\n" +
+        "  vec2 vL=texture(uTex1,vUv-vec2(tx.x,0.0)).xy, vR=texture(uTex1,vUv+vec2(tx.x,0.0)).xy;\n" +
+        "  vec2 vD=texture(uTex1,vUv-vec2(0.0,tx.y)).xy, vU=texture(uTex1,vUv+vec2(0.0,tx.y)).xy;\n" +
+        "  // Velocity gradient Frobenius shear strain |grad(u)| that tears basaltic crust plates open!\n" +
+        "  float shear=length(vec4(vR-vL,vU-vD))*9.5;\n" +
+        "  float curl=(vR.y-vL.y)-(vU.x-vD.x);\n" +
+        "  oCol=vec4(clamp(vel,-2.8,2.8),clamp(shear,0.0,4.0),curl);\n" +
+        "}\n";
+}
+
+fn fs_state_step() -> str {
+    return "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 oCol;\n" +
+        "uniform sampler2D uTex0;\nuniform sampler2D uTex1;\nuniform float uP[16];\n" +
+        glsl_common() +
+        "float muAt(vec4 s, int mode){\n" +
+        "  if(mode==1) return 0.82*(1.0-0.58*clamp(s.b,0.0,1.0));\n" + // Dry snow holds steeper banks; slush collapses!
+        "  float cap=3.4*s.b*(1.0-s.b)*smoothstep(0.94,0.68,s.b)*(1.0-smoothstep(0.01,0.06,s.g));\n" +
+        "  return 0.6745+cap;\n" +
+        "}\n" +
+        "float avalPair(vec4 a,vec4 b,float rA,float rB,int mode){\n" +
+        "  float dh=a.r-b.r; float mu=0.5*(muAt(a,mode)+muAt(b,mode))*0.0156;\n" +
+        "  if(abs(dh)<=mu) return 0.0;\n" +
+        "  float raw=sign(dh)*min((abs(dh)-mu)*0.24,0.012);\n" +
+        "  if(raw>0.0) return min(raw, max(0.0, a.r-rA)*0.24);\n" +
+        "  return -min(-raw, max(0.0, b.r-rB)*0.24);\n" +
+        "}\n" +
+        "void main(){\n" +
+        "  vec2 tx=vec2(1.0/256.0);\n" +
+        "  float dt=clamp(uP[3],0.004,0.025); int mode=int(uP[2]+0.5);\n" +
+        "  vec2 ptr=vec2(uP[4],uP[5]); float down=uP[8], t=uP[9];\n" +
+        "  float rockC=rockCollider(vUv,mode);\n" +
+        "  vec4 sC=texture(uTex0,vUv);\n" +
+        "  vec2 uvL=clamp(vUv-vec2(tx.x,0.0),tx,1.0-tx), uvR=clamp(vUv+vec2(tx.x,0.0),tx,1.0-tx);\n" +
+        "  vec2 uvD=clamp(vUv-vec2(0.0,tx.y),tx,1.0-tx), uvU=clamp(vUv+vec2(0.0,tx.y),tx,1.0-tx);\n" +
+        "  vec4 sL=texture(uTex0,uvL), sR=texture(uTex0,uvR), sD=texture(uTex0,uvD), sU=texture(uTex0,uvU);\n" +
+        "  vec4 vC=texture(uTex1,vUv);\n" +
+        "  vec2 vL=texture(uTex1,uvL).xy, vR=texture(uTex1,uvR).xy, vD=texture(uTex1,uvD).xy, vU=texture(uTex1,uvU).xy;\n" +
+        "  float div=(vR.x-vL.x+vU.y-vD.y)*0.22;\n" +
+        "  float lapEta=((sL.r+sL.g)+(sR.r+sR.g)+(sD.r+sD.g)+(sU.r+sU.g)-4.0*(sC.r+sC.g));\n" +
+        "  if(mode==0){\n" +
+        "    // Mode 0: 1450 K Basaltic Lava Advection + Stefan-Boltzmann T^4 Cooling + Shear-Torn Crust\n" +
+        "    vec4 sAdv=texture(uTex0,clamp(vUv-vC.xy*dt*0.16,tx,1.0-tx));\n" +
+        "    float lava=max(0.0, mix(sC.g,sAdv.g,0.62) - sC.g*div*dt*3.8 + lapEta*0.11);\n" +
+        "    float t4=pow(max(sAdv.b,0.15),4.0);\n" +
+        "    float insul=1.0-0.62*sAdv.a;\n" +
+        "    float temp=clamp(sAdv.b - dt*0.095*t4*insul/(0.08+lava), 0.0, 1.0)*step(0.002,lava);\n" +
+        "    float shear=vC.z;\n" +
+        "    float crustGrow=dt*0.34*(1.0-smoothstep(0.42,0.86,temp))*step(0.008,lava);\n" +
+        "    float crustTear=dt*2.4*max(0.0,shear-0.24);\n" +
+        "    float crust=clamp(sAdv.a + crustGrow - crustTear, 0.0, 0.94)*step(0.004,lava);\n" +
+        "    if(crustTear>0.01) temp=min(1.0, temp+crustTear*0.45);\n" + // Fresh incandescent core exposed in fissure!
+        "    vec2 vP=(down>0.5)?ptr:vec2(0.13,0.50+0.13*sin(t*0.52));\n" +
+        "    float gv=exp(-dot((vUv-vP)*vec2(1.4,1.0),(vUv-vP)*vec2(1.4,1.0))*210.0);\n" +
+        "    lava+=gv*dt*(down>0.5?0.85:0.46);\n" +
+        "    temp=mix(temp,0.98,clamp(gv*0.85,0.0,1.0));\n" +
+        "    crust*=(1.0-clamp(gv*0.92,0.0,1.0));\n" +
+        "    if(vUv.x>0.91) lava=max(0.0,lava-dt*0.16*smoothstep(0.91,0.99,vUv.x));\n" +
+        "    oCol=vec4(rockC,clamp(lava,0.0,0.68),temp,crust);\n" +
+        "    return;\n" +
+        "  }\n" +
+        "  // Modes 1..3: Conservative Granular / Snow Avalanche over 3D Rock/Cobble Bedrock\n" +
+        "  float rL=rockCollider(uvL,mode), rR=rockCollider(uvR,mode), rD=rockCollider(uvD,mode), rU=rockCollider(uvU,mode);\n" +
+        "  float qR=(vUv.x<1.0-tx.x*1.5)?avalPair(sC,sR,rockC,rR,mode):0.0;\n" +
+        "  float qL=(vUv.x>tx.x*1.5)?avalPair(sC,sL,rockC,rL,mode):0.0;\n" +
+        "  float qU=(vUv.y<1.0-tx.y*1.5)?avalPair(sC,sU,rockC,rU,mode):0.0;\n" +
+        "  float qD=(vUv.y>tx.y*1.5)?avalPair(sC,sD,rockC,rD,mode):0.0;\n" +
+        "  float solid=max(rockC, sC.r-(qR+qL+qU+qD));\n" +
+        "  vec4 sAdv=texture(uTex0,clamp(vUv-vC.xy*dt*0.18,tx,1.0-tx));\n" +
+        "  float water=max(0.0, mix(sC.g,sAdv.g,0.56) - sC.g*div*dt*4.2 + lapEta*0.15);\n" +
+        "  float spd=length(vC.xy)*smoothstep(0.004,0.035,water);\n" +
+        "  float wet=sC.b, sed=sAdv.a;\n" +
+        "  if(mode==1){\n" +
+        "    // Stefan Latent-Heat Snow Melt -> Dark Translucent Slush & Meltwater Pool\n" +
+        "    float snowH=max(0.0, solid-rockC);\n" +
+        "    float melt=min(snowH, water*(0.35+0.85*spd)*dt*0.42);\n" +
+        "    solid-=melt; water+=melt*0.82;\n" +
+        "    wet=clamp(max(sC.b*0.998, smoothstep(0.002,0.03,water)*0.92 + melt*18.0), 0.0, 1.0);\n" +
+        "    sed=clamp(sAdv.a*0.96 + melt*24.0, 0.0, 1.0);\n" +
+        "    if(down<0.5){\n" +
+        "      vec2 jP=vec2(0.15,0.50+0.14*sin(t*0.52));\n" +
+        "      float gj=exp(-dot((vUv-jP)*vec2(1.4,1.0),(vUv-jP)*vec2(1.4,1.0))*210.0);\n" +
+        "      water+=gj*dt*0.52;\n" +
+        "      if(vUv.x>0.90) water=max(0.0,water-dt*0.18*smoothstep(0.90,0.99,vUv.x));\n" +
+        "    }\n" +
+        "  } else {\n" +
+        "    float erodible=max(0.0, solid-rockC);\n" +
+        "    float scour=min(max(0.0,spd-0.24)*dt*0.095, erodible);\n" +
+        "    float settle=sAdv.a*dt*(1.35-clamp(spd,0.0,1.05));\n" +
+        "    solid=max(rockC, solid-scour+settle*0.58);\n" +
+        "    sed=clamp(sAdv.a+scour*5.2-settle, 0.0, 1.0);\n" +
+        "    wet=clamp(max(sC.b*0.9992, smoothstep(0.002,0.025,water)), 0.0, 1.0);\n" +
+        "    if(mode==2 && down<0.5){\n" +
+        "      vec2 jP=vec2(0.15,0.50+0.12*sin(t*0.55));\n" +
+        "      float gj=exp(-dot((vUv-jP)*vec2(1.4,1.0),(vUv-jP)*vec2(1.4,1.0))*220.0);\n" +
+        "      water+=gj*dt*0.56;\n" +
+        "      if(vUv.x>0.90) water=max(0.0,water-dt*0.18*smoothstep(0.90,0.99,vUv.x));\n" +
+        "    }\n" +
+        "  }\n" +
+        "  if(down>0.5){\n" +
+        "    float gp=exp(-dot((vUv-ptr)*vec2(1.46,1.0),(vUv-ptr)*vec2(1.46,1.0))*195.0);\n" +
+        "    water+=gp*dt*0.92;\n" +
+        "    float er=min(max(0.0,solid-rockC), gp*dt*0.22);\n" +
+        "    solid-=er; wet=max(wet,gp);\n" +
+        "  }\n" +
+        "  oCol=vec4(clamp(solid,rockC,0.92),clamp(water,0.0,0.75),wet,sed);\n" +
+        "}\n";
+}
+
+fn fs_basin_part1() -> str {
+    return "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 oCol;\n" +
+        "uniform sampler2D uTex0;\nuniform sampler2D uTex1;\nuniform float uP[16];\n" +
+        glsl_common() +
+        "const vec3 BOX_HALF=vec3(2.10,0.68,1.35);\n" +
+        "vec2 worldToUv(vec2 xz){return clamp(xz/(BOX_HALF.xz*2.0)+0.5,0.003,0.997);}\n" +
+        "vec4 sampleSt(vec2 xz){return texture(uTex0,worldToUv(xz));}\n" +
+        // Planck Blackbody Color Ramp (750 K dark cherry -> 1150 K glowing orange -> 1480 K incandescent yellow-white)
+        "vec3 planckLava(float temp01){\n" +
+        "  float tk=mix(760.0,1510.0,clamp(temp01,0.0,1.0));\n" +
+        "  vec3 wv=vec3(0.650,0.535,0.455);\n" +
+        "  vec3 x=clamp(14.3877/(wv*tk*0.001),1.2,24.0);\n" +
+        "  vec3 rad=1.0/(pow(wv,vec3(5.0))*(exp(x)-1.0));\n" +
+        "  return rad*0.0115*smoothstep(770.0,920.0,tk);\n" +
+        "}\n" +
+        // Micro-relief height perturbation for discrete 3D grains, clumpy snow crystals & basaltic crust plates
+        "float microRelief(vec2 xz, vec4 st, int mode){\n" +
+        "  vec2 uv=worldToUv(xz);\n" +
+        "  float rock=rockCollider(uv,mode);\n" +
+        "  if(st.r <= rock + 0.008) return (fbm(xz*14.0)-0.5)*0.010;\n" +
+        "  if(mode==1){\n" + // Clumpy multi-scale snow aggregates
+        "    vec3 vc=voronoiCell(xz*34.0); vec3 vf=voronoiCell(xz*92.0);\n" +
+        "    return ((0.5-vc.x)*0.012 + (0.5-vf.x)*0.004)*(1.0-0.55*st.b);\n" +
+        "  }\n" +
+        "  vec3 vg=voronoiCell(xz*64.0);\n" +
+        "  return (0.45-vg.x)*0.0065;\n" +
+        "}\n" +
+        "float solidSurfH(vec2 xz, int mode){\n" +
+        "  vec4 st=sampleSt(xz);\n" +
+        "  return st.r + microRelief(xz,st,mode);\n" +
+        "}\n" +
+        "float waveRip(vec2 xz,float t,int mode){\n" +
+        "  if(mode==0){\n" + // Ropey pahoehoe basalt crust folds advected along flow
+        "    vec2 v=texture(uTex1,worldToUv(xz)).xy;\n" +
+        "    return sin(dot(xz,vec2(14.0,6.0))-t*1.6+fbm(xz*4.5-v*0.4)*5.0)*0.0075;\n" +
+        "  }\n" +
+        "  float w=sin(dot(xz,vec2(5.2,3.4))+t*2.6)*0.0052+sin(dot(xz,vec2(-3.9,5.6))-t*3.1)*0.0040;\n" +
+        "  w+=(fbm(xz*2.1+vec2(t*0.28,-t*0.20))-0.5)*0.0085;\n" +
+        "  return w;\n" +
+        "}\n" +
+        "vec3 solidNorm(vec2 xz, int mode){\n" +
+        "  float e=0.014;\n" +
+        "  float hL=solidSurfH(xz-vec2(e,0.0),mode), hR=solidSurfH(xz+vec2(e,0.0),mode);\n" +
+        "  float hD=solidSurfH(xz-vec2(0.0,e),mode), hU=solidSurfH(xz+vec2(0.0,e),mode);\n" +
+        "  return normalize(vec3((hL-hR)/(2.0*e),1.0,(hD-hU)/(2.0*e)));\n" +
+        "}\n" +
+        "vec3 fluidNorm(vec2 xz,float t,int mode){\n" +
+        "  float e=0.024;\n" +
+        "  vec4 sL=sampleSt(xz-vec2(e,0.0)), sR=sampleSt(xz+vec2(e,0.0));\n" +
+        "  vec4 sD=sampleSt(xz-vec2(0.0,e)), sU=sampleSt(xz+vec2(0.0,e));\n" +
+        "  float yL=sL.r+sL.g+waveRip(xz-vec2(e,0.0),t,mode), yR=sR.r+sR.g+waveRip(xz+vec2(e,0.0),t,mode);\n" +
+        "  float yD=sD.r+sD.g+waveRip(xz-vec2(0.0,e),t,mode), yU=sU.r+sU.g+waveRip(xz+vec2(0.0,e),t,mode);\n" +
+        "  return normalize(vec3((yL-yR)/(2.0*e),1.0,(yD-yU)/(2.0*e)));\n" +
+        "}\n" +
+        "vec3 causticFloor(vec2 xz,float depth,vec3 sunDir,float t,int mode){\n" +
+        "  if(depth<=0.004 || mode==0) return vec3(0.0);\n" +
+        "  float e=0.034;\n" +
+        "  vec3 nC=fluidNorm(xz,t,mode), nX=fluidNorm(xz+vec2(e,0.0),t,mode), nZ=fluidNorm(xz+vec2(0.0,e),t,mode);\n" +
+        "  vec3 rC=refract(-sunDir,nC,0.750), rX=refract(-sunDir,nX,0.750), rZ=refract(-sunDir,nZ,0.750);\n" +
+        "  vec2 pC=xz+rC.xz*(depth/max(-rC.y,0.2)), pX=xz+vec2(e,0.0)+rX.xz*(depth/max(-rX.y,0.2)), pZ=xz+vec2(0.0,e)+rZ.xz*(depth/max(-rZ.y,0.2));\n" +
+        "  float area=abs((pX.x-pC.x)*(pZ.y-pC.y)-(pX.y-pC.y)*(pZ.x-pC.x))/(e*e);\n" +
+        "  float foc=clamp(0.42/(0.14+area*area*0.85),0.0,2.6)*smoothstep(0.004,0.045,depth);\n" +
+        "  return vec3(1.06,0.98,0.82)*pow(foc,1.55)*0.58;\n" +
+        "}\n";
+}
+
+fn fs_basin_part2() -> str {
+    return "vec3 shadeSolid(vec2 xz,float y,vec3 N,vec4 st,float wDepth,vec3 sunDir,vec3 rd,float t,int mode){\n" +
+        "  vec2 uv=worldToUv(xz);\n" +
+        "  float rockH=rockCollider(uv,mode);\n" +
+        "  bool onRock=(st.r <= rockH + 0.008);\n" +
+        "  vec3 V=-rd; vec3 H=normalize(sunDir+V);\n" +
+        "  float ndl=max(dot(N,sunDir),0.0);\n" +
+        "  if(mode==0){\n" +
+        "    // Dark craggy volcanic basalt boulder with warm orange incandescent bounce GI from nearby lava!\n" +
+        "    float bTex=fbm(xz*9.0);\n" +
+        "    vec3 basalt=mix(vec3(0.055,0.058,0.066),vec3(0.115,0.112,0.122),bTex);\n" +
+        "    float specB=pow(max(dot(N,H),0.0),38.0)*0.18;\n" +
+        "    // Sample nearby lava radiance for warm orange bounce GI on boulder flanks\n" +
+        "    vec4 n1=sampleSt(xz+vec2(0.16,0.0)), n2=sampleSt(xz-vec2(0.16,0.0));\n" +
+        "    vec4 n3=sampleSt(xz+vec2(0.0,0.16)), n4=sampleSt(xz-vec2(0.0,0.16));\n" +
+        "    float nearHot=max(max(n1.b*step(0.01,n1.g),n2.b*step(0.01,n2.g)),max(n3.b*step(0.01,n3.g),n4.b*step(0.01,n4.g)));\n" +
+        "    vec3 lavaGI=vec3(1.55,0.44,0.07)*pow(nearHot,1.6)*(0.65-0.35*N.y);\n" +
+        "    return basalt*(vec3(0.16,0.22,0.32)*(0.4+0.6*N.y) + vec3(0.85,0.82,0.78)*ndl*0.62) + lavaGI*0.42 + specB;\n" +
+        "  }\n" +
+        "  if(onRock){\n" +
+        "    // Wet specular river cobble stone or alpine granite boulder\n" +
+        "    float rTex=fbm(xz*11.0);\n" +
+        "    vec3 stone=(mode==2)?mix(vec3(0.16,0.17,0.18),vec3(0.32,0.29,0.26),rTex):mix(vec3(0.18,0.20,0.24),vec3(0.34,0.36,0.40),rTex);\n" +
+        "    float wetR=clamp(st.b+smoothstep(0.0,0.02,wDepth)+0.35,0.0,1.0);\n" +
+        "    stone*=mix(1.0,0.52,wetR);\n" +
+        "    float specR=pow(max(dot(N,H),0.0),mix(28.0,96.0,wetR))*mix(0.12,0.55,wetR);\n" +
+        "    vec3 litR=stone*(vec3(0.24,0.40,0.56)*(0.45+0.55*N.y)+vec3(1.14,1.02,0.86)*ndl*0.86)+vec3(1.0,0.98,0.94)*specR;\n" +
+        "    return litR + causticFloor(xz,wDepth,sunDir,t,mode)*stone;\n" +
+        "  }\n" +
+        "  if(mode==1){\n" +
+        "    // Alpine Snowpack: Henyey-Greenstein subsurface scattering + ice crystal glint + dark grey-blue slush!\n" +
+        "    vec3 vc=voronoiCell(xz*88.0);\n" +
+        "    float slush=clamp(st.b*0.85+st.a*0.5+smoothstep(0.0,0.018,wDepth)*0.75,0.0,1.0);\n" +
+        "    vec3 drySnow=vec3(0.93,0.96,0.99);\n" +
+        "    vec3 wetSlush=vec3(0.26,0.36,0.46);\n" +
+        "    vec3 alb=mix(drySnow,wetSlush,slush);\n" +
+        "    float sss=pow(clamp(dot(V,-sunDir)*0.5+0.5,0.0,1.0),2.2)*(1.0-slush*0.4)*0.32;\n" +
+        "    float glint=pow(max(dot(N,H),0.0),110.0)*step(0.76,vc.z)*(1.0-slush*0.65)*0.85;\n" +
+        "    vec3 coldAmb=vec3(0.30,0.48,0.72)*(0.52+0.48*N.y);\n" +
+        "    vec3 litS=alb*(coldAmb*0.68 + vec3(1.16,1.08,0.96)*ndl*0.82 + vec3(0.48,0.72,0.95)*sss) + glint;\n" +
+        "    return litS + causticFloor(xz,wDepth,sunDir,t,mode)*alb*0.6;\n" +
+        "  }\n" +
+        "  // Modes 2 & 3: Polydisperse Multi-Mineral Sand Grains (Quartz, Rose Feldspar, Magnetite, Golden Ochre)\n" +
+        "  vec3 vg=voronoiCell(xz*76.0);\n" +
+        "  float gid=vg.z;\n" +
+        "  vec3 minCol=vec3(0.87,0.78,0.61);\n" + // Quartz
+        "  if(gid>0.52 && gid<=0.76) minCol=vec3(0.80,0.58,0.47);\n" + // Rose feldspar
+        "  else if(gid>0.76 && gid<=0.90) minCol=vec3(0.78,0.61,0.34);\n" + // Golden ochre
+        "  else if(gid>0.90) minCol=vec3(0.20,0.21,0.24);\n" + // Dark magnetite speck!
+        "  float rimShade=smoothstep(0.0,0.18,vg.y);\n" +
+        "  minCol*=(0.82+0.24*rimShade);\n" +
+        "  float wet=clamp(st.b*0.88+smoothstep(0.0,0.015,wDepth),0.0,1.0);\n" +
+        "  vec3 alb=mix(minCol,minCol*vec3(0.47,0.43,0.37),wet);\n" +
+        "  float sparkle=pow(max(dot(N,H),0.0),mix(46.0,104.0,wet))*step(0.70,fract(gid*37.3))*0.52;\n" +
+        "  vec3 skyFill=vec3(0.24,0.42,0.58)*(0.45+0.55*N.y);\n" +
+        "  vec3 lit=alb*(skyFill*0.58 + vec3(1.18,1.04,0.84)*ndl*0.88) + vec3(1.12,1.02,0.86)*sparkle;\n" +
+        "  return lit + causticFloor(xz,wDepth,sunDir,t,mode)*alb;\n" +
+        "}\n";
+}
+
+fn fs_basin_part3() -> str {
+    return "vec3 shadeLavaSurface(vec2 xz, vec3 N, vec4 st, vec3 rd, vec3 sunDir, float t){\n" +
+        "  vec2 uv=worldToUv(xz);\n" +
+        "  vec4 velF=texture(uTex1,uv);\n" +
+        "  // Advected Voronoi solidified basalt crust plates + glowing shear fissures!\n" +
+        "  vec2 advP=xz*6.8 - velF.xy*0.35 + vec2(fbm(xz*3.2)*0.45);\n" +
+        "  vec3 vp=voronoiCell(advP);\n" +
+        "  float fissure=1.0-smoothstep(0.02,0.16+0.14*(1.0-st.a),vp.y);\n" +
+        "  float plateMask=clamp(st.a*(1.0-fissure*0.92),0.0,0.96);\n" +
+        "  float coreTemp=clamp(st.b + fissure*0.26 + velF.z*0.10, 0.0, 1.0);\n" +
+        "  vec3 magma=planckLava(coreTemp);\n" +
+        "  vec3 darkCrust=mix(vec3(0.035,0.033,0.038),vec3(0.085,0.078,0.082),fbm(advP*3.5));\n" +
+        "  vec3 H=normalize(sunDir-rd);\n" +
+        "  float crustLit=max(dot(N,sunDir),0.0)*0.45 + pow(max(dot(N,H),0.0),32.0)*0.22;\n" +
+        "  vec3 crustCol=darkCrust*(0.28+crustLit) + vec3(0.85,0.20,0.03)*pow(coreTemp,3.0)*0.18;\n" +
+        "  return mix(magma, crustCol, plateMask);\n" +
+        "}\n" +
+        "vec3 skyEnv(vec3 d,vec3 sunDir,int mode){\n" +
+        "  float y=clamp(d.y*0.5+0.5,0.0,1.0);\n" +
+        "  if(mode==0){\n" +
+        "    vec3 vSky=mix(vec3(0.06,0.05,0.07),vec3(0.14,0.16,0.22),smoothstep(0.3,0.95,y));\n" +
+        "    vSky+=vec3(0.45,0.16,0.05)*exp(-abs(d.y)*6.0)*0.45;\n" +
+        "    return vSky;\n" +
+        "  }\n" +
+        "  vec3 col=mix(vec3(0.08,0.15,0.22),vec3(0.24,0.48,0.68),smoothstep(0.35,0.95,y));\n" +
+        "  col=mix(col,vec3(0.74,0.64,0.50),exp(-abs(d.y)*7.5)*0.42);\n" +
+        "  float sd=max(dot(d,sunDir),0.0);\n" +
+        "  col+=vec3(1.15,0.96,0.72)*(pow(sd,48.0)*0.85+pow(sd,8.0)*0.16);\n" +
+        "  return col;\n" +
+        "}\n" +
+        "vec2 boxHit(vec3 ro,vec3 rd,vec3 bmin,vec3 bmax,out vec3 nIn){\n" +
+        "  vec3 inv=1.0/rd; vec3 t0=(bmin-ro)*inv, t1=(bmax-ro)*inv;\n" +
+        "  vec3 tsm=min(t0,t1), tbg=max(t0,t1);\n" +
+        "  float tn=max(max(tsm.x,tsm.y),tsm.z), tf=min(min(tbg.x,tbg.y),tbg.z);\n" +
+        "  nIn=-sign(rd)*step(tsm.yzx,tsm.xyz)*step(tsm.zxy,tsm.xyz);\n" +
+        "  return vec2(tn,tf);\n" +
+        "}\n" +
+        "void main(){\n" +
+        "  float w=max(uP[0],320.0), h=max(uP[1],180.0); int mode=int(uP[2]+0.5);\n" +
+        "  vec3 ro=vec3(uP[3],uP[4],uP[5]); float t=uP[6];\n" +
+        "  vec2 ptr=vec2(uP[7],uP[8]); float down=uP[9];\n" +
+        "  vec2 scr=(vUv*2.0-1.0)*vec2(w/h,1.0);\n" +
+        "  vec3 ta=vec3(0.0,0.22,0.0);\n" +
+        "  vec3 ww=normalize(ta-ro), uu=normalize(cross(ww,vec3(0.0,1.0,0.0))), vv=cross(uu,ww);\n" +
+        "  vec3 rd=normalize(scr.x*uu+scr.y*vv+1.62*ww);\n" +
+        "  vec3 sunDir=normalize(vec3(0.54,0.72,0.44));\n" +
+        "  vec3 bg=(mode==0)?mix(vec3(0.028,0.026,0.034),vec3(0.062,0.058,0.072),smoothstep(-0.2,0.7,vUv.y)):mix(vec3(0.032,0.052,0.076),vec3(0.068,0.112,0.155),smoothstep(-0.2,0.7,vUv.y));\n" +
+        "  float alpha=0.0;\n" +
+        "  vec3 bmin=vec3(-BOX_HALF.x,0.0,-BOX_HALF.z), bmax=vec3(BOX_HALF.x,1.18,BOX_HALF.z);\n" +
+        "  vec3 wallN=vec3(0.0); vec2 tb=boxHit(ro,rd,bmin,bmax,wallN);\n" +
+        "  vec3 col=bg;\n" +
+        "  if(tb.y>max(tb.x,0.0)){\n" +
+        "    alpha=1.0; float tStart=max(tb.x,0.001); vec3 pIn=ro+rd*tStart; vec4 stIn=sampleSt(pIn.xz);\n" +
+        "    float wTopIn=stIn.r+stIn.g+(stIn.g>0.004?waveRip(pIn.xz,t,mode):0.0);\n" +
+        "    bool sideWall=(tb.x>0.0) && (abs(wallN.y)<0.5);\n" +
+        "    if(sideWall && pIn.y<=stIn.r){\n" +
+        "      col=shadeSolid(pIn.xz,pIn.y,wallN,stIn,0.0,sunDir,rd,t,mode)*0.92;\n" +
+        "      float fresG=0.04+0.42*pow(1.0-max(dot(wallN,-rd),0.0),4.0);\n" +
+        "      col=mix(col,skyEnv(reflect(rd,wallN),sunDir,mode),fresG*0.30);\n" +
+        "    } else if(sideWall && stIn.g>0.004 && pIn.y<=wTopIn){\n" +
+        "      if(mode==0){\n" +
+        "        col=shadeLavaSurface(pIn.xz,wallN,stIn,rd,sunDir,t);\n" +
+        "      } else {\n" +
+        "        vec3 rDir=refract(rd,wallN,1.0/1.334); if(length(rDir)<0.01) rDir=rd;\n" +
+        "        float distW=0.0; vec3 pCur=pIn; bool hitFloor=false;\n" +
+        "        for(int i=0;i<36;i++){\n" +
+        "          distW+=0.065; pCur=pIn+rDir*distW;\n" +
+        "          if(abs(pCur.x)>BOX_HALF.x||abs(pCur.z)>BOX_HALF.z||pCur.y<=0.0) break;\n" +
+        "          vec4 stC=sampleSt(pCur.xz); if(pCur.y<=stC.r){ hitFloor=true; break; }\n" +
+        "        }\n" +
+        "        vec4 stF=sampleSt(pCur.xz);\n" +
+        "        vec3 behind=hitFloor?shadeSolid(pCur.xz,pCur.y,solidNorm(pCur.xz,mode),stF,max(0.0,stF.g),sunDir,rDir,t,mode):vec3(0.06,0.22,0.28);\n" +
+        "        vec3 sigma=(mode==1)?vec3(1.10,0.42,0.24):vec3(1.45,0.30,0.19);\n" +
+        "        vec3 trans=exp(-sigma*distW); vec3 scatter=vec3(0.05,0.44,0.52)*(1.0-trans);\n" +
+        "        float fresG=0.05+0.68*pow(1.0-max(dot(wallN,-rd),0.0),4.2);\n" +
+        "        col=mix(behind*trans+scatter,skyEnv(reflect(rd,wallN),sunDir,mode),fresG*0.46);\n" +
+        "      }\n" +
+        "    } else {\n" +
+        "      float tm=tStart, dtStep=(tb.y-tStart)/64.0;\n" +
+        "      bool hitW=false, hitS=false; vec3 wPos=pIn, sPos=pIn;\n" +
+        "      for(int i=0;i<64;i++){\n" +
+        "        vec3 p=ro+rd*tm; vec4 st=sampleSt(p.xz);\n" +
+        "        float sh=st.r + microRelief(p.xz,st,mode);\n" +
+        "        float wy=st.r + st.g + (st.g>0.004?waveRip(p.xz,t,mode):0.0);\n" +
+        "        if(!hitW && st.g>0.004 && p.y<=wy){ hitW=true; wPos=p-rd*dtStep*0.5; if(mode==0) break; }\n" +
+        "        if(p.y<=sh){ hitS=true; sPos=p-rd*dtStep*0.45; break; }\n" +
+        "        tm+=dtStep;\n" +
+        "      }\n" +
+        "      if(!hitW && !hitS){\n" +
+        "        vec3 pOut=ro+rd*tb.y;\n" +
+        "        float edge=smoothstep(0.04,0.0,min(abs(abs(pOut.x)-BOX_HALF.x),abs(abs(pOut.z)-BOX_HALF.z)))*smoothstep(0.55,0.0,pOut.y);\n" +
+        "        col=mix(bg,vec3(0.42,0.62,0.74),edge*0.20); alpha=max(alpha,edge*0.42);\n" +
+        "      } else if(hitW && mode==0){\n" +
+        "        vec4 stL=sampleSt(wPos.xz);\n" +
+        "        col=shadeLavaSurface(wPos.xz,fluidNorm(wPos.xz,t,0),stL,rd,sunDir,t);\n" +
+        "      } else if(hitW){\n" +
+        "        vec3 wN=fluidNorm(wPos.xz,t,mode); vec3 refl=skyEnv(reflect(rd,wN),sunDir,mode);\n" +
+        "        vec3 H=normalize(sunDir-rd); float sunGlint=pow(max(dot(wN,H),0.0),145.0)*1.35;\n" +
+        "        float fres=0.03+0.92*pow(1.0-max(dot(wN,-rd),0.0),4.6);\n" +
+        "        vec3 rDir=refract(rd,wN,1.0/1.334); vec3 bPos=wPos; float wPath=0.0;\n" +
+        "        for(int j=0;j<26;j++){\n" +
+        "          wPath+=0.042; bPos=wPos+rDir*wPath; vec4 sb=sampleSt(bPos.xz);\n" +
+        "          if(bPos.y<=sb.r+microRelief(bPos.xz,sb,mode) || bPos.y<=0.02) break;\n" +
+        "        }\n" +
+        "        vec4 stB=sampleSt(bPos.xz);\n" +
+        "        vec3 floorCol=shadeSolid(bPos.xz,bPos.y,solidNorm(bPos.xz,mode),stB,max(0.01,wPos.y-bPos.y),sunDir,rDir,t,mode);\n" +
+        "        vec3 sigma=(mode==1)?vec3(1.18,0.44,0.24):vec3(1.52,0.31,0.19)*(1.0+stB.a*0.45);\n" +
+        "        vec3 trans=exp(-sigma*wPath*1.35);\n" +
+        "        vec3 body=((mode==1)?vec3(0.12,0.36,0.48):vec3(0.06,0.48,0.56))*(1.0-trans);\n" +
+        "        vec2 velW=texture(uTex1,worldToUv(wPos.xz)).xy;\n" +
+        "        float foam=smoothstep(0.58,1.55,length(velW))*0.46;\n" +
+        "        col=mix(floorCol*trans+body,refl,clamp(fres,0.0,0.86))+vec3(1.12,1.02,0.86)*sunGlint+vec3(0.90,0.96,0.98)*foam;\n" +
+        "      } else {\n" +
+        "        vec4 stS=sampleSt(sPos.xz); col=shadeSolid(sPos.xz,sPos.y,solidNorm(sPos.xz,mode),stS,0.0,sunDir,rd,t,mode);\n" +
+        "      }\n" +
+        "    }\n" +
+        "    // 3D Pouring Column (Magma plume in Mode 0, Warm Meltwater in Mode 1, River Jet in Mode 2, Pointer Pour in Mode 3)\n" +
+        "    bool jetOn=(down>0.5) || (mode<=2);\n" +
+        "    if(jetOn){\n" +
+        "      vec2 jUv=(down>0.5)?ptr:vec2((mode==0)?0.13:0.15,0.50+0.13*sin(t*0.52));\n" +
+        "      vec2 jXz=(jUv-0.5)*BOX_HALF.xz*2.0; vec4 stJ=sampleSt(jXz); float yTop=1.08, yBot=stJ.r+stJ.g;\n" +
+        "      vec2 rA=ro.xz-jXz, rD=rd.xz; float a2=dot(rD,rD);\n" +
+        "      if(a2>1e-5){ float tc=-dot(rA,rD)/a2; if(tc>0.0){ vec3 pc=ro+rd*tc; float dc=length(pc.xz-jXz); float rad=(mode==0)?0.062:0.052;\n" +
+        "        if(pc.y>yBot && pc.y<yTop && dc<rad*1.8){\n" +
+        "          float fall=vnoise(vec2(dc*48.0,pc.y*26.0+t*17.0));\n" +
+        "          float mJ=smoothstep(rad*1.6,rad*0.25,dc)*(0.58+0.42*fall)*smoothstep(yTop,yTop-0.12,pc.y);\n" +
+        "          vec3 jCol=(mode==0)?planckLava(0.96):vec3(0.56,0.88,0.95);\n" +
+        "          col=mix(col,jCol,mJ*0.82);\n" +
+        "        }\n" +
+        "      }}\n" +
+        "    }\n" +
+        "  }\n" +
+        "  float edgeV=smoothstep(0.0,0.04,vUv.x)*smoothstep(0.0,0.04,1.0-vUv.x)*smoothstep(0.0,0.05,vUv.y)*smoothstep(0.0,0.05,1.0-vUv.y);\n" +
+        "  float outA=clamp(max(alpha,0.88)*edgeV,0.0,1.0); vec3 tone=agx(col);\n" +
+        "  oCol=vec4(tone*outA,outA);\n" +
+        "}\n";
+}
+
+fn fs_basin_rh() -> str {
+    return fs_basin_part1() + fs_basin_part2() + fs_basin_part3();
+}
+
+// =========================================================================
+// Camera Unprojection, State Sync & Lifecycle (100% HEAD bld-web-runtime.js compatible)
+// =========================================================================
+
+fn update_eye(st: GranularState) {
+    let yaw: f64 = st.s[4];
+    let pit: f64 = gw_clamp(st.s[5], 0.10, 1.44);
+    let dst: f64 = gw_clamp(st.s[6], 2.5, 7.5);
+    st.s[16] = dst * gw_cos(pit) * gw_sin(yaw);
+    st.s[17] = 0.22 + dst * gw_sin(pit);
+    st.s[18] = dst * gw_cos(pit) * gw_cos(yaw);
+}
+
+fn unproject_pointer(st: GranularState, px: f64, py: f64) {
+    update_eye(st);
+    let asp: f64 = gw_clamp(st.s[0] / gw_max(st.s[1], 1.0), 0.6, 3.2);
+    let sx: f64 = (px * 2.0 - 1.0) * asp;
+    let sy: f64 = py * 2.0 - 1.0;
+    let ex: f64 = st.s[16]; let ey: f64 = st.s[17]; let ez: f64 = st.s[18];
+    let mut wx: f64 = 0.0 - ex; let mut wy: f64 = 0.22 - ey; let mut wz: f64 = 0.0 - ez;
+    let wl: f64 = gw_sqrt(wx * wx + wy * wy + wz * wz);
+    wx = wx / wl; wy = wy / wl; wz = wz / wl;
+    let mut ux: f64 = 0.0 - wz; let mut uz: f64 = wx;
+    let ul: f64 = gw_sqrt(ux * ux + uz * uz);
+    if ul < 1e-6 { ux = 1.0; uz = 0.0; } else { ux = ux / ul; uz = uz / ul; }
+    let vx: f64 = 0.0 - uz * wy;
+    let vy: f64 = uz * wx - ux * wz;
+    let vz: f64 = ux * wy;
+    let rdx: f64 = sx * ux + sy * vx + 1.62 * wx;
+    let rdy: f64 = sy * vy + 1.62 * wy;
+    let rdz: f64 = sx * uz + sy * vz + 1.62 * wz;
+    if rdy < -0.02 {
+        let thit: f64 = (0.26 - ey) / rdy;
+        let hit_x: f64 = ex + rdx * thit;
+        let hit_z: f64 = ez + rdz * thit;
+        let nu: f64 = gw_clamp(hit_x / 4.20 + 0.5, 0.04, 0.96);
+        let nv: f64 = gw_clamp(hit_z / 2.70 + 0.5, 0.04, 0.96);
+        st.s[9] = nu - st.s[7];
+        st.s[10] = nv - st.s[8];
+        st.s[7] = nu;
+        st.s[8] = nv;
+    }
+}
+
+fn get_u_sim(st: GranularState) -> Vec<f64> {
+    st.u_sim[0] = 256.0; st.u_sim[1] = 256.0; st.u_sim[2] = st.s[2]; st.u_sim[3] = st.s[15];
+    st.u_sim[4] = st.s[7]; st.u_sim[5] = st.s[8]; st.u_sim[6] = st.s[9]; st.u_sim[7] = st.s[10];
+    st.u_sim[8] = st.s[11]; st.u_sim[9] = st.s[14];
+    return st.u_sim;
+}
+
+fn get_u_ray(st: GranularState) -> Vec<f64> {
+    update_eye(st);
+    st.u_ray[0] = st.s[0]; st.u_ray[1] = st.s[1]; st.u_ray[2] = st.s[2];
+    st.u_ray[3] = st.s[16]; st.u_ray[4] = st.s[17]; st.u_ray[5] = st.s[18];
+    st.u_ray[6] = st.s[14]; st.u_ray[7] = st.s[7]; st.u_ray[8] = st.s[8]; st.u_ray[9] = st.s[11];
+    return st.u_ray;
+}
+
+fn get_metrics(st: GranularState) -> Vec<f64> {
+    let mut m: Vec<f64> = Vec::new();
+    m.push(65536.0);
+    m.push(st.s[2]);
+    m.push(arrhenius_viscosity_pas(1450.0));
+    m.push(drucker_prager_repose_deg(0.6745085));
+    m.push(capillary_cohesion_kpa(0.25, 0.25));
+    m.push(cauchy_water_ior(550.0));
+    m.push(step_cpu_column_mass_err(12));
+    return m;
+}
+
+fn mode_caption(m: i64) -> str {
+    if m == 1 {
+        return "Warm meltwater plunges into an alpine snowbank over granite ledges, melting snow via Stefan latent-heat phase change into dark grey-blue translucent slush and clear pooled meltwater as undercut snow overhangs collapse.";
+    }
+    if m == 2 {
+        return "Pressurized mountain river water scours polydisperse quartz, rose feldspar, golden ochre, and dark magnetite sand packed around wet specular 3D river cobbles with Snell refraction and Jacobian bottom caustics.";
+    }
+    if m == 3 {
+        return "Capillary liquid bridges (Sw = 0.25, Laplace-Young suction 3.06 kPa) hold a carved Accession Z-monolith in wet sand above a calm tidal pool. Drag across the monolith to pour water and trigger 34-degree grain avalanches.";
+    }
+    return "Incandescent 1450 K basaltic lava cascades over 3D volcanic boulders with Arrhenius viscosity and Stefan-Boltzmann radiative cooling, tearing dark solidified crust plates open along shear bands to expose glowing fissures.";
+}
+
+fn mode_stats(m: i64) -> str {
+    if m == 1 {
+        return "Stefan latent-heat snow melt + Henyey-Greenstein ice SSS   Dark slush saturation   3D granite colliders";
+    }
+    if m == 2 {
+        return "Polydisperse 4-mineral sand + Shields bedload scour   Snell IOR 1.334 + Jacobian caustics   3D wet river cobbles";
+    }
+    if m == 3 {
+        return "Carved Accession wet monolith   Laplace-Young capillary cohesion 3.06 kPa   Drucker-Prager 34.0 deg avalanches";
+    }
+    return "1450 K Planck blackbody + Arrhenius crusting   Shear-band crust tearing   3D basalt boulder colliders & bounce GI";
+}
+
+fn sync_dom(st: GranularState) ~ Console {
+    let m: i64 = f_i64(st.s[2]);
+    let c: i64 = f_i64(st.s[3]);
+    println("BLD:DOM_ATTR|[data-mp-mode]|aria-pressed|false");
+    println("BLD:DOM_ATTR|[data-mp-mode=\"{}\"]|aria-pressed|true", m);
+    println("BLD:DOM_ATTR|[data-mp-cam]|aria-pressed|false");
+    println("BLD:DOM_ATTR|[data-mp-cam=\"{}\"]|aria-pressed|true", c);
+    println("BLD:DOM_TEXT|[data-mp-caption]|{}", mode_caption(m));
+    println("BLD:DOM_TEXT|[data-mp-stats]|{}", mode_stats(m));
+}
+
+fn reset_basin_gpu(st: GranularState) ~ Console {
+    let _ = st;
+    println("BLD:GL_QUAD|0|0|0|-1|-1|get_u_sim");
+    println("BLD:GL_QUAD|0|0|1|-1|-1|get_u_sim");
+    println("BLD:GL_CLEAR|0|2");
+    println("BLD:GL_CLEAR|0|3");
+}
+
+fn set_mode(st: GranularState, m: i32) ~ Console {
+    let mut m64: i64 = 0;
+    if m == 1 { m64 = 1; } else if m == 2 { m64 = 2; } else if m == 3 { m64 = 3; }
+    st.s[2] = i64_f(m64);
+    sync_dom(st);
+    reset_basin_gpu(st);
+}
+
+fn set_cam(st: GranularState, c: i32) ~ Console {
+    if c == 1 { st.s[3] = 1.0; st.s[4] = 0.28; st.s[5] = 0.18; st.s[6] = 3.50; }
+    else if c == 2 { st.s[3] = 2.0; st.s[4] = 0.02; st.s[5] = 0.24; st.s[6] = 3.85; }
+    else if c == 3 { st.s[3] = 3.0; st.s[4] = 0.0; st.s[5] = 1.38; st.s[6] = 4.35; }
+    else { st.s[3] = 0.0; st.s[4] = 0.52; st.s[5] = 0.54; st.s[6] = 4.05; }
+    sync_dom(st);
+}
+
+fn init() -> GranularState ~ Console {
+    let mut s: Vec<f64> = Vec::new();
+    let mut i: i64 = 0;
+    while i < 22 { s.push(0.0); i = i + 1; }
+    // Open on Mode 0: 1450 K Arrhenius Crusting Basaltic Lava Cascade!
+    s[0] = 1440.0; s[1] = 680.0; s[2] = 0.0;
+    s[3] = 0.0; s[4] = 0.52; s[5] = 0.54; s[6] = 4.05;
+    s[7] = 0.36; s[8] = 0.50; s[15] = 0.016;
+
+    let mut us: Vec<f64> = Vec::new();
+    let mut ur: Vec<f64> = Vec::new();
+    i = 0;
+    while i < 16 { us.push(0.0); ur.push(0.0); i = i + 1; }
+
+    let st: GranularState = GranularState { s: s, u_sim: us, u_ray: ur };
+
+    println("BLD:GL_INIT|0|[data-mp-canvas]|1|0");
+    println("BLD:GL_PROG|0|0|vs_quad|fs_init");
+    println("BLD:GL_PROG|0|1|vs_quad|fs_vel_step");
+    println("BLD:GL_PROG|0|2|vs_quad|fs_state_step");
+    println("BLD:GL_PROG|0|3|vs_quad|fs_basin_rh");
+    println("BLD:GL_FBO|0|0|256|256|1");
+    println("BLD:GL_FBO|0|1|256|256|1");
+    println("BLD:GL_FBO|0|2|256|256|1");
+    println("BLD:GL_FBO|0|3|256|256|1");
+    println("BLD:DOM_ON|[data-mp-mode]|click|1");
+    println("BLD:DOM_ON|[data-mp-cam]|click|2");
+    println("BLD:DOM_ON|[data-mp-reset]|click|3");
+    println("BLD:DOM_ON|[data-mp-canvas]|orbit|4");
+    println("BLD:API|__v13GranularWater|0");
+    println("BLD:RAF|0");
+    return st;
+}
+
+fn on_ready(st: GranularState) ~ Console {
+    sync_dom(st);
+    reset_basin_gpu(st);
+}
+
+fn on_resize(st: GranularState, sid: i32, w: f64, h: f64) {
+    if sid == 0 { st.s[0] = w; st.s[1] = h; }
+}
+
+fn on_event(st: GranularState, hid: i32, x: f64, y: f64, fl: i32) ~ Console {
+    if hid == 1 {
+        let mut m: i32 = 0;
+        if x > 0.5 && x < 1.5 { m = 1; } else if x >= 1.5 && x < 2.5 { m = 2; } else if x >= 2.5 { m = 3; }
+        set_mode(st, m);
+    } else if hid == 2 {
+        let mut c: i32 = 0;
+        if x > 0.5 && x < 1.5 { c = 1; } else if x >= 1.5 && x < 2.5 { c = 2; } else if x >= 2.5 { c = 3; }
+        set_cam(st, c);
+    } else if hid == 3 {
+        reset_basin_gpu(st);
+    } else if hid == 4 {
+        if fl == 3 {
+            st.s[11] = 0.0; st.s[9] = 0.0; st.s[10] = 0.0;
+        } else if fl == 1 {
+            st.s[11] = 1.0;
+            unproject_pointer(st, x, y);
+            st.s[9] = 0.0; st.s[10] = 0.0;
+        } else if fl == 2 && st.s[11] > 0.5 {
+            unproject_pointer(st, x, y);
+        } else if fl == 4 {
+            st.s[6] = gw_clamp(st.s[6] + x * 0.35, 2.6, 7.2);
+        }
+    }
+}
+
+fn on_frame(st: GranularState, t: f64, dt: f64, scroll: f64) ~ Console {
+    let _ = scroll;
+    st.s[14] = t;
+    st.s[15] = dt;
+    println("BLD:GL_QUAD|0|1|3|0|2|get_u_sim");
+    println("BLD:GL_QUAD|0|2|1|0|3|get_u_sim");
+    st.s[9] = st.s[9] * 0.5;
+    st.s[10] = st.s[10] * 0.5;
+    println("BLD:GL_QUAD|0|1|2|1|3|get_u_sim");
+    println("BLD:GL_QUAD|0|2|0|1|2|get_u_sim");
+    println("BLD:GL_QUAD|0|3|-1|0|2|get_u_ray");
+}

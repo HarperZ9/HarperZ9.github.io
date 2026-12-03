@@ -8,7 +8,7 @@
   --retro-evidence-muted: #a9bfc3;
   --retro-evidence-rule: rgba(200, 220, 223, .22);
   --retro-evidence-signal: #8ee3f2;
-  font-family: var(--font-sans, "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-family: var(--font-sans, "Accession Text", sans-serif);
   color: var(--retro-evidence-ink);
 }
 
@@ -35,7 +35,7 @@
 .retro-evidence-page h1,
 .retro-evidence-page h2,
 .retro-evidence-page h3 {
-  font-family: var(--font-sans, "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-family: var(--font-sans, "Accession Text", sans-serif);
   text-wrap: balance;
 }
 
@@ -68,7 +68,7 @@
 .retro-evidence-page .retro-lab-links a {
   min-height: 44px;
   box-sizing: border-box;
-  font-family: var(--font-sans, "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-family: var(--font-sans, "Accession Text", sans-serif);
   font-size: .96rem;
   font-weight: 650;
   letter-spacing: 0;
@@ -129,7 +129,7 @@
   border-radius: 0;
   background: transparent;
   color: var(--retro-evidence-muted);
-  font-family: var(--font-sans, "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-family: var(--font-sans, "Accession Text", sans-serif);
   font-size: .9rem;
   font-weight: 550;
   letter-spacing: 0;

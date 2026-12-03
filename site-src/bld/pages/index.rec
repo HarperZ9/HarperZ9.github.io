@@ -19,16 +19,15 @@ EXTRA_HEAD|<link rel="stylesheet" href="/world/site/live-3d-worlds.css?v=world-2
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/aperture-estuary.css?v=world-20261202-v2">
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v9-masterpiece.css?v=world-20261202-v9">
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v10-specimen.css?v=world-20261202-v2">
-EXTRA_HEAD|<script type="module" src="/system/wasm/bld-web-runtime.js?v=world-20261202-v9"></script>
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v13-enterprise.css?v=world-20261203-v13">
+EXTRA_HEAD|<script type="module" src="/system/wasm/bld-web-runtime.js?v=world-20261203-v13"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/v3-stage.js?v=world-20261202-v3"></script>
-EXTRA_HEAD|<script type="module" src="/world/site/live-3d-worlds.js?v=world-20261202-v2"></script>
+EXTRA_HEAD|<script type="module" src="/world/site/live-3d-worlds.js?v=world-20261203-v13"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/apianus-volvelle.js?v=world-20261202-v2"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/aperture-estuary.js?v=world-20261202-v2"></script>
-EXTRA_HEAD|<script type="module" src="/world/site/gpu-multiphysics-bench.js?v=world-20261202-v2"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/budget.js?v=world-20261202-v2"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/hum.js?v=world-20261202-v2"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/home.js?v=world-20261202-v2"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/work.js?v=world-20261202-v2"></script>
-EXTRA_HEAD|<script type="module" src="/world/site/v11-source-specimens.js?v=world-20261202-v11"></script>
 RAW_BODY_FILE|site-src/bld/bodies/index.htm
 EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Zain Dana Harper: Live Platform Demos","description":"Interactive demos across BuildLang v2.1.0, The Flywheel, The Playground, Superframe, and Low Water.","thumbnailUrl":"https://harperz9.github.io/img/og/p/home.jpg","contentUrl":"https://harperz9.github.io/","uploadDate":"2026-12-01"}</script>

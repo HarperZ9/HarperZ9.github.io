@@ -54,9 +54,9 @@
   --rule:rgba(180,200,235,.10);
 
   /* ---- type ---- */
-  --display:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --body:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono","SFMono-Regular","Courier New",monospace;
+  --display:"Accession Display",sans-serif;
+  --body:"Accession Text",sans-serif;
+  --mono:"Accession Mono","Accession Mono","Accession Mono",monospace;
 
   /* ---- geometry + motion ---- */
   --shell:1240px;

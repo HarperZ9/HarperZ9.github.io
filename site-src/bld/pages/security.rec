@@ -7,14 +7,23 @@ GROUND|ocean
 HUE|theflywheel
 BODY_CLASS|reading landmark
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v10-specimen.css?v=world-20261202-v2">
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v13-enterprise.css?v=world-20261203-v13">
+EXTRA_HEAD|<script type="module" src="/system/wasm/bld-web-runtime.js?v=world-20261203-v13"></script>
 H1|Security &amp; Post-Quantum Air-Gap Architecture
-LEDE|Triple-Hybrid Post-Quantum Cryptography (ML-KEM-1024, ML-DSA-87, SLH-DSA), compiler-enforced sovereign air-gapping (--airgap-lock), anti-VM-escape zero-JIT W^X isolation, and purple-team verification hierarchy.
+LEDE|Unified protective endpoint, linear-time O(N) web shielding, clean-room IP provenance, Triple-Hybrid Post-Quantum Cryptography (ML-KEM-1024, ML-DSA-87, SLH-DSA), and compiler-enforced sovereign air-gapping (--airgap-lock).
 META|Compiled natively in BuildLang v2.1.0
+WAY|#buildaegis|BuildAegis Workbench
 WAY|#pq-airgap|Post-Quantum &amp; Air-Gap
 WAY|#overview|Overview
 WAY|#defensive-assurance|Defensive Assurance Tools
 WAY|#advisories|Security Advisories
 WAY|#consolidated|Hosted Work (12 records)
+SEC|buildaegis|BuildAegis Unified Protective, Web &amp; Clean-Room IP Security (N139)
+P|BuildAegis unifies 11 defensive tools across endpoint privacy clamping, zero-ReDoS web application shielding, and clean-room intellectual-property provenance into one deterministic BuildLang engine (28/28 adversarial vectors caught, 0/20 benign false positives, 10/10 fail-closed controls). Inspect or edit any payload below inside pure BuildLang WebAssembly.
+HTML_BLOCK_FILE|site-src/bld/bodies/buildaegis_widget.htm
+ITEM|Protective Endpoint &amp; Privacy Entropy (Phantom, WARDEN, Orca)|46.0 -&gt; 12.0 bits cohort clamping|Enforces strict W^X memory invariants (0 RWX JIT pages), clamps browser and host surface fingerprinting entropy into k-anonymous cohorts (&gt;= 2,048), and verifies tick-stream integrity at 462.96M ticks/s native (140.79M ticks/s in WASM).
+ITEM|Zero-ReDoS O(N) Web Shield &amp; Policy Synthesizer (Aleph, BuildShield)|464.82 MB/s linear DFA scan|Eliminates exponential PCRE2/ModSecurity regex backtracking with a strictly linear 1-transition-per-byte automaton catching SQLi, DOM XSS, IPv4/octal/IPv6-mapped SSRF, and prototype pollution (37.5x lower p99 tail latency on 50 KB inputs) while synthesizing minimal-privilege CSP Level 3, Trusted Types, SRI, and RFC 9421 ML-DSA-87 headers.
+ITEM|Clean-Room IP &amp; Post-Quantum Provenance (Isomorph, Sofer, Secret-Redact-IO)|Winnowing AST + FIPS 204 ML-DSA-87|Verifies zero proprietary source overlap via alpha-renamed AST Winnowing (k=5, w=4), scrubs high-entropy credentials before egress via Secret-Redact-IO, embeds 64-sample QIM ownership watermarks, and seals RFC-6962 SHA-256 Merkle roots under ML-DSA-87.
 SEC|pq-airgap|Post-Quantum Cryptography, Zero-Egress &amp; Sovereign Air-Gap Architecture
 P|Classical discrete-logarithm schemes (Ed25519, ECDSA, X25519) face structural sunsetting from both quantum Shor pipelines and deterministic subexponential ECDLP advances (eprint.iacr.org/2026/3020), while cloud TEEs and "Zero Data Retention" endpoints remain vulnerable to secret exfiltration and JIT/hypervisor VM escapes. Security is therefore enforced at the compiler and microkernel boundary across every domain in this stack.
 ITEM|Triple-Hybrid Post-Quantum Cryptography|ML-KEM-1024 + ML-DSA-87 + SLH-DSA|Every Dual Human+Agent identity, mcpfs capability token, and BuildMigrate enterprise receipt seals under lattice KEM (ML-KEM-1024, q=3329), lattice signatures (ML-DSA-87, q=8380417), and stateless hash fallback (SLH-DSA), formally checked in Lean 4.36 (--trust=0, PostQuantumHotShield.lean).

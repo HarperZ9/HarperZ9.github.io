@@ -1,0 +1,39 @@
+<div class="v13-aegis" data-bld-wasm-app="/system/wasm/v13_buildaegis_app.wasm" role="region" aria-label="BuildAegis Unified Protective, Web and Clean-Room IP Security Workbench">
+  <div class="v13-aegis-head">
+    <div>
+      <h3 class="v13-aegis-title">BuildAegis Security &amp; Policy Synthesizer</h3>
+      <p class="v13-aegis-sub">Compiled natively to BuildLang WebAssembly (<code>v13_buildaegis_app.wasm</code>) with zero regex backtracking and zero cloud egress across endpoint privacy clamping, linear-time web shielding, and clean-room IP provenance.</p>
+    </div>
+    <div class="v13-aegis-actions">
+      <button type="button" class="v13-btn" data-aegis-dl-policy>Download Policy</button>
+      <button type="button" class="v13-btn" data-aegis-dl-receipt>Download Audit JSON</button>
+    </div>
+  </div>
+  <div class="v13-aegis-pillars" role="toolbar" aria-label="Security assurance pillars">
+    <button type="button" class="v13-tab" data-aegis-pillar="0" aria-pressed="false">Endpoint &amp; Privacy (Phantom + WARDEN + Orca)</button>
+    <button type="button" class="v13-tab" data-aegis-pillar="1" aria-pressed="true">Linear Web Shield &amp; CSP (Aleph + BuildShield)</button>
+    <button type="button" class="v13-tab" data-aegis-pillar="2" aria-pressed="false">Clean-Room IP &amp; Provenance (Isomorph + Sofer)</button>
+  </div>
+  <div class="v13-aegis-presets" role="toolbar" aria-label="Inspection presets">
+    <button type="button" class="v13-chip" data-aegis-preset="0" aria-pressed="false">Unhardened Endpoint</button>
+    <button type="button" class="v13-chip" data-aegis-preset="1" aria-pressed="false">Air-Gapped W^X Host</button>
+    <button type="button" class="v13-chip" data-aegis-preset="2" aria-pressed="true">SQLi + XSS + IPv6 SSRF</button>
+    <button type="button" class="v13-chip" data-aegis-preset="3" aria-pressed="false">ReDoS Stress + Clean API</button>
+    <button type="button" class="v13-chip" data-aegis-preset="4" aria-pressed="false">Clean-Room Spec</button>
+    <button type="button" class="v13-chip" data-aegis-preset="5" aria-pressed="false">Contaminated Clone + Key</button>
+  </div>
+  <div class="v13-aegis-status">
+    <p class="v13-aegis-verdict" data-aegis-verdict aria-live="polite">Request blocked (6 vectors): SQLi 1, XSS 1, SSRF 2, Prototype 1, Secret 1</p>
+    <p class="v13-aegis-metrics" data-aegis-metrics>Linear O(N) automaton: zero backtracking across arbitrary request payloads</p>
+  </div>
+  <div class="v13-aegis-panes">
+    <label class="v13-aegis-pane">
+      <span class="v13-pane-lbl">Surface Manifest, HTTP Payload, or Source (Editable)</span>
+      <textarea class="v13-aegis-ta" data-aegis-input rows="7" spellcheck="false" aria-label="Security inspection input"></textarea>
+    </label>
+    <div class="v13-aegis-pane">
+      <span class="v13-pane-lbl">Synthesized Hardened Policy, CSP Level 3 + RFC 9421 Header, or Provenance Manifest</span>
+      <pre class="v13-aegis-pre"><code data-aegis-out></code></pre>
+    </div>
+  </div>
+</div>

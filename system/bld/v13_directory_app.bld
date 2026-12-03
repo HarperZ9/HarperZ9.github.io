@@ -1,0 +1,215 @@
+// v13_directory_app.bld: Pure BuildLang 2.1.0 Specification Index Filter & Substring Search
+// Compiles via `buildc system/bld/v13_directory_app.bld --target wasm -O 2 -o system/wasm/v13_directory_app.wasm`
+// Zero handwritten JS application files: filters the 30 canonical flagship entries across 6 engineering domains
+// representing 243 verified modules (6.62M LOC) and 88 public repositories.
+
+struct DirState {
+    nums: Vec<i64>,
+    rows_grp: Vec<i64>,
+    rows_kw: Vec<str>,
+    query: Vec<str>,
+}
+// nums:
+//   0: active_tab (-1 = All, 0..5 = domain index)
+//   1: visible_rows
+//   2: visible_groups
+
+fn digit_s(d: i64) -> str {
+    if d == 0 { return "0"; }
+    if d == 1 { return "1"; }
+    if d == 2 { return "2"; }
+    if d == 3 { return "3"; }
+    if d == 4 { return "4"; }
+    if d == 5 { return "5"; }
+    if d == 6 { return "6"; }
+    if d == 7 { return "7"; }
+    if d == 8 { return "8"; }
+    return "9";
+}
+
+fn i64_s(n_in: i64) -> str {
+    if n_in == 0 { return "0"; }
+    let mut neg: i64 = 0;
+    let mut n: i64 = n_in;
+    if n < 0 { neg = 1; n = 0 - n; }
+    let mut s: str = "";
+    while n > 0 { s = digit_s(n % 10) + s; n = n / 10; }
+    if neg == 1 { return "-" + s; }
+    return s;
+}
+
+fn lower_u8(c: u8) -> u8 {
+    if c >= 65 && c <= 90 { return c + 32; }
+    return c;
+}
+
+fn contains_ci(hay: str, needle: str) -> bool {
+    let nn: i64 = needle.len();
+    if nn == 0 { return true; }
+    let hn: i64 = hay.len();
+    if nn > hn { return false; }
+    let hb = hay.as_bytes();
+    let nb = needle.as_bytes();
+    let limit: i64 = hn - nn;
+    let mut i: i64 = 0;
+    while i <= limit {
+        let mut ok: bool = true;
+        let mut k: i64 = 0;
+        while k < nn {
+            if lower_u8(hb[i + k]) != lower_u8(nb[k]) {
+                ok = false;
+                k = nn;
+            } else {
+                k = k + 1;
+            }
+        }
+        if ok { return true; }
+        i = i + 1;
+    }
+    return false;
+}
+
+fn push_entry(grps: Vec<i64>, kws: Vec<str>, g: i64, kw: str) {
+    grps.push(g);
+    kws.push(kw);
+}
+
+fn build_catalog(grps: Vec<i64>, kws: Vec<str>) {
+    // Domain 0: Compilers, Kernel & Storage (rows 0..4)
+    push_entry(grps, kws, 0, "buildlang buildc 2.2 compiler e-graph superopt native wasm spir-v ownership");
+    push_entry(grps, kws, 0, "buildos 194k loc capability microkernel edf scheduler o(1) ipc strict w^x");
+    push_entry(grps, kws, 0, "builddb mvcc snapshot isolation roaring bitset durable log rag 9447x");
+    push_entry(grps, kws, 0, "debuild clean-room binary lifter pe64 elf64 dwarf behavioral spec");
+    push_entry(grps, kws, 0, "buildtex deterministic math typesetter pdf layout engine");
+
+    // Domain 1: Graphics, CAD & Native Audio (rows 5..9)
+    push_entry(grps, kws, 1, "superframe 2.2 vulkan d3d12 dxr spectral path tracer clap vst3 native daw");
+    push_entry(grps, kws, 1, "buildstudio-pipe parametric watertight b-rep cad step glb agma cae");
+    push_entry(grps, kws, 1, "raw dx12 7.3 pe64 rtti decompiler d3d11 to d3d12 bridge rendergraph");
+    push_entry(grps, kws, 1, "calibrate-pro 189k loc sensorless display calibration hdr colorimetry usb");
+    push_entry(grps, kws, 1, "truth-enb elder-weathers hosek-wilkie sky physical atmosphere");
+
+    // Domain 2: Sovereign Models & Reinforcement Learning (rows 10..14)
+    push_entry(grps, kws, 2, "buildinfer shifter-2bit 4-trit lut inference 16x compression zero drift");
+    push_entry(grps, kws, 2, "mamba-2 sealkv state-space sequence runtime 4352x kv cut sha-256");
+    push_entry(grps, kws, 2, "pocketrl actgra deterministic policy optimization kl-boundedverifier");
+    push_entry(grps, kws, 2, "sovereign model forge bwp weight packaging spir-v gpu-tv-cert");
+    push_entry(grps, kws, 2, "proof-surface formal translation validation smt equivalence certificates");
+
+    // Domain 3: Gateway, Commons & Developer Tooling (rows 15..19)
+    push_entry(grps, kws, 3, "flywheel 2.3 229k loc unified local-first gateway superapp");
+    push_entry(grps, kws, 3, "articulate sub-millisecond incremental lsp semantic index");
+    push_entry(grps, kws, 3, "cmmns 3.13 multimodal research commons vault 55407 artifacts");
+    push_entry(grps, kws, 3, "chorus deterministic multi-agent verification harness");
+    push_entry(grps, kws, 3, "buildlang-vscode ide extension diagnostics ast inspector");
+
+    // Domain 4: Protective, Web & Clean-Room Security (rows 20..24)
+    push_entry(grps, kws, 4, "buildaegis aleph buildshield zero-redos o(n) waf csp rfc 9421");
+    push_entry(grps, kws, 4, "phantom uefi hypervisor endpoint w^x zero-rwx guard");
+    push_entry(grps, kws, 4, "warden 83.8m ticks/s lock-free ring integrity monitor");
+    push_entry(grps, kws, 4, "isomorph winnowing k-gram ast clean-room ip verifier");
+    push_entry(grps, kws, 4, "sofer orca ml-dsa-87 slh-dsa c2pa provenance privacy entropy");
+
+    // Domain 5: Quantitative Finance, Physics & Bio (rows 25..29)
+    push_entry(grps, kws, 5, "buildfinance 79.9k loc deterministic limit-order book options greeks");
+    push_entry(grps, kws, 5, "crypto-margins cross-margin risk engine fixed-point ledger");
+    push_entry(grps, kws, 5, "calabi-yau chiral fermions ricci-flat metric lattice gauge solver");
+    push_entry(grps, kws, 5, "bio-research cellular perturbation transcriptomic dose response");
+    push_entry(grps, kws, 5, "maqam prereg-ledger spectral acoustic temperament pre-registration");
+}
+
+fn sync_directory(st: DirState) ~ Console {
+    let tab: i64 = st.nums[0];
+    let q: str = st.query[0];
+    let total: i64 = 30;
+    let mut vis_rows: i64 = 0;
+    let mut grp_counts: Vec<i64> = Vec::new();
+    let mut g: i64 = 0;
+    while g < 6 { grp_counts.push(0); g = g + 1; }
+
+    let mut i: i64 = 0;
+    while i < total {
+        let rg: i64 = st.rows_grp[i];
+        let tab_ok: bool = (tab < 0) || (rg == tab);
+        let kw_ok: bool = contains_ci(st.rows_kw[i], q);
+        if tab_ok && kw_ok {
+            println("BLD:DOM_ATTR|[data-dir-row=\"{}\"]|data-hidden|false", i);
+            grp_counts[rg] = grp_counts[rg] + 1;
+            vis_rows = vis_rows + 1;
+        } else {
+            println("BLD:DOM_ATTR|[data-dir-row=\"{}\"]|data-hidden|true", i);
+        }
+        i = i + 1;
+    }
+
+    let mut vis_grps: i64 = 0;
+    g = 0;
+    while g < 6 {
+        if grp_counts[g] > 0 {
+            println("BLD:DOM_ATTR|[data-dir-group=\"{}\"]|data-hidden|false", g);
+            vis_grps = vis_grps + 1;
+        } else {
+            println("BLD:DOM_ATTR|[data-dir-group=\"{}\"]|data-hidden|true", g);
+        }
+        g = g + 1;
+    }
+
+    st.nums[1] = vis_rows;
+    st.nums[2] = vis_grps;
+
+    println("BLD:DOM_ATTR|[data-dir-tab]|aria-pressed|false");
+    println("BLD:DOM_ATTR|[data-dir-tab=\"{}\"]|aria-pressed|true", tab);
+    println("BLD:DOM_TEXT|[data-dir-status]|Showing {} of 30 canonical specifications ({} active domains; 243 modules, 6.62M LOC, 88 repositories)", vis_rows, vis_grps);
+}
+
+fn get_visible_rows(st: DirState) -> i64 { return st.nums[1]; }
+fn get_visible_groups(st: DirState) -> i64 { return st.nums[2]; }
+
+fn init() -> DirState ~ Console {
+    let mut nums: Vec<i64> = Vec::new();
+    nums.push(-1);
+    nums.push(30);
+    nums.push(6);
+    let mut grps: Vec<i64> = Vec::new();
+    let mut kws: Vec<str> = Vec::new();
+    build_catalog(grps, kws);
+    let mut q: Vec<str> = Vec::new();
+    q.push("");
+    let st: DirState = DirState { nums: nums, rows_grp: grps, rows_kw: kws, query: q };
+    println("BLD:DOM_ON|[data-dir-search]|input|1");
+    println("BLD:DOM_ON|[data-dir-tab]|click|2");
+    println("BLD:DOM_ON|[data-dir-reset]|click|3");
+    println("BLD:API|__v13Directory|0");
+    return st;
+}
+
+fn on_ready(st: DirState) ~ Console {
+    sync_directory(st);
+}
+
+fn on_text(st: DirState, hid: i32, txt: str) ~ Console {
+    if hid == 1 {
+        st.query[0] = txt;
+        sync_directory(st);
+    }
+}
+
+fn on_event(st: DirState, hid: i32, x: f64, y: f64, fl: i32) ~ Console {
+    let _ = y; let _ = fl;
+    if hid == 2 {
+        let mut t: i64 = -1;
+        if x > -0.5 && x < 0.5 { t = 0; }
+        else if x >= 0.5 && x < 1.5 { t = 1; }
+        else if x >= 1.5 && x < 2.5 { t = 2; }
+        else if x >= 2.5 && x < 3.5 { t = 3; }
+        else if x >= 3.5 && x < 4.5 { t = 4; }
+        else if x >= 4.5 { t = 5; }
+        st.nums[0] = t;
+        sync_directory(st);
+    } else if hid == 3 {
+        st.nums[0] = -1;
+        st.query[0] = "";
+        println("BLD:DOM_VAL|[data-dir-search]|");
+        sync_directory(st);
+    }
+}
