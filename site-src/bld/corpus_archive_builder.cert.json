@@ -1,8 +1,8 @@
 {
   "schema": "buildlang.superopt-cert/v1",
   "target": "c",
-  "mir_before_sha256": "6524d550e862f32a7e5b72e3cceb1f1f8ed4be686f3a14410f60f85d3de84a66",
-  "mir_after_sha256": "06a1f28b588e84184e17a953207aa28b59d9b1a6e13a8ed23c307a2cbf11b8f9",
+  "mir_before_sha256": "22445b52285161bb79d1d31bea418613e69d85652957abc92794711732afba49",
+  "mir_after_sha256": "c597bc2c2c197ebe83af1f8ed929eb6a5a2bda8b3ccaf9f55f9a527ad8a3c6a8",
   "functions_visited": 97,
   "rewrites_applied": 68,
   "total_cost_before": 133,
@@ -3171,15 +3171,15 @@
     },
     {
       "function": "bld_u_build_repos_and_kernels",
-      "block_id": 1096,
+      "block_id": 1128,
       "stmt_index": 0,
-      "dest_local": 1200,
+      "dest_local": 1232,
       "rule": "R28_PURE_CSE",
       "before": {
         "BinOp": {
           "op": "Add",
           "left": {
-            "Local": 1125
+            "Local": 1157
           },
           "right": {
             "Int": [
@@ -3196,12 +3196,12 @@
       },
       "after": {
         "ReuseLocal": {
-          "local": 1175,
+          "local": 1207,
           "equivalent": {
             "BinOp": {
               "op": "Add",
               "left": {
-                "Local": 1125
+                "Local": 1157
               },
               "right": {
                 "Int": [
@@ -3225,5 +3225,5 @@
       }
     }
   ],
-  "cert_sha256": "e0a9c90d6e7e43243bb4d0a0f661d58d97c2414a0dd5390d0340c4666edf45dc"
+  "cert_sha256": "e2ad56eef3f7e294cb76761453550b594d9c22470a17f10d23fce651cdcfd543"
 }

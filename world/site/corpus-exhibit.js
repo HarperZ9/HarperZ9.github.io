@@ -1168,6 +1168,10 @@ async function mountRepoExhibit(host, pageMode) {
 
     // Surface flagship platforms, N130/N132/N127 kernels, and Lean 4 formal proofs first in the shelf!
     const featuredIds = [
+      "omni-bldm_universal_media_n134",
+      "omni-bldm_agent_model_transcoder_n135",
+      "omni-bldm_pqc_provenance_n135",
+      "lean4-6",
       "omni-baremetal_sealkv_pocketrl_n130",
       "omni-attention_toc_and_design_anchor_n132",
       "omni-entourage_shield_and_live_corpus_n132",

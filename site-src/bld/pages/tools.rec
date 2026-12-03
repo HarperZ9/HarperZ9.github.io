@@ -7,14 +7,18 @@ GROUND|sheet
 HUE|brass
 H1|Tools, Repositories & Live Exhibit
 LEDE|Every repository, monorepo package, BuildLang omniverse kernel, Lean 4 formal proof, and verified formula is integrated live on this page with unabridged architecture explainers, SHA-256 installers, inspectable source code, and 1-click browser WebAssembly demonstrations.
-META|159 Public Repositories & 452 Live Modules
-META|597 Verified Formulas & 4 Lean 4 Proofs
-META|Live BuildLang 2.1.0 WebAssembly Runner
+META|159 Public Repositories & 464 Live Modules
+META|597 Verified Formulas & 6 Lean 4 Proofs
+META|BuildMedia 1.0 & Live BuildLang 2.1.0 WASM
+WAY|#bldm-studio|BuildMedia 1.0 Studio
 WAY|#families|Five Tool Families
 WAY|#n128-cad|N128 Path-Traced CAD
 WAY|#overview|SHA-256 Installers
 WAY|#consolidated|Repository Explainers (72 anchors)
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v10-specimen.css?v=world-20261202-v10">
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v12-bldm-media-studio.css?v=world-20261202-v12">
+EXTRA_HEAD|<script type="module" src="/world/site/v12-bldm-media-studio.js?v=world-20261202-v12"></script>
+MOUNT|bldm|tools
 MOUNT|exhibit|tools
 SEC|families|Complete Tool and System Directory (All First-Class Capabilities)
 P|Every system, OS, compiler, renderer, multiphysics engine, DAW, local model, research package, and defensive security tool is actively integrated across our flagship monorepos with zero retired dead ends. Select any module in the Interactive Exhibit above to inspect its architecture, source code, and live WASM demonstration.

@@ -2716,8 +2716,12 @@ fn build_repos_and_kernels(r_idx: &mut Vec<u8>) -> RepoCounts ~ FileSystem + Con
                     push_str(&mut summ, "Pure BuildLang 2.1.0 certified omniverse kernel.");
                 }
                 let kb = str_to_vec(kname);
-                let dom: str = if find_lit_ci(&kb, 0, "design_anchor") >= 0 || find_lit_ci(&kb, 0, "attention_toc") >= 0 {
+                let dom: str = if find_lit_ci(&kb, 0, "bldm_universal") >= 0 {
+                    "rendering-cad-audio"
+                } else if find_lit_ci(&kb, 0, "bldm_agent_model") >= 0 || find_lit_ci(&kb, 0, "design_anchor") >= 0 || find_lit_ci(&kb, 0, "attention_toc") >= 0 {
                     "flywheel-verification"
+                } else if find_lit_ci(&kb, 0, "bldm_pqc_provenance") >= 0 {
+                    "security-pqc"
                 } else if find_lit_ci(&kb, 0, "entourage_shield") >= 0 {
                     "commons-prose"
                 } else if find_lit_ci(&kb, 0, "sealkv") >= 0 || find_lit_ci(&kb, 0, "pocketrl") >= 0 {
@@ -2735,7 +2739,7 @@ fn build_repos_and_kernels(r_idx: &mut Vec<u8>) -> RepoCounts ~ FileSystem + Con
                 };
                 let demo_lane: str = if find_lit_ci(&kb, 0, "sealkv") >= 0 || find_lit_ci(&kb, 0, "pocketrl") >= 0 {
                     "n130-sealkv"
-                } else if find_lit_ci(&kb, 0, "design_anchor") >= 0 || find_lit_ci(&kb, 0, "entourage_shield") >= 0 {
+                } else if find_lit_ci(&kb, 0, "design_anchor") >= 0 || find_lit_ci(&kb, 0, "entourage_shield") >= 0 || find_lit_ci(&kb, 0, "bldm_") >= 0 {
                     "n132-anchor"
                 } else if find_lit_ci(&kb, 0, "megastack") >= 0 || find_lit_ci(&kb, 0, "parity") >= 0 {
                     "cobol-migrate"
@@ -2744,9 +2748,9 @@ fn build_repos_and_kernels(r_idx: &mut Vec<u8>) -> RepoCounts ~ FileSystem + Con
                 } else {
                     "buildsheets-dag"
                 };
-                let gh_url: str = if find_lit_ci(&kb, 0, "design_anchor") >= 0 {
+                let gh_url: str = if find_lit_ci(&kb, 0, "design_anchor") >= 0 || find_lit_ci(&kb, 0, "bldm_agent_model") >= 0 {
                     "https://github.com/HarperZ9/flywheel/blob/main/packages/bld-verifiers/" + fname
-                } else if find_lit_ci(&kb, 0, "entourage_shield") >= 0 {
+                } else if find_lit_ci(&kb, 0, "entourage_shield") >= 0 || find_lit_ci(&kb, 0, "bldm_pqc_provenance") >= 0 {
                     "https://github.com/HarperZ9/cmmns/blob/main/kernels/" + fname
                 } else {
                     "https://github.com/HarperZ9/buildlang/blob/main/universe/omniverse/" + fname
@@ -2954,7 +2958,7 @@ fn main() ~ FileSystem + Console {
     let kc = build_repos_and_kernels(&mut r_idx);
 
     let mut cat: Vec<u8> = Vec::new();
-    push_str(&mut cat, "{\"schema\":\"corpus-catalog/v1\",\"generator\":\"BuildLang 2.1.0 (site-src/bld/corpus_archive_builder.bld)\",\"wasm\":{\"megastack\":\"/system/wasm/buildos_megastack_n127.wasm\",\"n130_baremetal\":\"/system/wasm/baremetal_sealkv_pocketrl_n130.wasm\",\"n132_anchor\":\"/system/wasm/attention_design_anchor_n132.wasm\",\"verifier\":\"/system/wasm/site_verifier.wasm\"},\"counts\":{");
+    push_str(&mut cat, "{\"schema\":\"corpus-catalog/v1\",\"generator\":\"BuildLang 2.1.0 (site-src/bld/corpus_archive_builder.bld)\",\"wasm\":{\"megastack\":\"/system/wasm/buildos_megastack_n127.wasm\",\"n130_baremetal\":\"/system/wasm/baremetal_sealkv_pocketrl_n130.wasm\",\"n132_anchor\":\"/system/wasm/attention_design_anchor_n132.wasm\",\"n134_bldm_codec\":\"/system/wasm/bldm_universal_codec_n134.wasm\",\"n135_bldm_oracle\":\"/system/wasm/bldm_agent_oracle_n135.wasm\",\"verifier\":\"/system/wasm/site_verifier.wasm\"},\"counts\":{");
     push_kv_i64(&mut cat, "essays", ec.essays, false);
     push_kv_i64(&mut cat, "chapters", ec.chapters, true);
     push_kv_i64(&mut cat, "essay_words", ec.words, true);
