@@ -104,12 +104,19 @@ media/raw-native/live/engine-*/** -text
 **/*.css linguist-vendored=true
 *.py linguist-vendored=true
 **/*.py linguist-vendored=true
+*.ts linguist-vendored=true
+**/*.ts linguist-vendored=true
+*.tsx linguist-vendored=true
+**/*.tsx linguist-vendored=true
+*.tmpl linguist-vendored=true
+**/*.tmpl linguist-vendored=true
 *.html linguist-generated=true
 **/*.html linguist-generated=true
 *.htm linguist-generated=true
 **/*.htm linguist-generated=true
 *.step binary
-*.nc text eol=lf
+*.nc text eol=lf linguist-language=G-code
+**/*.nc linguist-language=G-code
 *.glb binary
 *.mp4 binary
 *.wav binary
