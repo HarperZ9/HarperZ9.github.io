@@ -114,7 +114,7 @@ fn render_inline_css() -> str {
 fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
     let raw: str = read_file(rec_path);
     let total: i32 = raw.len() as i32;
-    let rev: str = "world-20261203-v13";
+    let rev: str = "world-3c2208fde4";
 
     let mut out_path: str = "";
     let mut title: str = "Zain Dana Harper";
