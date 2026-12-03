@@ -36,7 +36,7 @@
 /* 4-Zone Full-Frame Media Studio: Left Layer Stack | Center Composite Viewport | Right Contextual Inspector */
 .sc-grid { display: grid; grid-template-columns: 244px minmax(0, 1fr) 268px; gap: 18px; align-items: start; }
 .sc-grid.is-rail-collapsed { grid-template-columns: minmax(0, 1fr) 268px; }
-.sc-acc { font-family: "AccessionDisplay", "Hanken Grotesk", system-ui, sans-serif; letter-spacing: .08em; }
+.sc-acc { font-family: "Accession Display", "AccessionDisplay", Georgia, serif; letter-spacing: .08em; }
 .sc-inspector { border: 1px solid var(--sc-rim); background: var(--sc-panel-bg); padding: 14px; display: grid; gap: 12px; min-width: 0; }
 .sc-insp-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; margin-top: 6px; }
 .sx .sc-insp-tabs button { min-height: 36px; padding: 4px 6px; border: 1px solid var(--sc-rim); border-radius: 0; background: rgba(10, 23, 35, .48); color: #f4efe6; font: 600 .74rem/1.1 var(--face-utility, monospace); transition: transform 120ms cubic-bezier(.22,1,.36,1), border-color 140ms ease, background 140ms ease; }

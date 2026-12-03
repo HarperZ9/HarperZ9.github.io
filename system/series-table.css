@@ -22,7 +22,7 @@
 .sc-wrap{max-width:100%}
 .sc-table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.45}
 .sc-caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.sc-table thead th{font-family:var(--font-mono,"Conso",ui-monospace,monospace);font-size:.7rem;font-weight:400;
+.sc-table thead th{font-family:var(--font-mono,"Accession Mono",ui-monospace,monospace);font-size:.7rem;font-weight:400;
   letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted,#3a3d42);text-align:left;
   padding:0 .7rem .55rem 0;border-bottom:1px solid var(--rule-strong,rgba(0,0,0,.42))}
 .sc-table td,.sc-table tbody th{vertical-align:top;text-align:left;padding:.85rem .7rem .85rem 0;
@@ -31,7 +31,7 @@
 .sc-title{font-weight:600;width:24%}
 .sc-title a{text-decoration-thickness:1px;text-underline-offset:.2em}
 .sc-question{width:40%}
-.sc-status,.sc-time,.sc-part span{font-family:var(--font-mono,"Conso",ui-monospace,monospace);font-size:.76rem;
+.sc-status,.sc-time,.sc-part span{font-family:var(--font-mono,"Accession Mono",ui-monospace,monospace);font-size:.76rem;
   color:var(--ink-muted,#3a3d42)}
 .sc-status time{white-space:nowrap}
 .sc-time{white-space:nowrap;text-align:right!important;padding-right:0!important}

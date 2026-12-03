@@ -1,0 +1,628 @@
+// SPDX-License-Identifier: MIT
+// system/bld/favicon_monogram_v13.bld: Pure BuildLang Sculpted Accession Carved Monogram Forge (N142)
+// Extracts exact TrueType glyph contours from AccessionCarved[wght].ttf and emits:
+//   - favicon.svg (< 4 KB crisp vector sculpted monogram on #0B121A Open Ocean ground)
+//   - apple-touch-icon.png (180x180 4x-SSAA SDF 3D raking-lit gold bevel relief)
+//   - favicon-32x32.png (32x32 4x-SSAA SDF 3D raking-lit gold bevel relief)
+
+fn u16_be(b: &Vec<u8>, o: usize) -> u32 {
+    ((b[o] as u32) << 8u32) | (b[o + 1] as u32)
+}
+
+fn i16_be(b: &Vec<u8>, o: usize) -> i32 {
+    let v: i32 = u16_be(b, o) as i32;
+    if v >= 32768 { v - 65536 } else { v }
+}
+
+fn u32_be(b: &Vec<u8>, o: usize) -> u32 {
+    ((b[o] as u32) << 24u32)
+        | ((b[o + 1] as u32) << 16u32)
+        | ((b[o + 2] as u32) << 8u32)
+        | (b[o + 3] as u32)
+}
+
+fn put_u32_be(out: &mut Vec<u8>, v: u32) {
+    out.push(((v >> 24u32) & 255u32) as u8);
+    out.push(((v >> 16u32) & 255u32) as u8);
+    out.push(((v >> 8u32) & 255u32) as u8);
+    out.push((v & 255u32) as u8);
+}
+
+fn crc32_png(tag: [u8; 4], payload: &Vec<u8>) -> u32 {
+    let mut crc: u32 = 4294967295u32;
+    let mut t: usize = 0;
+    while t < 4 {
+        crc = crc ^ (tag[t] as u32);
+        let mut b: i32 = 0;
+        while b < 8 {
+            if (crc & 1u32) != 0u32 { crc = (crc >> 1u32) ^ 3988292384u32; } else { crc = crc >> 1u32; }
+            b = b + 1;
+        }
+        t = t + 1;
+    }
+    let mut i: usize = 0;
+    while i < payload.len() {
+        crc = crc ^ (payload[i] as u32);
+        let mut b: i32 = 0;
+        while b < 8 {
+            if (crc & 1u32) != 0u32 { crc = (crc >> 1u32) ^ 3988292384u32; } else { crc = crc >> 1u32; }
+            b = b + 1;
+        }
+        i = i + 1;
+    }
+    crc ^ 4294967295u32
+}
+
+fn write_png_chunk(out: &mut Vec<u8>, tag: [u8; 4], payload: &Vec<u8>) {
+    put_u32_be(out, payload.len() as u32);
+    out.push(tag[0]); out.push(tag[1]); out.push(tag[2]); out.push(tag[3]);
+    let mut i: usize = 0;
+    while i < payload.len() { out.push(payload[i]); i = i + 1; }
+    put_u32_be(out, crc32_png(tag, payload));
+}
+
+fn bw_put_lsb(out: &mut Vec<u8>, bit_buf: &mut u64, bit_cnt: &mut u32, val: u32, nbits: u32) {
+    *bit_buf = *bit_buf | (((val as u64) & ((1u64 << nbits) - 1u64)) << (*bit_cnt as u64));
+    *bit_cnt = *bit_cnt + nbits;
+    while *bit_cnt >= 8u32 {
+        out.push((*bit_buf & 255u64) as u8);
+        *bit_buf = *bit_buf >> 8u64;
+        *bit_cnt = *bit_cnt - 8u32;
+    }
+}
+
+fn bw_put_huff_msb(out: &mut Vec<u8>, bit_buf: &mut u64, bit_cnt: &mut u32, code: u32, nbits: u32) {
+    let mut rev: u32 = 0u32;
+    let mut k: u32 = 0u32;
+    while k < nbits {
+        rev = (rev << 1u32) | ((code >> k) & 1u32);
+        k = k + 1u32;
+    }
+    bw_put_lsb(out, bit_buf, bit_cnt, rev, nbits);
+}
+
+fn emit_fixed_lit(out: &mut Vec<u8>, bit_buf: &mut u64, bit_cnt: &mut u32, lit: u32) {
+    if lit <= 143u32 {
+        bw_put_huff_msb(out, bit_buf, bit_cnt, 48u32 + lit, 8u32);
+    } else {
+        bw_put_huff_msb(out, bit_buf, bit_cnt, 400u32 + (lit - 144u32), 9u32);
+    }
+}
+
+fn deflate_zlib_lits(raw: &Vec<u8>) -> Vec<u8> {
+    let mut s1: u64 = 1u64;
+    let mut s2: u64 = 0u64;
+    let n: usize = raw.len();
+    let mut i: usize = 0;
+    while i < n {
+        s1 = s1 + (raw[i] as u64);
+        s2 = s2 + s1;
+        if (i & 511) == 511 { s1 = s1 % 65521u64; s2 = s2 % 65521u64; }
+        i = i + 1;
+    }
+    let adler: u32 = (((s2 % 65521u64) << 16u64) | (s1 % 65521u64)) as u32;
+    let mut z: Vec<u8> = Vec::new();
+    z.push(120u8); z.push(156u8);
+    let mut bit_buf: u64 = 0u64;
+    let mut bit_cnt: u32 = 0u32;
+    bw_put_lsb(&mut z, &mut bit_buf, &mut bit_cnt, 1u32, 1u32);
+    bw_put_lsb(&mut z, &mut bit_buf, &mut bit_cnt, 1u32, 2u32);
+    let mut k: usize = 0;
+    while k < n {
+        emit_fixed_lit(&mut z, &mut bit_buf, &mut bit_cnt, raw[k] as u32);
+        k = k + 1;
+    }
+    bw_put_huff_msb(&mut z, &mut bit_buf, &mut bit_cnt, 0u32, 7u32);
+    if bit_cnt > 0u32 { z.push((bit_buf & 255u64) as u8); }
+    put_u32_be(&mut z, adler);
+    z
+}
+
+fn encode_rgb_png(rgb: &Vec<u8>, width: usize, height: usize) -> Vec<u8> {
+    let row_bytes: usize = width * 3;
+    let mut raw: Vec<u8> = Vec::new();
+    let mut y: usize = 0;
+    while y < height {
+        raw.push(1u8);
+        let ro: usize = y * row_bytes;
+        let mut x: usize = 0;
+        while x < row_bytes {
+            let cur: i32 = rgb[ro + x] as i32;
+            let prev: i32 = if x >= 3 { rgb[ro + x - 3] as i32 } else { 0 };
+            raw.push(((cur - prev) & 255) as u8);
+            x = x + 1;
+        }
+        y = y + 1;
+    }
+    let z: Vec<u8> = deflate_zlib_lits(&raw);
+    let mut png: Vec<u8> = vec![137u8, 80u8, 78u8, 71u8, 13u8, 10u8, 26u8, 10u8];
+    let mut ihdr: Vec<u8> = Vec::new();
+    put_u32_be(&mut ihdr, width as u32);
+    put_u32_be(&mut ihdr, height as u32);
+    ihdr.push(8u8); ihdr.push(2u8); ihdr.push(0u8); ihdr.push(0u8); ihdr.push(0u8);
+    write_png_chunk(&mut png, [73u8, 72u8, 68u8, 82u8], &ihdr);
+    write_png_chunk(&mut png, [73u8, 68u8, 65u8, 84u8], &z);
+    let empty: Vec<u8> = Vec::new();
+    write_png_chunk(&mut png, [73u8, 69u8, 78u8, 68u8], &empty);
+    png
+}
+
+fn find_ttf_table(b: &Vec<u8>, t0: u8, t1: u8, t2: u8, t3: u8) -> usize {
+    if b.len() < 12 { return 0; }
+    let ntbl: usize = u16_be(b, 4) as usize;
+    let mut i: usize = 0;
+    while i < ntbl {
+        let o: usize = 12 + i * 16;
+        if o + 16 <= b.len() && b[o] == t0 && b[o + 1] == t1 && b[o + 2] == t2 && b[o + 3] == t3 {
+            return u32_be(b, o + 8) as usize;
+        }
+        i = i + 1;
+    }
+    0
+}
+
+fn find_glyph_id_f4(b: &Vec<u8>, cmap_f4: usize, cp: u32) -> usize {
+    if cmap_f4 == 0 { return 0; }
+    let seg_cnt: usize = (u16_be(b, cmap_f4 + 6) as usize) / 2;
+    let end_base: usize = cmap_f4 + 14;
+    let start_base: usize = end_base + seg_cnt * 2 + 2;
+    let delta_base: usize = start_base + seg_cnt * 2;
+    let roff_base: usize = delta_base + seg_cnt * 2;
+    let mut i: usize = 0;
+    while i < seg_cnt {
+        let ec: u32 = u16_be(b, end_base + i * 2);
+        if ec >= cp {
+            let sc: u32 = u16_be(b, start_base + i * 2);
+            if sc <= cp {
+                let roff: usize = u16_be(b, roff_base + i * 2) as usize;
+                let delta: i32 = i16_be(b, delta_base + i * 2);
+                if roff == 0 {
+                    return (((cp as i32) + delta) & 65535) as usize;
+                } else {
+                    let gptr: usize = (roff_base + i * 2) + roff + ((cp - sc) as usize) * 2;
+                    let g: u32 = u16_be(b, gptr);
+                    if g == 0u32 { return 0; }
+                    return (((g as i32) + delta) & 65535) as usize;
+                }
+            }
+            return 0;
+        }
+        i = i + 1;
+    }
+    0
+}
+
+fn i32_str(v_in: i32) -> String {
+    if v_in == 0 { return "0"; }
+    let mut v: i32 = v_in;
+    let mut neg: bool = false;
+    if v < 0 { neg = true; v = 0 - v; }
+    let mut digits: Vec<u8> = Vec::new();
+    while v > 0 {
+        digits.push((48 + (v % 10)) as u8);
+        v = v / 10;
+    }
+    let mut out: String = if neg { "-" } else { "" };
+    let mut k: usize = digits.len();
+    while k > 0 {
+        k = k - 1;
+        let d: u8 = digits[k];
+        if d == 48u8 { out = out + "0"; }
+        else if d == 49u8 { out = out + "1"; }
+        else if d == 50u8 { out = out + "2"; }
+        else if d == 51u8 { out = out + "3"; }
+        else if d == 52u8 { out = out + "4"; }
+        else if d == 53u8 { out = out + "5"; }
+        else if d == 54u8 { out = out + "6"; }
+        else if d == 55u8 { out = out + "7"; }
+        else if d == 56u8 { out = out + "8"; }
+        else { out = out + "9"; }
+    }
+    out
+}
+
+fn fmt1(x: f64) -> String {
+    let mut neg: bool = false;
+    let mut v: f64 = x;
+    if v < 0.0 { neg = true; v = 0.0 - v; }
+    let t: i32 = (v * 10.0 + 0.5) as i32;
+    let w: i32 = t / 10;
+    let f: i32 = t % 10;
+    let pfx: String = if neg { "-" } else { "" };
+    pfx + i32_str(w) + "." + i32_str(f)
+}
+
+fn push_quad_segs(segs: &mut Vec<f64>, x0: f64, y0: f64, x1: f64, y1: f64, x2: f64, y2: f64) {
+    let steps: i32 = 10;
+    let mut px: f64 = x0;
+    let mut py: f64 = y0;
+    let mut s: i32 = 1;
+    while s <= steps {
+        let t: f64 = (s as f64) / (steps as f64);
+        let u: f64 = 1.0 - t;
+        let nx: f64 = u * u * x0 + 2.0 * u * t * x1 + t * t * x2;
+        let ny: f64 = u * u * y0 + 2.0 * u * t * y1 + t * t * y2;
+        segs.push(px); segs.push(py); segs.push(nx); segs.push(ny);
+        px = nx; py = ny;
+        s = s + 1;
+    }
+}
+
+fn extract_glyph_svg_and_segs(
+    ttf_path: String,
+    cp: u32,
+    box_size: f64,
+    svg_out: &mut String,
+    segs_norm: &mut Vec<f64>
+) ~ FileSystem {
+    let b: Vec<u8> = read_file_bytes(ttf_path);
+    let head_off: usize = find_ttf_table(&b, 104u8, 101u8, 97u8, 100u8);
+    let loca_off: usize = find_ttf_table(&b, 108u8, 111u8, 99u8, 97u8);
+    let glyf_off: usize = find_ttf_table(&b, 103u8, 108u8, 121u8, 102u8);
+    let cmap_off: usize = find_ttf_table(&b, 99u8, 109u8, 97u8, 112u8);
+    let loc_fmt: u32 = u16_be(&b, head_off + 50);
+
+    let mut cmap_f4: usize = 0;
+    let nsub: usize = u16_be(&b, cmap_off + 2) as usize;
+    let mut s: usize = 0;
+    while s < nsub {
+        let rec: usize = cmap_off + 4 + s * 8;
+        let soff: usize = cmap_off + (u32_be(&b, rec + 4) as usize);
+        if soff + 2 <= b.len() && u16_be(&b, soff) == 4u32 { cmap_f4 = soff; break; }
+        s = s + 1;
+    }
+    let gid: usize = find_glyph_id_f4(&b, cmap_f4, cp);
+    let o0: usize = if loc_fmt == 0u32 {
+        (u16_be(&b, loca_off + gid * 2) as usize) * 2
+    } else {
+        u32_be(&b, loca_off + gid * 4) as usize
+    };
+    let g0: usize = glyf_off + o0;
+    let nc: i32 = i16_be(&b, g0);
+    if nc <= 0 { return; }
+    let xmin: f64 = i16_be(&b, g0 + 2) as f64;
+    let ymin: f64 = i16_be(&b, g0 + 4) as f64;
+    let xmax: f64 = i16_be(&b, g0 + 6) as f64;
+    let ymax: f64 = i16_be(&b, g0 + 8) as f64;
+
+    let gw: f64 = if xmax - xmin > 1.0 { xmax - xmin } else { 600.0 };
+    let gh: f64 = if ymax - ymin > 1.0 { ymax - ymin } else { 700.0 };
+    let span: f64 = if gw > gh { gw } else { gh };
+    let scale: f64 = (box_size * 0.60) / span;
+    let cx_g: f64 = 0.5 * (xmin + xmax);
+    let cy_g: f64 = 0.5 * (ymin + ymax);
+    let cx_out: f64 = 0.5 * box_size;
+    let cy_out: f64 = 0.5 * box_size;
+
+    let n_cont: usize = nc as usize;
+    let mut ends: Vec<usize> = Vec::new();
+    let mut ci: usize = 0;
+    while ci < n_cont {
+        ends.push(u16_be(&b, g0 + 10 + ci * 2) as usize);
+        ci = ci + 1;
+    }
+    let n_pts: usize = ends[n_cont - 1] + 1;
+    let ins_off: usize = g0 + 10 + n_cont * 2;
+    let ins_len: usize = u16_be(&b, ins_off) as usize;
+    let mut p: usize = ins_off + 2 + ins_len;
+
+    let mut flags: Vec<u8> = Vec::new();
+    while flags.len() < n_pts {
+        let fl: u8 = b[p]; p = p + 1;
+        flags.push(fl);
+        if (fl & 8u8) != 0u8 {
+            let rep: usize = b[p] as usize; p = p + 1;
+            let mut r: usize = 0;
+            while r < rep { flags.push(fl); r = r + 1; }
+        }
+    }
+    let mut xs: Vec<f64> = Vec::new();
+    let mut xn: Vec<f64> = Vec::new();
+    let mut cur_x: i32 = 0;
+    let mut i: usize = 0;
+    while i < n_pts {
+        let fl: u8 = flags[i];
+        let mut dx: i32 = 0;
+        if (fl & 2u8) != 0u8 {
+            let v: i32 = b[p] as i32; p = p + 1;
+            dx = if (fl & 16u8) != 0u8 { v } else { 0 - v };
+        } else if (fl & 16u8) == 0u8 {
+            dx = i16_be(&b, p); p = p + 2;
+        }
+        cur_x = cur_x + dx;
+        let sx: f64 = cx_out + ((cur_x as f64) - cx_g) * scale;
+        xs.push(sx);
+        xn.push(sx / box_size);
+        i = i + 1;
+    }
+    let mut ys: Vec<f64> = Vec::new();
+    let mut yn: Vec<f64> = Vec::new();
+    let mut pts_on: Vec<u8> = Vec::new();
+    let mut cur_y: i32 = 0;
+    let mut j: usize = 0;
+    while j < n_pts {
+        let fl: u8 = flags[j];
+        let mut dy: i32 = 0;
+        if (fl & 4u8) != 0u8 {
+            let v: i32 = b[p] as i32; p = p + 1;
+            dy = if (fl & 32u8) != 0u8 { v } else { 0 - v };
+        } else if (fl & 32u8) == 0u8 {
+            dy = i16_be(&b, p); p = p + 2;
+        }
+        cur_y = cur_y + dy;
+        let sy: f64 = cy_out - ((cur_y as f64) - cy_g) * scale;
+        ys.push(sy);
+        yn.push(sy / box_size);
+        pts_on.push(fl & 1u8);
+        j = j + 1;
+    }
+
+    let mut path_d: String = "";
+    let mut c0: usize = 0;
+    let mut k: usize = 0;
+    while k < n_cont {
+        let c1: usize = ends[k];
+        let cnt: usize = c1 - c0 + 1;
+        if cnt >= 2 {
+            let mut sx: f64 = 0.0; let mut sy: f64 = 0.0;
+            let mut sxn: f64 = 0.0; let mut syn: f64 = 0.0;
+            let mut start_i: usize = 0;
+            if pts_on[c0] != 0u8 {
+                sx = xs[c0]; sy = ys[c0]; sxn = xn[c0]; syn = yn[c0]; start_i = 1;
+            } else if pts_on[c1] != 0u8 {
+                sx = xs[c1]; sy = ys[c1]; sxn = xn[c1]; syn = yn[c1]; start_i = 0;
+            } else {
+                sx = 0.5 * (xs[c0] + xs[c1]); sy = 0.5 * (ys[c0] + ys[c1]);
+                sxn = 0.5 * (xn[c0] + xn[c1]); syn = 0.5 * (yn[c0] + yn[c1]);
+                start_i = 0;
+            }
+            path_d = path_d + "M" + fmt1(sx) + " " + fmt1(sy);
+            let mut cur_xn: f64 = sxn;
+            let mut cur_yn: f64 = syn;
+            let mut step: usize = 0;
+            while step < cnt {
+                let idx: usize = c0 + ((start_i + step) % cnt);
+                if pts_on[idx] != 0u8 {
+                    if step > 0 || pts_on[c0] != 0u8 {
+                        path_d = path_d + "L" + fmt1(xs[idx]) + " " + fmt1(ys[idx]);
+                        segs_norm.push(cur_xn); segs_norm.push(cur_yn);
+                        segs_norm.push(xn[idx]); segs_norm.push(yn[idx]);
+                        cur_xn = xn[idx]; cur_yn = yn[idx];
+                    }
+                    step = step + 1;
+                } else {
+                    let nidx: usize = c0 + ((start_i + step + 1) % cnt);
+                    if pts_on[nidx] != 0u8 {
+                        path_d = path_d + "Q" + fmt1(xs[idx]) + " " + fmt1(ys[idx]) + " " + fmt1(xs[nidx]) + " " + fmt1(ys[nidx]);
+                        push_quad_segs(segs_norm, cur_xn, cur_yn, xn[idx], yn[idx], xn[nidx], yn[nidx]);
+                        cur_xn = xn[nidx]; cur_yn = yn[nidx];
+                        step = step + 2;
+                    } else {
+                        let mx: f64 = 0.5 * (xs[idx] + xs[nidx]);
+                        let my: f64 = 0.5 * (ys[idx] + ys[nidx]);
+                        let mxn: f64 = 0.5 * (xn[idx] + xn[nidx]);
+                        let myn: f64 = 0.5 * (yn[idx] + yn[nidx]);
+                        path_d = path_d + "Q" + fmt1(xs[idx]) + " " + fmt1(ys[idx]) + " " + fmt1(mx) + " " + fmt1(my);
+                        push_quad_segs(segs_norm, cur_xn, cur_yn, xn[idx], yn[idx], mxn, myn);
+                        cur_xn = mxn; cur_yn = myn;
+                        step = step + 1;
+                    }
+                }
+            }
+            path_d = path_d + "Z";
+            if (cur_xn - sxn).abs() > 0.0001 || (cur_yn - syn).abs() > 0.0001 {
+                segs_norm.push(cur_xn); segs_norm.push(cur_yn);
+                segs_norm.push(sxn); segs_norm.push(syn);
+            }
+        }
+        c0 = c1 + 1;
+        k = k + 1;
+    }
+    *svg_out = path_d;
+}
+
+// Signed distance in normalized [0..1]^2 coordinates (< 0 inside glyph, > 0 outside)
+fn glyph_sdf_norm(segs: &Vec<f64>, px: f64, py: f64) -> f64 {
+    let ns: usize = segs.len() / 4;
+    let mut min_d2: f64 = 10.0;
+    let mut wn: i32 = 0;
+    let mut i: usize = 0;
+    while i < ns {
+        let ax: f64 = segs[i * 4];
+        let ay: f64 = segs[i * 4 + 1];
+        let bx: f64 = segs[i * 4 + 2];
+        let by: f64 = segs[i * 4 + 3];
+        let vx: f64 = bx - ax;
+        let vy: f64 = by - ay;
+        let wx: f64 = px - ax;
+        let wy: f64 = py - ay;
+        let vv: f64 = vx * vx + vy * vy;
+        let mut t: f64 = if vv > 1e-12 { (wx * vx + wy * vy) / vv } else { 0.0 };
+        if t < 0.0 { t = 0.0; }
+        if t > 1.0 { t = 1.0; }
+        let dx: f64 = wx - t * vx;
+        let dy: f64 = wy - t * vy;
+        let d2: f64 = dx * dx + dy * dy;
+        if d2 < min_d2 { min_d2 = d2; }
+
+        // Non-zero winding rule
+        if ay <= py {
+            if by > py {
+                if (vx * wy - vy * wx) > 0.0 { wn = wn + 1; }
+            }
+        } else {
+            if by <= py {
+                if (vx * wy - vy * wx) < 0.0 { wn = wn - 1; }
+            }
+        }
+        i = i + 1;
+    }
+    let d: f64 = min_d2.sqrt();
+    if wn != 0 { 0.0 - d } else { d }
+}
+
+fn clamp_u8(x: f64) -> u8 {
+    if x <= 0.0 { return 0u8; }
+    if x >= 255.0 { return 255u8; }
+    (x + 0.5) as u8
+}
+
+fn render_monogram_png(segs: &Vec<f64>, sz: usize) -> Vec<u8> {
+    let mut rgb: Vec<u8> = Vec::new();
+    let fsz: f64 = sz as f64;
+    let px_norm: f64 = 1.0 / fsz;
+    let bev_w: f64 = 0.022;
+    let mut y: usize = 0;
+    while y < sz {
+        let mut x: usize = 0;
+        while x < sz {
+            let mut acc_r: f64 = 0.0;
+            let mut acc_g: f64 = 0.0;
+            let mut acc_b: f64 = 0.0;
+            let mut sy: usize = 0;
+            while sy < 2 {
+                let mut sx: usize = 0;
+                while sx < 2 {
+                    let u: f64 = ((x as f64) + 0.25 + 0.5 * (sx as f64)) / fsz;
+                    let v: f64 = ((y as f64) + 0.25 + 0.5 * (sy as f64)) / fsz;
+
+                    // 1. Open Ocean #0B121A slate plaque with subtle key glow from upper-left
+                    let rx: f64 = u - 0.34;
+                    let ry: f64 = v - 0.28;
+                    let glow: f64 = 1.0 - (rx * rx + ry * ry) * 0.95;
+                    let g_cl: f64 = if glow < 0.25 { 0.25 } else if glow > 1.0 { 1.0 } else { glow };
+                    let mut r: f64 = 9.0 + 10.0 * g_cl;
+                    let mut g: f64 = 15.0 + 15.0 * g_cl;
+                    let mut b: f64 = 23.0 + 21.0 * g_cl;
+
+                    // Subtle recessed hairline architectural border at 8% inset
+                    let bx: f64 = if u < 1.0 - u { u } else { 1.0 - u };
+                    let by: f64 = if v < 1.0 - v { v } else { 1.0 - v };
+                    let bmin: f64 = if bx < by { bx } else { by };
+                    let frame_d: f64 = (bmin - 0.075).abs();
+                    if frame_d < px_norm * 0.95 && bmin > 0.04 {
+                        let fa: f64 = (1.0 - frame_d / (px_norm * 0.95)) * 0.36;
+                        r = r * (1.0 - fa) + 229.0 * fa;
+                        g = g * (1.0 - fa) + 179.0 * fa;
+                        b = b * (1.0 - fa) + 66.0 * fa;
+                    }
+
+                    // 2. Recessed cast shadow of carved glyph (+0.018, +0.022 offset)
+                    let ds: f64 = glyph_sdf_norm(segs, u - 0.018, v - 0.022);
+                    if ds < 0.020 {
+                        let mut sa: f64 = (0.020 - ds) / 0.028;
+                        if sa > 0.68 { sa = 0.68; }
+                        r = r * (1.0 - sa) + 3.0 * sa;
+                        g = g * (1.0 - sa) + 5.0 * sa;
+                        b = b * (1.0 - sa) + 9.0 * sa;
+                    }
+
+                    // 3. 3D Chiseled Gold Relief of Accession Carved 'Z'
+                    let d: f64 = glyph_sdf_norm(segs, u, v);
+                    if d < px_norm * 0.75 {
+                        let mut alpha: f64 = (px_norm * 0.75 - d) / (px_norm * 1.5);
+                        if alpha > 1.0 { alpha = 1.0; }
+                        let inside: f64 = 0.0 - d;
+                        let eps: f64 = 0.004;
+                        let gx: f64 = glyph_sdf_norm(segs, u + eps, v) - glyph_sdf_norm(segs, u - eps, v);
+                        let gy: f64 = glyph_sdf_norm(segs, u, v + eps) - glyph_sdf_norm(segs, u, v - eps);
+                        let gl: f64 = (gx * gx + gy * gy + 1e-9).sqrt();
+                        // Outward boundary normal in screen space (gx/gl, gy/gl); bevel slopes outward on outer chamfer
+                        let mut bev: f64 = 1.0 - (inside / bev_w);
+                        if bev < 0.0 { bev = 0.0; }
+                        if bev > 1.0 { bev = 1.0; }
+                        let nx: f64 = (gx / gl) * bev * 0.85;
+                        let ny: f64 = (gy / gl) * bev * 0.85;
+                        let nz: f64 = (1.0 - bev * bev * 0.68).sqrt();
+
+                        // Raking key light from upper-left (-0.58, -0.64, 0.50)
+                        let mut ndl: f64 = nx * (0.0 - 0.58) + ny * (0.0 - 0.64) + nz * 0.50;
+                        if ndl < 0.08 { ndl = 0.08; }
+                        // Half-vector specular glint
+                        let hx: f64 = 0.0 - 0.34;
+                        let hy: f64 = 0.0 - 0.38;
+                        let hz: f64 = 0.86;
+                        let mut ndh: f64 = nx * hx + ny * hy + nz * hz;
+                        if ndh < 0.0 { ndh = 0.0; }
+                        let p2: f64 = ndh * ndh;
+                        let p4: f64 = p2 * p2;
+                        let p16: f64 = p4 * p4 * p4 * p4;
+                        let spec: f64 = p16 * (0.35 + 0.65 * bev);
+
+                        // Burnished #E5B342 gold base modulated by raking normal + top-left gradient
+                        let grad: f64 = 1.08 - 0.22 * (u * 0.55 + v * 0.45);
+                        let shade: f64 = (0.42 + 0.86 * ndl) * grad;
+                        let mr: f64 = 229.0 * shade + 255.0 * spec * 0.55;
+                        let mg: f64 = 179.0 * shade + 244.0 * spec * 0.52;
+                        let mb: f64 = 66.0 * shade + 198.0 * spec * 0.46;
+
+                        r = r * (1.0 - alpha) + mr * alpha;
+                        g = g * (1.0 - alpha) + mg * alpha;
+                        b = b * (1.0 - alpha) + mb * alpha;
+                    }
+
+                    acc_r = acc_r + r;
+                    acc_g = acc_g + g;
+                    acc_b = acc_b + b;
+                    sx = sx + 1;
+                }
+                sy = sy + 1;
+            }
+            rgb.push(clamp_u8(acc_r * 0.25));
+            rgb.push(clamp_u8(acc_g * 0.25));
+            rgb.push(clamp_u8(acc_b * 0.25));
+            x = x + 1;
+        }
+        y = y + 1;
+    }
+    encode_rgb_png(&rgb, sz, sz)
+}
+
+fn main() -> i32 ~ FileSystem + Console {
+    let mut svg_d: String = "";
+    let mut segs: Vec<f64> = Vec::new();
+    extract_glyph_svg_and_segs(
+        "system/fonts/accession/variable/AccessionCarved[wght].ttf",
+        90u32,
+        128.0,
+        &mut svg_d,
+        &mut segs
+    );
+    if segs.len() < 16 {
+        extract_glyph_svg_and_segs(
+            "system/fonts/accession/cuts/AccessionEngraved.ttf",
+            90u32,
+            128.0,
+            &mut svg_d,
+            &mut segs
+        );
+    }
+
+    let svg: String = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" role=\"img\" aria-label=\"Zain Dana Harper Accession Carved Monogram\">\n"
+        + "  <defs>\n"
+        + "    <radialGradient id=\"bg\" cx=\"34%\" cy=\"28%\" r=\"78%\">\n"
+        + "      <stop offset=\"0%\" stop-color=\"#13202E\"/>\n"
+        + "      <stop offset=\"100%\" stop-color=\"#090F16\"/>\n"
+        + "    </radialGradient>\n"
+        + "    <linearGradient id=\"gold\" x1=\"18%\" y1=\"12%\" x2=\"84%\" y2=\"88%\">\n"
+        + "      <stop offset=\"0%\" stop-color=\"#F7D574\"/>\n"
+        + "      <stop offset=\"52%\" stop-color=\"#E5B342\"/>\n"
+        + "      <stop offset=\"100%\" stop-color=\"#AA7219\"/>\n"
+        + "    </linearGradient>\n"
+        + "  </defs>\n"
+        + "  <rect width=\"128\" height=\"128\" rx=\"20\" fill=\"url(#bg)\"/>\n"
+        + "  <rect x=\"9.5\" y=\"9.5\" width=\"109\" height=\"109\" rx=\"14\" fill=\"none\" stroke=\"#E5B342\" stroke-opacity=\"0.34\" stroke-width=\"1.2\"/>\n"
+        + "  <path d=\"" + svg_d + "\" transform=\"translate(2.4 3.0)\" fill=\"#04070B\" fill-opacity=\"0.78\"/>\n"
+        + "  <path d=\"" + svg_d + "\" transform=\"translate(1.2 1.5)\" fill=\"#7D500E\"/>\n"
+        + "  <path d=\"" + svg_d + "\" transform=\"translate(-0.9 -1.1)\" fill=\"#FFF1C2\" fill-opacity=\"0.85\"/>\n"
+        + "  <path d=\"" + svg_d + "\" fill=\"url(#gold)\"/>\n"
+        + "</svg>\n";
+
+    let _ = write_file("favicon.svg", svg);
+    let png180: Vec<u8> = render_monogram_png(&segs, 180);
+    let png32: Vec<u8> = render_monogram_png(&segs, 32);
+    let _ = write_file_bytes("apple-touch-icon.png", png180);
+    let _ = write_file_bytes("favicon-32x32.png", png32);
+    println("BLD_FAVICON_MONOGRAM_OK segs={}", segs.len() / 4);
+    0
+}

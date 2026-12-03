@@ -2,7 +2,7 @@
 /* demo-editorial.css: the demo pages. 2026-09-25 human-first notebook: every
    --demo-* value reads a token from tokens.css, which also loads both faces and
    defines --font-sans, so these pages follow the reader's theme pick in CSS
-   alone and set their words in Hanken Grotesk. Accent and signal are ink; the
+   alone and set their words in Accession Text. Accent and signal are ink; the
    three verdicts use the verdict tokens. */
 
 body.demo-editorial{
@@ -36,7 +36,7 @@ body.demo-editorial{
   position:static;
   background:var(--demo-bg);
   color:var(--demo-ink);
-  font-family:var(--font-sans,"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);
+  font-family:var(--font-sans,"Accession Text",Georgia,serif);
   text-rendering:optimizeLegibility;
 }
 
@@ -72,7 +72,7 @@ body.demo-editorial :where(button,.button,.demo-back,#deck-exit){
 
 .demo-route{
   margin:0 0 clamp(1rem,2vw,1.5rem);
-  font-family:var(--font-mono,"Conso",ui-monospace,monospace);
+  font-family:var(--font-mono,"Accession Mono",ui-monospace,monospace);
   font-size:.78rem;
   line-height:1.35;
 }
@@ -103,7 +103,7 @@ body.demo-editorial :where(button,.button,.demo-back,#deck-exit){
   border-radius:0;
   background:var(--demo-panel);
   color:var(--demo-ink);
-  font-family:var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);
+  font-family:var(--font-sans,sans-serif);
   font-size:1rem;
   line-height:1.55;
 }
@@ -111,7 +111,7 @@ body.demo-editorial :where(button,.button,.demo-back,#deck-exit){
 /* Presentation deck */
 body.demo-presentation{
   --deck-safe-bottom:clamp(4.25rem,8vw,6rem);
-  font-family:var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);
+  font-family:var(--font-sans,sans-serif);
 }
 
 body.demo-presentation .site-nav{
@@ -188,7 +188,7 @@ body.demo-presentation .slide h1,
 body.demo-presentation .slide h2,
 body.demo-presentation .slide .pull{
   color:var(--demo-ink);
-  font-family:var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);
+  font-family:var(--font-sans,sans-serif);
   letter-spacing:0;
   text-shadow:none;
 }
@@ -232,7 +232,7 @@ body.demo-presentation #deck-count,
 body.demo-presentation #deck-hint,
 body.demo-presentation #deck-exit,
 body.demo-presentation .verdict-line{
-  font-family:var(--font-mono,"Conso",ui-monospace,monospace);
+  font-family:var(--font-mono,"Accession Mono",ui-monospace,monospace);
 }
 
 body.demo-presentation .title-mark,
@@ -337,7 +337,7 @@ body.demo-presentation .slide .links a:focus-visible{
 body.demo-discovery{
   margin:0;
   padding:clamp(1.15rem,3.2vw,2rem);
-  font:1rem/1.58 var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);
+  font:1rem/1.58 var(--font-sans,sans-serif);
 }
 
 body.demo-discovery > :where(.demo-route,h1,.sub,.demo-nojs,.row){
@@ -387,7 +387,7 @@ body.demo-discovery .panel{
 body.demo-discovery .panel h2{
   margin:0 0 .9rem;
   color:var(--demo-muted);
-  font-family:var(--font-mono,"Conso",ui-monospace,monospace);
+  font-family:var(--font-mono,"Accession Mono",ui-monospace,monospace);
   font-size:.78rem;
   letter-spacing:.08em;
 }
@@ -403,7 +403,7 @@ body.demo-discovery .controls{
 body.demo-discovery label{
   margin:0;
   color:var(--demo-muted);
-  font-family:var(--font-mono,"Conso",ui-monospace,monospace);
+  font-family:var(--font-mono,"Accession Mono",ui-monospace,monospace);
   font-size:.86rem;
 }
 
@@ -413,7 +413,7 @@ body.demo-discovery :where(select,input,button){
   border-radius:0;
   background:var(--demo-panel-strong);
   color:var(--demo-ink);
-  font:500 .95rem/1.2 var(--font-mono,"Conso",ui-monospace,monospace);
+  font:500 .95rem/1.2 var(--font-mono,"Accession Mono",ui-monospace,monospace);
 }
 
 body.demo-discovery button{
@@ -451,7 +451,7 @@ body.demo-discovery #world{
 
 body.demo-discovery :where(#live,#ranges,.legend){
   color:var(--demo-muted);
-  font-family:var(--font-mono,"Conso",ui-monospace,monospace);
+  font-family:var(--font-mono,"Accession Mono",ui-monospace,monospace);
 }
 
 body.demo-discovery #live{
@@ -493,7 +493,7 @@ body.demo-discovery .no{
 
 /* Crucible cleanroom packet */
 body.demo-cleanroom{
-  font:1rem/1.62 var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);
+  font:1rem/1.62 var(--font-sans,sans-serif);
 }
 
 body.demo-cleanroom :where(header,main,footer){
@@ -586,7 +586,7 @@ body.demo-cleanroom :where(code,pre){
   border-radius:0;
   background:color-mix(in oklab,var(--demo-panel) 86%,var(--demo-bg));
   color:var(--demo-ink);
-  font-family:var(--font-mono,"Conso",ui-monospace,monospace);
+  font-family:var(--font-mono,"Accession Mono",ui-monospace,monospace);
 }
 
 body.demo-cleanroom th,

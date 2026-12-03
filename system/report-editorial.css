@@ -17,8 +17,8 @@
   --report-null:var(--unverifiable,#55548f);
   --report-measure:min(calc(100% - 2 * var(--gutter,1rem)),72rem);
   --report-prose:var(--measure,38rem);
-  --report-type:var(--font-sans,"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);
-  --report-mono:var(--font-mono,"Conso","JetBrains Mono",ui-monospace,"SFMono-Regular",monospace);
+  --report-type:var(--font-sans,"Accession Text",Georgia,serif);
+  --report-mono:var(--font-mono,"Accession Mono",monospace);
 }
 
 body.analytics-page,

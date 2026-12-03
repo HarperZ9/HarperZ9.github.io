@@ -44,11 +44,11 @@
 
 :root {
   /* Living Typeface Canon: Accession Variable Family */
-  --face-display: "Accession Display Var", "Accession Display", system-ui, sans-serif;
-  --face-sans: "Accession Text Var", "Accession Text", system-ui, sans-serif;
-  --face-body: "Accession Text Var", "Accession Text", system-ui, sans-serif;
-  --face-text: "Accession Text Var", "Accession Text", system-ui, sans-serif;
-  --face-mono: "Accession Mono Var", "Accession Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --face-display: "Accession Display", "Accession Display Var", Georgia, serif;
+  --face-sans: "Accession Text", "Accession Text Var", Georgia, serif;
+  --face-body: "Accession Text", "Accession Text Var", Georgia, serif;
+  --face-text: "Accession Text", "Accession Text Var", Georgia, serif;
+  --face-mono: "Accession Mono", "Accession Mono Var", monospace;
   --face-utility: var(--face-mono);
 
   /* Cybernetic Homeostat Optical Variables */

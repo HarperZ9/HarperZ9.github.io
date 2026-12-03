@@ -61,14 +61,37 @@ function initPlateSwitchers() {
   });
 }
 
+function initMp4FilmToggles() {
+  document.querySelectorAll("button[data-mp4-toggle]").forEach((btn) => {
+    const fig = btn.closest("figure");
+    const vid = fig ? fig.querySelector("video") : null;
+    if (!vid) return;
+    const sync = () => {
+      const playing = !vid.paused && !vid.ended;
+      btn.setAttribute("aria-pressed", playing ? "true" : "false");
+      btn.textContent = playing ? "Pause Film" : "Play 60fps + Collision Audio";
+    };
+    btn.addEventListener("click", () => {
+      if (vid.paused || vid.ended) { vid.muted = false; vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); }); }
+      else { vid.pause(); }
+      sync();
+    });
+    vid.addEventListener("play", sync);
+    vid.addEventListener("pause", sync);
+    vid.addEventListener("ended", sync);
+  });
+}
+
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", () => {
     initCrossoverControls();
     initSplitSliders();
     initPlateSwitchers();
+    initMp4FilmToggles();
   }, { once: true });
 } else {
   initCrossoverControls();
   initSplitSliders();
   initPlateSwitchers();
+  initMp4FilmToggles();
 }

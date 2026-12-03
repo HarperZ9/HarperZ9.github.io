@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en" data-type="stock">
+<html lang="en" data-type="house">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=20261203-v13" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261203-v13">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261203-v13">
 <title>Benchmarks, 28/28 Audit & Certificates / Zain Dana Harper</title>
 <meta name="description" content="Verified peer comparisons and proof ledger: BuildLang beating gcc/rustc, 8.29x Ozaki-II FP64, 1.799 BPB CPU HyperSym-SDM, 192K fn/s Debuild, and 115/115 oracles.">
 <link rel="canonical" href="https://harperz9.github.io/benchmarks.html">
@@ -13,36 +15,38 @@
 <meta property="og:title" content="Benchmarks, 28/28 Audit & Certificates / Zain Dana Harper">
 <meta property="og:description" content="Verified peer comparisons and proof ledger: BuildLang beating gcc/rustc, 8.29x Ozaki-II FP64, 1.799 BPB CPU HyperSym-SDM, 192K fn/s Debuild, and 115/115 oracles.">
 <meta property="og:url" content="https://harperz9.github.io/benchmarks.html">
-<meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393">
+<meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=20261203-v13">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Benchmarks, 28/28 Audit & Certificates / Zain Dana Harper">
 <meta name="twitter:description" content="Verified peer comparisons and proof ledger: BuildLang beating gcc/rustc, 8.29x Ozaki-II FP64, 1.799 BPB CPU HyperSym-SDM, 192K fn/s Debuild, and 115/115 oracles.">
+<meta name="twitter:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=20261203-v13">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-20261202-v10">
-<link rel="stylesheet" href="/studies/studies.css?v=world-20261202-v10">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-20261202-v10">
-<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-20261202-v10">
-<link rel="stylesheet" href="/world/site/corpus-exhibit.css?v=world-20261202-v10">
-<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-20261202-v10">
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionMono[wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-3c2208fde4">
+<link rel="stylesheet" href="/studies/studies.css?v=world-3c2208fde4">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-3c2208fde4">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-3c2208fde4">
+<link rel="stylesheet" href="/world/site/corpus-exhibit.css?v=world-3c2208fde4">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-3c2208fde4">
 <style>
 :root{--bld-bone:#F6F3EC;--bld-ink:#15181E;--bld-amber:#8A4B08;--bld-rule:rgba(21,24,30,0.20);}
 html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4EFE6;--bld-amber:#E5B342;--bld-rule:rgba(244,239,230,0.18);}
-.bld-wasm-strip{margin:24px 0 0;padding:14px 0;border-top:0.5px solid var(--bld-rule);border-bottom:0.5px solid var(--bld-rule);font:500 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);color:var(--bld-ink);}
+.bld-wasm-strip{margin:24px 0 0;padding:14px 0;border-top:0.5px solid var(--bld-rule);border-bottom:0.5px solid var(--bld-rule);font:500 0.88rem/1.55 var(--face-mono,"Accession Mono",monospace);color:var(--bld-ink);}
 .bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;margin-right:10px;}
-.bld-code{margin:14px 0;padding:14px 18px;border:0.5px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
+.bld-code{margin:14px 0;padding:14px 18px;border:0.5px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,"Accession Mono",monospace);overflow-x:auto;}
 .ds-prov{margin-top:48px;padding-top:18px;border-top:0.5px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-20261202-v10"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-20261202-v10"></script>
-<script type="module" src="/world/site/exhibit-hall.js?v=world-20261202-v10"></script>
-<script type="module" src="/world/site/corpus-exhibit.js?v=world-20261202-v10"></script>
-<script type="module" src="/world/buildui/buildui.js?v=world-20261202-v10"></script>
-<script type="module" src="/world/site/buildlang-site-verifier.js?v=world-20261202-v10"></script>
+<script type="module" src="/world/ui/shell/shell.js?v=world-3c2208fde4"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-3c2208fde4"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-3c2208fde4"></script>
+<script type="module" src="/world/site/corpus-exhibit.js?v=world-3c2208fde4"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-3c2208fde4"></script>
+<script type="module" src="/world/site/buildlang-site-verifier.js?v=world-3c2208fde4"></script>
 </head>
 <body class="reading ds-sheet" data-hue="bldlng" data-compiled-by="buildlang-2.1.0">
 <header class="o-hand o-said" aria-label="Site">

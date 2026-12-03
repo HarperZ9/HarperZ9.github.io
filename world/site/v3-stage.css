@@ -170,7 +170,7 @@ h1.v3-title,
   position: relative;
   margin: 0;
   max-width: 14ch;
-  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif !important;
+  font-family: "Accession Display Var", "Accession Display", sans-serif !important;
   font-size: clamp(3.1rem, 8.0vw, 6.9rem);
   font-weight: 740;
   font-variation-settings: "wght" var(--v3-wght, 730);
@@ -189,7 +189,7 @@ h1.v3-title,
 /* Clean editorial landmark headings without chunky stepped shadows */
 .lm-word,
 .xh-title {
-  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif !important;
+  font-family: "Accession Display Var", "Accession Display", sans-serif !important;
   font-variation-settings: "wght" calc(700 + 36 * var(--v3-thigmo, 0));
   letter-spacing: -0.022em;
   text-shadow: 0 2px 18px rgba(4, 6, 12, 0.28) !important;
@@ -198,7 +198,7 @@ h1.v3-title,
 .v3-voice {
   margin: 0;
   max-width: 46ch;
-  font-family: "Accession Text Var", "Accession Text", system-ui, sans-serif;
+  font-family: "Accession Text Var", "Accession Text", sans-serif;
   font-size: clamp(1.12rem, 1.85vw, 1.54rem);
   font-weight: 420;
   font-variation-settings: "wght" 430, "INKS" var(--v3-inks, 18);
@@ -304,7 +304,7 @@ h1.v3-title,
 }
 
 .v3-world-name {
-  font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif;
+  font-family: "Accession Display Var", "Accession Display", sans-serif;
   font-size: clamp(1.08rem, 1.55vw, 1.4rem);
   font-weight: 660;
   letter-spacing: -0.015em;

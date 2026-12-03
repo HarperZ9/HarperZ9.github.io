@@ -1,0 +1,229 @@
+// SPDX-License-Identifier: MIT
+// system/bld/v13_site_gate.bld: Pure BuildLang v2.2.0 Site Contract & Asset Verifier
+// Verifies: 40 HTML pages, < 2.0 MB HTML budget, 0 em-dashes, 0 local paths,
+// 100% Accession CSS (0 Hanken Grotesk / Conso), required milestone tokens, and all n138/n143 media files.
+
+fn has_sub(hay: &String, needle: &str) -> bool {
+    hay.find(needle).is_some()
+}
+
+fn check_no_banned_text(path: &String, label: &str) -> i32 ~ FileSystem + Console {
+    if !file_exists(path.clone()) {
+        println!("FAIL missing file ({}): {}", label, path);
+        return 1;
+    }
+    let s: String = read_file(path.clone());
+    let mut errs: i32 = 0;
+    let raw: Vec<u8> = read_file_bytes(path.clone());
+    let mut i: usize = 0;
+    while i + 2 < raw.len() {
+        if raw[i] == 226u8 && raw[i + 1] == 128u8 && raw[i + 2] == 148u8 {
+            println!("FAIL em-dash in {}: byte {}", path, i);
+            errs = errs + 1;
+            break;
+        }
+        i = i + 1;
+    }
+    if has_sub(&s, "&mdash;") || has_sub(&s, "&#8212;") {
+        println!("FAIL HTML em-dash entity in {}", path);
+        errs = errs + 1;
+    }
+    let p_c1: String = format!("{}:/{}", "C", "dev");
+    let p_c2: String = format!("{}:\\{}", "C", "dev");
+    let p_h1: String = format!("{}:/", "H");
+    let p_h2: String = format!("{}:\\", "H");
+    let p_u1: String = format!("/{}/", "Users");
+    if has_sub(&s, &p_c1) || has_sub(&s, &p_c2) || has_sub(&s, &p_h1) || has_sub(&s, &p_h2) || has_sub(&s, &p_u1) {
+        println!("FAIL local workstation path leaked in {}", path);
+        errs = errs + 1;
+    }
+    if has_sub(&s, "PROJECT TELOS") {
+        println!("FAIL legacy PROJECT TELOS eyebrow in {}", path);
+        errs = errs + 1;
+    }
+    errs
+}
+
+fn trim_line_cr(s: String) -> String {
+    let b = s.as_bytes();
+    if b.len() > 0 && b[b.len() - 1] == 13u8 {
+        let mut out: Vec<u8> = Vec::new();
+        let mut k: usize = 0;
+        while k + 1 < b.len() { out.push(b[k]); k = k + 1; }
+        return String::from_utf8(out).unwrap_or("".to_string());
+    }
+    s
+}
+
+fn extract_out_html(rec_path: String) -> String ~ FileSystem {
+    let txt: String = read_file(rec_path);
+    for ln_raw in txt.lines() {
+        let ln: String = trim_line_cr(ln_raw.to_string());
+        if ln.starts_with("OUT|") {
+            return ln[4..].to_string();
+        }
+    }
+    "".to_string()
+}
+
+fn main() -> i32 ~ FileSystem + Console + Clock {
+    let t0: i64 = clock_ns();
+    let mut fails: i32 = 0;
+
+    // 1. Check all 40 pages in site-src/bld/manifest.txt
+    let manifest: String = read_file("site-src/bld/manifest.txt".to_string());
+    let mut page_count: usize = 0;
+    let mut total_html_bytes: usize = 0;
+    for ln_raw in manifest.lines() {
+        let rec: String = trim_line_cr(ln_raw.to_string());
+        if rec.len() == 0 { continue; }
+        fails = fails + check_no_banned_text(&rec, "rec");
+        let out_p: String = extract_out_html(rec);
+        if out_p.len() == 0 || !file_exists(out_p.clone()) {
+            println!("FAIL missing compiled HTML: {}", out_p);
+            fails = fails + 1;
+            continue;
+        }
+        let hb: Vec<u8> = read_file_bytes(out_p.clone());
+        total_html_bytes = total_html_bytes + hb.len();
+        fails = fails + check_no_banned_text(&out_p, "html");
+        let hs: String = read_file(out_p.clone());
+        if !has_sub(&hs, "data-compiled-by=\"buildlang-2.1.0\"") {
+            println!("FAIL missing data-compiled-by on {}", out_p);
+            fails = fails + 1;
+        }
+        if has_sub(&hs, "controls poster=\"/media/n143/") || has_sub(&hs, "controls src=\"/media/n143/") {
+            println!("FAIL bare <video controls> found on {} (breaks video_registry)", out_p);
+            fails = fails + 1;
+        }
+        page_count = page_count + 1;
+    }
+
+    if page_count != 40 {
+        println!("FAIL expected 40 pages, got {}", page_count);
+        fails = fails + 1;
+    }
+    if total_html_bytes >= 2000000 {
+        println!("FAIL HTML budget exceeded: {} >= 2000000", total_html_bytes);
+        fails = fails + 1;
+    }
+
+    // 2. Check .bld sources for zero leaked local paths or em-dashes
+    let mut bld_files: Vec<String> = Vec::new();
+    bld_files.push("site-src/bld/site_compiler.bld".to_string());
+    bld_files.push("site-src/bld/bodies/index.htm".to_string());
+    bld_files.push("site-src/bld/bodies/playground.htm".to_string());
+    bld_files.push("system/bld/og_site_cards_v13.bld".to_string());
+    let mut bi: usize = 0;
+    while bi < bld_files.len() {
+        fails = fails + check_no_banned_text(&bld_files[bi], "bld");
+        bi = bi + 1;
+    }
+
+    // 3. Check CSS files for 100% Accession (zero Hanken Grotesk / Conso)
+    let mut css_files: Vec<String> = Vec::new();
+    css_files.push("system/accession.css".to_string());
+    css_files.push("world/ui/shell/shell.css".to_string());
+    css_files.push("world/site/landmark.css".to_string());
+    css_files.push("world/site/exhibit-hall.css".to_string());
+    css_files.push("world/site/aperture-estuary.css".to_string());
+    css_files.push("world/site/v3-stage.css".to_string());
+    css_files.push("world/site/v13-enterprise.css".to_string());
+    css_files.push("studies/studies.css".to_string());
+    let mut ci: usize = 0;
+    while ci < css_files.len() {
+        let cs: String = read_file(css_files[ci].clone());
+        if has_sub(&cs, "Hanken Grotesk") || has_sub(&cs, "\"Conso\"") || has_sub(&cs, "'Conso'") {
+            println!("FAIL non-Accession font in {}", css_files[ci]);
+            fails = fails + 1;
+        }
+        ci = ci + 1;
+    }
+
+    // 4. Check required flagship milestone tokens across combined 8 flagship pages
+    let mut flagships: Vec<String> = Vec::new();
+    flagships.push("index.html".to_string());
+    flagships.push("buildlang.html".to_string());
+    flagships.push("flywheel.html".to_string());
+    flagships.push("cmmns.html".to_string());
+    flagships.push("superframe.html".to_string());
+    flagships.push("low-water.html".to_string());
+    flagships.push("benchmarks.html".to_string());
+    flagships.push("research.html".to_string());
+    let mut combined: String = String::new();
+    let mut fi: usize = 0;
+    while fi < flagships.len() {
+        let part: String = read_file(flagships[fi].clone());
+        combined = format!("{}{}", combined, part);
+        fi = fi + 1;
+    }
+    if !has_sub(&combined, "BuildLang v2.1.0") || !has_sub(&combined, "buildc port")
+        || !has_sub(&combined, "Debuild") || !has_sub(&combined, "N29")
+        || !has_sub(&combined, "E12") || !has_sub(&combined, "N86")
+        || !has_sub(&combined, "BuildDB") || !has_sub(&combined, "9,447x")
+        || !has_sub(&combined, "Superframe") || !has_sub(&combined, "RAW DX12 v7.1.0")
+        || !has_sub(&combined, "Low Water") || !has_sub(&combined, "durable_log_rag")
+        || !has_sub(&combined, "178K+") || !has_sub(&combined, "28/28") {
+        println!("FAIL missing required flagship milestone token");
+        fails = fails + 1;
+    }
+
+    let idx_s: String = read_file("index.html".to_string());
+    if !has_sub(&idx_s, "href=\"/security.html\"") || !has_sub(&idx_s, "Security &amp; Defensive Assurance") {
+        println!("FAIL index.html missing security door");
+        fails = fails + 1;
+    }
+    if !has_sub(&idx_s, "data-bld-wasm-verifier=\"1\"") {
+        println!("FAIL index.html missing site_verifier.wasm mount");
+        fails = fails + 1;
+    }
+
+    // 5. Check required n138/n143/Distill media assets
+    let mut media_req: Vec<String> = Vec::new();
+    media_req.push("favicon.svg".to_string());
+    media_req.push("favicon-32x32.png".to_string());
+    media_req.push("apple-touch-icon.png".to_string());
+    media_req.push("img/og/buildlang.png".to_string());
+    media_req.push("img/og/p/home.jpg".to_string());
+    media_req.push("media/world/work/distill-engine-1280.webp".to_string());
+    media_req.push("media/world/work/distill-example-rebuilt-640.webp".to_string());
+    media_req.push("media/world/work/distill-example-cloth-480.webp".to_string());
+    media_req.push("media/n138/actuator_strain_wave_planetary.webp".to_string());
+    media_req.push("media/n138/actuator_strain_wave_planetary.step".to_string());
+    media_req.push("media/n138/actuator_strain_wave_planetary.nc".to_string());
+    media_req.push("media/n138/actuator_strain_wave_planetary.glb".to_string());
+    media_req.push("media/n138/coldplate_h100_skived_copper.webp".to_string());
+    media_req.push("media/n138/coldplate_h100_skived_copper.step".to_string());
+    media_req.push("media/n138/coldplate_h100_skived_copper.nc".to_string());
+    media_req.push("media/n138/coldplate_h100_skived_copper.glb".to_string());
+    media_req.push("media/n138/waveguide_constant_directivity_horn.webp".to_string());
+    media_req.push("media/n138/waveguide_constant_directivity_horn.step".to_string());
+    media_req.push("media/n138/waveguide_constant_directivity_horn.nc".to_string());
+    media_req.push("media/n138/waveguide_constant_directivity_horn.glb".to_string());
+    media_req.push("media/n138/triplet_f14_machine_vision_lens.webp".to_string());
+    media_req.push("media/n138/triplet_f14_machine_vision_lens.step".to_string());
+    media_req.push("media/n138/triplet_f14_machine_vision_lens.nc".to_string());
+    media_req.push("media/n138/triplet_f14_machine_vision_lens.glb".to_string());
+    media_req.push("media/n143/wavefunction_lens_room_n143.webp".to_string());
+    media_req.push("media/n143/arrhenius_basalt_lava_crust_n143.webp".to_string());
+    media_req.push("media/n143/arrhenius_basalt_lava_crust_n143.mp4".to_string());
+    media_req.push("media/n143/alpine_snow_thermal_melt_n143.webp".to_string());
+    media_req.push("media/n143/alpine_snow_thermal_melt_n143.mp4".to_string());
+    media_req.push("media/n143/polydisperse_sand_river_scour_n143.webp".to_string());
+    media_req.push("media/n143/polydisperse_sand_river_scour_n143.mp4".to_string());
+    let mut mi: usize = 0;
+    while mi < media_req.len() {
+        if !file_exists(media_req[mi].clone()) {
+            println!("FAIL missing required media file: {}", media_req[mi]);
+            fails = fails + 1;
+        }
+        mi = mi + 1;
+    }
+
+    let ms: f64 = ((clock_ns() - t0) as f64) / 1000000.0;
+    println!(
+        "{{\"schema\":\"v13-site-gate/1\",\"ok\":{},\"pages\":{},\"total_html_bytes\":{},\"fails\":{},\"elapsed_ms\":{:.2}}}",
+        fails == 0, page_count, total_html_bytes, fails, ms
+    );
+    if fails == 0 { 0 } else { 1 }
+}

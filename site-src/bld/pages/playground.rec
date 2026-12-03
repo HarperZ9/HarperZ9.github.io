@@ -14,11 +14,9 @@ EXTRA_HEAD|<link rel="stylesheet" href="/world/site/distill/distill.css?v=world-
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/surfaces/surface-page.css?v=world-01cfa6e772">
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v9-masterpiece.css?v=world-20261202-v9">
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v10-specimen.css?v=world-20261202-v2">
-EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v12-bldm-media-studio.css?v=world-20261202-v12">
-EXTRA_HEAD|<script type="module" src="/system/wasm/bld-web-runtime.js?v=world-20261202-v9"></script>
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v13-enterprise.css?v=world-20261203-v13">
+EXTRA_HEAD|<script type="module" src="/system/wasm/bld-web-runtime.js?v=world-20261203-v13"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/explore/engine.js?v=world-01cfa6e772"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/explore/walk.js?v=world-01cfa6e772"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/explore/pair.js?v=world-01cfa6e772"></script>
-EXTRA_HEAD|<script type="module" src="/world/site/v11-source-specimens.js?v=world-20261202-v11"></script>
-EXTRA_HEAD|<script type="module" src="/world/site/v12-bldm-media-studio.js?v=world-20261202-v12"></script>
 RAW_BODY_FILE|site-src/bld/bodies/playground.htm

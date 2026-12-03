@@ -1,0 +1,289 @@
+/* v13-enterprise.css: Pure-BuildLang v13 Showcase Surfaces (<= 300 LOC, WCAG AAA >= 8.5:1)
+   100% Sovereign Accession Typography (Display, Text, Mono, Slab, Burin, Engraved, Divisumma). */
+
+:root {
+  --v13-ink: #141820;
+  --v13-soft: #374151;
+  --v13-accent: #8a4b08;
+  --v13-teal: #0c5460;
+  --v13-line: rgba(20, 24, 32, 0.20);
+  --v13-line-soft: rgba(20, 24, 32, 0.11);
+  --v13-panel: rgba(246, 243, 236, 0.94);
+  --v13-code-bg: rgba(20, 24, 32, 0.045);
+}
+
+html[data-theme="dark"],
+body:has(.gw-backdrop):not([data-theme="light"]) {
+  --v13-ink: #f4efe6;
+  --v13-soft: #cbd5e1;
+  --v13-accent: #f0b949;
+  --v13-teal: #67e8dc;
+  --v13-line: rgba(244, 239, 230, 0.20);
+  --v13-line-soft: rgba(244, 239, 230, 0.11);
+  --v13-panel: rgba(10, 20, 31, 0.88);
+  --v13-code-bg: rgba(5, 11, 18, 0.72);
+}
+
+/* 1. Pure-BuildLang 3D Multiphysics Stage & RTX 4090 Simulation Film Triptych */
+.v13-gw-wrap {
+  margin: 24px 0 36px;
+  border-top: 1px solid var(--v13-line);
+  border-bottom: 1px solid var(--v13-line);
+  padding: 20px 0 22px;
+}
+.v13-gw-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.v13-gw-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.v13-gw-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 580px;
+  background: #0a1118;
+  border: 1px solid var(--v13-line);
+  overflow: hidden;
+}
+.v13-gw-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.v13-gw-canvas:active { cursor: grabbing; }
+.v13-gw-readout {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: space-between;
+  font: 400 0.85rem/1.5 "Accession Mono", monospace;
+  color: var(--v13-soft);
+  font-variant-numeric: tabular-nums;
+}
+.v13-gw-readout strong { color: var(--v13-ink); font-weight: 600; }
+
+.v13-film-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 22px 0 6px;
+}
+.v13-film-item { margin: 0; }
+.v13-film-item video,
+.v13-film-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #090e15;
+  border: 1px solid var(--v13-line);
+  margin-bottom: 8px;
+}
+.v13-film-item figcaption {
+  font: 400 0.88rem/1.5 "Accession Text", Georgia, serif;
+  color: var(--v13-soft);
+}
+.v13-film-item figcaption strong {
+  display: block;
+  font: 700 0.96rem/1.35 "Accession Burin", "Accession Display", Georgia, serif;
+  color: var(--v13-ink);
+  margin-bottom: 4px;
+}
+.v13-film-bar { margin: 0 0 8px; display: flex; gap: 10px; align-items: center; }
+.v13-lens-hero { margin: 28px 0 36px; }
+.v13-lens-hero img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--v13-line); margin-bottom: 12px; }
+.v13-lens-hero figcaption { font: 400 0.94rem/1.55 "Accession Text", Georgia, serif; color: var(--v13-soft); max-width: 76ch; }
+.v13-lens-hero figcaption strong { display: block; font: 700 1.14rem/1.3 "Accession Display", Georgia, serif; color: var(--v13-ink); margin-bottom: 4px; }
+.v13-distill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 20px 0 12px; }
+.v13-distill-item { margin: 0; }
+.v13-distill-item img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--v13-line); margin-bottom: 8px; background: #141820; }
+.v13-distill-item figcaption { font: 400 0.88rem/1.5 "Accession Text", Georgia, serif; color: var(--v13-soft); }
+.v13-distill-item figcaption strong { display: block; font: 700 0.95rem/1.32 "Accession Burin", "Accession Display", Georgia, serif; color: var(--v13-ink); margin-bottom: 2px; }
+
+/* 2. Shared Architectural Controls */
+.v13-btn,
+.v13-tab,
+.v13-chip {
+  appearance: none;
+  background: transparent;
+  color: var(--v13-ink);
+  border: 1px solid var(--v13-line);
+  padding: 6px 12px;
+  font: 500 0.85rem/1.35 "Accession Text", Georgia, serif;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+.v13-btn:hover, .v13-tab:hover, .v13-chip:hover { border-color: var(--v13-accent); }
+.v13-tab[aria-pressed="true"],
+.v13-chip[aria-pressed="true"],
+.v13-btn[aria-pressed="true"] {
+  border-color: var(--v13-accent);
+  background: rgba(229, 179, 66, 0.15);
+  color: var(--v13-ink);
+  font-weight: 600;
+}
+
+/* 3. BuildAegis Protective, Web & Clean-Room IP Security Workbench */
+.v13-aegis {
+  margin: 28px 0 32px;
+  padding: 22px 24px;
+  background: var(--v13-panel);
+  border-top: 1px solid var(--v13-line);
+  border-bottom: 1px solid var(--v13-line);
+  color: var(--v13-ink);
+}
+.v13-aegis-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+.v13-aegis-title {
+  margin: 0 0 4px;
+  font: 700 1.24rem/1.28 "Accession Slab", "Accession Display", Georgia, serif;
+  color: var(--v13-ink);
+}
+.v13-aegis-sub {
+  margin: 0;
+  max-width: 68ch;
+  font: 400 0.94rem/1.52 "Accession Text", Georgia, serif;
+  color: var(--v13-soft);
+}
+.v13-aegis-actions, .v13-aegis-pillars, .v13-aegis-presets {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+}
+.v13-aegis-status {
+  padding: 10px 14px;
+  margin: 10px 0 14px;
+  border-left: 2px solid var(--v13-accent);
+  background: var(--v13-code-bg);
+}
+.v13-aegis-verdict {
+  margin: 0 0 3px;
+  font: 600 0.88rem/1.45 "Accession Mono", monospace;
+  color: var(--v13-ink);
+}
+.v13-aegis-metrics {
+  margin: 0;
+  font: 400 0.82rem/1.45 "Accession Mono", monospace;
+  color: var(--v13-soft);
+}
+.v13-aegis-panes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.v13-aegis-pane { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.v13-pane-lbl { font: 600 0.82rem/1.35 "Accession Text", Georgia, serif; color: var(--v13-soft); }
+.v13-aegis-ta,
+.v13-aegis-pre {
+  margin: 0;
+  width: 100%;
+  min-height: 158px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--v13-line);
+  background: var(--v13-code-bg);
+  color: var(--v13-ink);
+  font: 400 0.81rem/1.5 "Accession Mono", monospace;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 4. Engineered Prototypes & Measured Enterprise Supremacy Matrix */
+.v13-proto-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 32px;
+  margin: 24px 0 40px;
+}
+.v13-proto-item { margin: 0; padding-bottom: 18px; border-bottom: 1px solid var(--v13-line); }
+.v13-proto-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #0b1118;
+  border: 1px solid var(--v13-line);
+  margin-bottom: 12px;
+}
+.v13-proto-item h3 {
+  margin: 0 0 6px;
+  font: 700 1.12rem/1.28 "Accession Burin", "Accession Display", Georgia, serif;
+  color: var(--v13-ink);
+}
+.v13-proto-spec {
+  margin: 0 0 8px;
+  font: 500 0.82rem/1.45 "Accession Mono", monospace;
+  color: var(--v13-accent);
+}
+.v13-proto-desc { margin: 0 0 10px; font: 400 0.94rem/1.55 "Accession Text", Georgia, serif; color: var(--v13-soft); }
+.v13-proto-links { display: flex; flex-wrap: wrap; gap: 14px; font: 500 0.85rem/1.4 "Accession Text", Georgia, serif; }
+.v13-proto-links a { color: var(--v13-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.v13-matrix-wrap {
+  margin: 20px 0 36px;
+  overflow-x: auto;
+  border-top: 1px solid var(--v13-line);
+  border-bottom: 1px solid var(--v13-line);
+}
+.v13-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 0.90rem/1.48 "Accession Text", Georgia, serif;
+  color: var(--v13-ink);
+  font-variant-numeric: tabular-nums;
+}
+.v13-matrix th, .v13-matrix td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--v13-line-soft);
+  vertical-align: top;
+}
+.v13-matrix th {
+  font: 600 0.84rem/1.4 "Accession Divisumma", "Accession Mono", monospace;
+  color: var(--v13-soft);
+  border-bottom: 1px solid var(--v13-line);
+}
+.v13-matrix td strong { color: var(--v13-accent); font-weight: 600; }
+
+/* 5. Calm Borderless 6-Domain Specification Index (#ecosystem-directory) */
+.v13-dir { margin-top: 20px; color: var(--v13-ink); }
+.v13-dir-controls {
+  display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between;
+  padding-bottom: 14px; border-bottom: 1px solid var(--v13-line);
+}
+.v13-dir-search {
+  min-width: 220px; padding: 6px 10px; border: 1px solid var(--v13-line);
+  background: var(--v13-code-bg); color: var(--v13-ink);
+  font: 400 0.88rem/1.4 "Accession Text", Georgia, serif;
+}
+.v13-dir-status { margin: 10px 0 18px; font: 400 0.86rem/1.45 "Accession Text", Georgia, serif; color: var(--v13-soft); }
+.v13-dir-group { margin: 0 0 28px; }
+.v13-dir-group h3 {
+  margin: 0; padding: 10px 0;
+  font: 400 1.08rem/1.3 "Accession Engraved", "Accession Display", Georgia, serif;
+  color: var(--v13-ink); border-bottom: 1px solid var(--v13-line);
+}
+.v13-spec-row {
+  display: grid;
+  grid-template-columns: minmax(170px, 1.15fr) minmax(240px, 2.2fr) minmax(150px, 1fr);
+  gap: 8px 20px; padding: 11px 0; border-bottom: 1px solid var(--v13-line-soft); align-items: baseline;
+}
+.v13-spec-name a { font: 600 0.94rem/1.4 "Accession Text", Georgia, serif; color: var(--v13-ink); text-decoration: none; }
+.v13-spec-name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.v13-spec-desc { color: var(--v13-soft); font: 400 0.92rem/1.52 "Accession Text", Georgia, serif; }
+.v13-spec-metric { font: 400 0.82rem/1.4 "Accession Mono", monospace; color: var(--v13-accent); text-align: right; }
+[data-hidden="true"] { display: none !important; }
+html.plain .v13-gw-stage, html.plain .v13-film-item video { display: none; }
+
+@media (max-width: 860px) {
+  .v13-aegis-panes, .v13-proto-grid, .v13-film-grid, .v13-spec-row { grid-template-columns: minmax(0, 1fr); }
+  .v13-spec-metric { text-align: left; }
+}

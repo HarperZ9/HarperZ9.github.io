@@ -9,7 +9,7 @@
 .shd .shd-lib label { flex: 1 0 100%; margin: 0; }
 /* The text area and its line numbers share one face, size and line height, so a number sits beside its line. */
 .shd .shd-edit { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); border: 1px solid currentColor; height: 26rem; background: rgb(8 12 18 / .72); color: #f4efe6; }
-.shd .shd-gutter, .shd textarea { font: 14px/1.5 ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace; padding: .6rem 0; margin: 0; }
+.shd .shd-gutter, .shd textarea { font: 14px/1.5 "Accession Mono", monospace; padding: .6rem 0; margin: 0; }
 .shd .shd-gutter { overflow: hidden; text-align: right; border-right: 1px solid rgb(244 239 230 / .35); user-select: none; }
 .shd .shd-gutter span { display: block; padding: 0 .5em 0 0; color: #c9c2b4; }
 .shd .shd-gutter span.bad { background: #f4efe6; color: #8a1c10; font-weight: 700; }

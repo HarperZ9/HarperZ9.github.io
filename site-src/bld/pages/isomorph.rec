@@ -22,6 +22,7 @@ P|No live jailbreak corpora, bypass payloads, exploit chains, target-specific te
 ITEM|Inputs|Authorized evaluation scope|Approved corpus class, model route, and reporting agreement. Boundary: No scraped or unauthorized corpus claim.
 ITEM|Outputs|Boundary measurements|Stability observations, safety deltas, and private remediation report. Boundary: No public bypass reproduction.
 ITEM|Use|Safety, control, and robustness evaluation|For organizations able to act on findings. Boundary: No public distribution channel for live attacks.
+ITEM|Clean-Room AST Verifier|Winnowing k=5, w=4 equivalence|Pairs with BuildAegis and Debuild to verify clean-room behavioral implementations at 4.8 us p50 native latency, proving zero proprietary token-stream contamination alongside Secret-Redact-IO zero-egress scrubbing.
 SEC|boundary|Release boundary
 P|Serious offensive AI work needs a private recipient. Isomorph is designed for controlled evaluation and coordinated remediation. If a recipient cannot receive sensitive material through an approved private or embargoed process, the public conversation stops at the capability level.
 P|Related routes: <a href="/sofer.html">Sofer</a> &middot; <a href="/guides.html#src-bounds">Bounds</a> &middot; <a href="/security.html#src-frontier-safety">Frontier safety</a> &middot; <a href="/portfolio.html#src-private-practice">Private systems</a>.

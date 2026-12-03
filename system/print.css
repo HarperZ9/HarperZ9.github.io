@@ -106,7 +106,7 @@
      (a verdict or state glyph, or any element carrying data-print-keep) is kept out
      of the background wipe; :where() keeps the wipe at its old weight. */
   body:not(.doc){
-    font-family:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;
+    font-family:"Accession Text",sans-serif !important;
     font-size:10pt !important;
     line-height:1.42 !important;
   }
@@ -149,7 +149,7 @@
   body:not(.doc) td{font-size:10pt !important;line-height:1.42 !important}
   body:not(.doc) pre,
   body:not(.doc) code{
-    font-family:"Conso",ui-monospace,monospace !important;
+    font-family:"Accession Mono",ui-monospace,monospace !important;
     font-size:8.6pt !important;
     border:.5pt solid rgba(0,0,0,.3) !important;
     white-space:pre-wrap !important;

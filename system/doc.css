@@ -19,15 +19,24 @@
    text always on a calm ground, and print output that stays print-grade.
    ============================================================================ */
 
-/* ---- Type. Hanken Grotesk carries every prose, display, route, and project
-       mark. Conso carries data, labels, and dates. Two families. ---- */
-@font-face{font-family:"Hanken Grotesk"; src:url("fonts/hanken-grotesk.woff2") format("woff2"); font-weight:100 900; font-style:normal; font-display:swap}
-@font-face{font-family:"Hanken Grotesk"; src:url("fonts/hanken-grotesk-italic.woff2") format("woff2"); font-weight:400; font-style:italic; font-display:swap}
-@font-face{font-family:"Conso"; src:url("fonts/conso-regular.woff2") format("woff2"),url("fonts/conso-regular.woff") format("woff"); font-weight:400; font-style:normal; font-display:swap}
-@font-face{font-family:"Conso"; src:url("fonts/conso-regularitalic.woff2") format("woff2"),url("fonts/conso-regularitalic.woff") format("woff"); font-weight:400; font-style:italic; font-display:swap}
-@font-face{font-family:"Conso"; src:url("fonts/conso-medium.woff2") format("woff2"),url("fonts/conso-medium.woff") format("woff"); font-weight:500; font-style:normal; font-display:swap}
-@font-face{font-family:"Conso"; src:url("fonts/conso-semibold.woff2") format("woff2"),url("fonts/conso-semibold.woff") format("woff"); font-weight:600; font-style:normal; font-display:swap}
-@font-face{font-family:"Conso"; src:url("fonts/conso-bold.woff2") format("woff2"),url("fonts/conso-bold.woff") format("woff"); font-weight:700; font-style:normal; font-display:swap}
+/* ---- Type: 100% sovereign Accession family (16 cuts). ---- */
+@font-face{font-family:"Accession Text";src:url("fonts/accession/variable/AccessionText[INKS,wght].woff2") format("woff2");font-weight:300 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Accession Text";src:url("fonts/accession/variable/AccessionText-Italic[INKS,wght].woff2") format("woff2");font-weight:300 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Accession Display";src:url("fonts/accession/variable/AccessionDisplay[wght].woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Accession Mono";src:url("fonts/accession/variable/AccessionMono[wght].woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Accession Super";src:url("fonts/accession/variable/AccessionSuper[wght].woff2") format("woff2");font-weight:600 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Accession Burin";src:url("fonts/accession/variable/AccessionBurin[LINE,wght].woff2") format("woff2");font-weight:500 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Accession Divisumma";src:url("fonts/accession/variable/AccessionDivisumma[TURN,wght].woff2") format("woff2");font-weight:400 650;font-style:normal;font-display:swap}
+@font-face{font-family:"Accession Material";src:url("fonts/accession/variable/AccessionMaterial[INKS,WEAR,wght].woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Accession Stencil";src:url("fonts/accession/variable/AccessionStencil[wght].woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Accession Slab";src:url("fonts/accession/variable/AccessionSlab[wght].woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Accession Carved";src:url("fonts/accession/variable/AccessionCarved[wght].woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Accession Worn";src:url("fonts/accession/cuts/AccessionWorn.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Accession Engraved";src:url("fonts/accession/cuts/AccessionEngraved.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Accession Screen";src:url("fonts/accession/cuts/AccessionScreen.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Accession Two Ink";src:url("fonts/accession/cuts/AccessionTwoInk.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Accession Lit";src:url("fonts/accession/cuts/AccessionLit.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Accession Tray";src:url("fonts/accession/cuts/AccessionTray.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 
 /* ── tokens ────────────────────────────────────────────────────────────────
    These are the site palette values, the same ones system.css uses. An
@@ -79,19 +88,19 @@
   --zentropy-signal:var(--signal);
   --zentropy-rust:var(--drift);
 
-  --font-sans:"Accession Text","Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --font-mono:"Accession Mono","Conso","JetBrains Mono",ui-monospace,"SFMono-Regular",monospace;
+  --font-sans:"Accession Text",Georgia,serif;
+  --font-mono:"Accession Mono",monospace;
   --ground-instrument:#070406;
   --ground-paper:#f2efe6;
   --ink-paper:#111014;
-  --brand-display:var(--font-sans);
-  --display:var(--font-sans);
+  --brand-display:"Accession Display",Georgia,serif;
+  --display:"Accession Display",Georgia,serif;
   --body:var(--font-sans);
   --mono:var(--font-mono);
 
   /* The reading column. This is 56ch, not the 68ch it was, because the ch unit
      is the width of the "0" glyph and not the width of an average character.
-     In Hanken Grotesk a zero is appreciably wider than a lowercase letter, so
+     In Accession Text a zero is appreciably wider than a lowercase letter, so
      a 68ch column measured out at about 86 real characters: comfortably past
      the 65 to 75 a line should hold, and the whole point of setting a measure.
      56ch measures at roughly 71. Checked by rendering text and dividing the

@@ -89,7 +89,7 @@ body.ds-sheet:not(:has(.gw-backdrop)) {
   padding: 28px 0 0;
   border-top: 0.5px solid var(--ce-rule-strong);
   color: var(--ce-ink);
-  font-family: var(--face-text, "Hanken Grotesk", Georgia, serif);
+  font-family: var(--face-text, "Accession Text", Georgia, serif);
 }
 
 .ce-root::before {
@@ -97,7 +97,7 @@ body.ds-sheet:not(:has(.gw-backdrop)) {
   position: absolute;
   top: -8px;
   left: 0;
-  font: 400 11px/1 var(--face-utility, ui-monospace, monospace);
+  font: 400 11px/1 var(--face-utility, "Accession Mono", monospace);
   color: var(--ce-soft);
   background: var(--ce-paper);
   padding-right: 6px;

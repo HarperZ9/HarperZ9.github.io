@@ -31,8 +31,8 @@
   --ns-glow:var(--sheet-glow,none);
   --ns-grain:var(--ns-ink);--ns-grain-a:var(--sheet-grain,.25);
   --ns-pupil:var(--sheet-pupil,#121a2c);--ns-core:var(--sheet-core,#f8f9fb);
-  --ns-sans:var(--font-sans,"Hanken Grotesk",system-ui,sans-serif);
-  --ns-mono:var(--font-mono,"Conso",ui-monospace,monospace);
+  --ns-sans:var(--font-sans,"Accession Text",sans-serif);
+  --ns-mono:var(--font-mono,"Accession Mono",ui-monospace,monospace);
 }
 
 /* 2. The sheet: container, paper, grain veil, ruled live area. */
