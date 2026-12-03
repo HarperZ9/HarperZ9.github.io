@@ -12,7 +12,9 @@ EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v3-stage.css?v=world-2026120
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/live-3d-worlds.css?v=world-20261202-v2">
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v9-masterpiece.css?v=world-20261202-v9">
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v10-specimen.css?v=world-20261202-v2">
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v12-bldm-media-studio.css?v=world-20261202-v12">
 EXTRA_HEAD|<script type="module" src="/system/wasm/bld-web-runtime.js?v=world-20261202-v9"></script>
+EXTRA_HEAD|<script type="module" src="/world/site/v12-bldm-media-studio.js?v=world-20261202-v12"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/v3-stage.js?v=world-20261202-v3"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/live-3d-worlds.js?v=world-20261202-v2"></script>
 EXTRA_HEAD|<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"BuildLang v2.1.0: Ring -1 RTL to Native Benchmarks","description":"Self-hosted Stage-2 zero-C compiler with typed effect rows, silicon RTL, and verified GPU shader IR.","thumbnailUrl":"https://harperz9.github.io/media/showcase-2026-12/explainer-buildlang-2026-12-poster.webp","contentUrl":"https://harperz9.github.io/media/showcase-2026-12/explainer-buildlang-2026-12.mp4","uploadDate":"2026-12-01"}</script>

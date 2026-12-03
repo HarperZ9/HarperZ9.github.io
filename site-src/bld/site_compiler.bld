@@ -225,6 +225,8 @@ fn compile_page(rec_path: str) -> i32 ~ FileSystem + Console {
                 let mmode: str = rest.substring((b2 + 1) as usize, ((rest.len() as i32) - b2 - 1) as usize);
                 if mkind == "reader" {
                     mount_html = mount_html + "<div data-corpus-reader=\"" + mmode + "\"></div>\n";
+                } else if mkind == "bldm" {
+                    mount_html = mount_html + "<section id=\"bldm-studio\" data-v12-bldm-studio=\"" + mmode + "\" aria-label=\"BuildMedia 1.0 Dual-Use Studio\"></section>\n";
                 } else {
                     mount_html = mount_html + "<div data-repo-exhibit=\"" + mmode + "\"></div>\n";
                 }
