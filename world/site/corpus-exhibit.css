@@ -1,58 +1,107 @@
 /* SPDX-FileCopyrightText: 2026 Zain Dana Harper
    SPDX-License-Identifier: MIT
-   Measured Drafting Sheet Reading Room & All-Repositories Interactive Exhibit (v10)
-   Harmonizes Day (#F4F1EA rag paper) and Night (#0B0E14 deep slate) with amber-brass
-   hairlines (#8A4405 / #E5A93C), zero SaaS boxes, zero pill walls, zero label strips. */
+   Source-Anchored Tactile Drafting Sheet (#F6F3EC) & Open Ocean (#0B1926) System (v11)
+   Derived directly from DESIGN-RULES.md, Beer-Lambert glass overprint (overprint-day-1280.webp),
+   ocean refraction (close-1920.webp), <Kei> matte-plinth grazing-angle typography, and tactile
+   registration micrographics. Zero neon halos, zero SaaS boxes, zero pill walls, zero label strips. */
 
 :root {
-  --ce-paper: #F4F1EA;
-  --ce-paper-2: #ECE7DC;
-  --ce-ink: #13161B;
-  --ce-soft: #4F5661;
-  --ce-amber: #8A4405;
-  --ce-prussian: #1D4E73;
-  --ce-witness: #B81D5E;
-  --ce-rule: rgba(19, 22, 27, 0.16);
-  --ce-rule-strong: rgba(19, 22, 27, 0.72);
-  --ce-code-bg: rgba(19, 22, 27, 0.04);
+  --ce-paper: #F6F3EC;
+  --ce-paper-2: #EDE8DD;
+  --ce-ink: #15181E;
+  --ce-soft: #4B525D;
+  --ce-amber: #8A4B08;
+  --ce-prussian: #165276;
+  --ce-witness: #B5301C;
+  /* Beer-Lambert Schott glass spectral overprint primaries (overprint-day-1280.webp) */
+  --bl-vermilion: rgba(216, 60, 38, 0.78);
+  --bl-amber: rgba(240, 183, 35, 0.80);
+  --bl-cerulean: rgba(24, 164, 219, 0.76);
+  --bl-emerald: rgba(18, 152, 57, 0.78);
+  --bl-obsidian: rgba(30, 33, 36, 0.82);
+  --ce-rule: rgba(21, 24, 30, 0.22);
+  --ce-rule-strong: rgba(21, 24, 30, 0.72);
+  --ce-code-bg: rgba(21, 24, 30, 0.04);
 }
 
 html[data-theme="dark"],
 body:has(.gw-backdrop) {
-  --ce-paper: #0B0E14;
-  --ce-paper-2: #111621;
-  --ce-ink: #F2ECE0;
-  --ce-soft: #A3AEBD;
-  --ce-amber: #E5A93C;
-  --ce-prussian: #67A8D6;
-  --ce-witness: #F04B8E;
-  --ce-rule: rgba(242, 236, 224, 0.16);
-  --ce-rule-strong: rgba(242, 236, 224, 0.65);
-  --ce-code-bg: rgba(242, 236, 224, 0.05);
+  --ce-paper: #0B1926;
+  --ce-paper-2: #102334;
+  --ce-ink: #F4EFE6;
+  --ce-soft: #A8B6C5;
+  --ce-amber: #E5B342;
+  --ce-prussian: #79B8D9;
+  --ce-witness: #E0644E;
+  --bl-vermilion: rgba(224, 90, 68, 0.76);
+  --bl-amber: rgba(229, 179, 66, 0.78);
+  --bl-cerulean: rgba(56, 168, 218, 0.74);
+  --bl-emerald: rgba(52, 172, 92, 0.76);
+  --bl-obsidian: rgba(244, 239, 230, 0.24);
+  --ce-rule: rgba(244, 239, 230, 0.20);
+  --ce-rule-strong: rgba(244, 239, 230, 0.66);
+  --ce-code-bg: rgba(244, 239, 230, 0.05);
+}
+
+:root[data-theme="light"] body:has(.gw-backdrop) {
+  --ce-paper: #F6F3EC;
+  --ce-paper-2: #EDE8DD;
+  --ce-ink: #15181E;
+  --ce-soft: #4B525D;
+  --ce-amber: #8A4B08;
+  --ce-prussian: #165276;
+  --ce-witness: #B5301C;
+  --ce-rule: rgba(21, 24, 30, 0.22);
+  --ce-rule-strong: rgba(21, 24, 30, 0.72);
+  --ce-code-bg: rgba(21, 24, 30, 0.04);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ce-paper: #0B0E14;
-    --ce-paper-2: #111621;
-    --ce-ink: #F2ECE0;
-    --ce-soft: #A3AEBD;
-    --ce-amber: #E5A93C;
-    --ce-prussian: #67A8D6;
-    --ce-witness: #F04B8E;
-    --ce-rule: rgba(242, 236, 224, 0.16);
-    --ce-rule-strong: rgba(242, 236, 224, 0.65);
-    --ce-code-bg: rgba(242, 236, 224, 0.05);
+    --ce-paper: #0B1926;
+    --ce-paper-2: #102334;
+    --ce-ink: #F4EFE6;
+    --ce-soft: #A8B6C5;
+    --ce-amber: #E5B342;
+    --ce-prussian: #79B8D9;
+    --ce-witness: #E0644E;
+    --ce-rule: rgba(244, 239, 230, 0.20);
+    --ce-rule-strong: rgba(244, 239, 230, 0.66);
+    --ce-code-bg: rgba(244, 239, 230, 0.05);
   }
 }
 
-/* Top-level exhibit container */
+/* Harmonize Measured Drafting Sheet pages onto warm archival paper (#F6F3EC) and Open Ocean (#0B1926) */
+body.ds-sheet:not(:has(.gw-backdrop)) {
+  background-color: var(--ce-paper);
+  color: var(--ce-ink);
+  --wall: var(--ce-paper);
+  --wall-2: var(--ce-paper-2);
+  --ink: var(--ce-ink);
+  --soft: var(--ce-soft);
+  --line: var(--ce-rule);
+}
+
+/* Top-level exhibit container with crisp 0.5px drafting rules and registration crosshairs */
 .ce-root {
-  margin: 28px 0 44px;
-  padding: 24px 0 0;
-  border-top: 1.5px solid var(--ce-rule-strong);
+  position: relative;
+  margin: 32px 0 52px;
+  padding: 28px 0 0;
+  border-top: 0.5px solid var(--ce-rule-strong);
   color: var(--ce-ink);
   font-family: var(--face-text, "Hanken Grotesk", Georgia, serif);
+}
+
+.ce-root::before {
+  content: "+";
+  position: absolute;
+  top: -8px;
+  left: 0;
+  font: 400 11px/1 var(--face-utility, ui-monospace, monospace);
+  color: var(--ce-soft);
+  background: var(--ce-paper);
+  padding-right: 6px;
+  pointer-events: none;
 }
 
 /* Ensure crisp contrast when mounted on Open Ocean landmark surfaces */
@@ -60,11 +109,28 @@ body:has(.gw-backdrop) .ce-root,
 body.world-home .ce-root,
 body.landmark .ce-root {
   max-width: 1360px;
-  margin: 40px auto 48px;
-  padding: 28px clamp(20px, 4vw, 48px) 36px;
+  margin: 44px auto 56px;
+  padding: 32px clamp(20px, 4vw, 48px) 40px;
   background: color-mix(in srgb, var(--ce-paper) 94%, transparent);
-  border-top: 1.5px solid var(--ce-amber);
-  border-bottom: 1px solid var(--ce-rule);
+  border-top: 0.5px solid var(--ce-amber);
+  border-bottom: 0.5px solid var(--ce-rule);
+}
+
+/* Beer-Lambert Spectral Overprint Glass Micrographic (overprint-day-1280.webp) */
+.ce-overprint-glass {
+  display: inline-flex;
+  align-items: center;
+  width: 68px;
+  height: 22px;
+  flex: none;
+  vertical-align: middle;
+}
+
+.ce-overprint-glass svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
 }
 
 .ce-head {
@@ -72,9 +138,16 @@ body.landmark .ce-root {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px 28px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--ce-rule);
+  gap: 14px 32px;
+  padding-bottom: 18px;
+  border-bottom: 0.5px solid var(--ce-rule);
+}
+
+.ce-head-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
 .ce-head-title {
@@ -87,9 +160,16 @@ body.landmark .ce-root {
 
 .ce-head-stats {
   margin: 0;
-  font: 500 0.85rem/1.45 var(--face-utility, ui-monospace, monospace);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font: 500 0.84rem/1.45 var(--face-utility, ui-monospace, monospace);
   color: var(--ce-soft);
   font-variant-numeric: tabular-nums;
+}
+
+.ce-head-stats span {
+  white-space: nowrap;
 }
 
 .ce-head-stats strong {
@@ -97,15 +177,15 @@ body.landmark .ce-root {
   font-weight: 600;
 }
 
-/* Toolbar: search & domain tabs (hairline drafting style, zero pills) */
+/* Toolbar: search & domain tabs (0.5px hairline drafting style, zero pills) */
 .ce-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 14px 24px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--ce-rule);
+  gap: 16px 28px;
+  padding: 18px 0;
+  border-bottom: 0.5px solid var(--ce-rule);
 }
 
 .ce-search-wrap {
@@ -113,13 +193,13 @@ body.landmark .ce-root {
   max-width: 420px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .ce-search-label {
   font: 600 0.76rem/1.2 var(--face-utility, ui-monospace, monospace);
   color: var(--ce-soft);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
 }
 
 .ce-search {
@@ -128,7 +208,7 @@ body.landmark .ce-root {
   background: transparent;
   color: var(--ce-ink);
   border: 0;
-  border-bottom: 1.5px solid var(--ce-rule-strong);
+  border-bottom: 1px solid var(--ce-rule-strong);
   padding: 8px 2px;
   min-height: 40px;
   font: 400 0.96rem/1.35 var(--face-text, inherit);
@@ -152,7 +232,7 @@ body.landmark .ce-root {
   appearance: none;
   background: transparent;
   border: 0;
-  border-bottom: 2px solid transparent;
+  border-bottom: 1.5px solid transparent;
   padding: 10px 2px 8px;
   min-height: 40px;
   cursor: pointer;
@@ -180,13 +260,13 @@ body.landmark .ce-root {
 .ce-grid {
   display: grid;
   grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
-  gap: 0 36px;
+  gap: 0 40px;
   align-items: start;
 }
 
 .ce-rail {
-  border-right: 1px solid var(--ce-rule);
-  padding: 12px 18px 16px 0;
+  border-right: 0.5px solid var(--ce-rule);
+  padding: 14px 20px 18px 0;
   max-height: 82vh;
   overflow-y: auto;
   position: sticky;
@@ -198,7 +278,7 @@ body.landmark .ce-root {
 .ce-rail-count {
   margin: 0 0 10px;
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--ce-rule);
+  border-bottom: 0.5px solid var(--ce-rule);
   font: 500 0.8rem/1.4 var(--face-utility, ui-monospace, monospace);
   color: var(--ce-soft);
   font-variant-numeric: tabular-nums;
@@ -213,7 +293,7 @@ body.landmark .ce-root {
 .ce-shelf-item {
   margin: 0 !important;
   padding: 0;
-  border-bottom: 1px solid var(--ce-rule);
+  border-bottom: 0.5px solid var(--ce-rule);
 }
 
 .ce-shelf-btn {
@@ -223,7 +303,7 @@ body.landmark .ce-root {
   background: transparent;
   border: 0;
   border-left: 2px solid transparent;
-  padding: 10px 8px 10px 10px;
+  padding: 11px 8px 11px 10px;
   cursor: pointer;
   color: var(--ce-ink);
   display: flex;
@@ -239,7 +319,7 @@ body.landmark .ce-root {
 
 .ce-shelf-btn[aria-current="true"] {
   border-left-color: var(--ce-amber);
-  background: color-mix(in srgb, var(--ce-amber) 8%, transparent);
+  background: color-mix(in srgb, var(--ce-amber) 7%, transparent);
 }
 
 .ce-shelf-btn:focus-visible {
@@ -250,6 +330,7 @@ body.landmark .ce-root {
 .ce-shelf-title {
   font: 600 0.92rem/1.35 var(--face-text, inherit);
   color: var(--ce-ink);
+  overflow-wrap: anywhere;
 }
 
 .ce-shelf-meta {
@@ -260,19 +341,19 @@ body.landmark .ce-root {
 
 /* Main Reading / Exhibit Stage */
 .ce-stage {
-  padding: 20px 0 32px;
+  padding: 24px 0 36px;
   min-width: 0;
 }
 
 .ce-stage-head {
-  padding-bottom: 18px;
-  margin-bottom: 22px;
-  border-bottom: 1px solid var(--ce-rule-strong);
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 0.5px solid var(--ce-rule-strong);
 }
 
 .ce-stage-kind {
   margin: 0 0 8px;
-  font: 600 0.8rem/1.35 var(--face-utility, ui-monospace, monospace);
+  font: 500 0.8rem/1.35 var(--face-utility, ui-monospace, monospace);
   color: var(--ce-amber);
 }
 
@@ -287,14 +368,14 @@ body.landmark .ce-root {
 .ce-stage-sub {
   margin: 0 0 12px;
   max-width: 66ch;
-  font: 400 1.04rem/1.55 var(--face-text, inherit);
+  font: 400 1.04rem/1.58 var(--face-text, inherit);
   color: var(--ce-soft);
 }
 
 .ce-stage-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: 8px 22px;
   margin-top: 10px;
   font: 600 0.85rem/1.4 var(--face-utility, ui-monospace, monospace);
 }
@@ -316,14 +397,14 @@ body.landmark .ce-root {
   gap: 6px 14px;
   padding: 12px 0 14px;
   margin: 0 0 24px;
-  border-bottom: 1px solid var(--ce-rule);
+  border-bottom: 0.5px solid var(--ce-rule);
 }
 
 .ce-ch-btn {
   appearance: none;
   background: transparent;
   border: 0;
-  border-bottom: 2px solid transparent;
+  border-bottom: 1.5px solid transparent;
   padding: 6px 2px;
   cursor: pointer;
   font: 600 0.84rem/1.3 var(--face-utility, ui-monospace, monospace);
@@ -342,7 +423,7 @@ body.landmark .ce-root {
 /* Unhurried Book Prose Typography (66ch measure) */
 .ce-prose {
   max-width: 66ch;
-  font: 400 1.06rem/1.72 var(--face-text, "AccessionText", Georgia, serif);
+  font: 400 1.06rem/1.74 var(--face-text, "AccessionText", Georgia, serif);
   color: var(--ce-ink);
 }
 
@@ -356,9 +437,9 @@ body.landmark .ce-root {
 .ce-prose h2 {
   font: 700 clamp(20px, 2.2vw, 25px)/1.22 var(--face-display, inherit);
   letter-spacing: -0.015em;
-  margin: 34px 0 12px;
-  padding-top: 14px;
-  border-top: 1px solid var(--ce-rule);
+  margin: 36px 0 12px;
+  padding-top: 16px;
+  border-top: 0.5px solid var(--ce-rule);
   text-wrap: balance;
 }
 
@@ -381,7 +462,7 @@ body.landmark .ce-root {
 .ce-prose blockquote {
   margin: 20px 0;
   padding: 6px 0 6px 18px;
-  border-left: 2px solid var(--ce-amber);
+  border-left: 1.5px solid var(--ce-amber);
   color: var(--ce-soft);
 }
 
@@ -405,8 +486,8 @@ body.landmark .ce-root {
   margin: 18px 0;
   padding: 14px 16px;
   background: var(--ce-code-bg);
-  border-top: 1px solid var(--ce-rule-strong);
-  border-bottom: 1px solid var(--ce-rule);
+  border-top: 0.5px solid var(--ce-rule-strong);
+  border-bottom: 0.5px solid var(--ce-rule);
   overflow-x: auto;
   font: 400 0.84rem/1.55 var(--face-utility, ui-monospace, monospace);
 }
@@ -421,12 +502,12 @@ body.landmark .ce-root {
   max-width: 100%;
   height: auto;
   margin: 22px 0;
-  border: 1px solid var(--ce-rule);
+  border: 0.5px solid var(--ce-rule);
 }
 
 .ce-prose hr {
   border: 0;
-  border-top: 1px solid var(--ce-rule);
+  border-top: 0.5px solid var(--ce-rule);
   margin: 28px 0;
 }
 
@@ -438,18 +519,18 @@ body.landmark .ce-root {
   gap: 12px;
   margin-top: 32px;
   padding-top: 16px;
-  border-top: 1px solid var(--ce-rule-strong);
+  border-top: 0.5px solid var(--ce-rule-strong);
 }
 
 .ce-btn {
   appearance: none;
   background: transparent;
   color: var(--ce-ink);
-  border: 1px solid var(--ce-rule-strong);
+  border: 0.5px solid var(--ce-rule-strong);
   padding: 9px 16px;
   min-height: 40px;
   cursor: pointer;
-  font: 600 0.86rem/1.2 var(--face-utility, ui-monospace, monospace);
+  font: 600 0.85rem/1.2 var(--face-utility, ui-monospace, monospace);
   border-radius: 0;
   transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
@@ -484,8 +565,8 @@ body.landmark .ce-root {
   align-items: center;
   margin: 16px 0 22px;
   padding: 10px 0;
-  border-top: 1px solid var(--ce-rule);
-  border-bottom: 1px solid var(--ce-rule);
+  border-top: 0.5px solid var(--ce-rule);
+  border-bottom: 0.5px solid var(--ce-rule);
   font: 400 0.84rem/1.45 var(--face-utility, ui-monospace, monospace);
 }
 
@@ -496,8 +577,8 @@ body.landmark .ce-root {
 /* Source Code Plate (BuildLang .bld & Lean 4 --trust=0 .lean) */
 .ce-code-plate {
   margin: 22px 0;
-  border-top: 1.5px solid var(--ce-rule-strong);
-  border-bottom: 1px solid var(--ce-rule);
+  border-top: 1px solid var(--ce-rule-strong);
+  border-bottom: 0.5px solid var(--ce-rule);
 }
 
 .ce-code-plate-head {
@@ -507,7 +588,7 @@ body.landmark .ce-root {
   align-items: center;
   gap: 8px 16px;
   padding: 9px 0;
-  border-bottom: 1px solid var(--ce-rule);
+  border-bottom: 0.5px solid var(--ce-rule);
   font: 600 0.8rem/1.35 var(--face-utility, ui-monospace, monospace);
   color: var(--ce-soft);
 }
@@ -523,12 +604,12 @@ body.landmark .ce-root {
   tab-size: 4;
 }
 
-/* Live Interactive WASM Demonstration Runner */
+/* Live Interactive WASM Demonstration Runner (N127, N130, N132) */
 .ce-wasm-bench {
-  margin: 24px 0 28px;
-  padding: 18px 0 20px;
-  border-top: 1.5px solid var(--ce-amber);
-  border-bottom: 1.5px solid var(--ce-rule-strong);
+  margin: 26px 0 32px;
+  padding: 20px 0 22px;
+  border-top: 1px solid var(--ce-amber);
+  border-bottom: 0.5px solid var(--ce-rule-strong);
 }
 
 .ce-wasm-head {
@@ -537,7 +618,7 @@ body.landmark .ce-root {
   justify-content: space-between;
   align-items: baseline;
   gap: 8px 20px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .ce-wasm-title {
@@ -555,7 +636,7 @@ body.landmark .ce-root {
 .ce-wasm-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 12px;
+  gap: 8px 10px;
   margin-bottom: 14px;
 }
 
@@ -564,8 +645,8 @@ body.landmark .ce-root {
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 10px 20px;
   padding: 12px 0;
-  border-top: 1px solid var(--ce-rule);
-  border-bottom: 1px solid var(--ce-rule);
+  border-top: 0.5px solid var(--ce-rule);
+  border-bottom: 0.5px solid var(--ce-rule);
   margin-bottom: 14px;
   font-variant-numeric: tabular-nums;
 }
@@ -578,7 +659,7 @@ body.landmark .ce-root {
 
 .ce-metric-val {
   display: block;
-  font: 700 1.05rem/1.3 var(--face-utility, ui-monospace, monospace);
+  font: 700 1.02rem/1.3 var(--face-utility, ui-monospace, monospace);
   color: var(--ce-ink);
   margin-top: 2px;
 }
@@ -599,7 +680,7 @@ body.landmark .ce-root {
 }
 
 .ce-diff-col {
-  border-top: 1px solid var(--ce-rule);
+  border-top: 0.5px solid var(--ce-rule);
   padding-top: 8px;
 }
 
@@ -622,12 +703,39 @@ body.landmark .ce-root {
   margin: 12px 0 0;
   padding: 12px 14px;
   background: var(--ce-code-bg);
-  border-left: 2px solid var(--ce-prussian);
+  border-left: 1.5px solid var(--ce-prussian);
   font: 400 0.8rem/1.55 var(--face-utility, ui-monospace, monospace);
   overflow-x: auto;
   max-height: 280px;
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+/* Source-Material Design Anchor Live Inspector (N132) */
+.ce-anchor-lab {
+  margin: 16px 0 10px;
+  padding: 14px 0;
+  border-top: 0.5px solid var(--ce-rule);
+  display: grid;
+  gap: 10px;
+}
+
+.ce-anchor-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 84px;
+  padding: 10px 12px;
+  background: var(--ce-code-bg);
+  color: var(--ce-ink);
+  border: 0.5px solid var(--ce-rule-strong);
+  border-radius: 0;
+  font: 400 0.81rem/1.5 var(--face-utility, ui-monospace, monospace);
+  resize: vertical;
+}
+
+.ce-anchor-textarea:focus-visible {
+  outline: 2px solid var(--ce-amber);
+  outline-offset: 2px;
 }
 
 /* Formula Kernel Table */
@@ -643,13 +751,13 @@ body.landmark .ce-root {
   text-align: left;
   vertical-align: top;
   padding: 9px 10px 9px 0;
-  border-bottom: 1px solid var(--ce-rule);
+  border-bottom: 0.5px solid var(--ce-rule);
 }
 
 .ce-formula-table th {
   font: 600 0.78rem/1.3 var(--face-utility, ui-monospace, monospace);
   color: var(--ce-soft);
-  border-bottom: 1.5px solid var(--ce-rule-strong);
+  border-bottom: 1px solid var(--ce-rule-strong);
 }
 
 .ce-formula-table code {
@@ -660,7 +768,7 @@ body.landmark .ce-root {
 .ds-ledger > li[data-ce-clickable="1"] {
   cursor: pointer;
   padding-left: 10px;
-  border-left: 2px solid transparent;
+  border-left: 1.5px solid transparent;
   transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 
@@ -681,7 +789,7 @@ body.landmark .ce-root {
 .ce-verified {
   margin: 28px 0 0;
   padding: 10px 0 0 14px;
-  border-left: 2px solid var(--ce-amber);
+  border-left: 1.5px solid var(--ce-amber);
   font: 400 0.86rem/1.55 var(--face-text, inherit);
   color: var(--ce-soft);
 }
@@ -692,8 +800,287 @@ body.landmark .ce-root {
   margin-right: 6px;
 }
 
+/* ============================================================================
+   v11 INTERACTIVE <Kei> GRAZING-ANGLE TYPE PLINTH & TACTILE MEMORY ROOM
+   Inspired by @ymgsknt <Kei>, close-1920.webp, overprint-day-1280.webp,
+   u/leicoleico spatial memory room, and @nemuina__zzZ faceted vertex-lit craft.
+   ============================================================================ */
+
+.v11-source-bench {
+  position: relative;
+  width: 100%;
+  max-width: 1360px;
+  margin: clamp(32px, 5vh, 60px) auto;
+  padding: clamp(24px, 3.6vh, 42px) clamp(20px, 4vw, 48px);
+  box-sizing: border-box;
+  background: color-mix(in srgb, var(--ce-paper) 95%, transparent);
+  color: var(--ce-ink);
+  border-top: 0.5px solid var(--ce-rule-strong);
+  border-bottom: 0.5px solid var(--ce-rule-strong);
+}
+
+.lp .v11-source-bench {
+  padding-inline: 0;
+  background: transparent;
+}
+
+@media (min-width: 961px) {
+  .world-home .v11-source-bench {
+    padding-right: clamp(32px, 11vw, 156px);
+  }
+}
+
+.v11-bench-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 28px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 0.5px solid var(--ce-rule);
+}
+
+.v11-bench-title {
+  margin: 0;
+  font: 800 clamp(1.55rem, 2.8vw, 2.3rem)/1.08 var(--face-display, Georgia, serif);
+  letter-spacing: -0.022em;
+  color: var(--ce-ink);
+  text-wrap: balance;
+}
+
+.v11-bench-lede {
+  margin: 8px 0 0;
+  max-width: 66ch;
+  font: 400 0.96rem/1.6 var(--face-text, inherit);
+  color: var(--ce-soft);
+}
+
+.v11-dual-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 38px);
+  align-items: start;
+}
+
+.v11-pane {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.v11-pane-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.v11-pane-head h3 {
+  margin: 0;
+  font: 700 1.06rem/1.28 var(--face-display, inherit);
+  color: var(--ce-ink);
+}
+
+.v11-pane-readout {
+  font: 500 0.78rem/1.3 var(--face-utility, ui-monospace, monospace);
+  color: var(--ce-prussian);
+  font-variant-numeric: tabular-nums;
+}
+
+.v11-canvas-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 0.5px solid var(--ce-rule-strong);
+  background: #F6F3EC;
+  overflow: hidden;
+}
+
+html[data-theme="dark"] .v11-canvas-frame,
+body:has(.gw-backdrop) .v11-canvas-frame {
+  background: #0B1926;
+}
+
+:root[data-theme="light"] body:has(.gw-backdrop) .v11-canvas-frame {
+  background: #F6F3EC;
+}
+
+.v11-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.v11-canvas:active {
+  cursor: grabbing;
+}
+
+/* Explicit Grazing-Angle Vernier Caliper */
+.v11-vernier-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 0.5px solid var(--ce-rule);
+  font: 500 0.78rem/1.3 var(--face-utility, ui-monospace, monospace);
+  color: var(--ce-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.v11-vernier-track {
+  position: relative;
+  height: 24px;
+  border: 0.5px solid var(--ce-rule-strong);
+  background:
+    repeating-linear-gradient(90deg, var(--ce-rule) 0 0.5px, transparent 0.5px 10px),
+    var(--ce-code-bg);
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.v11-vernier-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--kei-pct, 68%);
+  background: color-mix(in srgb, var(--ce-prussian) 24%, transparent);
+  pointer-events: none;
+}
+
+.v11-vernier-needle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: clamp(0px, calc(var(--kei-pct, 68%) - 1px), calc(100% - 2px));
+  width: 2px;
+  background: var(--ce-witness);
+  pointer-events: none;
+}
+
+.v11-vernier-track:focus-visible {
+  outline: 2px solid var(--ce-amber);
+  outline-offset: 2px;
+}
+
+.v11-specimen-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.v11-spec-btn,
+.sx .v11-spec-btn {
+  appearance: none;
+  background: transparent;
+  color: var(--ce-soft);
+  border: 0.5px solid var(--ce-rule);
+  padding: 6px 11px;
+  min-height: 34px;
+  font: 600 0.78rem/1.2 var(--face-utility, ui-monospace, monospace);
+  cursor: pointer;
+  border-radius: 0;
+  transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.v11-spec-btn:hover,
+.sx .v11-spec-btn:hover {
+  color: var(--ce-ink);
+  border-color: var(--ce-rule-strong);
+}
+
+.v11-spec-btn[aria-pressed="true"],
+.sx .v11-spec-btn[aria-pressed="true"] {
+  color: var(--ce-paper);
+  background: var(--ce-ink);
+  border-color: var(--ce-ink);
+}
+
+/* Memory Room Artifact Detail Strip */
+.v11-artifact-card {
+  padding: 12px 0 4px;
+  border-top: 0.5px solid var(--ce-rule);
+  display: grid;
+  gap: 6px;
+}
+
+.v11-artifact-title {
+  margin: 0;
+  font: 700 0.98rem/1.3 var(--face-display, inherit);
+  color: var(--ce-ink);
+}
+
+.v11-artifact-desc {
+  margin: 0;
+  font: 400 0.88rem/1.52 var(--face-text, inherit);
+  color: var(--ce-soft);
+}
+
+.v11-artifact-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  font: 600 0.82rem/1.3 var(--face-utility, ui-monospace, monospace);
+  color: var(--ce-amber);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+/* N131 Native Engine 1920x1080 Showcase Quad & Gamemaster Director */
+.v11-n131-sec {
+  margin: clamp(28px, 4.5vh, 52px) 0;
+  padding-top: clamp(24px, 3.8vh, 40px);
+  border-top: 0.5px solid var(--ce-rule-strong);
+  display: grid;
+  gap: 18px;
+}
+
+.v11-n131-quad {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 28px);
+}
+
+.v11-n131-fig {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.v11-n131-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 0.5px solid var(--ce-rule-strong);
+  background: #0B1926;
+}
+
+.v11-n131-fig figcaption {
+  font: 400 0.87rem/1.52 var(--face-text, inherit);
+  color: var(--ce-soft);
+}
+
+.v11-n131-fig figcaption strong {
+  display: block;
+  font: 700 0.96rem/1.3 var(--face-display, inherit);
+  color: var(--ce-ink);
+  margin-bottom: 2px;
+}
+
+html.plain .v11-canvas-frame {
+  display: none !important;
+}
+
 @media (max-width: 960px) {
-  .ce-grid {
+  .ce-grid,
+  .v11-dual-stage,
+  .v11-n131-quad {
     grid-template-columns: 1fr;
     gap: 20px;
   }
@@ -701,7 +1088,7 @@ body.landmark .ce-root {
     position: static;
     max-height: 300px;
     border-right: 0;
-    border-bottom: 1px solid var(--ce-rule-strong);
+    border-bottom: 0.5px solid var(--ce-rule-strong);
     padding: 8px 0 14px;
   }
 }
@@ -709,7 +1096,8 @@ body.landmark .ce-root {
 @media (forced-colors: active) {
   .ce-tab[aria-selected="true"],
   .ce-shelf-btn[aria-current="true"],
-  .ce-ch-btn[aria-current="true"] {
+  .ce-ch-btn[aria-current="true"],
+  .v11-spec-btn[aria-pressed="true"] {
     outline: 2px solid Highlight;
   }
 }

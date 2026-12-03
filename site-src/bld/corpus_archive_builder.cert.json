@@ -1,8 +1,8 @@
 {
   "schema": "buildlang.superopt-cert/v1",
   "target": "c",
-  "mir_before_sha256": "207eb68621e1580c0e3efa47f42dd16404744571375cd222f656166219d1a93e",
-  "mir_after_sha256": "d114c7dfc5e776fd9ddef4bc48b852cc2104930522f288431adfd4b518b48be3",
+  "mir_before_sha256": "6524d550e862f32a7e5b72e3cceb1f1f8ed4be686f3a14410f60f85d3de84a66",
+  "mir_after_sha256": "06a1f28b588e84184e17a953207aa28b59d9b1a6e13a8ed23c307a2cbf11b8f9",
   "functions_visited": 97,
   "rewrites_applied": 68,
   "total_cost_before": 133,
@@ -42,9 +42,9 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 88,
+      "block_id": 92,
       "stmt_index": 0,
-      "dest_local": 89,
+      "dest_local": 93,
       "rule": "R28_PURE_CSE",
       "before": {
         "BinOp": {
@@ -67,7 +67,7 @@
       },
       "after": {
         "ReuseLocal": {
-          "local": 84,
+          "local": 88,
           "equivalent": {
             "BinOp": {
               "op": "Add",
@@ -97,9 +97,9 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 88,
+      "block_id": 92,
       "stmt_index": 1,
-      "dest_local": 90,
+      "dest_local": 94,
       "rule": "R29_REDUNDANT_LOAD_FOLD",
       "before": {
         "DerefLoad": {
@@ -110,7 +110,7 @@
       },
       "after": {
         "ReuseLocal": {
-          "local": 85,
+          "local": 89,
           "equivalent": {
             "DerefLoad": {
               "ptr": {
@@ -128,30 +128,30 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 88,
+      "block_id": 92,
       "stmt_index": 2,
-      "dest_local": 91,
+      "dest_local": 95,
       "rule": "R29_REDUNDANT_LOAD_FOLD",
       "before": {
         "IndexLoad": {
           "base": {
-            "Local": 85
+            "Local": 89
           },
           "index": {
-            "Local": 84
+            "Local": 88
           }
         }
       },
       "after": {
         "ReuseLocal": {
-          "local": 86,
+          "local": 90,
           "equivalent": {
             "IndexLoad": {
               "base": {
-                "Local": 85
+                "Local": 89
               },
               "index": {
-                "Local": 84
+                "Local": 88
               }
             }
           }
@@ -165,9 +165,9 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 157,
+      "block_id": 161,
       "stmt_index": 0,
-      "dest_local": 150,
+      "dest_local": 154,
       "rule": "R28_PURE_CSE",
       "before": {
         "BinOp": {
@@ -190,7 +190,7 @@
       },
       "after": {
         "ReuseLocal": {
-          "local": 145,
+          "local": 149,
           "equivalent": {
             "BinOp": {
               "op": "Add",
@@ -220,9 +220,9 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 157,
+      "block_id": 161,
       "stmt_index": 1,
-      "dest_local": 151,
+      "dest_local": 155,
       "rule": "R29_REDUNDANT_LOAD_FOLD",
       "before": {
         "DerefLoad": {
@@ -233,7 +233,7 @@
       },
       "after": {
         "ReuseLocal": {
-          "local": 146,
+          "local": 150,
           "equivalent": {
             "DerefLoad": {
               "ptr": {
@@ -251,30 +251,30 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 157,
+      "block_id": 161,
       "stmt_index": 2,
-      "dest_local": 152,
+      "dest_local": 156,
       "rule": "R29_REDUNDANT_LOAD_FOLD",
       "before": {
         "IndexLoad": {
           "base": {
-            "Local": 146
+            "Local": 150
           },
           "index": {
-            "Local": 145
+            "Local": 149
           }
         }
       },
       "after": {
         "ReuseLocal": {
-          "local": 147,
+          "local": 151,
           "equivalent": {
             "IndexLoad": {
               "base": {
-                "Local": 146
+                "Local": 150
               },
               "index": {
-                "Local": 145
+                "Local": 149
               }
             }
           }
@@ -288,9 +288,9 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 175,
+      "block_id": 179,
       "stmt_index": 0,
-      "dest_local": 175,
+      "dest_local": 179,
       "rule": "R28_PURE_CSE",
       "before": {
         "BinOp": {
@@ -313,7 +313,7 @@
       },
       "after": {
         "ReuseLocal": {
-          "local": 170,
+          "local": 174,
           "equivalent": {
             "BinOp": {
               "op": "Add",
@@ -343,9 +343,9 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 175,
+      "block_id": 179,
       "stmt_index": 1,
-      "dest_local": 176,
+      "dest_local": 180,
       "rule": "R29_REDUNDANT_LOAD_FOLD",
       "before": {
         "DerefLoad": {
@@ -356,7 +356,7 @@
       },
       "after": {
         "ReuseLocal": {
-          "local": 171,
+          "local": 175,
           "equivalent": {
             "DerefLoad": {
               "ptr": {
@@ -374,30 +374,30 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 175,
+      "block_id": 179,
       "stmt_index": 2,
-      "dest_local": 177,
+      "dest_local": 181,
       "rule": "R29_REDUNDANT_LOAD_FOLD",
       "before": {
         "IndexLoad": {
           "base": {
-            "Local": 171
+            "Local": 175
           },
           "index": {
-            "Local": 170
+            "Local": 174
           }
         }
       },
       "after": {
         "ReuseLocal": {
-          "local": 172,
+          "local": 176,
           "equivalent": {
             "IndexLoad": {
               "base": {
-                "Local": 171
+                "Local": 175
               },
               "index": {
-                "Local": 170
+                "Local": 174
               }
             }
           }
@@ -411,9 +411,9 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 181,
+      "block_id": 185,
       "stmt_index": 0,
-      "dest_local": 185,
+      "dest_local": 189,
       "rule": "R28_PURE_CSE",
       "before": {
         "BinOp": {
@@ -436,7 +436,7 @@
       },
       "after": {
         "ReuseLocal": {
-          "local": 180,
+          "local": 184,
           "equivalent": {
             "BinOp": {
               "op": "Add",
@@ -466,9 +466,9 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 181,
+      "block_id": 185,
       "stmt_index": 1,
-      "dest_local": 186,
+      "dest_local": 190,
       "rule": "R29_REDUNDANT_LOAD_FOLD",
       "before": {
         "DerefLoad": {
@@ -479,7 +479,7 @@
       },
       "after": {
         "ReuseLocal": {
-          "local": 181,
+          "local": 185,
           "equivalent": {
             "DerefLoad": {
               "ptr": {
@@ -497,30 +497,30 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 181,
+      "block_id": 185,
       "stmt_index": 2,
-      "dest_local": 187,
+      "dest_local": 191,
       "rule": "R29_REDUNDANT_LOAD_FOLD",
       "before": {
         "IndexLoad": {
           "base": {
-            "Local": 181
+            "Local": 185
           },
           "index": {
-            "Local": 180
+            "Local": 184
           }
         }
       },
       "after": {
         "ReuseLocal": {
-          "local": 182,
+          "local": 186,
           "equivalent": {
             "IndexLoad": {
               "base": {
-                "Local": 181
+                "Local": 185
               },
               "index": {
-                "Local": 180
+                "Local": 184
               }
             }
           }
@@ -534,9 +534,9 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 200,
+      "block_id": 204,
       "stmt_index": 0,
-      "dest_local": 215,
+      "dest_local": 219,
       "rule": "R28_PURE_CSE",
       "before": {
         "BinOp": {
@@ -559,7 +559,7 @@
       },
       "after": {
         "ReuseLocal": {
-          "local": 210,
+          "local": 214,
           "equivalent": {
             "BinOp": {
               "op": "Add",
@@ -589,9 +589,9 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 200,
+      "block_id": 204,
       "stmt_index": 1,
-      "dest_local": 216,
+      "dest_local": 220,
       "rule": "R29_REDUNDANT_LOAD_FOLD",
       "before": {
         "DerefLoad": {
@@ -602,7 +602,7 @@
       },
       "after": {
         "ReuseLocal": {
-          "local": 211,
+          "local": 215,
           "equivalent": {
             "DerefLoad": {
               "ptr": {
@@ -620,30 +620,30 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 200,
+      "block_id": 204,
       "stmt_index": 2,
-      "dest_local": 217,
+      "dest_local": 221,
       "rule": "R29_REDUNDANT_LOAD_FOLD",
       "before": {
         "IndexLoad": {
           "base": {
-            "Local": 211
+            "Local": 215
           },
           "index": {
-            "Local": 210
+            "Local": 214
           }
         }
       },
       "after": {
         "ReuseLocal": {
-          "local": 212,
+          "local": 216,
           "equivalent": {
             "IndexLoad": {
               "base": {
-                "Local": 211
+                "Local": 215
               },
               "index": {
-                "Local": 210
+                "Local": 214
               }
             }
           }
@@ -657,9 +657,9 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 206,
+      "block_id": 210,
       "stmt_index": 0,
-      "dest_local": 225,
+      "dest_local": 229,
       "rule": "R28_PURE_CSE",
       "before": {
         "BinOp": {
@@ -682,7 +682,7 @@
       },
       "after": {
         "ReuseLocal": {
-          "local": 220,
+          "local": 224,
           "equivalent": {
             "BinOp": {
               "op": "Add",
@@ -712,9 +712,9 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 206,
+      "block_id": 210,
       "stmt_index": 1,
-      "dest_local": 226,
+      "dest_local": 230,
       "rule": "R29_REDUNDANT_LOAD_FOLD",
       "before": {
         "DerefLoad": {
@@ -725,7 +725,7 @@
       },
       "after": {
         "ReuseLocal": {
-          "local": 221,
+          "local": 225,
           "equivalent": {
             "DerefLoad": {
               "ptr": {
@@ -743,30 +743,30 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 206,
+      "block_id": 210,
       "stmt_index": 2,
-      "dest_local": 227,
+      "dest_local": 231,
       "rule": "R29_REDUNDANT_LOAD_FOLD",
       "before": {
         "IndexLoad": {
           "base": {
-            "Local": 221
+            "Local": 225
           },
           "index": {
-            "Local": 220
+            "Local": 224
           }
         }
       },
       "after": {
         "ReuseLocal": {
-          "local": 222,
+          "local": 226,
           "equivalent": {
             "IndexLoad": {
               "base": {
-                "Local": 221
+                "Local": 225
               },
               "index": {
-                "Local": 220
+                "Local": 224
               }
             }
           }
@@ -780,9 +780,9 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 212,
+      "block_id": 216,
       "stmt_index": 0,
-      "dest_local": 235,
+      "dest_local": 239,
       "rule": "R28_PURE_CSE",
       "before": {
         "BinOp": {
@@ -805,7 +805,7 @@
       },
       "after": {
         "ReuseLocal": {
-          "local": 230,
+          "local": 234,
           "equivalent": {
             "BinOp": {
               "op": "Add",
@@ -835,9 +835,9 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 212,
+      "block_id": 216,
       "stmt_index": 1,
-      "dest_local": 236,
+      "dest_local": 240,
       "rule": "R29_REDUNDANT_LOAD_FOLD",
       "before": {
         "DerefLoad": {
@@ -848,7 +848,7 @@
       },
       "after": {
         "ReuseLocal": {
-          "local": 231,
+          "local": 235,
           "equivalent": {
             "DerefLoad": {
               "ptr": {
@@ -866,30 +866,30 @@
     },
     {
       "function": "push_sanitized_json_bytes",
-      "block_id": 212,
+      "block_id": 216,
       "stmt_index": 2,
-      "dest_local": 237,
+      "dest_local": 241,
       "rule": "R29_REDUNDANT_LOAD_FOLD",
       "before": {
         "IndexLoad": {
           "base": {
-            "Local": 231
+            "Local": 235
           },
           "index": {
-            "Local": 230
+            "Local": 234
           }
         }
       },
       "after": {
         "ReuseLocal": {
-          "local": 232,
+          "local": 236,
           "equivalent": {
             "IndexLoad": {
               "base": {
-                "Local": 231
+                "Local": 235
               },
               "index": {
-                "Local": 230
+                "Local": 234
               }
             }
           }
@@ -3171,15 +3171,15 @@
     },
     {
       "function": "bld_u_build_repos_and_kernels",
-      "block_id": 1032,
+      "block_id": 1096,
       "stmt_index": 0,
-      "dest_local": 1135,
+      "dest_local": 1200,
       "rule": "R28_PURE_CSE",
       "before": {
         "BinOp": {
           "op": "Add",
           "left": {
-            "Local": 1060
+            "Local": 1125
           },
           "right": {
             "Int": [
@@ -3196,12 +3196,12 @@
       },
       "after": {
         "ReuseLocal": {
-          "local": 1110,
+          "local": 1175,
           "equivalent": {
             "BinOp": {
               "op": "Add",
               "left": {
-                "Local": 1060
+                "Local": 1125
               },
               "right": {
                 "Int": [
@@ -3225,5 +3225,5 @@
       }
     }
   ],
-  "cert_sha256": "266a23cea6df1eb4406ab9f21c44f01949b40ee67ca25298a48f581fcb062c9f"
+  "cert_sha256": "e0a9c90d6e7e43243bb4d0a0f661d58d97c2414a0dd5390d0340c4666edf45dc"
 }

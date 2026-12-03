@@ -10,13 +10,13 @@ const IS_LIGHT = () => document.documentElement.getAttribute("data-theme") === "
 function palette() {
   const light = IS_LIGHT();
   return {
-    bg: light ? "#e8e7e2" : "#0b1017",
-    ink: light ? "#14171d" : "#f4f0e8",
-    grid: light ? "rgba(20,23,29,0.14)" : "rgba(244,240,232,0.14)",
-    soft: light ? "rgba(20,23,29,0.58)" : "rgba(244,240,232,0.58)",
-    prussian: light ? "#1d4e73" : "#5fd4c7",
-    ochre: light ? "#c95c16" : "#e5a93c",
-    witness: "#e6196b",
+    bg: light ? "#f6f3ec" : "#0b1926",
+    ink: light ? "#15181e" : "#f4efe6",
+    grid: light ? "rgba(21,24,30,0.14)" : "rgba(244,239,230,0.14)",
+    soft: light ? "rgba(21,24,30,0.58)" : "rgba(244,239,230,0.62)",
+    prussian: light ? "#165276" : "#79b8d9",
+    ochre: light ? "#b85214" : "#e5b342",
+    witness: light ? "#b5301c" : "#e05a44",
   };
 }
 

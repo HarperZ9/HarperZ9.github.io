@@ -1,6 +1,6 @@
 OUT|playground/index.html
 ID|playground
-TITLE|The Playground / Zain Dana Harper
+TITLE|The Playground - Zain Dana Harper
 DESC|Unified interactive workbench bringing together Estuary, Native DX12/Vulkan/WebGPU RAW DX12 v7.1.0 4K rendering, Superframe 40/40 BLD renderer, Low Water, Type Forge, Shaders, Sound, and 600/600 5-backend GPU shaders.
 CANON|https://harperz9.github.io/playground/
 GROUND|ocean
@@ -18,4 +18,5 @@ EXTRA_HEAD|<script type="module" src="/system/wasm/bld-web-runtime.js?v=world-20
 EXTRA_HEAD|<script type="module" src="/world/site/explore/engine.js?v=world-01cfa6e772"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/explore/walk.js?v=world-01cfa6e772"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/explore/pair.js?v=world-01cfa6e772"></script>
+EXTRA_HEAD|<script type="module" src="/world/site/v11-source-specimens.js?v=world-20261202-v11"></script>
 RAW_BODY_FILE|site-src/bld/bodies/playground.htm

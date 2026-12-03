@@ -28,7 +28,7 @@
 .sc-preset-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .sx .sc-preset { min-height: 44px; padding: 6px 16px; font: 600 .83rem/1.15 var(--face-text, inherit); border-radius: var(--sc-radius-pill); border: 1px solid var(--sc-rim); background: rgba(10, 23, 35, .44); color: var(--ink, #f4efe6); transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease; }
 .sx .sc-preset:hover { border-color: rgba(244, 239, 230, .55); background: rgba(16, 36, 54, .7); }
-.sx .sc-preset[aria-pressed="true"] { border-color: var(--sc-amber); background: rgba(215, 158, 53, .18); box-shadow: 0 0 16px rgba(215, 158, 53, .22); color: #f8f3e9; }
+.sx .sc-preset[aria-pressed="true"] { border-color: var(--sc-amber); background: rgba(215, 158, 53, .2); color: #f8f3e9; }
 .sx .sc-drawer-btn { min-height: 44px; padding: 6px 16px; border-radius: var(--sc-radius-pill); border: 1px solid var(--sc-rim); background: rgba(10, 23, 35, .64); font: 600 .8rem/1.1 var(--face-utility, monospace); color: #f4efe6; }
 .sx .sc-drawer-btn[aria-expanded="true"] { border-color: var(--sc-seaglass); background: rgba(78, 166, 184, .18); }
 
@@ -92,7 +92,7 @@
 .sx .sc-eye::before { content: ""; display: block; width: 44px; height: 24px; border-radius: var(--sc-radius-pill); border: 1px solid rgba(244, 239, 230, .3); background: rgba(6, 14, 22, .75); transition: background 180ms ease, border-color 180ms ease; }
 .sx .sc-eye::after { content: ""; position: absolute; left: 6px; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: #c9c3b6; transform: translate(0, -50%); transition: transform 180ms cubic-bezier(.22, 1, .36, 1), background 180ms ease; }
 .sx .sc-eye[aria-pressed="true"]::before { background: var(--sc-amber-glow); border-color: var(--sc-amber); }
-.sx .sc-eye[aria-pressed="true"]::after { transform: translate(18px, -50%); background: var(--sc-amber-hi); box-shadow: 0 0 8px var(--sc-amber-glow); }
+.sx .sc-eye[aria-pressed="true"]::after { transform: translate(18px, -50%); background: var(--sc-amber-hi); }
 
 .sc-layer-ctrl { display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: 8px; align-items: end; padding-left: 2px; }
 .sc-op, .sc-bl { display: grid; gap: 3px; font-size: .75rem; color: rgba(244, 239, 230, .74); min-width: 0; }
@@ -112,7 +112,7 @@
 .sc-daw { margin-top: clamp(22px, 3vw, 32px); display: grid; gap: 16px; }
 .sc-daw-top { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 18px; }
 .sx .sc-play { min-height: 44px; min-width: 122px; padding: 8px 20px; border-radius: var(--sc-radius-pill); font: 700 .88rem/1 var(--face-text, inherit); border: 1.5px solid var(--sc-amber); background: rgba(215, 158, 53, .14); color: #f8f3e9; }
-.sx .sc-play[aria-pressed="true"] { background: var(--sc-amber); color: #091521; box-shadow: 0 0 18px var(--sc-amber-glow); }
+.sx .sc-play[aria-pressed="true"] { background: var(--sc-amber); color: #091521; }
 .sc-scale { display: grid; gap: 4px; font-size: .78rem; color: rgba(244, 239, 230, .76); min-width: 122px; }
 .sc-meter { display: flex; align-items: flex-end; gap: 4px; height: 42px; padding: 5px 8px; border-radius: var(--sc-radius-ctrl); border: 1px solid rgba(244, 239, 230, .2); background: rgba(6, 14, 22, .62); }
 .sc-meter i { display: block; width: 6px; height: 30px; border-radius: 3px; background: linear-gradient(to top, var(--sc-amber), var(--sc-amber-hi)); transform-origin: bottom; transform: scaleY(.2); }
@@ -123,7 +123,7 @@
 .sc-seq-lbl { font: 600 .78rem/1 var(--face-utility, monospace); color: rgba(244, 239, 230, .78); }
 .sc-seq-steps { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 5px; }
 .sx .sc-step { min-height: 44px; min-width: 0; padding: 0; border-radius: var(--sc-radius-pad); border: 1px solid rgba(244, 239, 230, .22); background: rgba(6, 14, 22, .58); box-shadow: inset 0 2px 4px rgba(0, 0, 0, .4); transition: background 120ms ease, box-shadow 120ms ease; }
-.sx .sc-step.is-on { background: radial-gradient(circle at 50% 35%, var(--sc-amber-hi) 0%, var(--sc-amber) 76%); border-color: var(--sc-amber-hi); box-shadow: 0 0 12px var(--sc-amber-glow), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.sx .sc-step.is-on { background: radial-gradient(circle at 50% 35%, var(--sc-amber-hi) 0%, var(--sc-amber) 76%); border-color: var(--sc-amber-hi); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
 .sx .sc-step.is-now { outline: 2px solid #f4efe6; outline-offset: 2px; }
 
 @media (max-width: 980px) {
