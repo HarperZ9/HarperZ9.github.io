@@ -3,35 +3,35 @@
    Every heading and term holds >= 7:1 AAA contrast on its actual ground (dark observatory or light sheet). */
 
 :root {
-  --d-bldlng: #c4b5fd;
-  --d-theflywheel: #f5b95b;
-  --d-theplygrnd: #67e8dc;
-  --d-thecmmns: #a3e67a;
-  --d-artiql8: #93c5fd;
-  --d-rsrch: #fda4af;
+  --d-bldlng: #aea6f0;
+  --d-theflywheel: #e5b342;
+  --d-theplygrnd: #81bfb7;
+  --d-thecmmns: #adb885;
+  --d-artiql8: #99b4d1;
+  --d-rsrch: #e08271;
   --d-brass: #e5a93c;
 }
 
 /* Light-ground hues ONLY when actually on a light ground (explicit data-theme="light" OR light ds-sheet without dark backdrop) */
 :root[data-theme="light"],
 :root:not([data-theme="dark"]) body.ds-sheet:not(:has(.gw-backdrop)) {
-  --d-bldlng: #1d4e73;
-  --d-theflywheel: #a8490c;
-  --d-theplygrnd: #1d4e73;
-  --d-thecmmns: #1e5c45;
-  --d-artiql8: #1d4e73;
-  --d-rsrch: #c01559;
-  --d-brass: #a8490c;
+  --d-bldlng: #413676;
+  --d-theflywheel: #8a4b08;
+  --d-theplygrnd: #165276;
+  --d-thecmmns: #285e43;
+  --d-artiql8: #263d55;
+  --d-rsrch: #9e2d1b;
+  --d-brass: #8a4b08;
 }
 
-/* Observatory dark ground (default on ocean/exhibit pages unless explicitly toggled to light) ALWAYS gets bright luminous AAA hues */
+/* Observatory dark ground (default on ocean/exhibit pages unless explicitly toggled to light) ALWAYS gets calibrated mineral AAA hues */
 :root:not([data-theme="light"]) body:has(.gw-backdrop) {
-  --d-bldlng: #c4b5fd;
-  --d-theflywheel: #f5b95b;
-  --d-theplygrnd: #67e8dc;
-  --d-thecmmns: #a3e67a;
-  --d-artiql8: #93c5fd;
-  --d-rsrch: #fda4af;
+  --d-bldlng: #aea6f0;
+  --d-theflywheel: #e5b342;
+  --d-theplygrnd: #81bfb7;
+  --d-thecmmns: #adb885;
+  --d-artiql8: #99b4d1;
+  --d-rsrch: #e08271;
   --d-brass: #e5a93c;
 }
 

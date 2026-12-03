@@ -10,8 +10,8 @@
 :root {
   --v3-pigment: #e5a93c;
   --v3-shade: #7c3a0d;
-  --v3-prism-warm: #fb923c;
-  --v3-prism-cool: #38bdf8;
+  --v3-prism-warm: #d97c38;
+  --v3-prism-cool: #4d9bc4;
   --v3-dx: 1;
   --v3-dy: 1;
   --v3-disp-r: 0.85;
@@ -161,7 +161,7 @@
   gap: clamp(18px, 2.6vh, 28px);
 }
 
-/* ARCHITECTURAL CRITERION / STUDIO DUMBAR ACCESSION DISPLAY TYPOGRAPHY
+/* ARCHITECTURAL CRITERION AND STUDIO DUMBAR ACCESSION DISPLAY TYPOGRAPHY
    - Viscoelastic wind/scroll/pointer strain modulates variable "wght" subtly along wood grain
    - Razor-sharp optical clarity, fine hairline architectural registration marks, zero chunky WordArt bevels
    - Calibrated optical micro-contrast so display type sits inside the scene light rather than pasted on top */
@@ -376,10 +376,10 @@ body.landmark.v3-flagship-page .lp > nav.bui-story-bar {
 }
 
 /* Per-platform chromatic 3D shadow shading & 3CCD prism split */
-[data-landmark="buildlang"] .v3-flagship { --v3-pigment: #c4b5fd; --v3-shade: #4c1d95; --v3-prism-cool: #67e8dc; --v3-prism-warm: #f59e0b; }
-[data-landmark="superframe"] .v3-flagship { --v3-pigment: #67e8dc; --v3-shade: #0f5c5c; --v3-prism-cool: #93c5fd; --v3-prism-warm: #fb923c; }
-[data-landmark="flywheel"] .v3-flagship { --v3-pigment: #f5b95b; --v3-shade: #8a3c0c; --v3-prism-cool: #67e8dc; --v3-prism-warm: #f97316; }
-[data-landmark="cmmns"] .v3-flagship { --v3-pigment: #a3e67a; --v3-shade: #1e4d14; --v3-prism-cool: #5eead4; --v3-prism-warm: #facc15; }
+[data-landmark="buildlang"] .v3-flagship { --v3-pigment: #aea6f0; --v3-shade: #413676; --v3-prism-cool: #79b8d9; --v3-prism-warm: #d99b1a; }
+[data-landmark="superframe"] .v3-flagship { --v3-pigment: #81bfb7; --v3-shade: #0f4852; --v3-prism-cool: #99b4d1; --v3-prism-warm: #d97c38; }
+[data-landmark="flywheel"] .v3-flagship { --v3-pigment: #e5b342; --v3-shade: #783a0c; --v3-prism-cool: #81bfb7; --v3-prism-warm: #c83822; }
+[data-landmark="cmmns"] .v3-flagship { --v3-pigment: #adb885; --v3-shade: #253d1b; --v3-prism-cool: #81bfb7; --v3-prism-warm: #e5b342; }
 
 .v3-flagship .v3-flagship-inner {
   position: relative;
@@ -483,7 +483,7 @@ body.landmark.v3-flagship-page .lp > nav.bui-story-bar {
 }
 
 /* ==========================================================================
-   MOBILE & REDUCED-MOTION / PLAIN MODE
+   MOBILE AND REDUCED-MOTION PLAIN MODE
    ========================================================================== */
 
 @media (max-width: 720px) {

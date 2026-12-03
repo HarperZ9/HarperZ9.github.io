@@ -76,7 +76,7 @@ body.world-home .v9-atmo-caption { color: rgba(244, 240, 232, 0.88); }
 }
 .v9-ctrl-group > .v9-orbit-btn:last-child { border-right: 0; }
 .v9-orbit-btn:hover { background: #1c2635; color: #ffffff; }
-.v9-orbit-btn:focus-visible { outline: 2px solid #e6196b; outline-offset: -2px; }
+.v9-orbit-btn:focus-visible { outline: 2px solid #c83822; outline-offset: -2px; }
 .v9-orbit-btn[aria-pressed="true"],
 .v9-orbit-btn[aria-pressed="true"]:hover {
   background: #f4f0e8;
@@ -125,7 +125,7 @@ body.world-home .v9-atmo-caption { color: rgba(244, 240, 232, 0.88); }
   background: var(--swatch-col, #e5a93c);
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 0 0 1px rgba(128, 128, 128, 0.35);
 }
-.v9-swatch-btn[aria-pressed="true"] .v9-swatch-dab { transform: scale(1.22); box-shadow: 0 0 0 2px #e6196b; }
+.v9-swatch-btn[aria-pressed="true"] .v9-swatch-dab { transform: scale(1.22); box-shadow: inset 0 0 0 1px #ffffff, 0 0 0 1.5px #c83822; }
 
 /* BUILDSTUDIO-PIPE ARCHITECTURAL CAD & SPRING DRAFTING PLATE */
 .v9-studio-grid {
@@ -168,9 +168,9 @@ body.world-home .v9-atmo-caption { color: rgba(244, 240, 232, 0.88); }
   font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
   line-height: 1.45;
-  color: #5fd4c7;
+  color: #79b8d9;
 }
-:root[data-theme="light"] .v9-stats-line { color: #1d4e73; font-weight: 600; }
+:root[data-theme="light"] .v9-stats-line { color: #165276; font-weight: 600; }
 .v9-meta-line {
   margin: 0;
   font-family: var(--face-mono, ui-monospace, monospace);
@@ -188,9 +188,9 @@ body.world-home .v9-atmo-caption { color: rgba(244, 240, 232, 0.88); }
   border: 1px solid rgba(244, 240, 232, 0.16);
   background: rgba(11, 16, 23, 0.84);
 }
-:root[data-theme="light"] .v9-studio-panel { border-color: rgba(20, 23, 29, 0.20); background: rgba(232, 231, 226, 0.95); }
-:root[data-theme="light"] .v9-studio-panel .ae-doors a { color: #1d4e73; text-shadow: none; }
-:root[data-theme="light"] .v9-studio-panel .ae-doors a::before { background: #e6196b; }
+:root[data-theme="light"] .v9-studio-panel { border-color: rgba(21, 24, 30, 0.20); background: rgba(246, 243, 236, 0.95); }
+:root[data-theme="light"] .v9-studio-panel .ae-doors a { color: #165276; text-shadow: none; }
+:root[data-theme="light"] .v9-studio-panel .ae-doors a::before { background: #c83822; }
 @media (min-width: 681px) {
   .v9-studio-panel .v9-orbit-row > .v9-ctrl-group { display: flex; flex-wrap: nowrap; width: 100%; }
   .v9-studio-panel .v9-orbit-row > .v9-ctrl-group > .v9-orbit-btn { flex: 1 1 auto; text-align: center; padding: 6px 6px; font-size: 0.78rem; }
@@ -217,8 +217,8 @@ body.world-home .v9-atmo-caption { color: rgba(244, 240, 232, 0.88); }
   line-height: 1.52;
   resize: vertical;
 }
-:root[data-theme="light"] .v9-pipe-editor { border-color: rgba(20, 23, 29, 0.22); background: #f2f1ec; color: #14171d; }
-.v9-pipe-editor:focus { outline: 2px solid #e6196b; outline-offset: -1px; }
+:root[data-theme="light"] .v9-pipe-editor { border-color: rgba(21, 24, 30, 0.22); background: #f6f3ec; color: #15181e; }
+.v9-pipe-editor:focus { outline: 2px solid #c83822; outline-offset: -1px; }
 .v9-motion-box { display: grid; gap: 10px; }
 .v9-curve-canvas {
   display: block;
@@ -273,9 +273,9 @@ body.world-home .v9-atmo-caption { color: rgba(244, 240, 232, 0.88); }
   top: 0; bottom: 0;
   left: clamp(0px, calc(var(--v, 50%) - 1px), calc(100% - 2px));
   width: 2px;
-  background: #e6196b;
+  background: #c83822;
 }
-.bs-dial:focus-visible { outline: 2px solid #e6196b; outline-offset: 2px; }
+.bs-dial:focus-visible { outline: 2px solid #c83822; outline-offset: 2px; }
 .bs-dial-val { text-align: right; color: #f4f0e8; }
 :root[data-theme="light"] .bs-dial-val { color: #14171d; }
 .v9-timeline-row,

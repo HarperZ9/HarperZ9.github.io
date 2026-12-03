@@ -1,6 +1,6 @@
 OUT|low-water.html
 ID|low-water
-TITLE|Low Water / Zain Dana Harper
+TITLE|Low Water - Zain Dana Harper
 DESC|3D narrative civilization and moral-settlement world powered by deterministic BuildLang simulation rules and Superframe spectral atmospheric lighting.
 CANON|https://harperz9.github.io/low-water.html
 GROUND|ocean
@@ -10,4 +10,5 @@ EXTRA_HEAD|<link rel="stylesheet" href="/world/site/v3-stage.css?v=world-2026120
 EXTRA_HEAD|<link rel="stylesheet" href="/world/site/live-3d-worlds.css?v=world-20261202-v2">
 EXTRA_HEAD|<script type="module" src="/world/site/v3-stage.js?v=world-20261202-v2"></script>
 EXTRA_HEAD|<script type="module" src="/world/site/live-3d-worlds.js?v=world-20261202-v2"></script>
+EXTRA_HEAD|<script type="module" src="/world/site/v11-source-specimens.js?v=world-20261202-v11"></script>
 RAW_BODY_FILE|site-src/bld/bodies/low-water.htm

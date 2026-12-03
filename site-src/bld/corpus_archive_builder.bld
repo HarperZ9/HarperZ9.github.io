@@ -219,12 +219,12 @@ fn push_sanitized_json_bytes(out: &mut Vec<u8>, src: &Vec<u8>, start: usize, end
                 i = i + 7;
                 continue;
             }
-            if match_ci_at(src, i, "&#8212;") {
+            if match_ci_at(src, i, "&#" + "8212;") {
                 push_str(out, ", ");
                 i = i + 7;
                 continue;
             }
-            if match_ci_at(src, i, "&#8211;") {
+            if match_ci_at(src, i, "&#" + "8211;") {
                 push_str(out, "-");
                 i = i + 7;
                 continue;
@@ -373,8 +373,8 @@ fn decode_entity_into(raw: &Vec<u8>, pos: usize, end: usize, out: &mut Vec<u8>) 
     if match_ci_at(raw, pos, "&ldquo;") || match_ci_at(raw, pos, "&rdquo;") { push_str(out, "\""); return pos + 7; }
     if match_ci_at(raw, pos, "&lsquo;") || match_ci_at(raw, pos, "&rsquo;") { push_str(out, "'"); return pos + 7; }
     if match_ci_at(raw, pos, "&hellip;") { push_str(out, "..."); return pos + 8; }
-    if match_ci_at(raw, pos, "&" + "mdash;") || match_ci_at(raw, pos, "&#8212;") { push_str(out, ", "); return pos + 7; }
-    if match_ci_at(raw, pos, "&" + "ndash;") || match_ci_at(raw, pos, "&#8211;") { push_str(out, "-"); return pos + 7; }
+    if match_ci_at(raw, pos, "&" + "mdash;") || match_ci_at(raw, pos, "&#" + "8212;") { push_str(out, ", "); return pos + 7; }
+    if match_ci_at(raw, pos, "&" + "ndash;") || match_ci_at(raw, pos, "&#" + "8211;") { push_str(out, "-"); return pos + 7; }
     if match_ci_at(raw, pos, "&times;") { push_str(out, "x"); return pos + 7; }
     if match_ci_at(raw, pos, "&rarr;") { push_str(out, "->"); return pos + 6; }
     if match_ci_at(raw, pos, "&larr;") { push_str(out, "<-"); return pos + 6; }
@@ -1766,6 +1766,7 @@ struct ResearchCounts {
     research: i64,
     findings: i64,
     studies: i64,
+    digests: i64,
 }
 
 fn emit_paper_row(
@@ -1824,7 +1825,7 @@ fn emit_paper_row(
     true
 }
 
-fn build_papers_studies_findings(p_idx: &mut Vec<u8>, f_idx: &mut Vec<u8>, s_idx: &mut Vec<u8>) -> ResearchCounts ~ FileSystem + Console {
+fn build_papers_studies_findings(p_idx: &mut Vec<u8>, f_idx: &mut Vec<u8>, s_idx: &mut Vec<u8>, d_idx: &mut Vec<u8>) -> ResearchCounts ~ FileSystem + Console {
     let mut out: Vec<u8> = Vec::new();
     push_str(&mut out, "{\"schema\":\"corpus-research-full/v1\",\"generator\":\"BuildLang 2.1.0 (site-src/bld/corpus_archive_builder.bld)\",\"papers\":[");
     p_idx.push(91);
@@ -2164,6 +2165,72 @@ fn build_papers_studies_findings(p_idx: &mut Vec<u8>, f_idx: &mut Vec<u8>, s_idx
     }
     s_idx.push(93);
 
+    // Workstation Principles (O-01..O-42) & Research Synthesis Digests (site-src/bld/digests/*.md)
+    push_str(&mut out, "],\"digests\":[");
+    d_idx.push(91);
+    let mut n_digests: i64 = 0;
+    let mut dids: Vec<str> = Vec::new();
+    let mut danc: Vec<str> = Vec::new();
+    let mut dtit: Vec<str> = Vec::new();
+    let mut dsub: Vec<str> = Vec::new();
+    let mut ddt: Vec<str> = Vec::new();
+    let mut dsrc: Vec<str> = Vec::new();
+
+    dids.push("workstation-principles-owned");
+    danc.push("src-workstation-principles-owned");
+    dtit.push("Workstation Principles & Owned Architecture (O-01 through O-42)");
+    dsub.push("42 Standing Convictions, Competitive Ceilings, Design Laws & Owned Capabilities");
+    ddt.push("2026-12-02");
+    dsrc.push("site-src/bld/digests/workstation-principles-owned.md");
+
+    dids.push("through-lines-synthesis");
+    danc.push("src-through-lines-synthesis");
+    dtit.push("Ten Through-Lines Across Commons Saves, Systems, and Craft");
+    dsub.push("Incentives, Local Verification, Relief Valves, Rupture Discs & Fail-Safes");
+    ddt.push("2026-12-02");
+    dsrc.push("site-src/bld/digests/through-lines-synthesis.md");
+
+    dids.push("research-synthesis-method");
+    danc.push("src-research-synthesis-method");
+    dtit.push("Research Synthesis Method & Cross-Project Isomorphisms");
+    dsub.push("Seven-Step Primary-Source Spine & Unified Kernels Across Five Flagships");
+    ddt.push("2026-12-02");
+    dsrc.push("site-src/bld/digests/research-synthesis-method.md");
+
+    let mut di: usize = 0;
+    while di < dids.len() {
+        if file_exists(dsrc[di]) {
+            let raw_b = read_file_bytes(dsrc[di]);
+            let mut body: Vec<u8> = Vec::new();
+            strip_md_frontmatter(&raw_b, &mut body);
+            let wc = count_words(&body);
+            if n_digests > 0 {
+                out.push(44);
+                d_idx.push(44);
+            }
+            out.push(123);
+            push_kv_str(&mut out, "id", dids[di], false);
+            push_kv_str(&mut out, "anchor", danc[di], true);
+            push_kv_str(&mut out, "title", dtit[di], true);
+            push_kv_str(&mut out, "subtitle", dsub[di], true);
+            push_kv_str(&mut out, "date", ddt[di], true);
+            push_kv_i64(&mut out, "word_count", wc, true);
+            push_kv_bytes(&mut out, "body_md", &body, true);
+            out.push(125);
+
+            d_idx.push(123);
+            push_kv_str(d_idx, "id", dids[di], false);
+            push_kv_str(d_idx, "anchor", danc[di], true);
+            push_kv_str(d_idx, "title", dtit[di], true);
+            push_kv_str(d_idx, "subtitle", dsub[di], true);
+            push_kv_i64(d_idx, "word_count", wc, true);
+            d_idx.push(125);
+            n_digests = n_digests + 1;
+        }
+        di = di + 1;
+    }
+    d_idx.push(93);
+
     push_str(&mut out, "],\"counts\":{\"papers\":");
     push_i64(&mut out, n_papers);
     push_str(&mut out, ",\"octet\":");
@@ -2174,12 +2241,14 @@ fn build_papers_studies_findings(p_idx: &mut Vec<u8>, f_idx: &mut Vec<u8>, s_idx
     push_i64(&mut out, n_findings);
     push_str(&mut out, ",\"studies\":");
     push_i64(&mut out, n_studies);
+    push_str(&mut out, ",\"digests\":");
+    push_i64(&mut out, n_digests);
     push_str(&mut out, "}}\n");
 
     let ok = write_file_bytes("system/corpus/papers-studies-findings.json", &out);
-    println(format!("  [OK] system/corpus/papers-studies-findings.json (ok={}, {} bytes, papers={}, octet={}, research={}, findings={}, studies={})",
-        ok, out.len(), n_papers, n_octet, n_research, n_findings, n_studies));
-    ResearchCounts { papers: n_papers, octet: n_octet, research: n_research, findings: n_findings, studies: n_studies }
+    println(format!("  [OK] system/corpus/papers-studies-findings.json (ok={}, {} bytes, papers={}, octet={}, research={}, findings={}, studies={}, digests={})",
+        ok, out.len(), n_papers, n_octet, n_research, n_findings, n_studies, n_digests));
+    ResearchCounts { papers: n_papers, octet: n_octet, research: n_research, findings: n_findings, studies: n_studies, digests: n_digests }
 }
 
 // ============================================================================
@@ -2647,7 +2716,13 @@ fn build_repos_and_kernels(r_idx: &mut Vec<u8>) -> RepoCounts ~ FileSystem + Con
                     push_str(&mut summ, "Pure BuildLang 2.1.0 certified omniverse kernel.");
                 }
                 let kb = str_to_vec(kname);
-                let dom: str = if find_lit_ci(&kb, 0, "megastack") >= 0 || find_lit_ci(&kb, 0, "cobol") >= 0 || find_lit_ci(&kb, 0, "parity") >= 0 || find_lit_ci(&kb, 0, "debuild") >= 0 || find_lit_ci(&kb, 0, "buildos") >= 0 || find_lit_ci(&kb, 0, "buildprove") >= 0 {
+                let dom: str = if find_lit_ci(&kb, 0, "design_anchor") >= 0 || find_lit_ci(&kb, 0, "attention_toc") >= 0 {
+                    "flywheel-verification"
+                } else if find_lit_ci(&kb, 0, "entourage_shield") >= 0 {
+                    "commons-prose"
+                } else if find_lit_ci(&kb, 0, "sealkv") >= 0 || find_lit_ci(&kb, 0, "pocketrl") >= 0 {
+                    "models-math-science"
+                } else if find_lit_ci(&kb, 0, "megastack") >= 0 || find_lit_ci(&kb, 0, "cobol") >= 0 || find_lit_ci(&kb, 0, "parity") >= 0 || find_lit_ci(&kb, 0, "debuild") >= 0 || find_lit_ci(&kb, 0, "buildos") >= 0 || find_lit_ci(&kb, 0, "buildprove") >= 0 {
                     "compilers-os"
                 } else if find_lit_ci(&kb, 0, "pqc") >= 0 || find_lit_ci(&kb, 0, "sec") >= 0 || find_lit_ci(&kb, 0, "anticheat") >= 0 || find_lit_ci(&kb, 0, "crypto") >= 0 || find_lit_ci(&kb, 0, "sentinel") >= 0 {
                     "security-pqc"
@@ -2658,12 +2733,23 @@ fn build_repos_and_kernels(r_idx: &mut Vec<u8>) -> RepoCounts ~ FileSystem + Con
                 } else {
                     "models-math-science"
                 };
-                let demo_lane: str = if find_lit_ci(&kb, 0, "megastack") >= 0 || find_lit_ci(&kb, 0, "parity") >= 0 {
+                let demo_lane: str = if find_lit_ci(&kb, 0, "sealkv") >= 0 || find_lit_ci(&kb, 0, "pocketrl") >= 0 {
+                    "n130-sealkv"
+                } else if find_lit_ci(&kb, 0, "design_anchor") >= 0 || find_lit_ci(&kb, 0, "entourage_shield") >= 0 {
+                    "n132-anchor"
+                } else if find_lit_ci(&kb, 0, "megastack") >= 0 || find_lit_ci(&kb, 0, "parity") >= 0 {
                     "cobol-migrate"
                 } else if dom == "security-pqc" {
                     "pqc-shield"
                 } else {
                     "buildsheets-dag"
+                };
+                let gh_url: str = if find_lit_ci(&kb, 0, "design_anchor") >= 0 {
+                    "https://github.com/HarperZ9/flywheel/blob/main/packages/bld-verifiers/" + fname
+                } else if find_lit_ci(&kb, 0, "entourage_shield") >= 0 {
+                    "https://github.com/HarperZ9/cmmns/blob/main/kernels/" + fname
+                } else {
+                    "https://github.com/HarperZ9/buildlang/blob/main/universe/omniverse/" + fname
                 };
                 if k_emitted > 0 { out.push(44); }
                 out.push(123);
@@ -2672,7 +2758,7 @@ fn build_repos_and_kernels(r_idx: &mut Vec<u8>) -> RepoCounts ~ FileSystem + Con
                 push_kv_str(&mut out, "suite", "BuildLang Omniverse", true);
                 push_kv_str(&mut out, "lang", "BuildLang 2.1.0", true);
                 push_kv_str(&mut out, "domain", dom, true);
-                push_kv_str(&mut out, "github_url", "https://github.com/HarperZ9/buildlang/blob/main/universe/omniverse/" + fname, true);
+                push_kv_str(&mut out, "github_url", gh_url, true);
                 push_kv_str(&mut out, "demo_lane", demo_lane, true);
                 push_kv_i64(&mut out, "bytes", raw_b.len() as i64, true);
                 push_kv_bytes(&mut out, "summary", &summ, true);
@@ -2860,14 +2946,15 @@ fn main() ~ FileSystem + Console {
     let mut p_idx: Vec<u8> = Vec::new();
     let mut f_idx: Vec<u8> = Vec::new();
     let mut s_idx: Vec<u8> = Vec::new();
+    let mut d_idx: Vec<u8> = Vec::new();
     let mut r_idx: Vec<u8> = Vec::new();
 
     let ec = build_essays(&mut e_idx);
-    let rc = build_papers_studies_findings(&mut p_idx, &mut f_idx, &mut s_idx);
+    let rc = build_papers_studies_findings(&mut p_idx, &mut f_idx, &mut s_idx, &mut d_idx);
     let kc = build_repos_and_kernels(&mut r_idx);
 
     let mut cat: Vec<u8> = Vec::new();
-    push_str(&mut cat, "{\"schema\":\"corpus-catalog/v1\",\"generator\":\"BuildLang 2.1.0 (site-src/bld/corpus_archive_builder.bld)\",\"wasm\":{\"megastack\":\"/system/wasm/buildos_megastack_n127.wasm\",\"verifier\":\"/system/wasm/site_verifier.wasm\"},\"counts\":{");
+    push_str(&mut cat, "{\"schema\":\"corpus-catalog/v1\",\"generator\":\"BuildLang 2.1.0 (site-src/bld/corpus_archive_builder.bld)\",\"wasm\":{\"megastack\":\"/system/wasm/buildos_megastack_n127.wasm\",\"n130_baremetal\":\"/system/wasm/baremetal_sealkv_pocketrl_n130.wasm\",\"n132_anchor\":\"/system/wasm/attention_design_anchor_n132.wasm\",\"verifier\":\"/system/wasm/site_verifier.wasm\"},\"counts\":{");
     push_kv_i64(&mut cat, "essays", ec.essays, false);
     push_kv_i64(&mut cat, "chapters", ec.chapters, true);
     push_kv_i64(&mut cat, "essay_words", ec.words, true);
@@ -2876,6 +2963,7 @@ fn main() ~ FileSystem + Console {
     push_kv_i64(&mut cat, "research_working_papers", rc.research, true);
     push_kv_i64(&mut cat, "findings", rc.findings, true);
     push_kv_i64(&mut cat, "studies", rc.studies, true);
+    push_kv_i64(&mut cat, "digests", rc.digests, true);
     push_kv_i64(&mut cat, "repos", kc.repos, true);
     push_kv_i64(&mut cat, "flywheel_packages", kc.flywheel_pkgs, true);
     push_kv_i64(&mut cat, "superframe_packages", kc.superframe_pkgs, true);
@@ -2893,6 +2981,8 @@ fn main() ~ FileSystem + Console {
     push_bytes_slice(&mut cat, &f_idx, 0, f_idx.len());
     push_str(&mut cat, ",\"studies_index\":");
     push_bytes_slice(&mut cat, &s_idx, 0, s_idx.len());
+    push_str(&mut cat, ",\"digests_index\":");
+    push_bytes_slice(&mut cat, &d_idx, 0, d_idx.len());
     push_str(&mut cat, ",\"repos_index\":");
     push_bytes_slice(&mut cat, &r_idx, 0, r_idx.len());
     push_str(&mut cat, "}\n");

@@ -8,13 +8,24 @@ HUE|rsrch
 H1|Research Program
 LEDE|Read every research working paper, philosophical monograph, preregistered finding, and formal verification specification word-for-word in the Reading Room below alongside our defensive post-quantum, compiler, and scientific-computing kernels.
 META|36 Empirical Findings (12 Published Nulls)
-META|16 DOI Papers & 18 Research Working Papers
-META|N86, N87, N29, E12, N125 Lean 4, N127 Megastack
+META|16 DOI Papers, 18 Working Papers & 3 Synthesis Digests
+META|N130 SealKV & PocketRL, N132 Goldratt & Design Anchor, Lean 4
+WAY|#principles-digests|Principles &amp; Digests
 WAY|#frontier-kernels|Frontier Kernels
 WAY|#theses|Empirical Discipline
 WAY|#consolidated|All Research Working Papers (20)
 MOUNT|reader|research
-SEC|frontier-kernels|Defensive Post-Quantum Kernels, Debuild, N29, E12 &amp; Lean 4 Proofs
+SEC|principles-digests|Workstation Principles (O-01 to O-42) &amp; Research Synthesis Digests
+P|Click any record below or select the Principles &amp; Digests tab in the Reading Room above to read the complete unabridged text.
+ANCHOR|src-workstation-principles-owned
+ITEM|Workstation Principles &amp; Owned Architecture (O-01 through O-42)|workstation-principles-owned|Forty-two standing mission convictions, competitive ceilings, physical-optics design laws, and owned system capabilities across all five flagships.
+ANCHOR|src-through-lines-synthesis
+ITEM|Ten Through-Lines Across Commons Saves, Systems, and Craft|through-lines-synthesis|Unabridged synthesis of the ten structural mechanisms linking incentives, local verification, maker autonomy, relief valves, rupture discs, and fail-safes.
+ANCHOR|src-research-synthesis-method
+ITEM|Research Synthesis Method &amp; Cross-Project Isomorphisms|research-synthesis-method|Seven-step primary-source synthesis method paired with the cross-project isomorphism matrix and dual-edge verification safeguards.
+SEC|frontier-kernels|Bare-Metal Inference, Post-Quantum Kernels, Debuild &amp; Lean 4 Proofs
+ITEM|BuildInfer-Ring0, SealKV 2-Bit Trellis &amp; PocketRL 16.5-Bit ActGRA (N130)|7.31x KV cut, 84.25% 7B RAM cut, Lean 4 proved|GMMU-v2 strict W^X ring-0 inference with 1.50x async overlap, 2-bit Viterbi trellis KV cache (18.29 dB SNR), 16.5-bit carry-save subspace RL, HilbNet 0 bp mesh drift, and SealKVPocketRLSoundness.lean (--trust=0).
+ITEM|Goldratt Attention Firewall &amp; Source-Material Design Anchor (N132)|97.08% alert cut, 0 prior-reversion hits|Theory-of-Constraints bottleneck batching paired with single-pass CSS and OKLab Earth-Mover verification against physical source plates, plus CMMNS Agent-Entourage Sybil Shield.
 ITEM|Defensive Post-Quantum &amp; Galactic Crossover (N86, N127)|0-ULP ML-KEM-1024, ML-DSA-87, SLH-DSA &amp; LLL/Babai|Open mathematical benchmarks evaluating 0-ULP ML-KEM NTT, Triple-Hybrid PQC, BuildShield hot-shields, and LLL/Babai lattice reduction kernels against galactic-algorithm crossover thresholds. Defensive analysis only.
 ITEM|Lean 4.36 --trust=0 Formal Verification (N125)|0 sorry, 0 custom axioms|Machine-checked proofs across SuperoptSoundness.lean, MicrokernelRefinement.lean, MathPhysicsSuite.lean, and PostQuantumHotShield.lean.
 ITEM|Debuild Deterministic Decompilation (N87, N93, N95)|0-ULP equivalence|Non-destructive capture with CoW checkpoint/rewind and differential 0-ULP functional-equivalence verification across PE64 and ELF64 binaries.

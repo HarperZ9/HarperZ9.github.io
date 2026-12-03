@@ -5,57 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>BuildLang v2.1.0 / Zain Dana Harper</title>
+<title>BuildLang v2.1.0 - Zain Dana Harper</title>
 <meta name="description" content="Self-hosted Stage-2 zero-C 5-ISA compiler with typed effect rows, V5 certified e-graph superoptimizer, buildc port, Debuild, BuildDB, and live WASM compilation.">
 <link rel="canonical" href="https://harperz9.github.io/buildlang.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zain Dana Harper">
-<meta property="og:title" content="BuildLang v2.1.0 / Zain Dana Harper">
+<meta property="og:title" content="BuildLang v2.1.0 - Zain Dana Harper">
 <meta property="og:description" content="Self-hosted Stage-2 zero-C 5-ISA compiler with typed effect rows, V5 certified e-graph superoptimizer, buildc port, Debuild, BuildDB, and live WASM compilation.">
 <meta property="og:url" content="https://harperz9.github.io/buildlang.html">
 <meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BuildLang v2.1.0 / Zain Dana Harper">
+<meta name="twitter:title" content="BuildLang v2.1.0 - Zain Dana Harper">
 <meta name="twitter:description" content="Self-hosted Stage-2 zero-C 5-ISA compiler with typed effect rows, V5 certified e-graph superoptimizer, buildc port, Debuild, BuildDB, and live WASM compilation.">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-b84b8ecee5">
-<link rel="stylesheet" href="/world/site/landmark.css?v=world-b84b8ecee5">
-<link rel="stylesheet" href="/world/site/field.css?v=world-b84b8ecee5">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-b84b8ecee5">
-<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-b84b8ecee5">
-<link rel="stylesheet" href="/world/site/corpus-exhibit.css?v=world-b84b8ecee5">
-<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-b84b8ecee5">
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-fc6a5fca3b">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-fc6a5fca3b">
+<link rel="stylesheet" href="/world/site/field.css?v=world-fc6a5fca3b">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-fc6a5fca3b">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-fc6a5fca3b">
+<link rel="stylesheet" href="/world/site/corpus-exhibit.css?v=world-fc6a5fca3b">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-fc6a5fca3b">
 <style>
-:root{--bld-bone:#F6F5F0;--bld-ink:#111318;--bld-amber:#8A4405;--bld-rule:rgba(17,19,24,0.16);}
-html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F0E8;--bld-amber:#E5A93C;--bld-rule:rgba(244,240,232,0.16);}
-.bld-wasm-strip{margin:24px 0 0;padding:14px 0;border-top:1px solid var(--bld-rule);border-bottom:1px solid var(--bld-rule);font:500 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);color:var(--bld-ink);}
-.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.06em;text-transform:uppercase;margin-right:10px;}
-.bld-code{margin:14px 0;padding:14px 18px;border:1px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
-.ds-prov{margin-top:48px;padding-top:18px;border-top:1px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+:root{--bld-bone:#F6F3EC;--bld-ink:#15181E;--bld-amber:#8A4B08;--bld-rule:rgba(21,24,30,0.20);}
+html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4EFE6;--bld-amber:#E5B342;--bld-rule:rgba(244,239,230,0.18);}
+.bld-wasm-strip{margin:24px 0 0;padding:14px 0;border-top:0.5px solid var(--bld-rule);border-bottom:0.5px solid var(--bld-rule);font:500 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;margin-right:10px;}
+.bld-code{margin:14px 0;padding:14px 18px;border:0.5px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
+.ds-prov{margin-top:48px;padding-top:18px;border-top:0.5px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-b84b8ecee5"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-b84b8ecee5"></script>
-<script type="module" src="/world/site/exhibit-hall.js?v=world-b84b8ecee5"></script>
-<script type="module" src="/world/site/corpus-exhibit.js?v=world-b84b8ecee5"></script>
-<script type="module" src="/world/buildui/buildui.js?v=world-b84b8ecee5"></script>
-<script type="module" src="/world/site/buildlang-site-verifier.js?v=world-b84b8ecee5"></script>
-<link rel="stylesheet" href="/world/site/v3-stage.css?v=world-b84b8ecee5">
-<link rel="stylesheet" href="/world/site/live-3d-worlds.css?v=world-b84b8ecee5">
-<link rel="stylesheet" href="/world/site/v9-masterpiece.css?v=world-b84b8ecee5">
-<link rel="stylesheet" href="/world/site/v10-specimen.css?v=world-b84b8ecee5">
+<script type="module" src="/world/ui/shell/shell.js?v=world-fc6a5fca3b"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-fc6a5fca3b"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-fc6a5fca3b"></script>
+<script type="module" src="/world/site/corpus-exhibit.js?v=world-fc6a5fca3b"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-fc6a5fca3b"></script>
+<script type="module" src="/world/site/buildlang-site-verifier.js?v=world-fc6a5fca3b"></script>
+<link rel="stylesheet" href="/world/site/v3-stage.css?v=world-fc6a5fca3b">
+<link rel="stylesheet" href="/world/site/live-3d-worlds.css?v=world-fc6a5fca3b">
+<link rel="stylesheet" href="/world/site/v9-masterpiece.css?v=world-fc6a5fca3b">
+<link rel="stylesheet" href="/world/site/v10-specimen.css?v=world-fc6a5fca3b">
 <script type="module" src="/system/wasm/bld-web-runtime.js?v=world-20261202-v9"></script>
-<script type="module" src="/world/site/v3-stage.js?v=world-b84b8ecee5"></script>
-<script type="module" src="/world/site/live-3d-worlds.js?v=world-b84b8ecee5"></script>
+<script type="module" src="/world/site/v3-stage.js?v=world-fc6a5fca3b"></script>
+<script type="module" src="/world/site/live-3d-worlds.js?v=world-fc6a5fca3b"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"BuildLang v2.1.0: Ring -1 RTL to Native Benchmarks","description":"Self-hosted Stage-2 zero-C compiler with typed effect rows, silicon RTL, and verified GPU shader IR.","thumbnailUrl":"https://harperz9.github.io/media/showcase-2026-12/explainer-buildlang-2026-12-poster.webp","contentUrl":"https://harperz9.github.io/media/showcase-2026-12/explainer-buildlang-2026-12.mp4","uploadDate":"2026-12-01"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://harperz9.github.io/buildlang.html#software","name":"BuildLang","url":"https://harperz9.github.io/buildlang.html","codeRepository":"https://github.com/HarperZ9/buildlang","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"}},{"@type":"SoftwareApplication","@id":"https://harperz9.github.io/buildlang.html#application","name":"BuildLang","url":"https://harperz9.github.io/buildlang.html","softwareVersion":"2.0.0","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","downloadUrl":"https://crates.io/crates/buildlang","license":"https://spdx.org/licenses/AGPL-3.0-only.html","author":{"@id":"https://harperz9.github.io/#person","@type":"Person","name":"Zain Dana Harper"},"isAccessibleForFree":true}]}</script>
-<script type="module" src="/world/site/sound.js?v=world-b84b8ecee5"></script>
-<script type="module" src="/world/site/explore/effects.js?v=world-b84b8ecee5"></script>
-<script type="module" src="/world/site/explore/registry.js?v=world-b84b8ecee5"></script>
+<script type="module" src="/world/site/sound.js?v=world-fc6a5fca3b"></script>
+<script type="module" src="/world/site/explore/effects.js?v=world-fc6a5fca3b"></script>
+<script type="module" src="/world/site/explore/registry.js?v=world-fc6a5fca3b"></script>
 </head>
 <body class="reading landmark v3-flagship-page" data-hue="bldlng" data-compiled-by="buildlang-2.1.0">
 <header class="o-hand o-said" aria-label="Site">
@@ -102,7 +102,7 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
 <script>(function(){var r=document.documentElement;function s(){var t=r.dataset.theme;if(!t)return;var d=t==="dark",p=document.querySelector(".gw-backdrop picture");if(!p)return;p.querySelectorAll("source[data-s]").forEach(function(x){var on=x.dataset.s===(d?"night":"day");x.media=on?"all":"not all";});}new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]});s();})();</script>
 <main id="main" tabindex="-1">
 <article class="lp" data-landmark="buildlang" data-hue="bldlng">
-<header class="v3-flagship" style="--v3-pigment:#c4b5fd;">
+<header class="v3-flagship" style="--v3-pigment:#aea6f0;">
   <div class="v3-stage-media" aria-hidden="true">
     <img class="v3-stage-plate is-primary" src="/media/showcase-2026-12/exhibit-buildlang-2026-12.png" width="1920" height="1080" decoding="async" fetchpriority="high" alt="">
     <canvas class="v3-field" aria-hidden="true"></canvas>

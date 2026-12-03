@@ -1,6 +1,6 @@
 OUT|security.html
 ID|security
-TITLE|Security & Purple-Team Hierarchy / Zain Dana Harper
+TITLE|Security & Purple-Team Hierarchy - Zain Dana Harper
 DESC|Capability-public security posture, purple-team verification hierarchy, security toolkit, frontier safety incident analysis, and disclosure policy.
 CANON|https://harperz9.github.io/security.html
 GROUND|ocean
@@ -21,14 +21,14 @@ ITEM|Triple-Hybrid Post-Quantum Cryptography|ML-KEM-1024 + ML-DSA-87 + SLH-DSA|E
 ITEM|Compiler-Enforced Sovereign Air-Gap Mode|--airgap-lock (0 ~ Network symbols)|Unlike cloud-tethered SaaS tools that break offline, 100% of this stack (buildc, Lean 4.36 --trust=0, BuildDB, BuildStudio CAD/path-tracer, BuildMigrate, Sovereign-SSA local inference, Wave 2 DAW) runs inside a physical air-gap with outbound network, RF, and acoustic egress symbols compiled out of the binary and unidirectional ML-DSA-87 + SLH-DSA optical-diode bundle verification.
 ITEM|Anti-VM-Escape &amp; Zero-JIT W^X Isolation|0 RWX pages &middot; 0 malloc rings|Strict ahead-of-time W^X compilation eliminates V8, Wasmtime, and eBPF JIT zero-days (0 RWX pages), while statically range-proved zero-malloc capability rings eliminate C virtio and hypervisor device-emulation heap overflows (4/4 VM-escape probes blocked in N127, verified by MicrokernelRefinement.lean).
 ITEM|BuildShield &amp; Secret&lt;T&gt; Canary Firewall|zero-downtime hot-shields &middot; 4/4 caught|Atomic capability-row hot-patching blocks live exploits (4/4 blocked, 0 legitimate traffic dropped) without Linux C eBPF verifier CVEs, paired with compiler-enforced Secret&lt;T&gt; zero-egress taint and canary honeytoken guards defeating cloud ZDR exfiltration.
-SEC|overview|Security engineering and authorized adversarial work / Zain Dana Harper
+SEC|overview|Security engineering and authorized adversarial work - Zain Dana Harper
 P|<span class="bui-story-bar"><span class="bui-story-kicker">One Stack &middot; Full Story</span><span class="bui-story-links"><a href="/">Front Door</a><a href="/architecture.html">Architecture</a><a href="/buildlang.html">BuildLang 2.0</a><a href="/flywheel.html">Flywheel 2.1</a><a href="/superframe.html">Superframe &amp; RAW</a><a href="/cmmns.html">CMMNS</a><a href="/security.html" aria-current="page">Security</a><a href="/portfolio.html">Portfolio</a></span></span>
 P|Across 18 repositories totaling 2.62M+ measured lines of code, 2,347 test files, and 869 commits, this security and purple-team hierarchy evolved in parallel with the compiler and rendering work and directly shaped Flywheel's verification architecture. Every tool below is documented at the capability level; live operational payloads, private methods, target details, and raw credentials stay strictly embargoed.
 P|Inspect the complete 16-system breakdown with maturity tags and authorization boundaries below, or trace how this lineage feeds into the unified stack on <a href="/architecture.html">Platform Architecture</a>.
 SEC|defensive-assurance|Verified Defensive &amp; Purple-Team Assurance Tools
 P|Defensive and purple-team assurance only: classifier-evasion and inference-boundary concepts are analyzed at the measurement and control-stability level without shipping evasion tooling or live bypass payloads.
 ITEM|N90 Ring -1 RTL &amp; Ring 0 BuildOS|hardware + microkernel isolation|Formal Ring -1 Verilog-2001 RTL emission paired with Ring 0 BuildOS capability-row microkernel containment.
-ITEM|N93 / N95 Debuild Binary Auditor|192,797 funcs/s &middot; debuild.exe|High-throughput deterministic binary decompilation and CoW checkpoint/rewind auditing at 0-ULP differential equivalence.
+ITEM|N93 and N95 Debuild Binary Auditor|192,797 funcs/s in debuild.exe|High-throughput deterministic binary decompilation and CoW checkpoint/rewind auditing at 0-ULP differential equivalence.
 ITEM|N86 Defensive Post-Quantum Kernels|ML-KEM NTT &middot; LLL/Babai|Open mathematical benchmarks for 0-ULP <code>ML-KEM</code> Number Theoretic Transform (NTT) and <code>LLL/Babai</code> lattice reduction kernels evaluated against practical galactic-algorithm crossover thresholds.
 ITEM|BuildLang Pillars 1-5 MIR Verifiers|--no-ub-arith &middot; constant-time|Compile-time MIR verification passes enforcing <code>--no-ub-arith</code> overflow and undefined-behavior rejection, constant-time cryptographic branch/memory checks, and static capability-row sandboxing.
 ITEM|phantom Hardware ID Auditor|deterministic host attestation|Read-only hardware identifier and environment-boundary auditor surfacing platform identity drift without altering host firmware or OS state.
@@ -42,7 +42,7 @@ P|Array controls authorized campaigns and assessment waves. Seed supplies the na
 SEC|consolidated|Hosted Work &amp; Consolidated Records (12)
 P|All 12 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.
 ANCHOR|src-frontier-safety-openai-hugging-face-incident
-ITEM|Frontier Safety: OpenAI / Hugging Face Incident · Zain Dana Harper|frontier-safety-openai-hugging-face-incident.html|The ring marks the point where the agents crossed the sandbox wall. Drawn from reports published 26 August 2026
+ITEM|Frontier Safety: OpenAI and Hugging Face Incident - Zain Dana Harper|frontier-safety-openai-hugging-face-incident.html|The ring marks the point where the agents crossed the sandbox wall. Drawn from reports published 26 August 2026
 ANCHOR|src-frontier-safety
 ITEM|Frontier Safety Briefing · 2026-09-30 · Zain Dana Harper|frontier-safety.html|Words and shapes carry status. Color is secondary. Each lane separates the public record from the conclusions that record cannot support. Research index · Current edition · JSON edition · Conclusions on the edition of 23 September 2026
 ANCHOR|src-frontier-safety-archive-2026-08-24
