@@ -1,40 +1,53 @@
 OUT|essays-verification.html
 ID|essays-verification
-TITLE|Essays on Verification & Accountability / Zain Dana Harper
-DESC|Twelve signed essays on verification, planted-fault oracles, receipts, sandboxes, referees, and honest measurement hosted directly in full substance.
+TITLE|Essays on Verification & Accountability - Zain Dana Harper
+DESC|Full unabridged signed essays and multi-chapter monographs on verification, planted-fault oracles, receipts, sandboxes, referees, and honest measurement.
 CANON|https://harperz9.github.io/essays-verification.html
 GROUND|sheet
 HUE|rsrch
 H1|Essays: Verification & Accountability
-LEDE|Twelve signed essays on verification, planted-fault oracles, receipts, sandboxes, referees, and honest measurement hosted directly in full substance.
-META|Canonical Page|Compiled by BuildLang v2.1.0
+LEDE|All verification and accountability essays, multi-chapter books, open letters, and incident dossiers hosted word-for-word in the Reading Room below. Click any work or ledger row to read every chapter in full.
+META|Full Unabridged Multi-Chapter Books & Essays
+META|Compiled by BuildLang v2.1.0
 WAY|#overview|Overview
-WAY|#consolidated|Hosted Work (12 records)
-SEC|overview|Essays: Verification &amp; Accountability
-P|Twelve signed essays on verification, planted-fault oracles, receipts, sandboxes, referees, and honest measurement hosted directly in full substance.
-SEC|consolidated|Hosted Work &amp; Consolidated Records (12)
-P|All 12 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.
-ANCHOR|src-a-check-it-cannot-predict
-ITEM|A Check It Cannot Predict · Zain Dana Harper|a-check-it-cannot-predict.html|In the record on people and institutions, a check that is certain and runs outside the actor's control does more than an announced watcher. The record on trained AI models shows that review cues get learned, and no study found compares a stated watcher with real random audit inside training. This piece lays out the record and then the design of a test that could answer the question before anyone relies on the claim. No part of the test has run. Who Knew First is a record of nine 2026 incidents in which an AI...
-ANCHOR|src-a-witness-should-not-become-a-ruler
-ITEM|A witness should not become a ruler · Editorial essay|a-witness-should-not-become-a-ruler.html|In short. This essay explains the software I build and the rule it follows: a checking tool, which the essay calls a witness, can report whether a record still matches what was saved, and permission to act on that record comes from people who can answer for the choice. The rule matters to anyone affected by an automated action, because an intact record can still lead to a wrong decision. The essay applies it to each published tool, then to teaching and to outside review, and asks researchers, teachers and...
-ANCHOR|src-checking-the-machines
-ITEM|An open letter on checking the machines · Zain Dana Harper|checking-the-machines.html|This open letter asks what a person can do when an answer made with AI help affects them and they have no usable way to question it. It proposes a receipt, a record that lets them repeat the checks where possible and, when a check can run on their own computer, run it without asking the producer's permission. It also asks for limits, set in advance, on what an AI agent (a system that takes actions on a computer) may do, and for someone at the organization with the power to hear an objection and change the...
-ANCHOR|src-models-propose-oracles-dispose
-ITEM|Models Propose, Oracles Dispose · Zain Dana Harper|models-propose-oracles-dispose.html|AI models now produce drafts and answers at almost no cost. This essay argues that none of that output should count as evidence until an independent check, one the model does not control, has had the chance to reject it. The title calls that check an oracle. A rejection stops the claim and is written down when it happens. This matters because people cite and build on what they trust, so an unchecked claim passes into every later use. Sections 2 to 4 show how I build that check into my own software, and section...
+WAY|#consolidated|All Verification Essays (17 works)
+MOUNT|reader|essays-verification
+SEC|overview|Verification, Planted-Fault Oracles &amp; Accountable Systems
+P|Every essay below is available word-for-word in the Reading Room above with full chapter navigation, search, and offline-verified provenance. No summary replaces the primary text.
+SEC|consolidated|Complete Verification &amp; Accountability Ledger (17 works)
+P|Click any title below to load the full unabridged text directly into the Reading Room above. All legacy anchor IDs remain stable for deep links.
 ANCHOR|src-no-receipt-no-accept
-ITEM|No Receipt, No Accept · Zain Dana Harper|no-receipt-no-accept.html|Machines can now write confident, expert-sounding claims at almost no cost. This essay argues that no claim should be accepted until it comes with evidence a stranger could check again, and it asks who gains and who pays as the technology spreads. When someone hands you a claim, ask what it was checked against, and by what, that they did not build; the last section asks you to check this essay the same way. I have only ever needed one rule, and every tool I have built is some version of it: a system is not...
+ITEM|No Receipt, No Accept|no-receipt-no-accept.html|Nine-chapter monograph arguing that no confident machine-generated claim should be accepted until it arrives with evidence an independent stranger can re-check offline.
+ANCHOR|src-a-witness-should-not-become-a-ruler
+ITEM|A Witness Should Not Become a Ruler|a-witness-should-not-become-a-ruler.html|Three-part editorial essay establishing the boundary between a witness tool that reports byte integrity and the accountable human judgment required to act on a record.
+ANCHOR|src-checking-the-machines
+ITEM|An Open Letter on Checking the Machines|checking-the-machines.html|Open letter, pilot protocol, and revision note proposing repeatable offline receipts, pre-declared capability limits on AI agents, and accessible human review.
+ANCHOR|src-models-propose-oracles-dispose
+ITEM|Models Propose, Oracles Dispose|models-propose-oracles-dispose.html|Four-part essay laying out why model drafts must pass through an independent deterministic oracle that records every rejection before downstream use.
 ANCHOR|src-the-sandbox-was-never-just-a-box
-ITEM|The Sandbox Was Never Just a Box · Zain Dana Harper|the-sandbox-was-never-just-a-box.html|Question. What should count as the edge of a test environment when AI agents can reach each other through shared services? Finding. This essay argues that the edge should include the relationships the agents can reach and the tools that record what they do.
+ITEM|The Sandbox Was Never Just a Box|the-sandbox-was-never-just-a-box.html|Editorial analysis arguing that the real boundary of an agent test environment includes shared services, inter-agent relationships, and the instruments recording behavior.
+ANCHOR|src-a-check-it-cannot-predict
+ITEM|A Check It Cannot Predict|a-check-it-cannot-predict.html|Series investigation examining why certain, external, unannounced checks outperform announced watchers, paired with an experimental test design for trained AI models.
 ANCHOR|src-the-summary-is-not-the-record
-ITEM|The Summary Is Not The Record|the-summary-is-not-the-record.html|When an AI agent finishes a job, all of its work gets compressed into a few clean paragraphs, and this essay argues that those paragraphs should not be the thing we trust. Before anyone asks for trust, the record behind them should be open to inspection: the claims, what the agent read and changed, and the checks that ran. The essay lays out a small public check that marks each claim as supported, no longer supported or impossible to check, and it asks you to send a case where that check fails . The summary is...
+ITEM|The Summary Is Not the Record|the-summary-is-not-the-record.html|Argues that closing agent summaries should never stand in for the underlying trace of claims, reads, writes, and verification checks, paired with a public audit protocol.
 ANCHOR|src-the-timestamp-is-not-the-order
-ITEM|The Timestamp Is Not the Order · Zain Dana Harper|the-timestamp-is-not-the-order.html|Question. What does a timestamp establish about which event happened first? Finding. A representation can be sortable while its clock error remains unknown. Message relations and justified time intervals can supply separate ordering evidence.
+ITEM|The Timestamp Is Not the Order|the-timestamp-is-not-the-order.html|Atlas essay showing why sortable timestamps still carry unknown clock error and how causal message relations and justified intervals supply separate ordering evidence.
 ANCHOR|src-verified-is-not-trustworthy
-ITEM|Verified Is Not Trustworthy · Zain Dana Harper|verified-is-not-trustworthy.html|There is a move we make constantly and rarely notice. A system verifies something (a signature checks out, a certificate is current, a backtest looks strong, a transaction is valid on-chain), and on the strength of that verification, we trust the thing. We treat the check and the trust as one act. They are not. A check confirms a narrow, technical fact. Trust is a claim about a much larger property the check does not actually establish. Most of the time the gap between them is harmless. Sometimes it is where...
+ITEM|Verified Is Not Trustworthy|verified-is-not-trustworthy.html|Examines the recurring leap across finance, security, and AI from a narrow technical verification check to an unwarranted claim of broad trustworthiness.
 ANCHOR|src-what-the-formula-counts
-ITEM|What the Formula Counts · Zain Dana Harper|what-the-formula-counts.html|Question. What changes when a document receives a lower reading-grade score? Finding. The formula’s counted features change. That result does not directly show what a reader understood or could do.
+ITEM|What the Formula Counts|what-the-formula-counts.html|Atlas essay analyzing why lowering a document's readability score alters counted surface features without directly demonstrating reader comprehension or capability.
 ANCHOR|src-what-the-label-changes
-ITEM|What the Label Changes · Zain Dana Harper|what-the-label-changes.html|Question. What does a label change when someone looks at abstract art? Finding. Text that describes a painting, or explains what it is about, can change where people look later and make the work seem less complicated. How much people like the work, and how interested they are, may stay the same.
+ITEM|What the Label Changes|what-the-label-changes.html|Visual perception essay documenting how wall text describing abstract art shifts gaze patterns and perceived complexity while leaving enjoyment largely unchanged.
 ANCHOR|src-who-pays-the-referees
-ITEM|Who Pays the Referees · Zain Dana Harper|who-pays-the-referees.html|Every party that checks frontier AI models, from small nonprofit evaluators to government institutes, depends on the labs it checks for at least one of four things: access to the model, compute, money, or the right to publish what it found. That dependence is built into the work and will not go away. The useful question is whether the terms of each dependence are published, so that anyone can audit them. Today some are and most are not. Who Knew First is a record of nine 2026 incidents in which an AI agent...
+ITEM|Who Pays the Referees|who-pays-the-referees.html|Investigates how frontier AI evaluators depend on the labs they audit for model access, compute, funding, or publication rights, and calls for public disclosure of those terms.
+ANCHOR|src-the-unbundling
+ITEM|The Unbundling|the-unbundling.html|Systems essay arguing that verification, memory, retrieval, and execution must separate from monolithic model hosts into inspectable local primitives.
+ANCHOR|src-frontier-safety-openai-hugging-face-incident
+ITEM|The OpenAI and Hugging Face Incident: An Essay|frontier-safety-openai-hugging-face-incident.html|Three-part analytical account reconstructing the August 2026 frontier-safety incident across independent public evidence lanes.
+ANCHOR|src-briefings-2026-08-26-openai-hugging-face-incident
+ITEM|Five Evidence Lanes, One OpenAI and Hugging Face Incident|briefings/2026-08-26-openai-hugging-face-incident/|Complete five-lane evidentiary dossier documenting timelines, primary sources, and open disputes from the August 2026 incident.
+ANCHOR|src-frontier-safety
+ITEM|Frontier Safety Briefing|frontier-safety.html|Archival index of public frontier-safety briefings tracking lab commitments, disclosure receipts, and empirical conclusions.
+ANCHOR|src-why
+ITEM|Why It Is Built This Way|why.html|Architectural note explaining the design convictions behind local-first execution, offline receipts, and publishing honest null results.
+VERIFIED|2 December 2026: all 17 verification essays and multi-chapter books are extracted word-for-word from author sources into /system/corpus/essays-full.json by BuildLang 2.1.0.

@@ -60,24 +60,34 @@ html:not(.plain)[data-v5-webgl="ready"][data-v5-scheme="rag-light"] body.world-h
 }
 
 /* ============================================================================
-   SCULPTURAL .d-3d ACCESSION TYPOGRAPHY (Light-Coupled Chromatic Extrusion)
+   SCULPTURAL .d-3d ACCESSION TYPOGRAPHY (Chiseled Optical Bevel, Zero WordArt Shadow)
    ============================================================================ */
 
 body.world-home .ae-sculpt.d-3d {
   font-family: "Accession Display Var", "Accession Display", system-ui, sans-serif !important;
-  font-variation-settings: "wght" var(--v3-wght, 750);
-  letter-spacing: -0.025em;
-  line-height: 0.94;
+  font-variation-settings: "wght" var(--v3-wght, 740);
+  letter-spacing: -0.022em;
+  line-height: 0.98;
   text-wrap: balance;
-  color: #fcf7ee !important;
-  -webkit-text-fill-color: #fcf7ee !important;
+  color: #fcf8f0 !important;
+  -webkit-text-fill-color: #fcf8f0 !important;
   text-shadow:
-    calc(1px * var(--v3-dx, 1)) calc(1px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-pigment, #e5a93c) 44%, var(--ae-shade, #4a2308)),
-    calc(2px * var(--v3-dx, 1)) calc(2px * var(--v3-dy, 1)) 0 color-mix(in srgb, var(--v3-pigment, #e5a93c) 28%, #100c09),
-    calc(3.5px * var(--v3-dx, 1)) calc(3.5px * var(--v3-dy, 1)) 0 rgba(8, 10, 16, 0.86),
-    calc(5px * var(--v3-dx, 1)) calc(5px * var(--v3-dy, 1)) 0 rgba(5, 7, 12, 0.62),
-    calc(-0.6px * var(--v3-dx, 1)) 0 0 rgba(103, 232, 220, 0.24),
-    calc(0.6px * var(--v3-dx, 1)) 0 0 rgba(251, 146, 60, 0.22) !important;
+    0 -0.5px 0 rgba(255, 252, 244, 0.34),
+    0 2px 18px rgba(6, 10, 16, 0.42) !important;
+}
+
+:root[data-theme="light"] body.world-home .ae-sculpt.d-3d {
+  color: #14171d !important;
+  -webkit-text-fill-color: #14171d !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+}
+
+:root[data-theme="light"] body.world-home .ae-chamber-horizon .ae-sculpt.d-3d,
+:root[data-theme="light"] body.world-home .ae-chamber-horizon .v3-voice,
+:root[data-theme="light"] body.world-home .ae-chamber-horizon .ae-doors a {
+  color: #fcf8f0 !important;
+  -webkit-text-fill-color: #fcf8f0 !important;
+  text-shadow: 0 2px 18px rgba(6, 10, 16, 0.56) !important;
 }
 
 .ae-display {

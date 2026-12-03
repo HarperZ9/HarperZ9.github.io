@@ -1,0 +1,573 @@
+/* v10-specimen.css: Corpus-Immersed Architectural Specimen Plates, Enterprise Migration Studio,
+   Post-Quantum Air-Gap Spec, and Clean Vertical Research Spine.
+   Derived from corpus plates: ee1d02a109f83175 (#e8e7e2 limestone + #e6196b witness),
+   6068369cc4b40c7e (isometric dashed layer planes), ff18ba857c2f3c0a (#1d4e73 vs #c95c16),
+   and Everyday Practice 3-state drafting system. */
+
+:root {
+  --v10-prussian: #1d4e73;
+  --v10-ochre: #c95c16;
+  --v10-witness: #e6196b;
+  --v10-seaglass: #5fd4c7;
+  --v10-amber: #e5a93c;
+  --v10-paper: #e8e7e2;
+  --v10-slate: #11161f;
+}
+
+/* ============================================================================
+   1. LIVING SCIENTIFIC SPECIMEN PLATES (/models.html: "One Number, Three Ways")
+   ============================================================================ */
+
+.v10-plate-section {
+  display: grid;
+  gap: clamp(20px, 3vh, 34px);
+  margin: clamp(28px, 4.5vh, 52px) 0;
+}
+
+.v10-plate-head {
+  display: grid;
+  gap: 8px;
+  max-width: 68ch;
+}
+
+.v10-plate-head h2 {
+  margin: 0;
+  font: 800 clamp(1.7rem, 3.2vw, 2.55rem)/1.06 var(--face-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.v10-plate-head p {
+  margin: 0;
+  font: 400 1rem/1.6 var(--face-text);
+  color: var(--soft);
+  max-width: 66ch;
+}
+
+.v10-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--wall-2, #11161f) 56%, transparent);
+}
+
+.v10-specimen-cell {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 12px;
+  padding: clamp(16px, 2vw, 24px);
+  border-right: 1px solid var(--line);
+  min-width: 0;
+}
+
+.v10-specimen-cell:last-child { border-right: 0; }
+
+.v10-cell-title {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font: 700 1.02rem/1.3 var(--face-display);
+  color: var(--ink);
+}
+
+.v10-cell-tag {
+  font: 500 0.74rem/1 var(--face-mono, ui-monospace, monospace);
+  color: var(--v10-witness);
+  font-variant-numeric: tabular-nums;
+}
+
+.v10-plate-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line);
+  background: #0b1017;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+:root[data-theme="light"] .v10-plate-canvas {
+  background: #e8e7e2;
+}
+
+.v10-readout-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.v10-big-num {
+  font: 800 clamp(1.45rem, 2.4vw, 2.05rem)/1 var(--face-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.v10-num-sub {
+  font: 500 0.78rem/1.3 var(--face-mono, ui-monospace, monospace);
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.v10-cell-note {
+  margin: 0;
+  font: 400 0.88rem/1.52 var(--face-text);
+  color: var(--soft);
+}
+
+/* ============================================================================
+   2. CLEAN HAIRLINE VERTICAL RESEARCH SPINE (@tompparkes inspired)
+   ============================================================================ */
+
+.v10-spine {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.v10-spine > li {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr) minmax(150px, 220px);
+  gap: 10px 24px;
+  align-items: baseline;
+  padding: clamp(14px, 2vh, 20px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.v10-spine-name {
+  font: 700 1rem/1.3 var(--face-display);
+  color: var(--ink);
+}
+
+.v10-spine-desc {
+  margin: 0;
+  font: 400 0.94rem/1.58 var(--face-text);
+  color: var(--soft);
+  max-width: 64ch;
+}
+
+.v10-spine-metric {
+  font: 500 0.82rem/1.45 var(--face-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  text-align: right;
+}
+
+.v10-null-mark {
+  display: inline-block;
+  font: 600 0.76rem/1.2 var(--face-mono, ui-monospace, monospace);
+  color: var(--v10-witness);
+}
+
+/* ============================================================================
+   3. 1-CLICK ENTERPRISE MIGRATION STUDIO (/buildlang.html: Pure WASM)
+   ============================================================================ */
+
+.v10-mig-plate {
+  display: grid;
+  gap: 14px;
+  border: 1px solid var(--line);
+  padding: clamp(16px, 2.4vw, 28px);
+  background: color-mix(in srgb, var(--wall-2, #11161f) 58%, transparent);
+}
+
+.v10-mig-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.v10-mig-panes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.v10-mig-pane {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+  min-width: 0;
+}
+
+.v10-mig-pane-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font: 600 0.82rem/1.3 var(--face-mono, ui-monospace, monospace);
+  color: var(--soft);
+}
+
+.v10-mig-src {
+  width: 100%;
+  min-height: 256px;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--wall, #090c12) 82%, transparent);
+  color: var(--ink);
+  font: 400 0.80rem/1.55 var(--face-mono, ui-monospace, monospace);
+  resize: vertical;
+  tab-size: 2;
+}
+
+.v10-mig-src:focus { outline: 2px solid var(--v10-witness); outline-offset: -1px; }
+
+.v10-mig-out {
+  margin: 0;
+  min-height: 256px;
+  max-height: 360px;
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--wall, #090c12) 88%, transparent);
+  color: var(--ink);
+  font: 400 0.76rem/1.55 var(--face-mono, ui-monospace, monospace);
+  white-space: pre;
+  tab-size: 2;
+}
+
+.v10-mig-foot {
+  display: grid;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font: 500 0.80rem/1.5 var(--face-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.v10-mig-primary { color: var(--v10-seaglass); }
+:root[data-theme="light"] .v10-mig-primary { color: var(--v10-prussian); font-weight: 600; }
+.v10-mig-sec { color: var(--ink); }
+.v10-mig-sha { color: var(--soft); overflow-wrap: anywhere; }
+
+/* ============================================================================
+   4. POST-QUANTUM & SOVEREIGN AIR-GAP ARCHITECTURE + 12-INDUSTRY MEGASTACK
+   ============================================================================ */
+
+.v10-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.v10-spec-item {
+  display: grid;
+  gap: 8px;
+  padding: clamp(16px, 2.2vw, 26px);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+
+.v10-spec-item h3 {
+  margin: 0;
+  font: 700 1.08rem/1.25 var(--face-display);
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+
+.v10-spec-item p {
+  margin: 0;
+  font: 400 0.94rem/1.58 var(--face-text);
+  color: var(--soft);
+  max-width: 56ch;
+}
+
+.v10-spec-proof {
+  font: 500 0.78rem/1.4 var(--face-mono, ui-monospace, monospace);
+  color: var(--v10-witness);
+}
+
+.v10-megastack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.v10-mega-cell {
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+
+.v10-mega-cell strong {
+  font: 700 0.96rem/1.3 var(--face-display);
+  color: var(--ink);
+}
+
+.v10-mega-cell span {
+  font: 400 0.86rem/1.5 var(--face-text);
+  color: var(--soft);
+}
+
+/* Editorial Asymmetric Render Gallery (zero bordered SaaS cards) */
+.v10-render-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(18px, 2.8vw, 34px);
+  align-items: start;
+}
+
+.v10-render-fig {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.v10-render-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.v10-render-fig figcaption {
+  font: 400 0.88rem/1.52 var(--face-text);
+  color: var(--soft);
+  max-width: 62ch;
+}
+
+/* N128 Pure-BuildLang Path-Traced Hero Plates & Watertight GLB CAD Gallery */
+.v10-n128-sec {
+  display: grid;
+  gap: 18px;
+  padding: clamp(28px, 4.5vh, 48px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.v10-n128-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+
+.v10-n128-head h2,
+.v10-n128-head h3 {
+  margin: 0;
+  font: 800 clamp(1.45rem, 2.6vw, 2.15rem)/1.12 var(--face-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.v10-n128-head p {
+  margin: 0;
+  max-width: 66ch;
+  font: 400 0.95rem/1.58 var(--face-text);
+  color: var(--soft);
+}
+
+.v10-n128-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 26px);
+  align-items: start;
+}
+
+.v10-n128-grid.is-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.v10-n128-card {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.v10-n128-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: #0d121a;
+}
+
+.v10-n128-card figcaption {
+  display: grid;
+  gap: 6px;
+  font: 400 0.87rem/1.5 var(--face-text);
+  color: var(--soft);
+}
+
+.v10-n128-card figcaption strong {
+  font: 700 0.98rem/1.28 var(--face-display);
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+
+.v10-n128-dl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.v10-glb-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  font: 600 0.78rem/1.3 var(--face-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  color: var(--v10-seaglass);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+:root[data-theme="light"] .v10-glb-link {
+  color: var(--v10-prussian);
+}
+
+.v10-glb-link:hover,
+.v10-glb-link:focus-visible {
+  color: var(--v10-witness);
+}
+
+/* Chamber V sits over a dark twilight catenary canvas in both themes: keep light archival ink */
+body.world-home .ae-chamber .v10-n128-sec {
+  padding: clamp(24px, 3.6vh, 40px) clamp(18px, 2.8vw, 34px);
+  background: rgba(11, 15, 23, 0.78);
+  border: 1px solid rgba(244, 240, 232, 0.16);
+}
+body.world-home .ae-chamber .v10-n128-head h2,
+body.world-home .ae-chamber .v10-n128-head h3,
+body.world-home .ae-chamber .v10-n128-card figcaption strong { color: #f4f0e8; }
+body.world-home .ae-chamber .v10-n128-head p,
+body.world-home .ae-chamber .v10-n128-card figcaption { color: rgba(244, 240, 232, 0.84); }
+body.world-home .ae-chamber .v10-n128-sec .v10-glb-link { color: #7ce0d8; }
+body.world-home .ae-chamber .v10-n128-sec .v10-glb-link:hover { color: #f5b95b; }
+
+/* Clean drafting-sheet controls on /cmmns.html #try */
+.ct { display: grid; gap: 14px; max-width: 72ch; margin: 28px 0 36px; }
+.ct-label-for { font: 600 0.82rem/1.3 var(--face-mono, ui-monospace, monospace); color: var(--soft); }
+.ct textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 120px;
+  padding: 12px 14px;
+  font: 400 0.96rem/1.55 var(--face-text);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  resize: vertical;
+}
+.ct-actions { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
+.ct-actions button,
+.ct-file {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 14px;
+  font: 600 0.84rem/1 var(--face-mono, ui-monospace, monospace);
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  cursor: pointer;
+}
+.ct-actions button:hover,
+.ct-file:hover { border-color: var(--ink); }
+.ct-file input[type="file"] { display: none; }
+.ct-hint { font: 400 0.84rem/1.4 var(--face-text); color: var(--soft); }
+
+/* ============================================================================
+   5. ARCHITECTURAL LEDGER & SHEET NORMALIZATION (architecture.html, security.html)
+   ============================================================================ */
+
+.ds-sheet-head {
+  display: grid;
+  gap: 14px;
+  padding-bottom: clamp(22px, 3.5vh, 36px);
+  border-bottom: 1px solid var(--line);
+}
+.ds-sheet-head h1 {
+  margin: 0;
+  font: 800 clamp(2.4rem, 5.4vw, 4.4rem)/0.98 var(--face-display);
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+[data-v5-mount="sheet"] .ds-sheet-head h1 { color: #fcf8f0 !important; }
+.ds-lede { margin: 0; max-width: 66ch; font: 400 clamp(1.04rem, 1.35vw, 1.22rem)/1.6 var(--face-text); color: var(--ink); }
+.ds-meta { margin: 0; font: 500 0.82rem/1.4 var(--face-mono, ui-monospace, monospace); color: var(--soft); }
+.ds-ways { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 6px; }
+.ds-ways a { color: var(--ink); font: 600 0.94rem/1.3 var(--face-text); text-decoration: underline; text-underline-offset: 0.28em; min-height: 38px; display: inline-flex; align-items: center; }
+.ds-sec { display: grid; gap: 16px; padding-top: clamp(32px, 5vh, 52px); margin-top: clamp(24px, 4vh, 42px); border-top: 1px solid var(--line); }
+.ds-sheet-head + .ds-sec { border-top: 0; margin-top: clamp(20px, 3vh, 32px); padding-top: 0; }
+.ds-sec h2 { margin: 0; font: 800 clamp(1.65rem, 3vw, 2.4rem)/1.08 var(--face-display); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+.ds-sec > p { margin: 0; max-width: 68ch; font: 400 0.98rem/1.62 var(--face-text); color: var(--soft); }
+.ds-sheet-head:has(+ .ce-root) { border-bottom: 0; padding-bottom: 8px; }
+.ds-sec > p:has(.xh-hero-plate) { max-width: 100%; }
+.xh-hero-plate { display: block; width: 100%; max-width: 1120px; height: auto; border: 1px solid var(--line); }
+.ds-ledger { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.ds-ledger > li {
+  display: grid;
+  grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
+  gap: 8px 28px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ds-term { font: 700 1rem/1.35 var(--face-display); color: var(--ink); }
+.ds-term a { color: var(--ink); text-decoration: underline; text-underline-offset: 0.22em; }
+.ds-sub { display: block; margin-top: 4px; font: 500 0.78rem/1.4 var(--face-mono, ui-monospace, monospace); color: var(--v10-witness); }
+.ds-gloss { font: 400 0.95rem/1.6 var(--face-text); color: var(--soft); max-width: 72ch; }
+
+/* Home-page integration band inside aperture-estuary */
+body.world-home .v10-home-band {
+  width: 100%;
+  max-width: 1360px;
+  margin: clamp(44px, 7vh, 88px) auto 0;
+  padding: 0 var(--ae-pad-r, clamp(20px, 4vw, 56px)) 0 var(--ae-pad-l, clamp(20px, 4vw, 56px));
+  box-sizing: border-box;
+  display: grid;
+  gap: clamp(20px, 3vh, 32px);
+}
+
+@media (max-width: 980px) {
+  .v10-triptych,
+  .v10-mig-panes,
+  .v10-spec-grid,
+  .v10-render-gallery,
+  .v10-n128-grid.is-pair { grid-template-columns: minmax(0, 1fr); }
+  .v10-n128-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v10-megastack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v10-specimen-cell { border-right: 0; border-bottom: 1px solid var(--line); }
+  .v10-specimen-cell:last-child { border-bottom: 0; }
+  .v10-spine > li,
+  .ds-ledger > li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .v10-spine-metric { text-align: left; }
+}
+
+@media (max-width: 560px) {
+  .v10-megastack-grid,
+  .v10-n128-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+html.plain .v10-plate-canvas { display: none !important; }

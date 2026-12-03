@@ -15,13 +15,13 @@
 /* Light-ground hues ONLY when actually on a light ground (explicit data-theme="light" OR light ds-sheet without dark backdrop) */
 :root[data-theme="light"],
 :root:not([data-theme="dark"]) body.ds-sheet:not(:has(.gw-backdrop)) {
-  --d-bldlng: #4c1d95;
-  --d-theflywheel: #8a4405;
-  --d-theplygrnd: #0f5c5c;
-  --d-thecmmns: #275813;
-  --d-artiql8: #1d4ed8;
-  --d-rsrch: #9f1239;
-  --d-brass: #8a4405;
+  --d-bldlng: #1d4e73;
+  --d-theflywheel: #a8490c;
+  --d-theplygrnd: #1d4e73;
+  --d-thecmmns: #1e5c45;
+  --d-artiql8: #1d4e73;
+  --d-rsrch: #c01559;
+  --d-brass: #a8490c;
 }
 
 /* Observatory dark ground (default on ocean/exhibit pages unless explicitly toggled to light) ALWAYS gets bright luminous AAA hues */

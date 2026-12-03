@@ -23,12 +23,13 @@
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-d5fd3d9e83">
-<link rel="stylesheet" href="/world/site/landmark.css?v=world-d5fd3d9e83">
-<link rel="stylesheet" href="/world/site/field.css?v=world-d5fd3d9e83">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-d5fd3d9e83">
-<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-d5fd3d9e83">
-<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-d5fd3d9e83">
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-b84b8ecee5">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-b84b8ecee5">
+<link rel="stylesheet" href="/world/site/field.css?v=world-b84b8ecee5">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-b84b8ecee5">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-b84b8ecee5">
+<link rel="stylesheet" href="/world/site/corpus-exhibit.css?v=world-b84b8ecee5">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-b84b8ecee5">
 <style>
 :root{--bld-bone:#F6F5F0;--bld-ink:#111318;--bld-amber:#8A4405;--bld-rule:rgba(17,19,24,0.16);}
 html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F0E8;--bld-amber:#E5A93C;--bld-rule:rgba(244,240,232,0.16);}
@@ -37,10 +38,13 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
 .bld-code{margin:14px 0;padding:14px 18px;border:1px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
 .ds-prov{margin-top:48px;padding-top:18px;border-top:1px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-d5fd3d9e83"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-d5fd3d9e83"></script>
-<script type="module" src="/world/site/exhibit-hall.js?v=world-d5fd3d9e83"></script>
-<script type="module" src="/world/buildui/buildui.js?v=world-d5fd3d9e83"></script>
+<script type="module" src="/world/ui/shell/shell.js?v=world-b84b8ecee5"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-b84b8ecee5"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-b84b8ecee5"></script>
+<script type="module" src="/world/site/corpus-exhibit.js?v=world-b84b8ecee5"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-b84b8ecee5"></script>
+<link rel="stylesheet" href="/world/site/v10-specimen.css?v=world-b84b8ecee5">
+<script type="module" src="/world/site/v10-specimen-plates.js?v=world-b84b8ecee5"></script>
 </head>
 <body class="reading landmark" data-hue="rsrch" data-compiled-by="buildlang-2.1.0">
 <header class="o-hand o-said" aria-label="Site">
@@ -88,97 +92,209 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
 <main id="main" tabindex="-1">
 <article class="lp" data-landmark="models" data-hue="rsrch">
 <header class="lp-head">
-  <h1><span class="d-3d">Local Frontier Model Lab</span> <span class="pf-mark">RSRCH</span></h1>
+  <h1><span class="d-3d">Local Frontier Model Lab</span></h1>
   <p class="lp-lede lp-lede-1">Compact local models trained and evaluated on one workstation against external compilers, physics solvers, and planted-fault oracles. Models propose; independent checkers dispose.</p>
-  <p class="lp-rel">Every model below runs locally under a strict Tier-A evidence firewall: no benchmark number is accepted without an offline replay script, an honest null policy, and zero secret or private-data leakage. Try the live interactive demo on <a href="https://huggingface.co/spaces/zaindanaharper/jfc3p-oracle-demo" rel="noopener">Hugging Face Spaces (zaindanaharper/jfc3p-oracle-demo)</a>.</p>
+  <p class="lp-rel">Every checkpoint below runs locally under a strict Tier-A evidence firewall: no benchmark number is accepted without an offline replay script, an honest null policy, and zero secret or private-data leakage. Try the live interactive demo on <a href="https://huggingface.co/spaces/zaindanaharper/jfc3p-oracle-demo" rel="noopener">Hugging Face Spaces (zaindanaharper/jfc3p-oracle-demo)</a>.</p>
   <nav class="lp-ways" aria-label="On this page">
-    <a href="#l4-forge">8 L4 GPU Checkpoints</a>
-    <a href="#evolution">Evolution &amp; honest nulls</a>
-    <a href="#families">Model families</a>
-    <a href="#firewall">Tier-A firewall</a>
-    <a href="#datasets">Open datasets</a>
-    <a href="https://huggingface.co/spaces/zaindanaharper/jfc3p-oracle-demo" rel="noopener">Live HF Space</a>
+    <a href="#specimen-plates">Specimen Plates</a>
+    <a href="#l4-forge">8 L4 Checkpoints</a>
+    <a href="#evolution">Evolution &amp; Nulls</a>
+    <a href="#families">Model Families</a>
+    <a href="#firewall">Tier-A Firewall</a>
+    <a href="#datasets">Open Datasets</a>
     <a href="/flywheel.html">Flywheel</a>
-    <a href="/buildlang.html">BuildLang</a>
-    <a href="/research.html#src-experiments">SHA-256 Receipt Ledger</a>
-    <a href="/architecture.html">Architecture</a>
+    <a href="/buildlang.html#migrate-studio">1-Click Migration</a>
+    <a href="/research.html#src-experiments">SHA-256 Ledger</a>
   </nav>
 </header>
 
+<section class="v10-plate-section" id="specimen-plates" aria-labelledby="h-specimen-plates">
+  <div class="v10-plate-head">
+    <h2 id="h-specimen-plates"><span class="d-3d">Three Instruments, Verified Against Ground Truth</span></h2>
+    <p>Sweep across the latency plate to inspect linear O(N) recall against quadratic blowup, watch dynamic structural carving route across 5 of 8 active planes, or inspect calibrated three-valued epistemic separation where unverified claims stay abstained.</p>
+  </div>
+
+  <div class="v10-triptych" role="region" aria-label="Interactive scientific model specimen plates">
+    <div class="v10-specimen-cell">
+      <h3 class="v10-cell-title"><span>Sovereign-SSA-16M</span><span class="v10-cell-tag">N119</span></h3>
+      <canvas class="v10-plate-canvas" data-plate-ssa width="380" height="285" aria-label="Interactive latency comparison between quadratic attention and Sovereign-SSA linear O(N) recall across 1k to 128k context. Sweep horizontally to inspect witness latency."></canvas>
+      <div class="v10-readout-row">
+        <span class="v10-big-num" data-readout-ssa>0.35 ms</span>
+        <span class="v10-num-sub" data-sub-ssa>O(N) @ 98k ctx</span>
+      </div>
+      <p class="v10-cell-note">100.0% multi-hop RULER recall vs 0.78% baseline, 6.735 ms Merkle prefix hit, scaling natively to 16M context with 2,661.36x FLOP reduction.</p>
+    </div>
+
+    <div class="v10-specimen-cell">
+      <h3 class="v10-cell-title"><span>Carve-DyLoMo Routing</span><span class="v10-cell-tag">5/8 ACTIVE</span></h3>
+      <canvas class="v10-plate-canvas" data-plate-carve width="380" height="285" aria-label="Isometric stacked dashed layer planes showing Carve-DyLoMo routing filaments through five active expert planes out of eight."></canvas>
+      <div class="v10-readout-row">
+        <span class="v10-big-num" data-readout-carve>5 / 8</span>
+        <span class="v10-num-sub" data-sub-carve>37.5% FLOPs carved</span>
+      </div>
+      <p class="v10-cell-note">Attribution-guided structural model carving drops 37.5% compute while improving held-out single-cell perturbation Pearson r (0.8752 vs 0.8694).</p>
+    </div>
+
+    <div class="v10-specimen-cell">
+      <h3 class="v10-cell-title"><span>KleeneOracle-3V</span><span class="v10-cell-tag">0.0137 ECE</span></h3>
+      <canvas class="v10-plate-canvas" data-plate-kleene width="380" height="285" aria-label="45-degree crystal scatter separating verified TRUE proofs in Prussian blue, refuted FALSE claims in burnt ochre, and UNKNOWN abstentions along the electric-magenta witness diagonal."></canvas>
+      <div class="v10-readout-row">
+        <span class="v10-big-num" data-readout-kleene>0.00%</span>
+        <span class="v10-num-sub" data-sub-kleene>false-accept rate</span>
+      </div>
+      <p class="v10-cell-note">99.02% three-valued epistemic accuracy on L4 and 100.00% (0/80 trap false accepts) natively vs 63.58% binary cross-entropy hallucination rate.</p>
+    </div>
+  </div>
+</section>
+
 <section class="lp-sec" id="l4-forge" aria-labelledby="h-l4-forge">
-  <h2 id="h-l4-forge"><span class="d-3d">NVIDIA L4 8-Category Foundation Model Forge and N119 Sovereign-SSA-16M</span></h2>
+  <h2 id="h-l4-forge"><span class="d-3d">NVIDIA L4 8-Category Model Forge</span></h2>
   <p class="lp-lede">Eight GPU-trained PyTorch checkpoints (1,845,448 total parameters, 7.46 MB verified weights) trained on NVIDIA L4 (23.66 GB VRAM, CUDA 13.0, PyTorch 2.14.1+cu130) alongside the native BuildLang v2.1.0 122-kernel omniverse stack (N116 through N122).</p>
-  <div class="rn-wrap"><table class="rn-table">
-    <caption>Verified NVIDIA L4 Cloud GPU Wave 1 and Wave 2 model forge checkpoints with SHA-256 weight digests and measured head-to-head baselines.</caption>
-    <thead><tr><th scope="col">Checkpoint</th><th scope="col" class="num">Params</th><th scope="col">SHA-256 Prefix</th><th scope="col">Verified L4 Benchmark</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Sovereign-SSA-v1 (Cat 1, N119)</th><td class="num">460,800</td><td><code>590cca54</code></td><td>100.0% multi-hop RULER recall (vs 0.78% baseline), 6.735 ms Merkle prefix hit, 2.736 ms at 4K (128x) to 41.724 ms at 128K (4,096x), 9.1x lower loss at step 40; native N119 scales to 16M context (2,661.36x FLOP reduction, 144.0 ms incremental 4M TTFT, 16.00x distilled compute efficiency).</td></tr>
-      <tr><th scope="row">DyLoMo-LayerFlow-v1 (Cat 2)</th><td class="num">194,549</td><td><code>2c665227</code></td><td>4-step RGBA+Z occlusion-ordered layer flow matching: 14.91 dB vs 13.41 dB 32-step DDPM at 0.183 ms/sample (7.06x faster); native N119 engine reaches 21.95 dB PSNR at 6.55x speedup.</td></tr>
-      <tr><th scope="row">ArcTactician-MCTS-v1 (Cat 3)</th><td class="num">70,794</td><td><code>c003b4b7</code></td><td>98.5% 400-match win rate at 9.749 ms/batch on L4; native BuildLang kernel executes in 0.50 us (100% vs greedy, 78.90% vs flat MCTS).</td></tr>
-      <tr><th scope="row">KleeneOracle-3V-v1 (Cat 4)</th><td class="num">46,404</td><td><code>84489c47</code></td><td>99.02% three-valued epistemic accuracy, 0.0137 ECE, 0.0% trap false-accept rate vs 63.58% BCE baseline; native N119 oracle achieves 100.00% (0/80 trap false accepts).</td></tr>
-      <tr><th scope="row">BuildCost-HilbNet-v1 (Cat 5)</th><td class="num">11,170</td><td><code>65ee9060</code></td><td>Carved 2.68x smaller with 3.0x higher R2 per KB (0.01315 vs 0.00438); native Hilbert surrogate hits R2 = 96.44% in 200 ns with 6.23x fewer e-graph expansions.</td></tr>
-      <tr><th scope="row">BuildStudio-PipeCoder-v1 (Cat 6)</th><td class="num">201,632</td><td><code>ded12658</code></td><td>100.0% BuildPipe grammar and manifold validity, 36.0x lower parameter reconstruction MSE (0.001729 vs 0.062269 bpy), 4.57x token reduction (14.0 vs 64.0 tokens), and 5.8x faster batch-512 decode (48.99 ms, 156,756 tok/s).</td></tr>
-      <tr><th scope="row">Impasto-KubelkaMunk-NeuralBrush-v1 (Cat 7)</th><td class="num">194,491</td><td><code>1db5bad8</code></td><td>+13.97 dB PSNR gain (36.03 dB vs 22.06 dB naive RGB), 4.66x lower spectral Delta-E (1.62 vs 7.556) on blue plus yellow to emerald green pigment mixing, 0.9707 bristle normal cosine similarity, 11.46 ms/frame at 512x512.</td></tr>
-      <tr><th scope="row">Carve-DyLoMo-CellPerturb-v1 (Cat 8)</th><td class="num">665,608</td><td><code>1d124df7</code></td><td>37.5% carved FLOP savings (5/8 active units vs 1,410,560 uncarved) while improving held-out single-cell drug dose-response Pearson r (0.8752 vs 0.8694) and MSE (0.9273 vs 0.9692) at 2.802 ms (batch 256).</td></tr>
-    </tbody>
-  </table></div>
+  <ul class="v10-spine" aria-label="Eight verified NVIDIA L4 checkpoints">
+    <li>
+      <span class="v10-spine-name">Sovereign-SSA-v1</span>
+      <p class="v10-spine-desc">100.0% multi-hop RULER recall (vs 0.78% baseline), 6.735 ms Merkle prefix hit, 2.736 ms at 4K (128x) to 41.724 ms at 128K (4,096x), 9.1x lower loss at step 40; native N119 scales to 16M context (144.0 ms incremental 4M TTFT, 16.00x distilled compute efficiency).</p>
+      <span class="v10-spine-metric">460,800 params<br><code>sha256:590cca54</code></span>
+    </li>
+    <li>
+      <span class="v10-spine-name">DyLoMo-LayerFlow-v1</span>
+      <p class="v10-spine-desc">4-step RGBA+Z occlusion-ordered layer flow matching: 14.91 dB vs 13.41 dB 32-step DDPM at 0.183 ms/sample (7.06x faster); native N119 engine reaches 21.95 dB PSNR at 6.55x speedup.</p>
+      <span class="v10-spine-metric">194,549 params<br><code>sha256:2c665227</code></span>
+    </li>
+    <li>
+      <span class="v10-spine-name">ArcTactician-MCTS-v1</span>
+      <p class="v10-spine-desc">98.5% 400-match win rate at 9.749 ms/batch on L4; native BuildLang kernel executes in 0.50 us (100% vs greedy, 78.90% vs flat MCTS).</p>
+      <span class="v10-spine-metric">70,794 params<br><code>sha256:c003b4b7</code></span>
+    </li>
+    <li>
+      <span class="v10-spine-name">KleeneOracle-3V-v1</span>
+      <p class="v10-spine-desc">99.02% three-valued epistemic accuracy, 0.0137 ECE, 0.0% trap false-accept rate vs 63.58% BCE baseline; native N119 oracle achieves 100.00% (0/80 trap false accepts).</p>
+      <span class="v10-spine-metric">46,404 params<br><code>sha256:84489c47</code></span>
+    </li>
+    <li>
+      <span class="v10-spine-name">BuildCost-HilbNet-v1</span>
+      <p class="v10-spine-desc">Carved 2.68x smaller with 3.0x higher R2 per KB (0.01315 vs 0.00438); native Hilbert surrogate hits R2 = 96.44% in 200 ns with 6.23x fewer e-graph expansions.</p>
+      <span class="v10-spine-metric">11,170 params<br><code>sha256:65ee9060</code></span>
+    </li>
+    <li>
+      <span class="v10-spine-name">BuildStudio-PipeCoder-v1</span>
+      <p class="v10-spine-desc">100.0% BuildPipe grammar and manifold validity, 36.0x lower parameter reconstruction MSE (0.001729 vs 0.062269 bpy), 4.57x token reduction (14.0 vs 64.0 tokens), and 5.8x faster batch-512 decode (48.99 ms, 156,756 tok/s).</p>
+      <span class="v10-spine-metric">201,632 params<br><code>sha256:ded12658</code></span>
+    </li>
+    <li>
+      <span class="v10-spine-name">Impasto-KubelkaMunk-v1</span>
+      <p class="v10-spine-desc">+13.97 dB PSNR gain (36.03 dB vs 22.06 dB naive RGB), 4.66x lower spectral Delta-E (1.62 vs 7.556) on blue plus yellow to emerald pigment mixing, 0.9707 bristle normal cosine similarity, 11.46 ms/frame at 512x512.</p>
+      <span class="v10-spine-metric">194,491 params<br><code>sha256:1db5bad8</code></span>
+    </li>
+    <li>
+      <span class="v10-spine-name">Carve-DyLoMo-CellPerturb-v1</span>
+      <p class="v10-spine-desc">37.5% carved FLOP savings (5/8 active units vs 1,410,560 uncarved) while improving held-out single-cell drug dose-response Pearson r (0.8752 vs 0.8694) and MSE (0.9273 vs 0.9692) at 2.802 ms (batch 256).</p>
+      <span class="v10-spine-metric">665,608 params<br><code>sha256:1d124df7</code></span>
+    </li>
+  </ul>
+</section>
+
+<section class="lp-sec v10-n128-sec" id="silicon-plate" aria-labelledby="h-silicon-plate">
+  <header class="v10-n128-head">
+    <h2 id="h-silicon-plate"><span class="d-3d">Silicon Photonic Interposer &amp; Sovereign Compute Hardware</span></h2>
+    <p>Pure BuildLang v2.1.0 path-traced Ring -1 silicon interposer showing the hardware execution boundary for offline air-gapped checkpoints, constant-time ML-KEM-1024 sealing, and zero-VRAM HyperSym-SDM inference.</p>
+  </header>
+  <div class="v10-n128-grid is-pair">
+    <figure class="v10-n128-card">
+      <img src="/media/fullstack-n128/renders/hero_02_buildos_silicon_interposer.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Path-traced BuildOS Ring -1 silicon photonic interposer with iridescent diffraction grating, gold bond wires, and concentric ring resonator.">
+      <figcaption>
+        <strong>BuildOS Ring -1 Silicon Interposer (N128)</strong>
+        <span>Deterministic Verilog RTL and bare-metal 5-ISA silicon target for offline model verification and zero-egress execution.</span>
+        <span class="v10-n128-dl-row">
+          <a class="v10-glb-link" href="/media/fullstack-n128/cad/buildos_ring_minus1_soc_wafer.glb" download>Download Ring -1 Wafer GLB (9,664 tris)</a>
+        </span>
+      </figcaption>
+    </figure>
+    <figure class="v10-n128-card">
+      <img src="/media/fullstack-n128/renders/hero_05_flywheel_whitworth_interferometer.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Path-traced Whitworth three-plate fused-silica optical flat interferometer showing multi-order Newton interference fringes.">
+      <figcaption>
+        <strong>Three-Plate Epistemic Reference Flats (N128)</strong>
+        <span>Physical analogue of the Three-Plate Verification Oracle: independent flats check one another with zero self-warranting authority.</span>
+        <span class="v10-n128-dl-row">
+          <a class="v10-glb-link" href="/media/fullstack-n128/cad/whitworth_three_plate_interferometer.glb" download>Download Interferometer GLB (14,448 tris)</a>
+        </span>
+      </figcaption>
+    </figure>
+  </div>
 </section>
 
 <section class="lp-sec" id="evolution" aria-labelledby="h-evolution">
-  <h2 id="h-evolution"><span class="d-3d">Honest-nulls model evolution specimen</span></h2>
-  <p class="lp-lede">Every iteration stays on the same hairline ledger, including the caught v2 attention-drift regression that motivated freezing Q/K/V/O attention heads for v3, scaling live tool calls in v4 (63/84), and advancing to JFC3P-14B-Oracle v5 at 66/84 Arm C (78.57%, <a href="https://huggingface.co/spaces/zaindanaharper/jfc3p-oracle-demo" rel="noopener">live HF Space demo</a>).</p>
-  <div class="rn-wrap"><table class="rn-table">
-    <caption>Sealed 84-item holdout evolution from unadapted Base through v1, caught v2 DRIFT, v3 PASS, v4 PASS (63/84 Arm C), v5 PASS (66/84 Arm C, 78.57%), and Flywheel #566 inference-time search &amp; trace compression.</caption>
-    <thead><tr><th scope="col">Checkpoint / Stage</th><th scope="col" class="num">Verified Score</th><th scope="col" class="num">longppl</th><th scope="col">Gate</th><th scope="col">Observed Mechanism</th></tr></thead>
-    <tbody><tr><th scope="row">Base (Qwen2.5-Coder-7B)</th><td class="num">49/84 Raw / 51/84 Arm C</td><td class="num">15/15</td><td>Anchor</td><td>Unadapted 7B base checkpoint on the sealed 84-item holdout (prior harness baseline 43/84 Raw / 51.2%).</td></tr>
-<tr><th scope="row">JFC3P-7B-Oracle v1</th><td class="num">95.83% buildc Arm C</td><td class="num">n/a (buildc)</td><td class="verdict-pass">PASS</td><td>Live buildc compile-test-repair lift from 16.67% baseline (p=4e-6); Three-Plate Oracle 115/115 recall, 0 false accepts.</td></tr>
-<tr><th scope="row">JFC3P-7B-Oracle v2</th><td class="num">40/84 (47.6%)</td><td class="num">10/15</td><td class="verdict-drift">DRIFT (caught)</td><td>Full-layer LoRA degraded long-context attention (-5 on longppl); caught fail-closed and published as an honest negative result.</td></tr>
-<tr><th scope="row">JFC3P-7B-Oracle v3</th><td class="num">48/84 Raw / 49/84 Arm C</td><td class="num">15/15</td><td class="verdict-pass">PASS (+6)</td><td>MLP-only LoRA (Q/K/V/O attention frozen) + FRESCO orthogonal projection + 32.72 ms CUDA 151k Reverse-KL; A1..A5 all PASS (1 tool call bottleneck).</td></tr>
-<tr><th scope="row">JFC3P-7B-Oracle v4</th><td class="num">53/84 Raw / 63/84 Arm C (75.0%)</td><td class="num">15/15</td><td class="verdict-pass">PASS (+12)</td><td>31 live tool calls (+12 over Base 51/84, +14 over v3 49/84): 13/15 BuildLang, 8/15 numeric f64, 19/24 trap resistance, 15/15 longppl zero drift, A1..A6 PASS, 22.2 ms / 16.47 MiB 151k Reverse-KL.</td></tr>
-<tr><th scope="row">JFC3P-14B-Oracle v5</th><td class="num">66/84 Arm C (78.57%)</td><td class="num">15/15</td><td class="verdict-pass">PASS (+21.43 pp)</td><td>+21.43 pp over Base 14B (48/84), 15/15 long-context zero drift, 21/24 trap resistance, 6/6 A1..A6 PASS; live demo on Hugging Face Spaces.</td></tr>
-<tr><th scope="row">Flywheel #566 Search &amp; Trace</th><td class="num">6/6 faults, 34.99x</td><td class="num">0 soundness loss</td><td class="verdict-pass">PASS</td><td>Execution-Oracle PUCT tree search (prunes planted high-prior wrong branch) + RFC 6962 Merkle trace compressor.</td></tr></tbody>
-  </table></div>
+  <h2 id="h-evolution"><span class="d-3d">Honest-Nulls Evolution Ledger</span></h2>
+  <p class="lp-lede">Every iteration stays on the same hairline spine, including the caught v2 attention-drift regression that motivated freezing Q/K/V/O attention heads for v3, scaling live tool calls in v4 (63/84), and advancing to JFC3P-14B-Oracle v5 at 66/84 Arm C (78.57%, <a href="https://huggingface.co/spaces/zaindanaharper/jfc3p-oracle-demo" rel="noopener">live HF Space demo</a>).</p>
+  <ul class="v10-spine" aria-label="Sealed 84-item holdout evolution from Base through v5">
+    <li>
+      <span class="v10-spine-name">Base (Qwen2.5-Coder-7B)</span>
+      <p class="v10-spine-desc">Unadapted 7B base checkpoint anchor on the sealed 84-item holdout (prior harness baseline 43/84 Raw / 51.2%).</p>
+      <span class="v10-spine-metric">51/84 Arm C<br>15/15 longppl</span>
+    </li>
+    <li>
+      <span class="v10-spine-name">JFC3P-7B-Oracle v1</span>
+      <p class="v10-spine-desc">Live buildc compile-test-repair lift from 16.67% baseline (p = 4e-6); Three-Plate Oracle 115/115 recall, 0 false accepts.</p>
+      <span class="v10-spine-metric">95.83% buildc<br>PASS</span>
+    </li>
+    <li>
+      <span class="v10-spine-name">JFC3P-7B-Oracle v2 <span class="v10-null-mark">DRIFT CAUGHT</span></span>
+      <p class="v10-spine-desc">Full-layer LoRA degraded long-context attention (-5 on longppl); caught fail-closed by the external oracle and published as an honest negative result.</p>
+      <span class="v10-spine-metric">40/84 (47.6%)<br>10/15 longppl</span>
+    </li>
+    <li>
+      <span class="v10-spine-name">JFC3P-7B-Oracle v3</span>
+      <p class="v10-spine-desc">MLP-only LoRA (Q/K/V/O attention frozen) + FRESCO orthogonal projection + 32.72 ms CUDA 151k Reverse-KL; A1..A5 all PASS.</p>
+      <span class="v10-spine-metric">49/84 Arm C<br>15/15 longppl</span>
+    </li>
+    <li>
+      <span class="v10-spine-name">JFC3P-7B-Oracle v4</span>
+      <p class="v10-spine-desc">31 live tool calls (+12 over Base 51/84): 13/15 BuildLang, 8/15 numeric f64, 19/24 trap resistance, 15/15 longppl zero drift, 22.2 ms Reverse-KL.</p>
+      <span class="v10-spine-metric">63/84 (75.0%)<br>15/15 longppl</span>
+    </li>
+    <li>
+      <span class="v10-spine-name">JFC3P-14B-Oracle v5</span>
+      <p class="v10-spine-desc">+21.43 pp over Base 14B (48/84), 15/15 long-context zero drift, 21/24 trap resistance, 6/6 A1..A6 PASS; live demo on Hugging Face Spaces.</p>
+      <span class="v10-spine-metric">66/84 (78.57%)<br>15/15 longppl</span>
+    </li>
+    <li>
+      <span class="v10-spine-name">Flywheel #566 Search &amp; Trace</span>
+      <p class="v10-spine-desc">Execution-Oracle PUCT tree search pruning planted high-prior wrong branches plus RFC 6962 Merkle trace compressor with zero soundness loss.</p>
+      <span class="v10-spine-metric">6/6 faults<br>34.99x trace</span>
+    </li>
+  </ul>
 </section>
 
 <section class="lp-sec" id="families" aria-labelledby="h-families">
-  <h2 id="h-families"><span class="d-3d">Model families &amp; verified runs</span></h2>
-  <p class="lp-lede">Local research lines built to test whether small, verifiable models paired with real execution checks can close the reliability gap without opaque cloud dependencies.</p>
-  <ul class="figs"><li class="fig"><details open><summary><b class="fig-n d-fine">HyperSym-SDM Pass 4 (N104) &amp; Rosetta-Iso Specialist Zoo (N110)</b> 1.799 BPB CPU-only (67.94% top-1, 88.75% top-5 in 45.2 s, 0 MB VRAM) beating RTX 4090 3.28M-param Causal Transformer (3.014 BPB)</summary><p class="fig-src">Pure-integer hyperdimensional Kanerva SDM with 16M-slot cache-aligned arena and Q16 nucleus sampling (-92.3% 4-gram repetition reduction), paired with N110 Rosetta-Iso exact cross-domain mathematical morphisms and 4 structure-preserving specialist architectures: Symplectic-Hamiltonian-Net (&gt;1,000x lower energy drift), Tropical-Semiring-Router (exact OOD shortest-path), Multi-Timescale-Homeostatic-Liquid-SSM, and passivity-preserving Redheffer-Scattering-Operator.</p></details></li>
-<li class="fig"><details open><summary><b class="fig-n d-fine">JFC3P-14B-Oracle (v5 PASS)</b> 66/84 Arm C (78.57%, +21.43 pp over Base 14B 48/84), 15/15 long-context zero drift, 21/24 traps, 6/6 A1..A6 PASS</summary><p class="fig-src">Latest 14B checkpoint coupled to live buildc, numeric f64, and Three-Plate verification oracles on one RTX 4090, improving over JFC3P-7B-Oracle v4 (63/84 Arm C = 75.0%, 31 tool calls, 22.2 ms / 16.47 MiB 151k Reverse-KL). v2's caught attention-layer drift (40/84, 10/15 longppl) remains published in the evolution table above. Interactive Space: huggingface.co/spaces/zaindanaharper/jfc3p-oracle-demo.</p></details></li>
-<li class="fig"><details open><summary><b class="fig-n d-fine">JFC3P-Titan-1M v2 &amp; INV-01 Symplectic Loom-Titan-1M</b> 10.331 GB RTX 4090 / 5.747 GB Edge at 1,000,000 tokens; INV-01 194.59 M loops/s (2.22e-16 parity vs C++23 AVX2+FMA)</summary><p class="fig-src">One-million-token architecture paired with native BuildLang SOTA kernels: 194.59 M loops/s K=32 symplectic recurrence (2,893.98x lower energy drift than explicit Euler), 0.0812 ms 1M-token PLATO/NSA + MoltKV FNV-1a query (3/3 hits, 0.0 err), 5/5 planted fail-closed controls (390-step causal d_beta pre-alarm), 291.69x KV compression, and 99.85 tok/s decode.</p></details></li>
-<li class="fig"><details open><summary><b class="fig-n d-fine">Data Forge (Proof-Carrying Distillation)</b> 283,687.3 rows/s native BuildLang (158.2x Python 1,792.8 rows/s), bit-exact FIPS 180-4 SHA-256 + RFC 6962 Merkle, 6/6 native + 9/9 pipeline controls caught</summary><p class="fig-src">Air-gapped, oracle-verified distillation pipeline sealing every emitted corpus row behind fail-closed sanitization (HIPAA Safe Harbor + Scientific SI + Search-From-The-Start), planted-fault trapping, and offline-verifiable RFC 6962 Merkle Dataset Cards.</p></details></li>
-<li class="fig"><details open><summary><b class="fig-n d-fine">PUCT Oracle Search &amp; Merkle Trace (flywheel#566)</b> 6/6 adversarial fault catch + 34.99x RFC 6962 proof-carrying trace compression (0 soundness loss)</summary><p class="fig-src">Execution-Oracle-Guided PUCT Verification Tree Search with hard Q_oracle pruning (beating planted high-prior wrong branches) paired with fail-closed Merkle trace compression that rejects any dropped witness or forged root.</p></details></li>
-<li class="fig"><details open><summary><b class="fig-n d-fine">J13 Model Epigenetics &amp; J8 Persistent Memory</b> 100% weights-only incentive detection + restart-persistent fast-weight memory (catalogue #68474)</summary><p class="fig-src">Reads training-incentive signatures directly from weight spectra without inference prompts and verifies restart-persistent fast-weight memory against planted random-weight and tampered-checkpoint controls.</p></details></li>
-<li class="fig"><details open><summary><b class="fig-n d-fine">NOH-4</b> 78.0x lower MSE against baseline neural operator surrogates</summary><p class="fig-src">Compact spectral neural operator trained on deterministic fluid, optical, and structural PDE trajectories for real-time physical surrogates inside The Playground.</p></details></li>
-<li class="fig"><details open><summary><b class="fig-n d-fine">Plato-Key</b> Deterministic geometric representation &amp; symmetry-manifold lookup</summary><p class="fig-src">Separates invariant geometric primitives from rendering skins, enabling continuous metamer detection across visual, structural, and acoustic projections.</p></details></li>
-<li class="fig"><details open><summary><b class="fig-n d-fine">AVTR-4R</b> 4-stage recurrent reasoning &amp; rollback witness</summary><p class="fig-src">Explicit state-hash checkpoints across reasoning steps with zero silent drift; any falsified intermediate assertion rolls back to the last verified witness.</p></details></li>
-<li class="fig"><details open><summary><b class="fig-n d-fine">FRESCO / MoLT / LoopCD</b> Looped compute, stress-rest scheduling &amp; distillation kernels</summary><p class="fig-src">Tests recursive depth vs parameter count on commodity single-GPU hardware (RTX 4090 / 24 GB VRAM), publishing null results whenever recursive scaling stalls.</p></details></li>
-<li class="fig"><details open><summary><b class="fig-n d-fine">Quantum 1,024-Qubit Stabilizer &amp; 6D MPS (N113)</b> Native BuildLang v2.1.0 Clifford tableau and tensor-network simulator with certified invariants</summary><p class="fig-src">Compiles natively via buildc with zero Python dependencies, executing 1,024-qubit stabilizer evolutions and 6D matrix-product-state contractions with bit-exact replay receipts.</p></details></li>
-<li class="fig"><details open><summary><b class="fig-n d-fine">Bio-Cybernetics &amp; Robotics MPC (N108)</b> Native cellular perturbation predictor surpassing CellGemma paired with Sim2Real closed-loop control</summary><p class="fig-src">Unites open-system physiological steady states, gap-junction signaling, cellular perturbation prediction, and real-time model-predictive robotics control inside verified BuildLang kernels.</p></details></li>
-<li class="fig"><details open><summary><b class="fig-n d-fine">Omnidomain Polymath (N114) &amp; Corpus Ceiling Harness (N117)</b> Two-Sieve verifier, O(T) Merkle prefix-DAG, CoW sandbox, and 37.5% structural model carver</summary><p class="fig-src">Cross-domain scientific solver and native verification harness enforcing fail-closed two-sieve proofs, O(T) Merkle prefix integrity, copy-on-write isolation, and deterministic structural model carving.</p></details></li>
-<li class="fig"><details open><summary><b class="fig-n d-fine">Multiphysics Liquid-Sand-Cloth-Layer Engine (N116)</b> Coupled MLS-MPM liquid and granular snow erosion, zero-dissipation vortices, 2D-to-3D VBD cloth, and 35-layer RGBA decomposition</summary><p class="fig-src">Replaces external Blender, Houdini, and 60 GiB diffusion stacks with one deterministic native DAG and Hertzian contact-to-modal acoustic synthesis, playable live in Chamber III on the homepage.</p></details></li>
-<li class="fig"><details open><summary><b class="fig-n d-fine">DyLoMo-LayerFlow</b> 4-step RGBA flow-matching diffusion for clean occlusion-ordered layer decomposition</summary><p class="fig-src">Compact four-step RGBA diffusion and flow-matching architecture generating alpha-clean, depth-ordered transparent artwork layers with zero background bleed, paired directly with N116 and Superframe relief passes so interactive layers compose natively on one workstation.</p></details></li>
-<li class="fig"><details open><summary><b class="fig-n d-fine">ArcTactician</b> Real-time game AI decision and tactical world-rule planning model</summary><p class="fig-src">Low-latency tactical policy and decision model built for deterministic inner-arena combat, multi-faction diplomacy, and real-time simulation inside Low Water (N67) and The Playground, bounded by strict frame-time budgets and replayable state seeds.</p></details></li>
-<li class="fig"><details open><summary><b class="fig-n d-fine">KleeneOracle-3V</b> Calibrated three-valued epistemic and bio-perturbation prediction model</summary><p class="fig-src">Trains calibrated Kleene three-valued logic (MATCH, DRIFT, UNVERIFIABLE) directly into reasoning and cellular bio-perturbation prediction so missing evidence stays explicitly abstained instead of hallucinated, wired into N108 Bio-Cybernetics and uncoupled Flywheel verification oracles.</p></details></li>
-<li class="fig"><details open><summary><b class="fig-n d-fine">BuildCost-HilbNet</b> Workflow-accelerating Hilbert-space compiler and multiphysics cost surrogate</summary><p class="fig-src">Combines Hilbert-space parallel transport (HilbNet) with N117 attribution-guided structural carving to predict BuildLang e-graph schedules, GPU shader register pressure, and multiphysics solver convergence in microseconds while keeping final compilation bit-exact.</p></details></li>
-<li class="fig"><details open><summary><b class="fig-n d-fine">Sovereign-SSA-16M (N119), World-Distill (N118), Twenty-Video Symphony (N120) and Corpus Amalgamation (N122)</b> 122 certified omniverse kernels compiled natively by BuildLang v2.1.0</summary><p class="fig-src">N119 scales sparse state-space attention to 16M tokens (2,661.36x FLOP reduction, 100.00% 128/128 3-hop Kanerva RULER recall, 144.0 ms incremental 4M TTFT via O(U) Merkle-Slab Context Snap, 16.00x compute efficiency under distilled scaling laws). N118 distills 21,613 corpus files (6.08 GB) into 191.9 KB (31,688.77x compression, 0.67 ms recall at 0 LLM tokens). N120 deconstructs 20/20 timelines into 6 verified BuildLang engines (6.581 ms/pass). N122 AST-indexes 458 external repositories and 395/395 arXiv papers (135,563 files, 20,321,064 LOC, 593,575 functions, 1,533 GPU kernels, 90,381 theorems, 3,858 equations) at 0 LLM tokens.</p></details></li>
-<li class="fig"><details open><summary><b class="fig-n d-fine">BuildLang v2.1.0 1.18M-Record Corpus Engine</b> 1.18M structured syntax, effect-row, and proof records</summary><p class="fig-src">Self-verifying compiler training corpus generated and checked directly by buildc so every training pair is type-checked and effect-verified before fine-tuning.</p></details></li></ul>
+  <h2 id="h-families"><span class="d-3d">Model Families &amp; Verified Runs</span></h2>
+  <p class="lp-lede">Local research lines built to test whether small, verifiable models paired with real execution checks can close the reliability gap without opaque cloud dependencies, running 100% offline inside a sovereign air-gap.</p>
+  <ul class="figs">
+    <li class="fig"><details open><summary><b class="fig-n d-fine">HyperSym-SDM Pass 4 (N104) &amp; Rosetta-Iso Specialist Zoo (N110)</b> 1.799 BPB CPU-only (67.94% top-1, 88.75% top-5 in 45.2 s, 0 MB VRAM) beating RTX 4090 3.28M-param Causal Transformer (3.014 BPB)</summary><p class="fig-src">Pure-integer hyperdimensional Kanerva SDM with 16M-slot cache-aligned arena and Q16 nucleus sampling (-92.3% 4-gram repetition reduction), paired with N110 Rosetta-Iso exact cross-domain mathematical morphisms and 4 structure-preserving specialist architectures: Symplectic-Hamiltonian-Net (&gt;1,000x lower energy drift), Tropical-Semiring-Router (exact OOD shortest-path), Multi-Timescale-Homeostatic-Liquid-SSM, and passivity-preserving Redheffer-Scattering-Operator.</p></details></li>
+    <li class="fig"><details open><summary><b class="fig-n d-fine">JFC3P-14B-Oracle (v5 PASS)</b> 66/84 Arm C (78.57%, +21.43 pp over Base 14B 48/84), 15/15 long-context zero drift, 21/24 traps, 6/6 A1..A6 PASS</summary><p class="fig-src">Latest 14B checkpoint coupled to live buildc, numeric f64, and Three-Plate verification oracles on one RTX 4090, improving over JFC3P-7B-Oracle v4 (63/84 Arm C = 75.0%, 31 tool calls). v2's caught attention-layer drift (40/84, 10/15 longppl) stays public on the ledger above.</p></details></li>
+    <li class="fig"><details><summary><b class="fig-n d-fine">JFC3P-Titan-1M v2 &amp; INV-01 Symplectic Loom-Titan-1M</b> 10.331 GB RTX 4090 / 5.747 GB Edge at 1,000,000 tokens; INV-01 194.59 M loops/s</summary><p class="fig-src">One-million-token architecture paired with native BuildLang SOTA kernels: 194.59 M loops/s K=32 symplectic recurrence (2,893.98x lower energy drift than explicit Euler), 0.0812 ms 1M-token PLATO/NSA + MoltKV FNV-1a query (3/3 hits, 0.0 err), 5/5 planted fail-closed controls, 291.69x KV compression, and 99.85 tok/s decode.</p></details></li>
+    <li class="fig"><details><summary><b class="fig-n d-fine">Data Forge (Proof-Carrying Distillation)</b> 283,687.3 rows/s native BuildLang (158.2x Python), FIPS 180-4 SHA-256 + RFC 6962 Merkle</summary><p class="fig-src">Air-gapped, oracle-verified distillation pipeline sealing every emitted corpus row behind fail-closed sanitization (HIPAA Safe Harbor + Scientific SI + Search-From-The-Start), planted-fault trapping, and offline-verifiable RFC 6962 Merkle Dataset Cards.</p></details></li>
+    <li class="fig"><details><summary><b class="fig-n d-fine">Quantum 1,024-Qubit Stabilizer &amp; 6D MPS (N113)</b> Native BuildLang v2.1.0 Clifford tableau and tensor-network simulator</summary><p class="fig-src">Compiles natively via buildc with zero Python dependencies, executing 1,024-qubit stabilizer evolutions and 6D matrix-product-state contractions with bit-exact replay receipts.</p></details></li>
+    <li class="fig"><details><summary><b class="fig-n d-fine">Bio-Cybernetics &amp; Robotics MPC (N108)</b> Native cellular perturbation predictor surpassing CellGemma paired with Sim2Real closed-loop control</summary><p class="fig-src">Unites open-system physiological steady states, gap-junction signaling, cellular perturbation prediction, and real-time model-predictive robotics control inside verified BuildLang kernels.</p></details></li>
+    <li class="fig"><details><summary><b class="fig-n d-fine">Omnidomain Polymath (N114) &amp; Corpus Ceiling Harness (N117)</b> Two-Sieve verifier, O(T) Merkle prefix-DAG, CoW sandbox, and 37.5% structural model carver</summary><p class="fig-src">Cross-domain scientific solver and native verification harness enforcing fail-closed two-sieve proofs, O(T) Merkle prefix integrity, copy-on-write isolation, and deterministic structural model carving.</p></details></li>
+    <li class="fig"><details><summary><b class="fig-n d-fine">Multiphysics Liquid-Sand-Cloth-Layer Engine (N116) &amp; N118..N122</b> 122 certified omniverse kernels compiled natively by BuildLang v2.1.0</summary><p class="fig-src">Coupled MLS-MPM liquid and granular snow erosion, zero-dissipation vortices, 2D-to-3D VBD cloth, 35-layer RGBA decomposition, World-Distill (31,688.77x compression, 0.67 ms recall at 0 LLM tokens), Twenty-Video Symphony (20/20 timelines), and Corpus Code Amalgamation (458 repos, 395 papers, 20.32M LOC at 0 LLM tokens).</p></details></li>
+  </ul>
 </section>
 
 <section class="lp-sec" id="firewall" aria-labelledby="h-firewall">
-  <h2 id="h-firewall"><span class="d-3d">Tier-A evidence firewall</span></h2>
+  <h2 id="h-firewall"><span class="d-3d">Tier-A Evidence Firewall</span></h2>
   <p class="lp-lede">Nothing self-warrants. Every fine-tuned checkpoint is scored head-to-head against its unadapted base model on the same harness, with McNemar paired intervals and retired-null disclosures kept public.</p>
-  <p class="lp-limit">Example honest nulls kept public: (1) JFC3P-7B-Oracle v2 regressed to 40/84 (10/15 longppl) under full-layer LoRA before v3 froze attention heads (49/84 Arm C, 15/15 longppl), v4 closed the tool-invocation gap to 63/84 Arm C (75.0%, 31 tool calls), and JFC3P-14B-Oracle v5 reached 66/84 Arm C (78.57%, +21.43 pp vs Base 14B 48/84, 21/24 traps, 15/15 longppl); (2) Flywheel Local Coder 14B scored 136/164 (82.9%) vs Qwen 2.5 Coder 14B base at 141/164 (86.0%, p = 0.404) unguided, while coupling the same tier to live <code>buildc</code> lifted BuildLang pass rates from 16.67% to 95.83% (p = 4e-6).</p>
+  <p class="lp-limit">Honest nulls kept public: JFC3P-7B-Oracle v2 regressed to 40/84 (10/15 longppl) under full-layer LoRA before v3 froze attention heads (49/84 Arm C, 15/15 longppl), v4 closed the tool-invocation gap to 63/84 Arm C (75.0%, 31 tool calls), and JFC3P-14B-Oracle v5 reached 66/84 Arm C (78.57%, +21.43 pp vs Base 14B 48/84, 21/24 traps, 15/15 longppl). Flywheel Local Coder 14B scored 136/164 (82.9%) vs Qwen 2.5 Coder 14B base at 141/164 (86.0%, p = 0.404) unguided, while coupling the same tier to live <code>buildc</code> lifted BuildLang pass rates from 16.67% to 95.83% (p = 4e-6).</p>
 </section>
 
 <section class="lp-sec" id="datasets" aria-labelledby="h-datasets">
-  <h2 id="h-datasets"><span class="d-3d">Open datasets &amp; replay</span></h2>
+  <h2 id="h-datasets"><span class="d-3d">Open Datasets &amp; Replay</span></h2>
   <p class="lp-lede">Seven open verifiable datasets (DS-01 through DS-07), 30 empirical studies (12 published nulls), and 13 DOI-indexed records anchor every model experiment.</p>
   <p class="lp-ways-end"><a href="https://huggingface.co/spaces/zaindanaharper/jfc3p-oracle-demo" rel="noopener">Live HF Space (jfc3p-oracle-demo)</a> <a href="/research.html#src-experiments">Live SHA-256 Receipt Ledger (G9)</a> <a href="/architecture.html#datasets">Seven datasets</a> <a href="/findings/">30 Findings (12 nulls)</a> <a href="/analytics.html#src-analytics-flywheel-benchmark-record">Benchmark record</a> <a href="/tools.html">159 Public Repos</a></p>
 </section>
 
-<p class="lp-verified"><b>Verified</b> 2 December 2026: 8/8 NVIDIA L4 GPU Wave 1 and Wave 2 checkpoints (1,845,448 params, 7.46 MB: Sovereign-SSA-v1 100.0% RULER, DyLoMo-LayerFlow-v1 7.06x faster, ArcTactician-MCTS-v1 98.5% win rate, KleeneOracle-3V-v1 99.02% accuracy / 0.0% trap false accepts, BuildCost-HilbNet-v1 3.0x R2/KB, BuildStudio-PipeCoder-v1 100% manifold validity / 36.0x lower MSE, Impasto-KubelkaMunk-NeuralBrush-v1 +13.97 dB PSNR / 4.66x lower Delta-E, Carve-DyLoMo-CellPerturb-v1 37.5% FLOP savings / 0.8752 r), 122 certified omniverse kernels (N116 through N122), JFC3P-14B-Oracle v5 (66/84 Arm C = 78.57%, +21.43 pp vs Base 14B 48/84, 15/15 longppl zero drift, 21/24 traps, 6/6 A1..A6 PASS, live HF Space zaindanaharper/jfc3p-oracle-demo), INV-01 Symplectic Loom-Titan-1M (194.59 M loops/s native BuildLang), Data Forge native BuildLang (283,687.3 rows/s = 158.2x Python), Flywheel #566 PUCT + 34.99x Merkle trace compressor, and Three-Plate Oracle (115/115 recall, 0 false accepts). Every live benchmark links to a committed SHA-256 JSON receipt on <a href="/research.html#src-experiments">Experiments (G9)</a>.</p>
+<p class="lp-verified"><b>Verified</b> 2 December 2026: 8/8 NVIDIA L4 GPU checkpoints (1,845,448 params, 7.46 MB), 122 certified omniverse kernels (N116 through N122), N127 Sovereign Megastack &amp; Open API, JFC3P-14B-Oracle v5 (66/84 Arm C = 78.57%, 15/15 longppl zero drift, 21/24 traps), INV-01 Symplectic Loom-Titan-1M (194.59 M loops/s), Data Forge native BuildLang (283,687.3 rows/s), Flywheel #566 PUCT + 34.99x Merkle trace compressor, and Three-Plate Oracle (115/115 recall, 0 false accepts). Every live benchmark links to a committed SHA-256 JSON receipt on <a href="/research.html#src-experiments">Experiments (G9)</a>.</p>
 </article>
+
 <footer class="ds-prov" style="max-width:1360px;margin:32px auto;padding:18px clamp(20px,4vw,56px);"><span>Compiled natively by BuildLang 2.1.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture, <a href="/site-index.html">All 40 pages</a>, <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
 </main>
 </body>

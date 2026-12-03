@@ -1,4 +1,3 @@
-body.sx-body .gw-backdrop::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(66, 88, 120); mix-blend-mode: darken; }
 .sx { margin: clamp(36px, 5vw, 72px) 0; padding-top: clamp(20px, 3vw, 36px); border-top: 1px solid var(--line, rgba(244, 239, 230, .3)); }
 .sx > h2 { margin-top: 0; }
 .sx > p { max-width: 68ch; }
@@ -60,10 +59,10 @@ article.sx-marbled-active .sx.rm { margin: 0; padding-top: 14px; border-top: 1px
 .est-readouts dt{color:var(--soft);font-weight:600}
 .est-readouts dd{margin:0;overflow-wrap:anywhere}
 .est-status{margin:0;font-size:.88em;color:var(--soft)}
-.sx-body h1 .pf-mark{font:600 13px/1 var(--face-utility,monospace);letter-spacing:.16em;opacity:.72;margin-left:.4rem}
-.pg-jump{display:flex;flex-wrap:wrap;gap:2px 13px;margin:16px 0 0;padding:10px 0 0;border-top:1px solid var(--line,rgba(244,239,230,.3));font:600 .9em/1.3 var(--face-text,inherit)}
+.sx-body h1 .pf-mark{display:none}
+.pg-jump{display:flex;flex-wrap:wrap;gap:2px 16px;margin:8px 0 0;padding:0;font:600 .9em/1.3 var(--face-text,inherit)}
 .pg-jump a{display:inline-flex;align-items:center;min-height:40px}
-header.lp-head+.sx{margin-top:clamp(18px,2.5vw,28px)}
+header.lp-head+.sx{border-top:0;margin-top:clamp(18px,2.5vw,28px);padding-top:0}
 .wb-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin:14px 0 12px}
 .wb-toolbar input[type="search"]{flex:1 1 260px;max-width:440px;min-height:44px;padding:8px 4px;border:0;border-bottom:1.5px solid currentColor;background:transparent;color:inherit;font:500 1rem/1.3 var(--face-text,inherit)}
 .wb-toolbar input[type="search"]::placeholder{color:rgba(244,239,230,.72)}
@@ -78,7 +77,7 @@ header.lp-head+.sx{margin-top:clamp(18px,2.5vw,28px)}
 .wb-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line,rgba(244,239,230,.25))}
 .wb-list>li{display:grid;grid-template-columns:minmax(12rem,17rem) minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line,rgba(244,239,230,.22));transition:border-color .16s ease}
 .wb-list>li:hover,.wb-list>li:focus-within{border-bottom-color:currentColor}
-.wb-list>li[data-wb-active="true"]{border-left:2px solid currentColor;padding-left:12px}
+.wb-list>li[data-wb-active="true"]{background:color-mix(in srgb,currentColor 7%,transparent);padding-inline:10px}
 .wb-name{font-weight:700}
 .wb-desc{font-size:.92em;color:var(--soft);min-width:0;overflow-wrap:anywhere}
 .wb-desc code{font-family:var(--face-utility,monospace);font-size:.88em}

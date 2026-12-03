@@ -1,57 +1,47 @@
 OUT|publications.html
 ID|publications
-TITLE|Writing & Publications / Zain Dana Harper
-DESC|Complete catalog of signed essays, DOI-indexed preprints, empirical studies, talks, and technical records.
+TITLE|Writing & Publications - Zain Dana Harper
+DESC|Complete unabridged reading room hosting all 36 signed essays and multi-chapter books, 16 DOI-indexed papers, 36 empirical findings, and 35 drafting studies.
 CANON|https://harperz9.github.io/publications.html
 GROUND|sheet
 HUE|rsrch
 BODY_ATTR|data-v5-mount="sheet"
-EXTRA_HEAD|<link rel="stylesheet" href="/world/site/live-3d-worlds.css?v=world-20261202-v2">
-EXTRA_HEAD|<script type="module" src="/world/site/live-3d-worlds.js?v=world-20261202-v2"></script>
+EXTRA_HEAD|<link rel="stylesheet" href="/world/site/live-3d-worlds.css?v=world-20261202-v10">
+EXTRA_HEAD|<script type="module" src="/world/site/live-3d-worlds.js?v=world-20261202-v10"></script>
 H1|Writing & Publications
-LEDE|Complete catalog of signed essays, DOI-indexed preprints, empirical studies, talks, and technical records.
-META|Canonical Page|Hosted Directly in BuildLang v2.1.0
+LEDE|Read the complete unabridged corpus directly on this page: all 36 signed essays and multi-chapter books (315,000+ words across 71 chapters), 16 DOI-indexed academic papers, 36 preregistered empirical findings, and 35 measured drafting studies.
+META|36 Signed Essays & Multi-Chapter Books
+META|16 DOI Papers & 8 Systems Preprints
+META|36 Preregistered Empirical Findings
 WAY|#overview|Overview
 WAY|#wires-and-the-sacred|Wires &amp; the Sacred
 WAY|#memory-optics|Memory, Optics &amp; Culture
-SEC|overview|Writing · 36 Signed Essays, Preprints, Empirical Studies &amp; Archives
-P|Signed first-person essays on verification, historical accountability, lived memory, optics, and music, published alongside DOI-indexed systems papers and preregistered laboratory findings.
-P|What our experiments found, one finding per page: the result with its numbers and limits, the strongest objection, and the steps to repeat it. Thirty-six findings as of December 2026, twelve of them honest nulls: tests that failed, claims that did not hold, and errors of our own that we found and fixed.
-P|Series piece · 8 October 2026 Updated 15 October 2026
-P|From Hispaniola in 1514 to the Iran-Contra inquiry, the party that controlled the money wrote the first account of it. The record moved when an inquiry, a court, an archive or a reporter outside that party obtained it.
-P|Series piece · 8 October 2026 Updated 15 October 2026
-ITEM|Edition of 30 September 2026|canonical record|Edition of 30 September 2026
-ITEM|Edition of 23 September 2026|canonical record|Edition of 23 September 2026
-ITEM|Edition of 16 September 2026|canonical record|Edition of 16 September 2026
-ITEM|Edition of 9 September 2026|canonical record|Edition of 9 September 2026
-ITEM|Edition of 27 August 2026|canonical record|Edition of 27 August 2026
-ITEM|Edition of 25 August 2026|canonical record|Edition of 25 August 2026
-ITEM|Edition of 24 August 2026|canonical record|Edition of 24 August 2026
-ITEM|Conclusions on the edition of 23 September 2026|canonical record|Conclusions on the edition of 23 September 2026
-ITEM|A thermodynamic SDE recovers a matrix inverse|canonical record|A thermodynamic SDE recovers a matrix inverse
-ITEM|Biology Network Intelligence for Hyphal Context|canonical record|Biology Network Intelligence for Hyphal Context Protocols
-ITEM|Causal Research Workbench|canonical record|Causal Research Workbench
-ITEM|Conferred Existence|canonical record|research note
-ITEM|Embodied Sim-to-Real Proof Packets|canonical record|Embodied Sim-to-Real Proof Packets
-ITEM|Formal Replay Preflight for PDE Packets|canonical record|Formal Replay Preflight for PDE Packets
-ITEM|Hyphal Context Benchmark for Receipt Routing|canonical record|Hyphal Context Benchmark for Receipt Routing
-ITEM|Proof-Carrying Research Loops|canonical record|Proof-Carrying Research Loops
-ITEM|Quantum Error-Correction Proof Packets|canonical record|Quantum Error-Correction Proof Packets
-ITEM|Self-Given Is Not Self-Grounding|canonical record|Self-Given Is Not Self-Grounding
-ITEM|Sourcehood Without a Source|canonical record|The Arity Gap and the Free Will Debate
-ITEM|The Conservation of Faithfulness|canonical record|The Conservation of Faithfulness
-ITEM|The Seam That Holds While It Is Crossed|canonical record|The Seam That Holds While It Is Crossed
-ITEM|TI Morse Field Scope Integration|canonical record|TI Morse Field Scope Integration
-ITEM|Witness and Verification Under Bounded Rationali|canonical record|Witness and Verification Under Bounded Rationality
-ITEM|EMET|canonical record|An Authority-Incapable Byte-Level Integrity Witness Systems paper · PDF · DOI · build receipt · LaTeX source
-ITEM|BuildLang|canonical record|Accountable Compute via Typed Capability Effects Systems paper · PDF · DOI · build receipt · LaTeX source
+MOUNT|reader|publications
+SEC|overview|Complete Corpus Catalog: Essays, Multi-Chapter Books, Papers &amp; Findings
+P|Every essay, multi-chapter monograph, DOI-indexed systems paper, and preregistered laboratory finding is hosted word-for-word in the Reading Room above. Click any record below to open its full text immediately, switch chapters, or download typeset PDF and LaTeX source copies.
+P|Thirty-six empirical findings as of December 2026, twelve of them honest nulls: tests that failed, claims that did not hold, and errors of our own that we found and fixed.
+ITEM|No Receipt, No Accept|Multi-chapter book (9 chapters, 21,225 words)|Machines made claims almost free to produce while checking still costs what it always did; lays out the verification machinery and argues for opening it to everyone.
+ITEM|Pick the Lock for Everyone|Multi-chapter book (13 chapters)|Personal and philosophical monograph on inheritance, harm, forgiveness, accountable creation, and building verification tools that keep failures on the record.
+ITEM|A Witness Should Not Become a Ruler|Multi-chapter essay (3 parts)|Explains why a checking tool may witness whether bytes match while permission to act must stay with accountable people.
+ITEM|An Open Letter on Checking the Machines|Open letter &amp; pilot protocol (3 parts)|Proposes offline-repeatable receipts, advance boundaries on AI agent action, and accountable human hearings for automated decisions.
+ITEM|Models Propose, Oracles Dispose|Multi-chapter essay (4 parts)|Argues that no model output counts as evidence until an independent oracle the model does not control has the chance to reject it.
+ITEM|Who Knew First (Six-Part Series)|Investigation &amp; 127 numbered sources|Covers nine 2026 AI agent boundary incidents alongside companion historical and institutional essays on who keeps the logs and pays the referees.
+ITEM|EMET: An Authority-Incapable Byte-Level Integrity Witness|Systems paper (DOI 10.5281/zenodo.21230267)|Closed MATCH, DRIFT, and UNVERIFIABLE verdict lattice with offline receipts across Python, Rust, Node.js, and Go.
+ITEM|BuildLang: Accountable Compute via Typed Capability Effects|Systems paper (DOI 10.5281/zenodo.21231253)|Eight ambient capability effects enforced in function types with re-derivable codegen and scientific-runtime receipts.
+ITEM|Witness and Verification Under Bounded Rationality|Thesis (Full text &amp; PDF)|Examines how bounded observers distinguish witness checks from authority across software and institutional systems.
+ITEM|Sourcehood Without a Source: The Arity Gap and the Free Will Debate|Philosophy paper (DOI 10.5281/zenodo.24238724)|Argues that holding someone responsible addresses a party who can answer, tested against its strongest philosophical contraries.
+ITEM|Conferred Existence: Ontological Nihilism, the Speech-Act of Being, and the Standing of Made Minds|Philosophy paper (DOI 10.5281/zenodo.20773724)|Investigates received standing, responsibility, and the boundary between identity facts and moral permission.
+ITEM|The Conservation of Faithfulness|Working paper (DOI 10.5281/zenodo.24238755)|Formal study of faithfulness to a named criterion across lossy representations and multi-stage pipelines.
+ITEM|The Seam That Holds While It Is Crossed|Philosophy paper (DOI 10.5281/zenodo.24238743)|Tests transcendental arguments and steelman contraries across epistemology and agency.
+ITEM|Self-Given Is Not Self-Grounding|Philosophy paper (DOI 10.5281/zenodo.24238749)|Contested analysis separating experiential immediacy from ontological self-grounding.
+ITEM|Frontier Safety Briefing Editions (Aug to Sep 2026)|Seven archived editions &amp; conclusions|Public tracking of frontier AI safety commitments, incident evidence lanes, and verifiable receipts.
 SEC|wires-and-the-sacred|Wires and the Sacred: Catenary Dusk Grids, Threshold Space &amp; Visible Infrastructure
-P|A copper cable hung between two neighborhood timber poles settles under gravity into the catenary curve <code>y = a cosh(x / a)</code>, solved in 1691 by Huygens, Leibniz, and Bernoulli. Against an apricot-to-indigo dusk sky, accompanied by the 60Hz magnetostrictive hum of pole-mounted silicon-steel transformer cores, those sagging lines act like Ozu's pillow shots (<em>ma</em>) or a <em>torii</em> lintel: framing open sky while keeping the working grid out in the open where a line crew can trace and mend a fault before dark. Read the full cultural and physical study on <a href="/essays-history.html#wires-and-the-sacred">Provenance, History &amp; Craft</a>.
+P|A copper cable hung between two neighborhood timber poles settles under gravity into the catenary curve <code>y = a cosh(x / a)</code>, solved in 1691 by Huygens, Leibniz, and Bernoulli. Against an apricot-to-indigo dusk sky, accompanied by the 60Hz magnetostrictive hum of pole-mounted silicon-steel transformer cores, those sagging lines act like Ozu's pillow shots (<em>ma</em>) or a <em>torii</em> lintel: framing open sky while keeping the working grid out in the open where a line crew can trace and mend a fault before dark. Read the full essay in the Reading Room above or on <a href="/essays-history.html#wires-and-the-sacred">Provenance, History &amp; Craft</a>.
 SEC|memory-optics|Lived Memory, Physical Optics, 3CCD Prisms &amp; Archival Keepsakes
 P|Nobody remembers in clinical 4K. Human memory holds how light bent through a room, how warm air felt at dusk, and what endured across years. These essays and rendering studies pair physical optics (380nm to 780nm dispersion through glass lenses and variable apertures) with Sony VX2100 three-CCD dichroic prism color (0.932 soft highlight rolloff, clean dark contours), Chladni standing-wave sand nodal lines on cotton rag, and 1988-1991 VHS home-movie sunlight, explaining why we build archival and rendering tools that preserve real optical texture honestly.
-ITEM|<a href="/person.html#src-current-story">Current Story</a>|Visual Chronology|Seventeen images in the order they were made: lived sequence without synthetic framing.
-ITEM|<a href="/essays-history.html#wires-and-the-sacred">Wires and the Sacred</a>|Infrastructure, Optics &amp; Ma|How catenary overhead grids (<code>y = a cosh(x / a)</code>), 60Hz transformer hum, and Tadao Ando light-cuts turn visible repairable infrastructure into contemporary thresholds.
-ITEM|<a href="/essays-history.html">The Second Hearing &amp; LTJ Bukem</a>|Acoustics, Memory &amp; Space|Why spacious 1990s atmospheric drum and bass, analog tape floors (-44 to -49 dBFS), and unhurried cinema endure when hyper-compressed digital feeds evaporate.
-ITEM|<a href="/essays-verification.html">Borrowed Ground &amp; Low Water</a>|Stewardship &amp; Moral Fiction|What our tools and archives owe other people across generations, enacted across five eras in <a href="/low-water.html">Low Water</a>.
-VERIFIED|1 December 2026: every listing, DOI record, and feed entry in this hub is checked against publications/data/index.json and publications/data/sections.json by the site's publication contract suite.
+ITEM|<a href="/person.html#src-current-story">Current Story</a>|Visual chronology|Seventeen lived photographs in the order they were made, without synthetic framing.
+ITEM|<a href="/essays-history.html#wires-and-the-sacred">Wires and the Sacred</a>|Infrastructure, optics &amp; ma|How catenary overhead grids (<code>y = a cosh(x / a)</code>), 60Hz transformer hum, and Tadao Ando light-cuts turn visible repairable infrastructure into contemporary thresholds.
+ITEM|<a href="/essays-history.html#src-ltj-bukem-the-man-behind-the-atmosphere">The Second Hearing &amp; LTJ Bukem</a>|Acoustics, memory &amp; space|Why spacious 1990s atmospheric drum and bass, analog tape floors (-44 to -49 dBFS), and unhurried cinema endure when hyper-compressed digital feeds evaporate.
+ITEM|<a href="/essays-history.html#src-borrowed-ground">Borrowed Ground &amp; Low Water</a>|Stewardship &amp; moral fiction|What our tools and archives owe other people across generations, enacted across five eras in <a href="/low-water.html">Low Water</a>.
+VERIFIED|2 December 2026: all 36 essays and multi-chapter books, 16 DOI papers, 36 findings, and 35 studies are compiled word-for-word by BuildLang 2.1.0 (corpus_archive_builder.bld) and checked against publications/data/index.json and publications/data/sections.json.
 ANCHOR|research

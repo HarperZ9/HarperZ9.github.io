@@ -23,12 +23,13 @@
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-d5fd3d9e83">
-<link rel="stylesheet" href="/world/site/landmark.css?v=world-d5fd3d9e83">
-<link rel="stylesheet" href="/world/site/field.css?v=world-d5fd3d9e83">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-d5fd3d9e83">
-<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-d5fd3d9e83">
-<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-d5fd3d9e83">
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-b84b8ecee5">
+<link rel="stylesheet" href="/world/site/landmark.css?v=world-b84b8ecee5">
+<link rel="stylesheet" href="/world/site/field.css?v=world-b84b8ecee5">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-b84b8ecee5">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-b84b8ecee5">
+<link rel="stylesheet" href="/world/site/corpus-exhibit.css?v=world-b84b8ecee5">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-b84b8ecee5">
 <style>
 :root{--bld-bone:#F6F5F0;--bld-ink:#111318;--bld-amber:#8A4405;--bld-rule:rgba(17,19,24,0.16);}
 html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F0E8;--bld-amber:#E5A93C;--bld-rule:rgba(244,240,232,0.16);}
@@ -37,14 +38,16 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
 .bld-code{margin:14px 0;padding:14px 18px;border:1px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
 .ds-prov{margin-top:48px;padding-top:18px;border-top:1px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-d5fd3d9e83"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-d5fd3d9e83"></script>
-<script type="module" src="/world/site/exhibit-hall.js?v=world-d5fd3d9e83"></script>
-<script type="module" src="/world/buildui/buildui.js?v=world-d5fd3d9e83"></script>
-<link rel="stylesheet" href="/world/site/architecture.css?v=world-d5fd3d9e83">
-<script type="module" src="/world/site/architecture.js?v=world-d5fd3d9e83"></script>
+<script type="module" src="/world/ui/shell/shell.js?v=world-b84b8ecee5"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-b84b8ecee5"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-b84b8ecee5"></script>
+<script type="module" src="/world/site/corpus-exhibit.js?v=world-b84b8ecee5"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-b84b8ecee5"></script>
+<link rel="stylesheet" href="/world/site/architecture.css?v=world-b84b8ecee5">
+<link rel="stylesheet" href="/world/site/v10-specimen.css?v=world-b84b8ecee5">
+<script type="module" src="/world/site/architecture.js?v=world-b84b8ecee5"></script>
 </head>
-<body class="path world-home" data-hue="brass" data-compiled-by="buildlang-2.1.0">
+<body class="reading landmark" data-hue="brass" data-compiled-by="buildlang-2.1.0">
 <header class="o-hand o-said" aria-label="Site">
   <a class="skip" href="#main">Skip to the page</a>
   <a class="o-home" href="/">Zain Dana Harper</a>
@@ -92,7 +95,7 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
 <header class="ds-sheet-head">
   <h1 class="d-3d" data-hue="brass">Platform Architecture</h1>
   <p class="ds-lede">How 159 open repositories and native systems fit together: making checking cheaper than lying across BuildLang, Flywheel, The Playground, The Commons, and Articulate.</p>
-  <p class="ds-meta"><span>Canonical Page|Hosted Directly in BuildLang v2.1.0</span></p>
+  <p class="ds-meta"><span>Compiled natively in BuildLang v2.1.0</span></p>
   <nav class="ds-ways" aria-label="On this page">
     <a href="#overview">Overview</a>
     <a href="#lineage-rings">Six-Generation Lineage</a>
@@ -112,11 +115,9 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
     <li><span class="ds-term"><a href="/flywheel.html">L5: Verification, Civic Truth &amp; Craft</a><span class="ds-sub">Flywheel &middot; CMMNS &middot; Articulate &middot; BuildUI</span></span><span class="ds-gloss">Offline hash-chained receipts, 40/40 BuildLang-compiled interactive exhibit hall, 42 playable videos, and 8 resume tracks (<a href="/hire.html">Hire &amp; Resumes</a>).</span></li>
   </ul>
   <p>Select any platform in the diagram or button row to trace what it consumes, what it produces, and how its receipts cross into the other platforms. With scripts off, the full open ecosystem and every cross-platform flow remain listed in full below.</p>
-  <p>THE PLAYGRND / HarperZ9/superframe + raw</p>
-  <p>A deterministic rendering engine and multi-medium creative suite. One seed produces images, living type, plotter lines, sound, and 3D worlds, while the native C++ Direct3D 12, Vulkan, and WebGPU renderer checks real-time lighting passes against ray-traced and path-traced references.</p>
-  <p>Verified: 1 December 2026: BuildLang v2.1.0 self-hosted (GAPS=0) with N88 Daybreak Universal MCP, N89/N98 HyperSym-SDM (2.658 BPB CPU-only beating RTX 4090 Transformer), N90 Ring -1 RTL + Ring 0 BuildOS, N91 Math-Physics (398x FWHT / 346x Tropical), N92/N97 Fused GPU Ozaki-II (8.29x over RTX 4090 FP64, 120x more accurate), N93/N95 Debuild (192,797 funcs/s + debuild.exe), N96 Distillation &amp; TopK SAE (116x), N99 8-Strip Octahedral Impostors (70.17% overdraw collapse); Superframe Wave 2 DAW (254/254 tests); raw-rt9 Wave 1 (583/583 runtime checks) + RAW DX12 96/96 live moving-camera pass; and ecosystem_atlas.sqlite (287,847 lossless docs).</p>
+  <p>The Playground unifies Superframe and RAW DX12 into one deterministic rendering engine and multi-medium creative suite. One seed produces images, living type, plotter lines, sound, and 3D worlds, while the native C++ Direct3D 12, Vulkan, and WebGPU renderer checks real-time lighting passes against ray-traced and path-traced references.</p>
+  <p>Verified: 2 December 2026: BuildLang v2.1.0 self-hosted (GAPS=0) with N127 Sovereign Megastack &amp; Open API (BuildOS 6 HAL, Triple-Hybrid ML-KEM-1024 + ML-DSA-87 + SLH-DSA, BuildShield hot-patching, --airgap-lock with 0 ~ Network, 0 RWX JIT pages, BuildSheets 100K-cell DAG in 0.341 ms, 9-language 1-click migration in 0.195 ms at $0.00 tokens), N88 Daybreak Universal MCP, N89/N98/N104 HyperSym-SDM (1.799 BPB CPU-only), N90 Ring -1 RTL + Ring 0 BuildOS, N92/N97 Fused GPU Ozaki-II (8.29x over RTX 4090 FP64, 120x more accurate), N93/N95 Debuild (192,797 funcs/s), N99 8-Strip Octahedral Impostors (70.17% overdraw collapse), Superframe Wave 2 DAW (254/254 tests), and RAW DX12 v7.1.0 (583/583 runtime checks).</p>
   <p>Standalone tools and experiments have been consolidated into five super-project homes so shared checks, kernels, and releases stay in one tree.</p>
-  <p>A deterministic rendering engine and multi-medium creative suite. One seed produces images, living type, plotter lines, sound, and 3D worlds, while the native C++ Direct3D 12, Vulkan, and WebGPU renderer checks real-time lighting passes against ray-traced and path-traced references.</p>
   <ul class="ds-ledger">
     <li><span class="ds-term">Superframe<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Core multi-medium engine, marbled surfaces, Estuary Lantern, and consolidated colour, signal, and archive packages.</span></li>
     <li><span class="ds-term">RAW DX12 &amp; Native<span class="ds-sub">canonical record</span></span><span class="ds-gloss">Direct3D 12, Vulkan, and WebGPU renderer with RayQuery GI/RTAO, volumetric clouds, fluid fire/water, and 36 debug views.</span></li>

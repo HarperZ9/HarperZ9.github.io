@@ -2,10 +2,12 @@
    (buildlang.html, flywheel.html, superframe.html, cmmns.html, low-water.html).
    Zero text-shadow ghosting, wide 1280px architectural rhythm, AAA contrast. */
 
-body.landmark main {
+body.landmark main,
+body.sx-body main {
   max-width: 1280px;
   margin: 0 auto;
-  padding: clamp(88px, 11vh, 132px) clamp(20px, 4vw, 56px) 96px;
+  padding: clamp(92px, 11vh, 136px) clamp(20px, 4vw, 56px) 96px;
+  box-sizing: border-box;
 }
 
 .lp {
@@ -41,10 +43,7 @@ body.landmark main {
 }
 
 .lp .pf-mark {
-  font: 500 0.85rem/1 var(--face-mono, var(--face-utility));
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--bui-accent, var(--soft));
+  display: none;
 }
 
 .lp p {
@@ -146,10 +145,20 @@ body.landmark main {
 .lp-sec {
   display: grid;
   gap: 18px;
-  padding-block: clamp(48px, 8vh, 88px) 0;
-  margin-top: clamp(32px, 5vh, 56px);
+  padding-block: clamp(44px, 7vh, 80px) 0;
+  margin-top: clamp(32px, 5vh, 52px);
   border-top: 1px solid var(--line);
   scroll-margin-top: 72px;
+}
+
+/* Eliminate double horizontal hairline + empty void directly below header */
+.lp-head + .lp-sec,
+.lp-head + .sx,
+.lp-head + .v9-studio-section,
+.lp-head + .v10-plate-section {
+  border-top: 0;
+  margin-top: clamp(22px, 3.2vh, 36px);
+  padding-top: 0;
 }
 
 .lp-sec h2 {
