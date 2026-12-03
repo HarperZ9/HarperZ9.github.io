@@ -136,6 +136,7 @@ html[data-v5-scheme="rag-light"] .v3-flagship,
 
 html[data-v5-scheme="rag-light"] .v3-opening h1.v3-title,
 html[data-v5-scheme="rag-light"] .v3-flagship h1.v3-title,
+[data-v5-stage-scheme="rag-light"] h1,
 [data-v5-stage-scheme="rag-light"] h1.v3-title,
 .lp [data-v5-stage-scheme="rag-light"] h1.v3-title {
   color: #141210 !important;

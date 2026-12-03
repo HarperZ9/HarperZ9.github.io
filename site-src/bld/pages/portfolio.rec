@@ -1,68 +1,68 @@
 OUT|portfolio.html
 ID|portfolio
-TITLE|Engineering Portfolio & Upstream PRs / Zain Dana Harper
-DESC|41 merged upstream pull requests across 34 repositories (DeepEval, Pydantic AI, Datasette, TOMLKit, Biome), release receipts, income ledger, and private practice.
+TITLE|Engineering Portfolio & Upstream PRs - Zain Dana Harper
+DESC|41 merged upstream pull requests across 34 repositories (DeepEval, Pydantic AI, Datasette, TOMLKit, Biome), flagship platforms, and interactive repository exhibit.
 CANON|https://harperz9.github.io/portfolio.html
 GROUND|sheet
 HUE|brass
 H1|Engineering Portfolio
-LEDE|41 merged upstream pull requests across 34 repositories (DeepEval, Pydantic AI, Datasette, TOMLKit, Biome), release receipts, income ledger, and private practice.
-META|Canonical Page|Hosted Directly in BuildLang v2.1.0
-WAY|#projects|Live Projects
-WAY|#overview|Upstream PRs
-WAY|#consolidated|Hosted Work (5 records)
+LEDE|41 merged upstream pull requests across 34 external repositories alongside the complete interactive exhibit of all 159 public repositories, live flagship monorepos, BuildLang kernels, Lean 4 formal proofs, and WebAssembly demonstrations.
+META|41 Merged Upstream Pull Requests
+META|5 Unified Flagship Platforms & 452 Live Modules
+WAY|#projects|Live Platforms
+WAY|#overview|Upstream Pull Requests
+WAY|#consolidated|Portfolio Records
+MOUNT|exhibit|portfolio
 SEC|projects|Flagship Platforms &amp; Live Project Navigation
 P|<img class="xh-hero-plate" src="/media/showcase-2026-12/hero-playground-2026-12.png" width="1600" height="480" decoding="async" alt="The Playground and Superframe Pacific Northwest basalt fjord rendered at 16x-SSAA on RTX 4090.">
-P|Click any platform below to open its interactive surface, live demos, or verification ledger.
-ITEM|<a href="/buildlang.html">BuildLang v2.1.0</a>|Self-hosted (GAPS=0) &middot; N88-N99|Stage-2 zero-C 5-ISA compiler, N88 Daybreak MCP, N89/N98 HyperSym-SDM (2.658 BPB CPU-only), N90 Ring -1/0, N91 Math-Physics (398x/346x), N92/N97 Ozaki-II (8.29x FP64, 120x accuracy), N93/N95 Debuild (192,797 funcs/s), N96 TopK SAE (116x), and 112/112 live MIT WASM modules.
-ITEM|<a href="/flywheel.html">The Flywheel v2.2.0</a>|33 packages &middot; 287,847 atlas docs|Self-hosted AI workstation, <code>ecosystem_atlas.sqlite</code> (287,847 lossless docs), <code>durable_log_rag</code>, Three-Plate Verification Oracle (115/115 recall, 0 false accepts), RLVR v14, and playable lane demos.
-ITEM|<a href="/cmmns.html">The Commons (CMMNS)</a>|178K+ corpus &middot; 32 MIT WASM|Local-first browser extension surfacing source provenance and C2PA Content Credentials across nine platforms.
-ITEM|<a href="/playground/">The Playground</a> &amp; <a href="/studio.html">Multimedia Studio</a>|Unified creative field &middot; 34 WASM engines|Estuary continuous property bus, Native DX12/Vulkan/WebGPU rendering, Type Forge, Shaders, Sound, and browser-native Studio.
-ITEM|<a href="/superframe.html">Superframe 40/40 &amp; RAW DX12</a>|Wave 2 DAW (254/254) &middot; raw-rt9 (583/583)|Deterministic multi-medium rendering, N99 8-Strip Octahedral Impostors (70.17% overdraw cut), 5 playable 1080p engine films, interactive optical split, and Elder ENB (1,004,693 Nexus Mods downloads).
-ITEM|<a href="/low-water.html">Low Water</a>|3D narrative civ &amp; moral-settlement|Deterministic BuildLang simulation rules under spectral atmospheric lighting.
-ITEM|<a href="/security.html">Security &amp; Defensive Assurance</a>|N86 PQC &middot; MIR verifiers|ML-KEM NTT, LLL/Babai, <code>--no-ub-arith</code>, <code>phantom</code>, <code>emet</code>, and <code>Accountable Surface</code> RFC 9421.
-ITEM|<a href="/findings/">Empirical Findings</a> &amp; <a href="/explainers.html">Explainer Films</a>|30 studies &middot; 13 DOIs &middot; 31 lessons|Interactive charts, 12 explicit null results, motion films, and <a href="/night-school.html">Night School</a>.
-SEC|overview|Zain Dana Harper: Upstream Pull Requests &amp; Portfolio Brief
-P|Every pull request I have sent to a project I do not own, with its outcome.
-P|Download portfolio brief: <a href="/career/Zain-Dana-Harper-Portfolio-Brief.pdf" download>PDF</a> &middot; <a href="/career/Zain-Dana-Harper-Portfolio-Brief.docx" download>DOCX</a> &middot; <a href="/career/Zain-Dana-Harper-Portfolio-Brief.txt" download>Plain text</a> &middot; <a href="/career/Zain-Dana-Harper-Portfolio-Brief.md" download>Markdown</a>
-P|I have sent 82 pull requests to 66 projects I do not own. Maintainers merged 41, 20 are open, and 21 were closed without merge. Of the merged, 38 change code, tests or documentation and 3 add one line to a public tool list. Read from the GitHub API on 2026-11-14 (UTC).
-P|Open is not accepted: an open pull request counts only once a maintainer merges it. The contribution census holds the same record as data.
-P|Five unified platforms consolidate the standalone repositories into shared monorepos, documented on the <a href="/architecture.html">Five-Platform Architecture</a> page; current versions for Index, Gather, Forum, BuildLang, EMET, Crucible, Calibrate Pro and Phantom are in <a href="/tools.html">Tools &amp; Repos</a>.
-P|Targeted one-page resumes on <a href="/hire.html">Hire &amp; Resumes</a> (AI evaluation, graphics and tools, systems director, support and QA, policy, fellowship, and arboriculture), plus the <a href="/cv.html">Full CV</a>.
-ITEM|smdysk/cc-parachute #12 , merged 2026-11-04. Wro|canonical record|smdysk/cc-parachute #12 , merged 2026-11-04. Wrote the filler strategy and cost ceiling section of a benchmark design document.
-ITEM|gkroiz/agent-interp-envs #55 , merged 2026-09-17|canonical record|gkroiz/agent-interp-envs #55 , merged 2026-09-17. Corrected documentation and comments about one experiment arm and resume behaviour. Six lines.
-ITEM|simonw/datasette #2861 , merged 2026-09-08. Gave|canonical record|simonw/datasette #2861 , merged 2026-09-08. Gave each non-blocking write its own task id. The id had been a constant.
-ITEM|YoadElkayam/mcp-fuse #9 , merged 2026-09-05. Add|canonical record|YoadElkayam/mcp-fuse #9 , merged 2026-09-05. Added conformance fixtures and negative controls that expose a retry identity gap after a dropped response.
-ITEM|tylerjrbuell/reactive-agents-ts #202 , merged 20|canonical record|tylerjrbuell/reactive-agents-ts #202 , merged 2026-09-05. Made path traversal rejections name the working root and the relative-path rule. What is refused is unchanged.
-ITEM|biomejs/biome #11518 , merged 2026-08-29. Fixed|canonical record|biomejs/biome #11518 , merged 2026-08-29. Fixed the formatter so the TypeScript declare modifier prints before accessibility modifiers.
-ITEM|hsaghir/looplet #109 , merged 2026-08-28. Added|canonical record|hsaghir/looplet #109 , merged 2026-08-28. Added a migration recipe with a runnable example and one regression contract.
-ITEM|freelawproject/litigant-portal #820 , merged 202|canonical record|freelawproject/litigant-portal #820 , merged 2026-08-25. Documented how to run the database-free fast tests. Documentation only, three lines.
-ITEM|Hebbian-Robotics/hflow #157 , merged 2026-08-25.|canonical record|Hebbian-Robotics/hflow #157 , merged 2026-08-25. Added a test that compares the episodes view columns with the reserved-column list and reports drift in both directions.
-ITEM|dgenio/agentfence #262 , merged 2026-08-21. Adde|canonical record|dgenio/agentfence #262 , merged 2026-08-21. Added a document that maps AIUC-1 review questions to controls and evidence.
-ITEM|dgenio/agentfence #261 , merged 2026-08-21. Prec|canonical record|dgenio/agentfence #261 , merged 2026-08-21. Precomputed the rule lookup order so a lookup allocates and sorts nothing per call. Match behaviour is unchanged.
-ITEM|dgenio/agentfence #253 , merged 2026-08-21. Adde|canonical record|dgenio/agentfence #253 , merged 2026-08-21. Added a deterministic large-trace benchmark baseline for rule evaluation.
-ITEM|WagnerAgent/awesome-mcp-servers-devops #55 , mer|canonical record|WagnerAgent/awesome-mcp-servers-devops #55 , merged 2026-08-20. List entry: one line naming Project Telos.
-ITEM|community-shaders/skyrim-community-shaders #2663|canonical record|community-shaders/skyrim-community-shaders #2663 , merged 2026-08-19. Added three setting names so two ENB presets are recognised. Data only, seven lines.
-ITEM|vectorvoyager358/voxwire #44 , merged 2026-08-15|canonical record|vectorvoyager358/voxwire #44 , merged 2026-08-15. Added an offline test of a degraded voice turn through the websocket handler, with a replay fixture.
-ITEM|sundeep-dayalan/sentient-trader #53 , merged 202|canonical record|sundeep-dayalan/sentient-trader #53 , merged 2026-08-14. Added a replay mode, set in configuration, that runs a deterministic stub when no model key is present.
-ITEM|haeliotang/agent-runtime-observatory #42 , merge|canonical record|haeliotang/agent-runtime-observatory #42 , merged 2026-08-11. Made committed golden traces content-only, so recording twice leaves a clean diff.
-ITEM|open-multi-agent/open-multi-agent #452 , merged|canonical record|open-multi-agent/open-multi-agent #452 , merged 2026-07-29. Added a conformance test for four mid-task recovery cases.
-ITEM|redxzeta/runtrail #154 , merged 2026-07-25. Kept|canonical record|redxzeta/runtrail #154 , merged 2026-07-25. Kept the bridge startup diagnostic in the MCP initialize response and bounded startup to five seconds.
-ITEM|tylerjrbuell/reactive-agents-ts #197 , merged 20|canonical record|tylerjrbuell/reactive-agents-ts #197 , merged 2026-07-22. Moved replayed-step capture into a harness handle, a follow-up to pull request 196.
-ITEM|michalstrnadel/scorekeeper #7 , merged 2026-07-2|canonical record|michalstrnadel/scorekeeper #7 , merged 2026-07-21. Added a file-lock fallback and UTF-8 file handling for Windows, plus one local model report.
-ITEM|adammmmmm/LoopCompass #19 , merged 2026-07-21. A|canonical record|adammmmmm/LoopCompass #19 , merged 2026-07-21. Added evaluation benchmark fixtures and a script that renders a metric report from receipts.
-ITEM|AjnasNB/maqam #28 , merged 2026-07-20. Added an|canonical record|AjnasNB/maqam #28 , merged 2026-07-20. Added an offline contract test for Google ADK FunctionTool routing, covering the allowed case and the policy-denied case.
-ITEM|0xzr/freellmpool #79 , merged 2026-07-20. Added|canonical record|0xzr/freellmpool #79 , merged 2026-07-20. Added a command-line test fixture for capacity status edge cases, isolated from local credentials.
-ITEM|Liuyanfeng1234/governance-spec #1 , merged 2026-|canonical record|Liuyanfeng1234/governance-spec #1 , merged 2026-07-20. Added JSON fixtures and a validator that reject duplicate keys before canonicalization.
-SEC|consolidated|Hosted Work &amp; Consolidated Records (5)
-P|All 5 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.
+P|Open any flagship platform below or explore every module directly inside the Interactive Exhibit above.
+ITEM|<a href="/buildlang.html">BuildLang v2.1.0</a>|Self-hosted (GAPS=0), N88 to N128|Stage-2 zero-C 5-ISA compiler, BuildOS Ring -1/0 microkernel, Zero-Token 1-Click Enterprise Migration (COBOL-85 COMP-3 to SQL), Triple-Hybrid PQC (ML-KEM-1024, ML-DSA-87, SLH-DSA), Lean 4.36 --trust=0 proofs, HyperSym-SDM, Ozaki-II, Debuild, and 112+ live MIT WASM modules.
+ITEM|<a href="/flywheel.html">The Flywheel v2.2.0</a>|33 packages, 287,847 atlas docs|Self-hosted AI workstation, <code>ecosystem_atlas.sqlite</code>, <code>durable_log_rag</code>, Three-Plate Verification Oracle (115/115 recall, 0 false accepts), RLVR v14, and playable lane demos.
+ITEM|<a href="/cmmns.html">The Commons (CMMNS)</a>|178K+ corpus, 32 MIT WASM|Local-first browser extension surfacing source provenance and C2PA Content Credentials across nine platforms.
+ITEM|<a href="/playground/">The Playground</a> &amp; <a href="/studio.html">Multimedia Studio</a>|Unified creative field, 34 WASM engines|Estuary continuous property bus, Native DX12/Vulkan/WebGPU rendering, Type Forge, Shaders, Sound, and browser-native Studio.
+ITEM|<a href="/superframe.html">Superframe 40/40 &amp; RAW DX12</a>|Wave 2 DAW (254/254), raw-rt9 (583/583)|Deterministic multi-medium rendering, 47 bit-exact BuildLang native renderers, N99 8-Strip Octahedral Impostors (70.17% overdraw cut), 5 playable 1080p engine films, and Elder ENB (1.01M+ Nexus Mods downloads).
+ITEM|<a href="/low-water.html">Low Water</a>|3D narrative civilization &amp; moral settlement|Deterministic BuildLang simulation rules under spectral atmospheric lighting.
+ITEM|<a href="/security.html">Security &amp; Defensive Assurance</a>|PQC, Air-Gap &amp; MIR verifiers|ML-KEM-1024, ML-DSA-87, SLH-DSA, LLL/Babai, <code>--airgap-lock</code>, <code>--no-ub-arith</code>, BuildShield, <code>phantom</code>, <code>emet</code>, and <code>Accountable Surface</code> RFC 9421.
+ITEM|<a href="/findings/">Empirical Findings</a> &amp; <a href="/explainers.html">Explainer Films</a>|36 findings, 16 DOI papers, 31 lessons|Interactive charts, 12 explicit null results, motion films, and <a href="/night-school.html">Night School</a>.
+SEC|overview|Upstream Pull Requests &amp; Portfolio Brief
+P|Every pull request sent to an external project I do not own, recorded with its outcome. Download the portfolio brief: <a href="/career/Zain-Dana-Harper-Portfolio-Brief.pdf" download>PDF</a>, <a href="/career/Zain-Dana-Harper-Portfolio-Brief.docx" download>DOCX</a>, <a href="/career/Zain-Dana-Harper-Portfolio-Brief.txt" download>Plain text</a>, or <a href="/career/Zain-Dana-Harper-Portfolio-Brief.md" download>Markdown</a>.
+P|I have sent 82 pull requests to 66 external projects: maintainers merged 41, 20 remain open, and 21 closed without merge. Of the merged contributions, 38 change code, tests, or documentation and 3 add one line to a public tool index. Read from the GitHub API on 2026-11-14 (UTC). Open is never counted as accepted.
+P|Five unified platforms consolidate standalone tools into shared monorepos (<a href="/architecture.html">Five-Platform Architecture</a>); targeted one-page resumes sit on <a href="/hire.html">Hire &amp; Resumes</a> alongside the <a href="/cv.html">Full CV</a>.
+ITEM|smdysk/cc-parachute #12|Merged 2026-11-04|Wrote the filler strategy and cost ceiling section of a benchmark design document.
+ITEM|gkroiz/agent-interp-envs #55|Merged 2026-09-17|Corrected documentation and comments about one experiment arm and resume behavior.
+ITEM|simonw/datasette #2861|Merged 2026-09-08|Gave each non-blocking write its own task ID instead of reusing a constant.
+ITEM|YoadElkayam/mcp-fuse #9|Merged 2026-09-05|Added conformance fixtures and negative controls exposing a retry identity gap after a dropped response.
+ITEM|tylerjrbuell/reactive-agents-ts #202|Merged 2026-09-05|Updated path traversal rejections to name the working root and relative-path rule without altering refusal semantics.
+ITEM|biomejs/biome #11518|Merged 2026-08-29|Fixed the formatter so TypeScript declare modifiers print before accessibility modifiers.
+ITEM|hsaghir/looplet #109|Merged 2026-08-28|Added a migration recipe with a runnable example and regression contract.
+ITEM|freelawproject/litigant-portal #820|Merged 2026-08-25|Documented how to run database-free fast tests.
+ITEM|Hebbian-Robotics/hflow #157|Merged 2026-08-25|Added a contract test comparing episodes view columns with reserved columns and reporting bidirectional drift.
+ITEM|dgenio/agentfence #262|Merged 2026-08-21|Added a control-mapping document linking AIUC-1 review questions to concrete evidence.
+ITEM|dgenio/agentfence #261|Merged 2026-08-21|Precomputed rule lookup order to eliminate per-call allocations and sorting while preserving match semantics.
+ITEM|dgenio/agentfence #253|Merged 2026-08-21|Added a deterministic large-trace benchmark baseline for rule evaluation.
+ITEM|WagnerAgent/awesome-mcp-servers-devops #55|Merged 2026-08-20|Added Project Telos to the public MCP devops index.
+ITEM|community-shaders/skyrim-community-shaders #2663|Merged 2026-08-19|Added three setting names so two ENB presets are recognized cleanly.
+ITEM|vectorvoyager358/voxwire #44|Merged 2026-08-15|Added an offline test for degraded voice turns through the WebSocket handler with a replay fixture.
+ITEM|sundeep-dayalan/sentient-trader #53|Merged 2026-08-14|Added a deterministic replay stub mode when no external model API key is configured.
+ITEM|haeliotang/agent-runtime-observatory #42|Merged 2026-08-11|Made committed golden traces content-only so repeated recordings produce clean diffs.
+ITEM|open-multi-agent/open-multi-agent #452|Merged 2026-07-29|Added conformance tests covering four mid-task recovery scenarios.
+ITEM|redxzeta/runtrail #154|Merged 2026-07-25|Preserved bridge startup diagnostics in MCP initialize responses and bounded startup to five seconds.
+ITEM|tylerjrbuell/reactive-agents-ts #197|Merged 2026-07-22|Moved replayed-step capture into a dedicated harness handle following PR #196.
+ITEM|michalstrnadel/scorekeeper #7|Merged 2026-07-21|Added Windows file-lock fallback, UTF-8 file handling, and a local model report.
+ITEM|adammmmmm/LoopCompass #19|Merged 2026-07-21|Added evaluation benchmark fixtures and a receipt-driven metric report renderer.
+ITEM|AjnasNB/maqam #28|Merged 2026-07-20|Added offline contract tests for Google ADK FunctionTool routing covering allowed and policy-denied paths.
+ITEM|0xzr/freellmpool #79|Merged 2026-07-20|Added CLI capacity-status edge-case test fixtures isolated from local credentials.
+ITEM|Liuyanfeng1234/governance-spec #1|Merged 2026-07-20|Added JSON fixtures and a validator rejecting duplicate keys prior to canonicalization.
+SEC|consolidated|Portfolio Evidence &amp; Accountability Records (5)
+P|Direct portfolio, catalog, income, and private-practice boundaries preserved with stable anchor IDs.
 ANCHOR|src-catalog
-ITEM|Product catalog · Zain Dana Harper|catalog.html|This registry is the detailed evidence view. The product map is the compact route with one entry per product; this page can repeat a product under secondary domains so its evidence and boundaries stay visible in context. Model routing, agent execution, and durable workflow state.
+ITEM|Product Catalog|catalog.html|Detailed evidence view indexing model routing, agent execution, durable workflow state, and secondary domain boundaries across all platforms.
 ANCHOR|src-dossier
-ITEM|Zain Dana Harper: Dossier|dossier.html|Start with Who I am for personal background, convictions, and craft, Platform Architecture for how the full open ecosystem and eight pipelines connect, Hire and Resume for one-page resumes and cover letters in HTML, PDF, Designed PDF, DOCX, plain text, and Markdown, and Portfolio or Full CV for full supporting evidence. Third-party accepted work comes first (41 merged pull requests across 34 external repositories): Python Grimp (#303, #304, #305), DeepEval (#2822), Pydantic AI (#6205), Datasette (#2815, #2861),...
+ITEM|Engineering Dossier|dossier.html|Consolidates personal background, the five-platform architecture, targeted one-page resumes, and all 41 merged upstream pull requests across 34 external repositories including Grimp, DeepEval, Pydantic AI, Datasette, TOMLKit, and Biome.
 ANCHOR|src-income-ledger
-ITEM|Zain Dana Harper / Income ledger|income-ledger.html|No income from this work has been received yet. The table stays empty until the first payment, grant or credit arrives. An application is not income. The independence policy lists every open application, with its request and status. An entry appears here only when money or credits arrive.
+ITEM|Income Ledger|income-ledger.html|No income from this work has been received yet; entries are recorded only when a payment, grant, or credit actually arrives rather than upon application.
 ANCHOR|src-overview
-ITEM|Products · Zain Dana Harper|overview.html|This page is the compact product map: one entry per product under its primary domain. The evidence registry is separate and may list the same product under additional domains with its source evidence and limitations. Model routing, agent execution, and durable workflow state.
+ITEM|Products Map|overview.html|Compact one-entry-per-product route organizing every platform under its primary engineering domain.
 ANCHOR|src-private-practice
-ITEM|Authorized private security practice|private-practice.html|For work that fits this boundary, start with the public hiring map or email . State the role, the lawful basis, and the review objective at a high level.
+ITEM|Authorized Private Security Practice|private-practice.html|For authorized defensive assurance engagements, contact via the public hiring map stating role, lawful basis, and high-level review objective.
+VERIFIED|2 December 2026: all 41 merged upstream pull requests and 452 live repository/package/kernel modules are synchronized with /career/open-source-census.json and /system/corpus/repos-kernels-full.json.

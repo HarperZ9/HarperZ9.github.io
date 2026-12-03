@@ -1,20 +1,40 @@
 OUT|papers.html
 ID|papers
-TITLE|DOI Preprints & 10-Paper Decet / Zain Dana Harper
-DESC|All thirteen DOI-indexed preprints and the ten-paper BuildLang/Flywheel systems decet with full abstracts, claims, and verification commands.
+TITLE|DOI Preprints & Systems Papers - Zain Dana Harper
+DESC|All 16 DOI-indexed academic papers and the 8-paper BuildLang and Flywheel technical systems preprint suite readable word-for-word with PDF and LaTeX source downloads.
 CANON|https://harperz9.github.io/papers.html
 GROUND|sheet
 HUE|rsrch
-H1|DOI Preprints & 10-Paper Systems Decet
-LEDE|All thirteen DOI-indexed preprints and the ten-paper BuildLang/Flywheel systems decet with full abstracts, claims, and verification commands.
-META|Canonical Page|Compiled by BuildLang v2.1.0
+H1|DOI Preprints & Technical Systems Papers
+LEDE|Read all 16 DOI-indexed systems, philosophy, and verification papers word-for-word alongside the 8-paper BuildLang, BuildOS, Flywheel, and Superframe technical preprint suite, complete with Zenodo DOIs, typeset PDFs, and LaTeX source downloads.
+META|16 DOI-Indexed Full-Text Papers
+META|8 Technical Systems Preprints (79 Receipts)
+META|Compiled by BuildLang v2.1.0
 WAY|#overview|Overview
-WAY|#consolidated|Hosted Work (2 records)
-SEC|overview|DOI Preprints &amp; 10-Paper Systems Decet
-P|All thirteen DOI-indexed preprints and the ten-paper BuildLang/Flywheel systems decet with full abstracts, claims, and verification commands.
-SEC|consolidated|Hosted Work &amp; Consolidated Records (2)
-P|All 2 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.
+WAY|#doi-papers|All 16 DOI Papers
+WAY|#consolidated|Systems Preprints &amp; Published Work
+MOUNT|reader|papers
+SEC|overview|Full-Text Academic Papers &amp; Offline-Verifiable Preprints
+P|Every paper below is readable word-for-word inside the Reading Room above, extracted directly from its Markdown manuscript or LaTeX source by BuildLang 2.1.0 alongside its deposited PDF, TeX file, and Zenodo DOI link.
+SEC|doi-papers|Deposited Systems, Verification &amp; Philosophy Papers (16)
+ITEM|BuildLang: Accountable Compute via Typed Capability Effects|DOI 10.5281/zenodo.21231253|Eight ambient capability effects tracked through function types and closures, supplying re-derivable codegen and scientific-runtime receipts (<a href="/papers/buildlang-capability-effects.pdf">PDF</a>, <a href="/papers/tex/buildlang-capability-effects.tex">LaTeX</a>).
+ITEM|EMET: An Authority-Incapable Byte-Level Integrity Witness|DOI 10.5281/zenodo.21230267|Closed MATCH, DRIFT, and UNVERIFIABLE integrity verdict lattice verified across four independent language implementations (<a href="/papers/emet-integrity-witness.pdf">PDF</a>, <a href="/papers/tex/emet-integrity-witness.tex">LaTeX</a>).
+ITEM|Witnessed Independence: Recording Whether a Verifier Graded Its Own Work|DOI 10.5281/zenodo.21232206|Structural provenance format distinguishing self-graded claims from independently verified receipts (<a href="/papers/witnessed-independence.pdf">PDF</a>, <a href="/papers/tex/witnessed-independence.tex">LaTeX</a>).
+ITEM|Proof Packets: A Derive-Don't-Trust Envelope for Accountable Agent Actions|DOI 10.5281/zenodo.21231406|Compact evidence envelope requiring downstream verifiers to recompute load-bearing verdicts from primary artifacts (<a href="/papers/proof-packets.pdf">PDF</a>, <a href="/papers/tex/proof-packets.tex">LaTeX</a>).
+ITEM|The Personhood-Gate Handoff: Drawing the Automation Boundary at the False-Signal Line|DOI 10.5281/zenodo.21234475|Operational boundary separating deterministic machine checks from human authority where false signals carry moral stakes (<a href="/papers/personhood-gate-handoff.pdf">PDF</a>, <a href="/papers/tex/personhood-gate-handoff.tex">LaTeX</a>).
+ITEM|Re-Perceived Effects: A Well-Formedness Contract for Accountable Actuation|DOI 10.5281/zenodo.21231311|Formal contract verifying that observed environmental state after actuation matches declared capability intent (<a href="/papers/re-perceived-effects.pdf">PDF</a>, <a href="/papers/tex/re-perceived-effects.tex">LaTeX</a>).
+ITEM|Faithfulness to a Named Criterion Is the Conserved Quantity Across Lossy Substrates|DOI 10.5281/zenodo.22768398|Formal note characterizing criterion faithfulness under lossy compression and representation transforms (<a href="/papers/faithfulness-conserved-quantity.pdf">PDF</a>, <a href="/papers/tex/faithfulness-conserved-quantity.tex">LaTeX</a>).
+ITEM|Sourcehood Without a Source: The Arity Gap and the Free Will Debate|DOI 10.5281/zenodo.24238724|Contested philosophy paper distinguishing two-place answerability from one-way behavioral control (<a href="/papers/arity-gap.pdf">PDF</a>, <a href="/papers/tex/arity-gap.tex">LaTeX</a>).
+ITEM|The Seam That Holds While It Is Crossed|DOI 10.5281/zenodo.24238743|Contested epistemology paper testing transcendental forcing arguments against their strongest contraries (<a href="/papers/forcing-argument.pdf">PDF</a>, <a href="/papers/tex/forcing-argument.tex">LaTeX</a>).
+ITEM|Self-Given Is Not Self-Grounding|DOI 10.5281/zenodo.24238749|Contested philosophical analysis separating first-person givenness from ontological aseity (<a href="/papers/self-given.pdf">PDF</a>, <a href="/papers/tex/self-given.tex">LaTeX</a>).
+ITEM|The Conservation of Faithfulness|DOI 10.5281/zenodo.24238755|Working paper testing conservation laws for criterion faithfulness across multi-stage verification chains (<a href="/papers/conservation-of-faithfulness.pdf">PDF</a>, <a href="/papers/tex/conservation-of-faithfulness.tex">LaTeX</a>).
+ITEM|Conferred Existence: Ontological Nihilism, the Speech-Act of Being, and the Standing of Made Minds|DOI 10.5281/zenodo.20773724|Full philosophy monograph examining received existence, conferred standing, and ethical bounds on made minds (<a href="/papers/conferred-existence-paper.pdf">PDF</a>, <a href="/papers/tex/conferred-existence-paper.tex">LaTeX</a>).
+ITEM|Witness and Verification Under Bounded Rationality|Thesis manuscript|Bounded-rationality thesis connecting witness verdicts, institutional incentives, and formal verification (<a href="/papers/witness-and-verification.pdf">PDF</a>, <a href="/papers/tex/witness-and-verification.tex">LaTeX</a>).
+ITEM|The Witnessing Spine|DOI 10.5281/zenodo.20778927|Archived research corpus and structural foreword unifying the philosophy and software verification stack (<a href="/papers/witnessing-spine.pdf">PDF</a>, <a href="/papers/tex/witnessing-spine.tex">LaTeX</a>).
+SEC|consolidated|Technical Systems Preprints &amp; Published Work Ledger
+P|Full abstracts, receipt catalogue IDs, and SHA-256 claim hashes for the eight-paper technical systems suite and the complete public publication census.
 ANCHOR|src-playground-papers
-ITEM|Technical Research Papers: Eight-Paper Systems Octet / Zain Dana Harper|playground/papers/index.html|Showing 8/8 papers / Track: All tracks / Offline preprints (zero external uploads) Catalog SHA-256: d66d9fb8c90348d0788c0dc... / 8 papers, 79 verified receipts
+ITEM|Technical Research Papers: Eight-Paper Systems Suite|playground/papers/index.html|Eight offline-verifiable technical preprints spanning BuildLang Zero-C 5-ISA compilation, Flywheel accountable RSI, bit-exact DX12 rendering, BuildOS microkernels, post-quantum enclaves, verifier-guided RLVR, BFT consensus logs, and MIR compile-time verifiers backed by 79 verified receipts.
 ANCHOR|src-published-work
-ITEM|Zain Dana Harper / Published work|published-work.html|Every public release, package, paper, essay, briefing and packet, read from GitHub, PyPI, npm, crates.io, Zenodo and the live site on November 2, 2026. Private and unreleased work is not listed. Machine-readable copy: harperz9.github.io/career/published-work.json raw (April 12, 2026); wol-pi (April 12, 2026); anomaly-kernels (June 12, 2026); consulting-template-kit (June 16, 2026); proof-surface (June 17, 2026); proof-surface-report (June 17, 2026); behavior-transform.io (June 18, 2026); accountable-engine...
+ITEM|Complete Published Work Census|published-work.html|Every public release, package, paper, essay, briefing, and packet verified across GitHub, PyPI, npm, crates.io, Zenodo, and this site. Machine-readable copy hosted at <a href="/career/published-work.json">/career/published-work.json</a>.
+VERIFIED|2 December 2026: all 16 DOI papers and 8 technical preprints are compiled into /system/corpus/papers-studies-findings.json with full readable prose, PDF links, and LaTeX source pointers.

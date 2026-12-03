@@ -347,6 +347,155 @@
   max-width: 62ch;
 }
 
+/* N128 Pure-BuildLang Path-Traced Hero Plates & Watertight GLB CAD Gallery */
+.v10-n128-sec {
+  display: grid;
+  gap: 18px;
+  padding: clamp(28px, 4.5vh, 48px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.v10-n128-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+
+.v10-n128-head h2,
+.v10-n128-head h3 {
+  margin: 0;
+  font: 800 clamp(1.45rem, 2.6vw, 2.15rem)/1.12 var(--face-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.v10-n128-head p {
+  margin: 0;
+  max-width: 66ch;
+  font: 400 0.95rem/1.58 var(--face-text);
+  color: var(--soft);
+}
+
+.v10-n128-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 26px);
+  align-items: start;
+}
+
+.v10-n128-grid.is-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.v10-n128-card {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.v10-n128-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: #0d121a;
+}
+
+.v10-n128-card figcaption {
+  display: grid;
+  gap: 6px;
+  font: 400 0.87rem/1.5 var(--face-text);
+  color: var(--soft);
+}
+
+.v10-n128-card figcaption strong {
+  font: 700 0.98rem/1.28 var(--face-display);
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+
+.v10-n128-dl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.v10-glb-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  font: 600 0.78rem/1.3 var(--face-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  color: var(--v10-seaglass);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+:root[data-theme="light"] .v10-glb-link {
+  color: var(--v10-prussian);
+}
+
+.v10-glb-link:hover,
+.v10-glb-link:focus-visible {
+  color: var(--v10-witness);
+}
+
+/* Chamber V sits over a dark twilight catenary canvas in both themes: keep light archival ink */
+body.world-home .ae-chamber .v10-n128-sec {
+  padding: clamp(24px, 3.6vh, 40px) clamp(18px, 2.8vw, 34px);
+  background: rgba(11, 15, 23, 0.78);
+  border: 1px solid rgba(244, 240, 232, 0.16);
+}
+body.world-home .ae-chamber .v10-n128-head h2,
+body.world-home .ae-chamber .v10-n128-head h3,
+body.world-home .ae-chamber .v10-n128-card figcaption strong { color: #f4f0e8; }
+body.world-home .ae-chamber .v10-n128-head p,
+body.world-home .ae-chamber .v10-n128-card figcaption { color: rgba(244, 240, 232, 0.84); }
+body.world-home .ae-chamber .v10-n128-sec .v10-glb-link { color: #7ce0d8; }
+body.world-home .ae-chamber .v10-n128-sec .v10-glb-link:hover { color: #f5b95b; }
+
+/* Clean drafting-sheet controls on /cmmns.html #try */
+.ct { display: grid; gap: 14px; max-width: 72ch; margin: 28px 0 36px; }
+.ct-label-for { font: 600 0.82rem/1.3 var(--face-mono, ui-monospace, monospace); color: var(--soft); }
+.ct textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 120px;
+  padding: 12px 14px;
+  font: 400 0.96rem/1.55 var(--face-text);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  resize: vertical;
+}
+.ct-actions { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
+.ct-actions button,
+.ct-file {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 14px;
+  font: 600 0.84rem/1 var(--face-mono, ui-monospace, monospace);
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  cursor: pointer;
+}
+.ct-actions button:hover,
+.ct-file:hover { border-color: var(--ink); }
+.ct-file input[type="file"] { display: none; }
+.ct-hint { font: 400 0.84rem/1.4 var(--face-text); color: var(--soft); }
+
 /* ============================================================================
    5. ARCHITECTURAL LEDGER & SHEET NORMALIZATION (architecture.html, security.html)
    ============================================================================ */
@@ -373,6 +522,8 @@
 .ds-sheet-head + .ds-sec { border-top: 0; margin-top: clamp(20px, 3vh, 32px); padding-top: 0; }
 .ds-sec h2 { margin: 0; font: 800 clamp(1.65rem, 3vw, 2.4rem)/1.08 var(--face-display); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
 .ds-sec > p { margin: 0; max-width: 68ch; font: 400 0.98rem/1.62 var(--face-text); color: var(--soft); }
+.ds-sheet-head:has(+ .ce-root) { border-bottom: 0; padding-bottom: 8px; }
+.ds-sec > p:has(.xh-hero-plate) { max-width: 100%; }
 .xh-hero-plate { display: block; width: 100%; max-width: 1120px; height: auto; border: 1px solid var(--line); }
 .ds-ledger { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); }
 .ds-ledger > li {
@@ -403,7 +554,9 @@ body.world-home .v10-home-band {
   .v10-triptych,
   .v10-mig-panes,
   .v10-spec-grid,
-  .v10-render-gallery { grid-template-columns: minmax(0, 1fr); }
+  .v10-render-gallery,
+  .v10-n128-grid.is-pair { grid-template-columns: minmax(0, 1fr); }
+  .v10-n128-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .v10-megastack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .v10-specimen-cell { border-right: 0; border-bottom: 1px solid var(--line); }
   .v10-specimen-cell:last-child { border-bottom: 0; }
@@ -413,7 +566,8 @@ body.world-home .v10-home-band {
 }
 
 @media (max-width: 560px) {
-  .v10-megastack-grid { grid-template-columns: minmax(0, 1fr); }
+  .v10-megastack-grid,
+  .v10-n128-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 html.plain .v10-plate-canvas { display: none !important; }

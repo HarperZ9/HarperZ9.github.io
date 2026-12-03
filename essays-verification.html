@@ -5,29 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>Essays on Verification & Accountability / Zain Dana Harper</title>
-<meta name="description" content="Twelve signed essays on verification, planted-fault oracles, receipts, sandboxes, referees, and honest measurement hosted directly in full substance.">
+<title>Essays on Verification & Accountability - Zain Dana Harper</title>
+<meta name="description" content="Full unabridged signed essays and multi-chapter monographs on verification, planted-fault oracles, receipts, sandboxes, referees, and honest measurement.">
 <link rel="canonical" href="https://harperz9.github.io/essays-verification.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zain Dana Harper">
-<meta property="og:title" content="Essays on Verification & Accountability / Zain Dana Harper">
-<meta property="og:description" content="Twelve signed essays on verification, planted-fault oracles, receipts, sandboxes, referees, and honest measurement hosted directly in full substance.">
+<meta property="og:title" content="Essays on Verification & Accountability - Zain Dana Harper">
+<meta property="og:description" content="Full unabridged signed essays and multi-chapter monographs on verification, planted-fault oracles, receipts, sandboxes, referees, and honest measurement.">
 <meta property="og:url" content="https://harperz9.github.io/essays-verification.html">
 <meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=8faf90e0d393">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Essays on Verification & Accountability / Zain Dana Harper">
-<meta name="twitter:description" content="Twelve signed essays on verification, planted-fault oracles, receipts, sandboxes, referees, and honest measurement hosted directly in full substance.">
+<meta name="twitter:title" content="Essays on Verification & Accountability - Zain Dana Harper">
+<meta name="twitter:description" content="Full unabridged signed essays and multi-chapter monographs on verification, planted-fault oracles, receipts, sandboxes, referees, and honest measurement.">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-20261202-v2">
-<link rel="stylesheet" href="/studies/studies.css?v=world-20261202-v2">
-<link rel="stylesheet" href="/world/site/depth.css?v=world-20261202-v2">
-<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-20261202-v2">
-<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-20261202-v2">
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-20261202-v10">
+<link rel="stylesheet" href="/studies/studies.css?v=world-20261202-v10">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-20261202-v10">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-20261202-v10">
+<link rel="stylesheet" href="/world/site/corpus-exhibit.css?v=world-20261202-v10">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-20261202-v10">
 <style>
 :root{--bld-bone:#F6F5F0;--bld-ink:#111318;--bld-amber:#8A4405;--bld-rule:rgba(17,19,24,0.16);}
 html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F0E8;--bld-amber:#E5A93C;--bld-rule:rgba(244,240,232,0.16);}
@@ -36,10 +37,11 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
 .bld-code{margin:14px 0;padding:14px 18px;border:1px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.88rem/1.55 var(--face-mono,ui-monospace,monospace);overflow-x:auto;}
 .ds-prov{margin-top:48px;padding-top:18px;border-top:1px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
 </style>
-<script type="module" src="/world/ui/shell/shell.js?v=world-20261202-v2"></script>
-<script type="module" src="/world/site/hand-scroll.js?v=world-20261202-v2"></script>
-<script type="module" src="/world/site/exhibit-hall.js?v=world-20261202-v2"></script>
-<script type="module" src="/world/buildui/buildui.js?v=world-20261202-v2"></script>
+<script type="module" src="/world/ui/shell/shell.js?v=world-20261202-v10"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-20261202-v10"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-20261202-v10"></script>
+<script type="module" src="/world/site/corpus-exhibit.js?v=world-20261202-v10"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-20261202-v10"></script>
 </head>
 <body class="reading ds-sheet" data-hue="rsrch" data-compiled-by="buildlang-2.1.0">
 <header class="o-hand o-said" aria-label="Site">
@@ -77,70 +79,92 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#090C12;--bld-ink:#F4F
 <article class="st" id="essays-verification">
 <header class="ds-sheet-head">
   <h1>Essays: Verification & Accountability</h1>
-  <p class="ds-lede">Twelve signed essays on verification, planted-fault oracles, receipts, sandboxes, referees, and honest measurement hosted directly in full substance.</p>
-  <p class="ds-meta"><span>Canonical Page|Compiled by BuildLang v2.1.0</span></p>
+  <p class="ds-lede">All verification and accountability essays, multi-chapter books, open letters, and incident dossiers hosted word-for-word in the Reading Room below. Click any work or ledger row to read every chapter in full.</p>
+  <p class="ds-meta"><span>Full Unabridged Multi-Chapter Books & Essays</span><span>Compiled by BuildLang v2.1.0</span></p>
   <nav class="ds-ways" aria-label="On this page">
     <a href="#overview">Overview</a>
-    <a href="#consolidated">Hosted Work (12 records)</a>
+    <a href="#consolidated">All Verification Essays (17 works)</a>
   </nav>
 </header>
 
+<div data-corpus-reader="essays-verification"></div>
 <section class="ds-sec" id="overview" aria-labelledby="h-overview">
-  <h2 id="h-overview">Essays: Verification &amp; Accountability</h2>
-  <p>Twelve signed essays on verification, planted-fault oracles, receipts, sandboxes, referees, and honest measurement hosted directly in full substance.</p>
+  <h2 id="h-overview">Verification, Planted-Fault Oracles &amp; Accountable Systems</h2>
+  <p>Every essay below is available word-for-word in the Reading Room above with full chapter navigation, search, and offline-verified provenance. No summary replaces the primary text.</p>
 </section>
 
 <section class="ds-sec" id="consolidated" aria-labelledby="h-consolidated">
-  <h2 id="h-consolidated">Hosted Work &amp; Consolidated Records (12)</h2>
-  <p>All 12 records previously served as standalone pages are hosted directly below in full readable substance with stable anchor IDs.</p>
-  <span id="src-a-check-it-cannot-predict" aria-hidden="true"></span>
+  <h2 id="h-consolidated">Complete Verification &amp; Accountability Ledger (17 works)</h2>
+  <p>Click any title below to load the full unabridged text directly into the Reading Room above. All legacy anchor IDs remain stable for deep links.</p>
+  <span id="src-no-receipt-no-accept" aria-hidden="true"></span>
   <ul class="ds-ledger">
-    <li><span class="ds-term">A Check It Cannot Predict · Zain Dana Harper<span class="ds-sub">a-check-it-cannot-predict.html</span></span><span class="ds-gloss">In the record on people and institutions, a check that is certain and runs outside the actor's control does more than an announced watcher. The record on trained AI models shows that review cues get learned, and no study found compares a stated watcher with real random audit inside training. This piece lays out the record and then the design of a test that could answer the question before anyone relies on the claim. No part of the test has run. Who Knew First is a record of nine 2026 incidents in which an AI...</span></li>
+    <li><span class="ds-term">No Receipt, No Accept<span class="ds-sub">no-receipt-no-accept.html</span></span><span class="ds-gloss">Nine-chapter monograph arguing that no confident machine-generated claim should be accepted until it arrives with evidence an independent stranger can re-check offline.</span></li>
   </ul>
   <span id="src-a-witness-should-not-become-a-ruler" aria-hidden="true"></span>
   <ul class="ds-ledger">
-    <li><span class="ds-term">A witness should not become a ruler · Editorial essay<span class="ds-sub">a-witness-should-not-become-a-ruler.html</span></span><span class="ds-gloss">In short. This essay explains the software I build and the rule it follows: a checking tool, which the essay calls a witness, can report whether a record still matches what was saved, and permission to act on that record comes from people who can answer for the choice. The rule matters to anyone affected by an automated action, because an intact record can still lead to a wrong decision. The essay applies it to each published tool, then to teaching and to outside review, and asks researchers, teachers and...</span></li>
+    <li><span class="ds-term">A Witness Should Not Become a Ruler<span class="ds-sub">a-witness-should-not-become-a-ruler.html</span></span><span class="ds-gloss">Three-part editorial essay establishing the boundary between a witness tool that reports byte integrity and the accountable human judgment required to act on a record.</span></li>
   </ul>
   <span id="src-checking-the-machines" aria-hidden="true"></span>
   <ul class="ds-ledger">
-    <li><span class="ds-term">An open letter on checking the machines · Zain Dana Harper<span class="ds-sub">checking-the-machines.html</span></span><span class="ds-gloss">This open letter asks what a person can do when an answer made with AI help affects them and they have no usable way to question it. It proposes a receipt, a record that lets them repeat the checks where possible and, when a check can run on their own computer, run it without asking the producer's permission. It also asks for limits, set in advance, on what an AI agent (a system that takes actions on a computer) may do, and for someone at the organization with the power to hear an objection and change the...</span></li>
+    <li><span class="ds-term">An Open Letter on Checking the Machines<span class="ds-sub">checking-the-machines.html</span></span><span class="ds-gloss">Open letter, pilot protocol, and revision note proposing repeatable offline receipts, pre-declared capability limits on AI agents, and accessible human review.</span></li>
   </ul>
   <span id="src-models-propose-oracles-dispose" aria-hidden="true"></span>
   <ul class="ds-ledger">
-    <li><span class="ds-term">Models Propose, Oracles Dispose · Zain Dana Harper<span class="ds-sub">models-propose-oracles-dispose.html</span></span><span class="ds-gloss">AI models now produce drafts and answers at almost no cost. This essay argues that none of that output should count as evidence until an independent check, one the model does not control, has had the chance to reject it. The title calls that check an oracle. A rejection stops the claim and is written down when it happens. This matters because people cite and build on what they trust, so an unchecked claim passes into every later use. Sections 2 to 4 show how I build that check into my own software, and section...</span></li>
-  </ul>
-  <span id="src-no-receipt-no-accept" aria-hidden="true"></span>
-  <ul class="ds-ledger">
-    <li><span class="ds-term">No Receipt, No Accept · Zain Dana Harper<span class="ds-sub">no-receipt-no-accept.html</span></span><span class="ds-gloss">Machines can now write confident, expert-sounding claims at almost no cost. This essay argues that no claim should be accepted until it comes with evidence a stranger could check again, and it asks who gains and who pays as the technology spreads. When someone hands you a claim, ask what it was checked against, and by what, that they did not build; the last section asks you to check this essay the same way. I have only ever needed one rule, and every tool I have built is some version of it: a system is not...</span></li>
+    <li><span class="ds-term">Models Propose, Oracles Dispose<span class="ds-sub">models-propose-oracles-dispose.html</span></span><span class="ds-gloss">Four-part essay laying out why model drafts must pass through an independent deterministic oracle that records every rejection before downstream use.</span></li>
   </ul>
   <span id="src-the-sandbox-was-never-just-a-box" aria-hidden="true"></span>
   <ul class="ds-ledger">
-    <li><span class="ds-term">The Sandbox Was Never Just a Box · Zain Dana Harper<span class="ds-sub">the-sandbox-was-never-just-a-box.html</span></span><span class="ds-gloss">Question. What should count as the edge of a test environment when AI agents can reach each other through shared services? Finding. This essay argues that the edge should include the relationships the agents can reach and the tools that record what they do.</span></li>
+    <li><span class="ds-term">The Sandbox Was Never Just a Box<span class="ds-sub">the-sandbox-was-never-just-a-box.html</span></span><span class="ds-gloss">Editorial analysis arguing that the real boundary of an agent test environment includes shared services, inter-agent relationships, and the instruments recording behavior.</span></li>
+  </ul>
+  <span id="src-a-check-it-cannot-predict" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">A Check It Cannot Predict<span class="ds-sub">a-check-it-cannot-predict.html</span></span><span class="ds-gloss">Series investigation examining why certain, external, unannounced checks outperform announced watchers, paired with an experimental test design for trained AI models.</span></li>
   </ul>
   <span id="src-the-summary-is-not-the-record" aria-hidden="true"></span>
   <ul class="ds-ledger">
-    <li><span class="ds-term">The Summary Is Not The Record<span class="ds-sub">the-summary-is-not-the-record.html</span></span><span class="ds-gloss">When an AI agent finishes a job, all of its work gets compressed into a few clean paragraphs, and this essay argues that those paragraphs should not be the thing we trust. Before anyone asks for trust, the record behind them should be open to inspection: the claims, what the agent read and changed, and the checks that ran. The essay lays out a small public check that marks each claim as supported, no longer supported or impossible to check, and it asks you to send a case where that check fails . The summary is...</span></li>
+    <li><span class="ds-term">The Summary Is Not the Record<span class="ds-sub">the-summary-is-not-the-record.html</span></span><span class="ds-gloss">Argues that closing agent summaries should never stand in for the underlying trace of claims, reads, writes, and verification checks, paired with a public audit protocol.</span></li>
   </ul>
   <span id="src-the-timestamp-is-not-the-order" aria-hidden="true"></span>
   <ul class="ds-ledger">
-    <li><span class="ds-term">The Timestamp Is Not the Order · Zain Dana Harper<span class="ds-sub">the-timestamp-is-not-the-order.html</span></span><span class="ds-gloss">Question. What does a timestamp establish about which event happened first? Finding. A representation can be sortable while its clock error remains unknown. Message relations and justified time intervals can supply separate ordering evidence.</span></li>
+    <li><span class="ds-term">The Timestamp Is Not the Order<span class="ds-sub">the-timestamp-is-not-the-order.html</span></span><span class="ds-gloss">Atlas essay showing why sortable timestamps still carry unknown clock error and how causal message relations and justified intervals supply separate ordering evidence.</span></li>
   </ul>
   <span id="src-verified-is-not-trustworthy" aria-hidden="true"></span>
   <ul class="ds-ledger">
-    <li><span class="ds-term">Verified Is Not Trustworthy · Zain Dana Harper<span class="ds-sub">verified-is-not-trustworthy.html</span></span><span class="ds-gloss">There is a move we make constantly and rarely notice. A system verifies something (a signature checks out, a certificate is current, a backtest looks strong, a transaction is valid on-chain), and on the strength of that verification, we trust the thing. We treat the check and the trust as one act. They are not. A check confirms a narrow, technical fact. Trust is a claim about a much larger property the check does not actually establish. Most of the time the gap between them is harmless. Sometimes it is where...</span></li>
+    <li><span class="ds-term">Verified Is Not Trustworthy<span class="ds-sub">verified-is-not-trustworthy.html</span></span><span class="ds-gloss">Examines the recurring leap across finance, security, and AI from a narrow technical verification check to an unwarranted claim of broad trustworthiness.</span></li>
   </ul>
   <span id="src-what-the-formula-counts" aria-hidden="true"></span>
   <ul class="ds-ledger">
-    <li><span class="ds-term">What the Formula Counts · Zain Dana Harper<span class="ds-sub">what-the-formula-counts.html</span></span><span class="ds-gloss">Question. What changes when a document receives a lower reading-grade score? Finding. The formula’s counted features change. That result does not directly show what a reader understood or could do.</span></li>
+    <li><span class="ds-term">What the Formula Counts<span class="ds-sub">what-the-formula-counts.html</span></span><span class="ds-gloss">Atlas essay analyzing why lowering a document's readability score alters counted surface features without directly demonstrating reader comprehension or capability.</span></li>
   </ul>
   <span id="src-what-the-label-changes" aria-hidden="true"></span>
   <ul class="ds-ledger">
-    <li><span class="ds-term">What the Label Changes · Zain Dana Harper<span class="ds-sub">what-the-label-changes.html</span></span><span class="ds-gloss">Question. What does a label change when someone looks at abstract art? Finding. Text that describes a painting, or explains what it is about, can change where people look later and make the work seem less complicated. How much people like the work, and how interested they are, may stay the same.</span></li>
+    <li><span class="ds-term">What the Label Changes<span class="ds-sub">what-the-label-changes.html</span></span><span class="ds-gloss">Visual perception essay documenting how wall text describing abstract art shifts gaze patterns and perceived complexity while leaving enjoyment largely unchanged.</span></li>
   </ul>
   <span id="src-who-pays-the-referees" aria-hidden="true"></span>
   <ul class="ds-ledger">
-    <li><span class="ds-term">Who Pays the Referees · Zain Dana Harper<span class="ds-sub">who-pays-the-referees.html</span></span><span class="ds-gloss">Every party that checks frontier AI models, from small nonprofit evaluators to government institutes, depends on the labs it checks for at least one of four things: access to the model, compute, money, or the right to publish what it found. That dependence is built into the work and will not go away. The useful question is whether the terms of each dependence are published, so that anyone can audit them. Today some are and most are not. Who Knew First is a record of nine 2026 incidents in which an AI agent...</span></li>
+    <li><span class="ds-term">Who Pays the Referees<span class="ds-sub">who-pays-the-referees.html</span></span><span class="ds-gloss">Investigates how frontier AI evaluators depend on the labs they audit for model access, compute, funding, or publication rights, and calls for public disclosure of those terms.</span></li>
   </ul>
+  <span id="src-the-unbundling" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The Unbundling<span class="ds-sub">the-unbundling.html</span></span><span class="ds-gloss">Systems essay arguing that verification, memory, retrieval, and execution must separate from monolithic model hosts into inspectable local primitives.</span></li>
+  </ul>
+  <span id="src-frontier-safety-openai-hugging-face-incident" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">The OpenAI and Hugging Face Incident: An Essay<span class="ds-sub">frontier-safety-openai-hugging-face-incident.html</span></span><span class="ds-gloss">Three-part analytical account reconstructing the August 2026 frontier-safety incident across independent public evidence lanes.</span></li>
+  </ul>
+  <span id="src-briefings-2026-08-26-openai-hugging-face-incident" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Five Evidence Lanes, One OpenAI and Hugging Face Incident<span class="ds-sub">briefings/2026-08-26-openai-hugging-face-incident/</span></span><span class="ds-gloss">Complete five-lane evidentiary dossier documenting timelines, primary sources, and open disputes from the August 2026 incident.</span></li>
+  </ul>
+  <span id="src-frontier-safety" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Frontier Safety Briefing<span class="ds-sub">frontier-safety.html</span></span><span class="ds-gloss">Archival index of public frontier-safety briefings tracking lab commitments, disclosure receipts, and empirical conclusions.</span></li>
+  </ul>
+  <span id="src-why" aria-hidden="true"></span>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Why It Is Built This Way<span class="ds-sub">why.html</span></span><span class="ds-gloss">Architectural note explaining the design convictions behind local-first execution, offline receipts, and publishing honest null results.</span></li>
+  </ul>
+  <p class="verified"><b>Verified</b> 2 December 2026: all 17 verification essays and multi-chapter books are extracted word-for-word from author sources into /system/corpus/essays-full.json by BuildLang 2.1.0.</p>
 </section>
 
 <footer class="ds-prov"><span>Compiled natively by BuildLang 2.1.0 (<code>site-src/bld/site_compiler.bld</code>)</span><span>Canonical 40-page architecture, <a href="/site-index.html">All 40 pages</a>, <a href="/credits.html">Credits &amp; Licenses</a></span></footer>
