@@ -1,28 +1,25 @@
 # Zain Dana Harper
-**AI Evaluation, Research Synthesis & Systems Direction**
+Kent, WA | zaindharper@gmail.com | https://harperz9.github.io | https://github.com/HarperZ9
 
-Seattle, WA (Local / Hybrid / Remote Open) | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper | orcid.org/0009-0001-7175-5393
+December 4, 2026
 
-**Date:** November 26, 2026
-**Target:** AI Labs, Evaluation Teams & Deep-Tech Systems Leaders
-**Subject:** Application: AI Evaluation, Research Synthesis & Systems Direction
+Hiring Team,
 
-Dear Hiring Lead,
+I am applying for roles in AI evaluation, compiler engineering, verification infrastructure, and real-time rendering systems. I work as an independent sole proprietor in Kent, Washington after eleven years in Pacific Northwest production arboriculture and thirteen years of self-taught programming. Every system I build is local-first, open to offline audit, and tested against planted failing controls.
 
-My best work happens where architecture, empirical verification, and cross-domain synthesis meet. Rather than treating AI systems as black-box demos, I specify tight invariants, direct multi-agent and human workflows against deterministic oracles, and publish both what breaks and what holds. Recently I trained and evaluated JFC3P-7B-Oracle-v1 (4.68 GB Q4_K_M), lifting adversarial trap rejection from 16.67% to 95.83% (+79.16 pp, Fisher exact p = 4e-6) under Arm C, while my Three-Plate verification suite caught 115/115 planted defects with 0 false accepts where single-plate checks caught 6.09%.
+My core work connects two open platforms. BuildLang v2.10.0 is a self-hosted deterministic compiler targeting native x86-64, WebAssembly (with a bit-exact fdlibm math prelude and persistent globals), C, and five GPU shader backends. Flywheel v2.5.0 is a 34-package verification platform with a pure BuildLang Three-Plate oracle (`115/115` planted-defect recall, `0` false accepts against `6.09%` for single-plate review) and cryptographic `engine-receipt/1` trails.
 
-Across five consolidated open-source platforms and 159 public repositories (including bio-research and crypto-margins), I connect deep technical infrastructure with real-world grounding: the 12-target BuildLang v2.1.0 compiler (Universal Hourglass lifters, V5 e-graph superoptimizer at 1.88x to 2.59x -O3 with 0.0 error, 1.18M-record corpus engine in 156 ms / 86 MB RSS, and BuildDB qdb.exe at 2.89 MB / 0/500 fuzz); Rowan unified local/subscription/API routing (46.73% AVTR-4R token savings); RAW DX12 Wave 72 (522/522 runtime tests, 14/14 DXC SM 6.10 shaders) and Elder ENB (1,004,693 downloads); CMMNS (1,735 tests); fail-closed 1-command installers; and a 14.45M-file / 6.01M-word FTS5 (3.66 ms) multimodal engine. Across 30 empirical studies (13 Zenodo DOIs), I published 12 null results openly to guard against metric overfitting.
+On local hardware, I trained and evaluated both language models and compact specialist architectures under head-to-head parity rules:
+- **JFC3P-14B-Oracle v5** reached `66/84` (`78.57%`) on the sealed 84-item Arm C holdout (`+21.43 pp` over Base 14B at `48/84`, `15/15` long-context zero drift, `21/24` trap resistance; live at `huggingface.co/spaces/zaindanaharper/jfc3p-oracle-demo`).
+- **JFC3P-7B-Oracle v1 and v4** lifted live `buildc` compile-test-repair from `16.67%` to `95.83%` (`+79.16 pp`, `p = 4e-6`) and scored `63/84` (`75.0%`) on the sealed holdout. When an intermediate `v2` checkpoint regressed under full-layer LoRA (`40/84`), the external oracle caught it and I published the failure on the public ledger before freezing attention heads for `v3`.
+- **Eight NVIDIA L4 checkpoints and HyperSym-SDM Pass 4** demonstrated parity wins on targeted tasks: `Sovereign-SSA-v1` hit `100.0%` multi-hop RULER recall vs `0.78%` baseline, `KleeneOracle-3V-v1` hit `99.02%` epistemic accuracy with `0.0%` trap false accepts vs `63.58%` BCE, and CPU-only `HyperSym-SDM` hit `1.799 BPB` at `0 MB` VRAM against `3.014 BPB` for a 3.28M-parameter RTX 4090 Causal Transformer.
 
-I also bring practical team reliability from outside tech: 11 years leading commercial tree-care crews under high-hazard conditions taught me how to communicate clearly, verify load paths before cutting, and stay calm under pressure. In open source, external maintainers across 34 repositories (DeepEval, Pydantic AI, AgentFence, python-grimp/grimp, Datasette, TOMLKit, Biome) have merged 41 of my pull requests.
+On the graphics side, I authored **Elder ENB** (`1,011,193` total downloads and `181,597` unique downloads on Nexus Mods) and built **Superframe v2.4.0**, whose pure BuildLang WebAssembly 3D Viewport runs UE6-style dirty-tracked GPU caching, five shading modes, Forma B-Rep CAD compilation, and LOD baking. I have also contributed 41 merged pull requests across 34 external repositories, including DeepEval, Pydantic AI, AgentFence, and Datasette.
 
-I do my strongest work on real architecture, evaluation, and synthesis problems rather than timed trivia quizzes. Every system, benchmark, and cryptographic receipt is public at harperz9.github.io and github.com/HarperZ9. I would welcome a 15-minute live walkthrough of a work sample or a scoped, practical evaluation task directly relevant to your roadmap.
+I bring field-tested operational discipline, direct written communication, and inspectable code. I would welcome the chance to walk through any repository, benchmark replay script, or live demo with your team.
 
-**Selected Verified Proof Points:**
-- **Verification & Model Proof:** JFC3P-7B-Oracle-v1 (95.83% trap reject, p = 4e-6), NOH-4 (78.0x recovery win), Three-Plate (115/115, 0 FP).
-- **Systems & External Proof:** 12-target BuildLang + V5 e-graph (1.88x-2.59x -O3), 1.18M-record engine (156 ms / 86 MB), Rowan router, 159 public repos, 30 studies (12 nulls), and 41 merged external PRs.
-
-Best regards,
+Sincerely,
 
 Zain Dana Harper
-zaindharper@gmail.com
-harperz9.github.io
+Sole Proprietor | Kent, WA
+https://harperz9.github.io

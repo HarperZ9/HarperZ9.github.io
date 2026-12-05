@@ -1,87 +1,48 @@
-# Zain Dana Harper
-**Field Crew Leader, Independent Cross-Domain Researcher & Systems Architect**
+# Zain Dana Harper, Curriculum Vitae
+**Independent Systems Engineer, Compiler Author & AI Evaluation Researcher (Sole Proprietor)**
+Kent, WA | zaindharper@gmail.com | https://harperz9.github.io | https://github.com/HarperZ9 | https://orcid.org/0009-0001-7175-5393
 
-Seattle, WA (Local / Hybrid / Remote Open) | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper | orcid.org/0009-0001-7175-5393
+## Profile
+Sole proprietor building deterministic compilers, verifiable local AI models, rendering engines, and archival provenance tools. Eleven years in Pacific Northwest production arboriculture; thirteen years of self-taught programming. Every published benchmark pairs an offline replay script with planted negative controls and public null disclosures.
 
-## 30-Second Work-Sample Proof Strip
+## Flagship Platforms & Open Releases (2024 to 2026)
 
-- **11 Yrs Field Lead** - Tree crew ops, safety & client teaching
-- **30 Studies / 13 DOIs** - 12 null results; open reproductions
-- **1,004,693 DLs** - Elder ENB + 5 shipped platforms
-- **41 PRs / 34 Repos** - External maintainer-reviewed work
+### 1. BuildLang v2.10.0 (`github.com/HarperZ9/buildlang`, `AGPL-3.0-only`)
+- Self-hosted deterministic compiler with typed capability effects, linear ownership, e-graph superoptimizer (`verify-cert`), and 7 codegen targets: native x86-64 PE, WebAssembly (bit-exact `fdlibm 5.3` math prelude, persistent module globals, `static mut Vec` start-section init), C, HLSL, GLSL, WGSL, and Metal.
+- Integrated suite: Forma headless B-Rep CAD pipe engine (`buildc forma`), BuildDB/BuildQL storage (`qdb.exe`), BuildTeX, and pure BuildLang WebAssembly Studio Workbench.
+- **Benchmarks V4 (verified parity):** `20/20` workloads bit-exact across native `-O 3`, Zero-C PE, Node WASM, and Python 3.12 (`57/57` monotonic quantile cells; `37.73x` speedup on `titan_1m`, `13.75x` on `indirect_draw_cull`, `10.98x` on `sha256`).
 
-## Executive Profile
+### 2. Flywheel v2.5.0 (`github.com/HarperZ9/flywheel`, `FSL-1.1-MIT`)
+- 34-package local verification, routing, and provenance platform with a zero-Python BuildLang native CLI (`flywheel-native.exe`) and WebAssembly Unified Cockpit (`34/34` packages wired, `0` siloed modules).
+- **Three-Plate Verification Oracle:** `115/115` (`100%`) planted-defect recall with `0` false accepts vs `6.09%` single-plate review; hash-chained `engine-receipt/1` ledger and `34.99x` RFC 6962 Merkle trace compression.
+- **Articulate v0.19.1 (`2,096` tests):** Deterministic local prose linter and CI gate enforcing register-adaptive technical writing standards.
 
-Multi-domain field leader, independent researcher, systems architect, and educator with 11 years operating and leading commercial arboriculture crews in the Seattle area alongside 13 years of continuous systems, graphics, and empirical research work. Connects living ecology, structural biology, human behavior, ethics, optics, and verifiable computing into concrete, testable artifacts. Every major claim below links to a public repository, published DOI, automated test suite, or verifiable work sample.
+### 3. Local Frontier Model Forge (`harperz9.github.io/models.html`, `huggingface.co/spaces/zaindanaharper/jfc3p-oracle-demo`)
+- **JFC3P-14B-Oracle v5:** `66/84` Arm C (`78.57%`, `+21.43 pp` over Base 14B `48/84`), `15/15` long-context zero drift, `21/24` trap resistance, `6/6` A1..A6 pass.
+- **JFC3P-7B-Oracle v1 through v4:** Lifted live `buildc` compile-test-repair from `16.67%` to `95.83%` (`+79.16 pp`, Fisher exact `p = 4e-6`); `v4` reached `63/84` (`75.0%`) with 31 live tool calls and `15/15` longppl. Honest null kept public: `v2` regressed to `40/84` under full-layer LoRA before freezing Q/K/V/O heads in `v3`.
+- **8 NVIDIA L4 GPU Checkpoints (`1,845,448` params, `7.46 MB` verified weights):**
+  - `Sovereign-SSA-v1` (`460,800` params): `100.0%` multi-hop RULER recall vs `0.78%` baseline; `6.735 ms` Merkle prefix hit.
+  - `KleeneOracle-3V-v1` (`46,404` params): `99.02%` three-valued epistemic accuracy, `0.0137` ECE, `0.0%` trap false-accept rate vs `63.58%` BCE baseline.
+  - `Carve-DyLoMo-CellPerturb-v1` (`665,608` params): `37.5%` FLOPs carved while improving held-out single-cell perturbation Pearson `r` (`0.8752` vs `0.8694`).
+  - `DyLoMo-LayerFlow-v1` (`194,549` params): 4-step RGBA+Z flow matching reaching `14.91 dB` vs `13.41 dB` 32-step DDPM at `7.06x` speedup.
+  - `Impasto-KubelkaMunk-v1` (`194,491` params): `+13.97 dB` PSNR (`36.03` vs `22.06 dB` naive RGB) and `4.66x` lower spectral Delta-E (`1.62` vs `7.556`).
+  - `BuildStudio-PipeCoder-v1` (`201,632` params): `100.0%` BuildPipe manifold validity, `36.0x` lower parameter MSE, `4.57x` token reduction.
+  - `ArcTactician-MCTS-v1` (`70,794` params): `98.5%` 400-match win rate on L4; `0.50 us` native BuildLang kernel.
+  - `BuildCost-HilbNet-v1` (`11,170` params): `2.68x` smaller with `3.0x` higher R2/KB (`R2 = 96.44%` in `200 ns` natively).
+- **HyperSym-SDM Pass 4 (N104) & JFC3P-Titan-1M v2:** CPU-only hyperdimensional Kanerva SDM (`1.799 BPB` at `0 MB` VRAM vs `3.014 BPB` for RTX 4090 3.28M-param Causal Transformer) and `194.59 M loops/s` symplectic recurrence (`2,893.98x` lower energy drift than explicit Euler).
 
-## Technical Skills
+### 4. Superframe v2.4.0, RAW DX12 v7.8.1 & Elder ENB (`github.com/HarperZ9/superframe`)
+- **Superframe Studio Viewport (BuildLang WASM):** UE6-style dirty-tracked GPU VBO caching, 5 real-time WebGL2 shading modes (GGX PBR, Clay Matcap, World Normals, Kubelka-Munk Impasto, Darkroom Halation), procedural Ruined Wall + Rebar, Penrose Quasicrystal, Phyllotaxis Spire, Silicon Interposer, Forma B-Rep CAD pipe compilation, LOD baking, OBJ/STL IO, and `window.superframeAPI`.
+- **RAW DX12 v7.8.1:** 45 native BuildLang rendering kernels with clean-room shader disjointness, Filmic tonemap monotonicity, and Kasten-Young airmass verification gates.
+- **Elder ENB (Skyrim SE, 2024 to 2026):** `1,011,193` total downloads, `181,597` unique downloads, `2,423` endorsements, `148,897` views (`nexusmods.com/skyrimspecialedition/mods/117327`, verified 4 Dec 2026).
 
-- **Field Leadership & Education:** Tree-Care Crew Leadership, High-Hazard Aerial Rigging & Crane Coordination, Site Scoping & Client Expectations, Explaining Tree Biology & Structure via Organic Analogies, Safety Checklist Discipline
-- **Research, Policy & Synthesis:** Empirical Study Design, Preregistered Controls & Honest Null Publication, AI Accountability & Disclosure Investigations, Cross-Domain Associative Synthesis (Ecology, Ethics, History, Optics, AI)
-- **Verification & AI Systems:** Fail-Closed Oracles (Three-Plate 115/115), SHA-256 engine-receipt/1 Ledgers, RLVR/Oracle Post-Training (JFC3P-7B-Oracle-v1), Neural Operators (NOH-3/NOH-4), Multi-Agent Research Direction
-- **Graphics, Compilers & Data:** DirectX 12, HLSL SM 6.10, Vulkan 1.3, WebGPU, BT.2020/2100 Spectral Optics, Rust (BuildLang v2.1.0), Embedded SQL (BuildDB qdb.exe), C++23, Python, TypeScript (MV3), SQLite FTS5, DuckDB/Parquet
+### 5. CMMNS v3.13.0 & Open Empirical Studies (`github.com/HarperZ9/cmmns`)
+- Cross-browser MV3 archival and offline ML-DSA-87 provenance verifier (`1,809` passing tests, `91.0%` pooled precision across 4 corpora).
+- 30 empirical studies published across 13 domains (`13` Zenodo DOIs, `12` explicit null results) and 7 open datasets (`DS-01` through `DS-07`).
 
-## 1. Field Leadership, Arboriculture & Client Education
+## External Open-Source Contributions
+41 merged pull requests across 34 upstream repositories (2025 to 2026), including DeepEval (`#2822`), AgentFence (`#253`, `#261`, `#262`), Pydantic AI (`#6205`), Datasette (`#2815`, `#2861`), grimp (`#303`-`#305`), and Free Law Project (`#820`).
 
-### Tree Care Crew Lead & Commercial Arboriculture Operations | Legendary Tree
-*Seattle Area, WA | April 2015 - June 2026*
-
-- **High-Hazard Crew Operations:** Operated and led commercial tree-care crews across 11 years of Pacific Northwest urban canopy work, managing dynamic rigging loads, crane clearances, drop zones, and 100+ ft aerial hazard envelopes with zero-margin safety discipline.
-- **Client Expectations & Biology Education:** Conducted on-site assessments with homeowners and property managers, setting transparent scope expectations and teaching tree biology, structural load paths, and the reasoning behind every intervention using clear organic analogies.
-- **Field-to-Model Synthesis:** Translated practical canopy mechanics and weather exposure directly into Williams/Almeras tree-stress simulations in Superframe and natural-light atmosphere presets in Elder ENB.
-
-### Technical Networking Support Specialist | Stream/Convergys (Xbox / Microsoft Product Contract)
-*Wilsonville, OR | 2014 - 2015*
-
-- **Calm Public Troubleshooting:** Diagnosed TCP/IP, DNS, NAT, router, firewall, and console hardware faults by phone and chat at high volume, documenting clear repeatable steps for team handoffs.
-
-## 2. Independent Research, Architecture & Shipped Systems
-
-### Founder, Researcher & Independent Systems Architect | Harper Research & Open-Source Ecosystem
-*Seattle, WA | 2025 - Present (Independent Engineering & Research since 2013) | harperz9.github.io | github.com/HarperZ9*
-
-Architected, directed, verified, and released five unified open-source platforms under a registered Washington sole proprietorship, combining deterministic verification, native graphics, compilers, AI evaluation, and civic archival.
-
-### Flywheel 2.0.0, JFC3P-7B-Oracle-v1 & NOH-3 / NOH-4 (AI Verification & Models) | HarperZ9/flywheel (PyPI: flywheel-verify)
-*github.com/HarperZ9/flywheel*
-
-- **Fail-Closed Verification, Rowan Router & Receipts:** Consolidated 30 verification, harness, and memory packages behind cryptographic engine-receipt/1 SHA-256 ledgers and the Rowan unified local/subscription/API router (46.73% AVTR-4R token savings, strict offline refusal); Three-Plate achieved 115/115 (100%) planted-defect recall with 0 false accepts (vs 6.09% single-plate baseline); steered-agent request-vs-action guards caught 64/66 harmful tool calls (vs 1/66 schema).
-- **Local Oracle Training & Neural Operators:** Trained and quantized JFC3P-7B-Oracle-v1 (4.68 GB Q4_K_M), lifting adversarial trap rejection from 16.67% to 95.83% (+79.16 pp, Fisher exact p = 4e-6) under Arm C; designed NOH-3/NOH-4 Buckingham-Pi scale-normalized operators achieving 18x to 24x OOD MSE reduction and 78.0x post-fault recovery MSE wins.
-- **Deterministic Writing & Recall Tooling:** Shipped Articulate 0.19.1 (PyPI deterministic prose linter CLI/LSP/SARIF GitHub Action, 2,096 passing tests) and IDF-Gated Federated Recall (91.25% hit@5 in 2.00 ms).
-
-### RAW DX12 (Wave 72), Superframe & Elder ENB (Real-Time Graphics & Simulation) | HarperZ9/superframe & Nexus Mods
-*github.com/HarperZ9/superframe*
-
-- **Native Multi-Title DX12 Pipeline:** Built RAW DX12 Wave 72 (commit 5e49f67) spanning Skyrim SE, Fallout 4, and Starfield with 19 GPU compute solvers averaging 1.57 ms combined, 0 D3D12 debug errors, 522/522 runtime tests, 96/96 live moving-camera checks, and 14/14 DXC Shader Model 6.10 shaders.
-- **Multi-API Engine, Optics & Audio:** Engineered Superframe (DX12/Vulkan 1.3/WebGPU, commit e3091922; 600 Vulkan frames matching D3D12 WARP hash for hash) uniting BT.2020/2100 spectral optics, 6-DOF/EKF dynamics, Williams/Almeras tree biomechanics, physical-model CLAP/VST3 instruments, and the Low Water playable slice (250 tests).
-- **Real-World Visual Shipping:** Shipped Elder ENB (38 HLSL lighting/atmosphere presets) reaching 1,004,693 total downloads, 179,218 unique downloads, and 2,418 endorsements on Nexus Mods; released build-color 1.0.2 and calibrate-pro 2.0.1 on PyPI.
-
-### BuildLang v2.1.0, BuildDB (qdb.exe), CMMNS & Multimodal Corpus Brain | HarperZ9/buildlang & HarperZ9/cmmns
-*github.com/HarperZ9/buildlang | github.com/HarperZ9/cmmns*
-
-- **12-Target Compiler, Universal Hourglass & V5 Superoptimizer:** Shipped BuildLang v2.1.0 on crates.io (self-hosting BuildLang compiler (Stage-2 zero-C 5-ISA, Stage-0 Rust bootstrap) adding MSL, WGSL, and RISC-V64; 147/147 reproducible hashes; 2,132.3x procgen and 115x-191x f64 kernels), deterministic Universal Hourglass lifters (C/Python/Plain-English -> .bld with 0 LLM in loop), V5 certified e-graph superoptimization (1.88x to 2.59x at -O3, 0.0 error), BuildDB qdb.exe (2.89 MB paging, 31.31 ms query, 0/500 fuzz), and a 1.18M-record pure-BuildLang corpus engine (156 ms cold, 86 MB RSS).
-- **Civic Provenance, Multimodal Brain & Zero-Friction Distribution:** Shipped CMMNS 3.10.0 (cross-browser MV3 universal web-archival and provenance tool, 1,735 tests, 91.0% pooled precision), fail-closed 1-command SHA256SUMS installers across all flagships (159 public repos including bio-research and crypto-margins), and a streaming workstation decompiler indexing 14.45M files, 6,558 videos (304x reduction), and 6.01M scrubbed FTS5 words in 3.66 ms.
-
-## 3. Empirical Studies, Zenodo DOIs & Upstream Open-Source Record
-
-### 30 Empirical Studies (12 Published Null Results) & 13 Zenodo DOI Records
-*2025 - 2026 | harperz9.github.io/findings/ | orcid.org/0009-0001-7175-5393*
-
-- **Open Empirical Archive:** Published 30 reproducible studies spanning 13 disciplines with explicit negative controls and reproduction scripts, archiving 12 honest null results alongside 13 minted Zenodo DOIs (e.g., doi.org/10.5281/zenodo.21230267) and Who Knew First (nine AI-agent disclosure incidents).
-- **Physical & Numerical Verification:** Verified 91 IEEE-754 float64 kernels across optics, color, ecology, and physics (91/91 known-answer and planted-wrong kills) and benchmarked a 512^3 CUDA P3M cosmological N-body solver within 3% of Cosmic Emu across 14 bands.
-
-### 41 Merged Pull Requests Across 34 External Open-Source Repositories
-*2025 - 2026 | harperz9.github.io/portfolio.html*
-
-- **Selected Upstream Contributions:** python-grimp/grimp (#303-#305 Python/Rust fixes), DeepEval (#2822), Pydantic AI (#6205), Datasette (#2815, #2861), TOMLKit (#549), Biome (#11518), AgentFence (#253, #261, #262), Free Law Project litigant-portal (#820), Hebbian Robotics hflow (#157), and Voxwire (#44).
-
-## 4. Cross-Domain Synthesis, Communication, Credentials & Education
-
-### Communication, Teaching & Accessibility
-
-- **Associative Synthesis & Clear Explanation:** Connects insights across ecology, tree biology, ethics, history, sociology, human behavior, optics, and AI verification; translates technical and biological complexity into grounded everyday language and shipped data-driven accessibility specs for 148/148 public charts.
-
-### Verified 2026 Credentials & Education
-
-- **Credentials:** Google DeepMind badges (Train A Small Language Model, Multi-Agent Systems, 100/100); 4 Microsoft Applied Skills (Secure AI, Entra, Azure Storage, Azure DevOps Pipeline Security); 6 Qualys Specialist exams; Cisco Ethical Hacker (100%); BlueDot Impact AGI Strategy.
-- **Education:** High School Diploma, Wilsonville High School, Wilsonville, Oregon (2013). Open to formal university study and research fellowships.
+## Field Leadership & Education
+- **Arborist & Crew Lead, Legendary Tree (2015 to 2026):** 11 years of technical tree rigging, hazard diagnostics, crew safety coordination, and client communication across Western Washington.
+- **Education & Certifications:** High School Diploma (2013); Google DeepMind badges (`100/100`), 6 Qualys Specialist certifications, Cisco Ethical Hacker (`100%`), 4 Microsoft Applied Skills, BlueDot AGI Strategy.

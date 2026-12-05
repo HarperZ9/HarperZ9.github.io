@@ -1,42 +1,32 @@
 # Zain Dana Harper
-**AI Evaluation, Accountability, Research Synthesis & Verification Lead**
+**Independent Systems Engineer, Compiler Author & AI Evaluation Researcher (Sole Proprietor)**
+Kent, WA (Seattle Metro, Hybrid / Remote Open) | zaindharper@gmail.com | https://harperz9.github.io | https://github.com/HarperZ9 | https://orcid.org/0009-0001-7175-5393
 
-Seattle, WA (Local / Hybrid / Remote Open) | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper | orcid.org/0009-0001-7175-5393
+## Summary
+Sole proprietor building deterministic compilers, local GPU verification models, and real-time rendering engines. After 11 years in Pacific Northwest production arboriculture and 13 years of self-taught programming, I build software where every claim ships with an offline replay check, planted failing controls, and public null results.
 
-## 30-Second Work-Sample Proof Strip
+## Selected Engineering Systems (2024 to 2026)
 
-- **95.83% (p=4e-6)** - JFC3P-7B adversarial trap rejection
-- **115/115 (0 FP)** - Three-Plate planted-defect oracle
-- **30 Studies (12 Nulls)** - 13 Zenodo DOIs; open reproductions
-- **harperz9.github.io** - Live proofs, receipts & 41 merged PRs
+**BuildLang v2.10.0 (Deterministic Systems, GPU Shader & WASM Compiler)** | `github.com/HarperZ9/buildlang`
+- Authored a self-hosted compiler targeting x86-64 PE, WebAssembly (bit-exact fdlibm 5.3 math prelude and persistent module globals), C, HLSL, GLSL, WGSL, and Metal, with typed capability effects and an e-graph superoptimizer (`verify-cert`).
+- Built Forma B-Rep CAD pipe compilation, BuildDB/BuildQL storage, and a pure BuildLang WebAssembly Studio Workbench; Benchmarks V4 confirms `20/20` bit-exact cross-runtime SHA-256 parity across native, Zero-C PE, WASM, and Python (`37.73x` speedup on `titan_1m`, `13.75x` on `indirect_draw_cull`).
 
-## Executive Profile
+**Flywheel v2.5.0 & Local Model Forge (7B, 14B & L4 Checkpoints)** | `github.com/HarperZ9/flywheel` | `huggingface.co/spaces/zaindanaharper/jfc3p-oracle-demo`
+- Built a 34-package verification platform with a zero-Python BuildLang native Three-Plate oracle (`115/115` planted-defect recall, `0` false accepts vs `6.09%` single-plate review), cryptographic `engine-receipt/1` trails, and Articulate (`2,096` tests) prose checking.
+- Trained **JFC3P-14B-Oracle v5** (`66/84` Arm C = `78.57%`, `+21.43 pp` over Base 14B `48/84`, `15/15` long-context zero drift, `21/24` trap resistance) and **JFC3P-7B-Oracle v1/v4** (lifted live `buildc` compile-test-repair from `16.67%` to `95.83%`, `+79.16 pp`, `p = 4e-6`; `63/84` on the sealed 84-item holdout).
+- Trained 8 NVIDIA L4 checkpoints (`1.85M` total params) and CPU-only **HyperSym-SDM Pass 4** (`1.799 BPB` at `0 MB` VRAM vs `3.014 BPB` for a 3.28M-param Causal Transformer on RTX 4090): **Sovereign-SSA-v1** (`100.0%` multi-hop RULER recall vs `0.78%` baseline), **KleeneOracle-3V-v1** (`99.02%` accuracy, `0.0%` trap false accepts vs `63.58%` BCE), **Carve-DyLoMo** (`37.5%` FLOPs carved with higher Pearson `r` `0.8752` vs `0.8694`), and **Impasto-KubelkaMunk-v1** (`+13.97 dB` PSNR vs RGB).
 
-Independent AI evaluation researcher, verification architect, and multi-agent research director focused on separating genuine capability from benchmark theater. Built Flywheel 2.0.0 and the Three-Plate verification oracle (115/115 planted-defect recall, 0 false accepts), directed and trained JFC3P-7B-Oracle-v1 (95.83% adversarial trap rejection, +79.16 pp, p = 4e-6), and published 30 empirical studies across 13 fields including 12 explicit null results and 13 Zenodo DOIs. Direct, work-sample-driven collaborator with 41 merged upstream PRs across 34 repositories.
+**Superframe v2.4.0, RAW DX12 v7.8.1 & Elder ENB (1.01M+ Downloads)** | `github.com/HarperZ9/superframe`
+- Built a pure BuildLang WebAssembly 3D Viewport Studio with UE6-style dirty-tracked GPU VBO caching, 5 shading modes (GGX PBR, Clay, Normals, Kubelka-Munk Impasto, Darkroom Halation), procedural Ruined Wall + Rebar, Forma B-Rep CAD import, LOD baking, and OBJ/STL IO.
+- Authored **Elder ENB** for Skyrim SE (`1,011,193` total downloads, `181,597` unique downloads, `2,423` endorsements on Nexus Mods, verified 4 Dec 2026) and RAW DX12 v7.8.1 clean-room shader verification kernels.
 
-## Technical Skills
+**CMMNS v3.13.0 & Open Empirical Research** | `github.com/HarperZ9/cmmns` | `harperz9.github.io/findings/`
+- Shipped a cross-browser MV3 web provenance and offline ML-DSA-87 archive verifier (`1,809` passing tests) and published 30 empirical studies across 13 fields (13 Zenodo DOIs), including 12 explicit null results.
 
-- **AI Evaluation & Governance:** Fail-Closed Verification Oracles, Planted-Fault Controls, Adversarial Trap Suites, Steered-Agent Tool Guards, Preregistered Ablations, Honest Null Publication, Incident Investigations
-- **Research Direction & Synthesis:** Directing Multi-Agent Research Pipelines, Cross-Domain Synthesis (Ecology, Ethics, Behavior, Optics, AI), Technical Writing & Clear Analogical Communication, Inspect Bridge
-- **Verification & Corpus Infra:** SHA-256 engine-receipt/1 Audit Ledgers, CMMNS Provenance (1,735 tests), Articulate Prose Linting (2,096 tests), Multimodal Corpus Indexing (14.45M files / 3.66 ms FTS5), Python, SQL
+## Upstream Open-Source Contributions & Field Experience
+- **41 Merged Pull Requests Across 34 External Repositories (2025 to 2026):** Deterministic tests and fixes merged in DeepEval (`#2822`), AgentFence (`#253`, `#261`, `#262`), Pydantic AI (`#6205`), Datasette (`#2815`, `#2861`), grimp (`#303`-`#305`), and Free Law Project (`#820`).
+- **Arborist & Field Crew Lead, Legendary Tree (2015 to 2026):** 11 years executing high-hazard technical rigging, crew safety coordination, and client diagnostics across Western Washington.
 
-## AI Evaluation, Research Direction & Accountability
-
-### Founder & Independent AI Evaluation / Research Director | Harper Research & Open-Source Ecosystem
-*Seattle, WA | 2025 - Present (Independent R&D since 2013) | github.com/HarperZ9/flywheel | harperz9.github.io/findings/*
-
-- **Three-Plate Verification Oracle, Rowan Router & Flywheel 2.0.0:** Designed a fail-closed 30-package verification platform with cryptographic engine-receipt/1 ledgers and the Rowan unified local/subscription/API router (46.73% AVTR-4R token savings, strict offline refusal); Three-Plate caught 115/115 (100%) planted defects with 0 false accepts vs 6.09% single-plate review.
-- **Adversarial Trap Oracle & Steered-Agent Guards:** Directed and trained JFC3P-7B-Oracle-v1 (4.68 GB Q4_K_M), lifting deceptive-prompt trap rejection from 16.67% to 95.83% (+79.16 pp, Fisher exact p = 4e-6); built request-vs-action guards catching 64/66 harmful steered tool calls vs 1/66 for schema checks.
-- **Empirical Studies, Null Results & Disclosure Research:** Published 30 open empirical studies across 13 fields (13 Zenodo DOIs) and 159 public repositories (including bio-research and crypto-margins), explicitly publishing 12 null results and authoring Who Knew First across nine AI-agent disclosure incidents.
-- **Research Synthesis & Provenance Tooling:** Built CMMNS (cross-browser MV3 web provenance and archival platform, 1,735 tests, 91.0% pooled precision across 4 corpora), Articulate 0.19.1 (2,096 tests), a 1.18M-record pure-BuildLang corpus engine (156 ms cold, 86 MB RSS), and a 6.01M-word FTS5 web (3.66 ms lookup).
-
-## External Collaboration, Field Leadership & Credentials
-
-### 41 Merged Pull Requests Across 34 External Repositories (2025 - 2026)
-*harperz9.github.io/portfolio.html*
-
-- **AI Eval & Verification Upstream Patches:** Merged fixes and deterministic test coverage in DeepEval (#2822), AgentFence (#253, #261, #262), Pydantic AI (#6205), Datasette (#2815, #2861), python-grimp/grimp (#303-#305), and Free Law Project (#820).
-
-### Tree Care Crew Lead (Legendary Tree, 2015 - 2026) | Credentials & Education
-
-- **Field Leadership & Credentials:** 11 years leading high-hazard tree-care crews and client education; Google DeepMind badges (100/100), 6 Qualys Specialist certs, Cisco Ethical Hacker (100%), 4 Microsoft Applied Skills, BlueDot AGI Strategy; High School Diploma (2013).
+## Technical Stack & Credentials
+- **Languages & Targets:** BuildLang, C/C++23, Rust, HLSL/GLSL/WGSL/MSL, WebAssembly, WebGL2, DX12, Python, TypeScript, SQL.
+- **Credentials:** Google DeepMind badges (`100/100`), 6 Qualys Specialist certs, Cisco Ethical Hacker (`100%`), 4 Microsoft Applied Skills, BlueDot AGI Strategy; High School Diploma (2013).

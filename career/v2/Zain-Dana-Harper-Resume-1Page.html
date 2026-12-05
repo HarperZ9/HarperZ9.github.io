@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zain Dana Harper - 1-Page Resume</title>
+<style>
+  @page{size:letter;margin:0.42in 0.48in}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#141619;background:#fff;font-size:9.3pt;line-height:1.34}
+  .page{max-width:8.5in;margin:0 auto;padding:0.42in 0.48in}
+  @media print{.page{padding:0;max-width:none}}
+  header{border-bottom:1.5px solid #141619;padding-bottom:6px;margin-bottom:8px}
+  h1{margin:0;font-size:18pt;letter-spacing:-0.02em}
+  .role{font-size:10pt;font-weight:600;color:#2b3a4a;margin:2px 0 3px}
+  .contact{font-size:8.6pt;color:#3d444d}
+  .contact a{color:#1b4f8c;text-decoration:none}
+  h2{font-size:9.8pt;text-transform:uppercase;letter-spacing:0.06em;border-bottom:0.75px solid #c6ccd2;padding-bottom:2px;margin:9px 0 5px;color:#141619}
+  .item{margin-bottom:6px}
+  .item-head{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:9.4pt}
+  .item-head span{font-weight:400;font-size:8.5pt;color:#4a525a}
+  ul{margin:2px 0 0 15px;padding:0}
+  li{margin-bottom:2.5px}
+  .skills{font-size:8.9pt;margin:2px 0}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Zain Dana Harper</h1>
+    <div class="role">Independent Systems Engineer, Compiler Author &amp; AI Evaluation Researcher (Sole Proprietor)</div>
+    <div class="contact">Kent, WA (Seattle Metro / Remote Open) | zaindharper@gmail.com | <a href="https://harperz9.github.io">harperz9.github.io</a> | <a href="https://github.com/HarperZ9">github.com/HarperZ9</a> | <a href="https://orcid.org/0009-0001-7175-5393">ORCID 0009-0001-7175-5393</a></div>
+  </header>
+
+  <h2>Summary</h2>
+  <p style="margin:0 0 6px">Sole proprietor building deterministic compilers, local GPU verification models, and real-time rendering engines. After 11 years in Pacific Northwest production arboriculture and 13 years of self-taught programming, I build software where every claim ships with an offline replay check, planted failing controls, and public null results.</p>
+
+  <h2>Selected Engineering Systems (2024 - 2026)</h2>
+
+  <div class="item">
+    <div class="item-head">BuildLang v2.10.0 - Deterministic Systems, GPU Shader &amp; WASM Compiler <span>github.com/HarperZ9/buildlang</span></div>
+    <ul>
+      <li>Authored a self-hosted compiler targeting x86-64 PE, WebAssembly (bit-exact fdlibm 5.3 math prelude and persistent module globals), C, HLSL, GLSL, WGSL, and Metal, with typed capability effects and an e-graph superoptimizer (<code>verify-cert</code>).</li>
+      <li>Built Forma headless B-Rep CAD pipe compilation, BuildDB/BuildQL storage, and a pure BuildLang WASM Studio Workbench; Benchmarks V4 confirms 20/20 bit-exact cross-runtime SHA-256 parity across native, Zero-C PE, WASM, and Python (37.73x speedup on <code>titan_1m</code>, 13.75x on <code>indirect_draw_cull</code>).</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">Flywheel v2.5.0 &amp; Local Model Forge (7B, 14B &amp; 8 L4 Checkpoints) <span>github.com/HarperZ9/flywheel</span></div>
+    <ul>
+      <li>Built a 34-package verification platform with a zero-Python BuildLang Three-Plate oracle (115/115 planted-defect recall, 0 false accepts vs 6.09% single-plate review), cryptographic <code>engine-receipt/1</code> trails, and Articulate (2,096 tests).</li>
+      <li>Trained <b>JFC3P-14B-Oracle v5</b> (66/84 Arm C = 78.57%, +21.43 pp over Base 14B 48/84, 15/15 long-context zero drift, 21/24 traps; live HF Space) and <b>JFC3P-7B-Oracle v1/v4</b> (live <code>buildc</code> pass rate 16.67% to 95.83%, +79.16 pp, p = 4e-6; 63/84 holdout).</li>
+      <li>Trained 8 NVIDIA L4 checkpoints (1.85M params) and CPU-only <b>HyperSym-SDM Pass 4</b> (1.799 BPB at 0 MB VRAM vs 3.014 BPB RTX 4090 Transformer): <b>Sovereign-SSA-v1</b> (100.0% multi-hop RULER recall vs 0.78% baseline), <b>KleeneOracle-3V-v1</b> (99.02% accuracy, 0.0% trap false accepts vs 63.58% BCE), <b>Carve-DyLoMo</b> (37.5% FLOPs carved, Pearson r 0.8752 vs 0.8694), and <b>Impasto-KubelkaMunk-v1</b> (+13.97 dB PSNR vs RGB).</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">Superframe v2.4.0, RAW DX12 v7.8.1 &amp; Elder ENB (1.01M+ Downloads) <span>github.com/HarperZ9/superframe</span></div>
+    <ul>
+      <li>Built a pure BuildLang WebAssembly 3D Viewport Studio with UE6-style dirty-tracked GPU VBO caching, 5 shading modes (GGX PBR, Clay, Normals, Kubelka-Munk Impasto, Darkroom Halation), procedural Ruined Wall + Rebar, Forma B-Rep CAD import, LOD baking, and OBJ/STL IO.</li>
+      <li>Authored <b>Elder ENB</b> for Skyrim SE (1,011,193 total downloads, 181,597 unique downloads, 2,423 endorsements on Nexus Mods, verified 4 Dec 2026) and 45 RAW DX12 v7.8.1 clean-room verification kernels.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">CMMNS v3.13.0 &amp; Open Empirical Research <span>github.com/HarperZ9/cmmns | harperz9.github.io/findings/</span></div>
+    <ul>
+      <li>Shipped a cross-browser MV3 web provenance and offline ML-DSA-87 archive verifier (1,809 passing tests) and published 30 empirical studies across 13 fields (13 Zenodo DOIs), including 12 explicit null results.</li>
+    </ul>
+  </div>
+
+  <h2>Upstream Contributions &amp; Field Leadership</h2>
+  <ul>
+    <li><b>41 Merged Pull Requests Across 34 External Repositories (2025 - 2026):</b> Deterministic tests and fixes merged in DeepEval (#2822), AgentFence (#253, #261, #262), Pydantic AI (#6205), Datasette (#2815, #2861), grimp (#303-#305), and Free Law Project (#820).</li>
+    <li><b>Arborist &amp; Crew Lead, Legendary Tree (2015 - 2026):</b> 11 years executing high-hazard technical rigging, crew safety coordination, and client diagnostics across Western Washington.</li>
+  </ul>
+
+  <h2>Technical Stack &amp; Credentials</h2>
+  <p class="skills"><b>Languages &amp; Targets:</b> BuildLang, C/C++23, Rust, HLSL/GLSL/WGSL/MSL, WebAssembly, WebGL2, DX12, Python, TypeScript, SQL.</p>
+  <p class="skills"><b>Credentials:</b> Google DeepMind badges (100/100), 6 Qualys Specialist certs, Cisco Ethical Hacker (100%), 4 Microsoft Applied Skills, BlueDot AGI Strategy; High School Diploma (2013).</p>
+</div>
+</body>
+</html>

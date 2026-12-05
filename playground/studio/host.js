@@ -24,7 +24,7 @@
 
   const state = {
     exports: null, h: null, canvas: null, gl: null, programs: [null],
-    uniforms: new Map(), vao: null, vbo: null, ibo: null, quadVao: null,
+    uniforms: new Map(), meshCache: new Map(), quadVao: null,
     pointer: { x: 0, y: 0, dx: 0, dy: 0, buttons: 0, shift: 0, alt: 0 },
     wheel: 0, key: 0, fileName: '',
   };
@@ -75,9 +75,6 @@
         if (!gl) return -1n;
         state.gl = gl;
         gl.enable(gl.DEPTH_TEST);
-        state.vao = gl.createVertexArray();
-        state.vbo = gl.createBuffer();
-        state.ibo = gl.createBuffer();
         state.quadVao = gl.createVertexArray();
         new ResizeObserver(resize).observe(c);
         resize();
@@ -124,29 +121,42 @@
       },
       gl_mesh(ctx, prog, fbo, verts, indices, stride, mode) {
         const gl = state.gl;
-        const v = new Float32Array(h.readF64Vec(verts));
-        const ix = h.readU32Vec(indices);
-        const st = Number(stride);
-        if (v.length === 0 || ix.length === 0) return 0n;
-        gl.useProgram(state.programs[Number(prog)]);
-        gl.bindVertexArray(state.vao);
-        gl.bindBuffer(gl.ARRAY_BUFFER, state.vbo);
-        gl.bufferData(gl.ARRAY_BUFFER, v, gl.STREAM_DRAW);
-        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, state.ibo);
-        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STREAM_DRAW);
-        const sizes = st === 12 ? [3, 3, 3, 3] : [3, 3, 2];
-        let off = 0;
-        for (let a = 0; a < 4; a++) {
-          if (a < sizes.length) {
-            gl.enableVertexAttribArray(a);
-            gl.vertexAttribPointer(a, sizes[a], gl.FLOAT, false, st * 4, off * 4);
-            off += sizes[a];
-          } else {
-            gl.disableVertexAttribArray(a);
-          }
+        const rawMode = Number(mode);
+        const useCached = rawMode >= 100;
+        const drawKind = rawMode % 10;
+        const slotKey = Number(prog) * 16 + drawKind;
+        let slot = state.meshCache.get(slotKey);
+        if (!slot) {
+          slot = { vao: gl.createVertexArray(), vbo: gl.createBuffer(), ibo: gl.createBuffer(), count: 0 };
+          state.meshCache.set(slotKey, slot);
         }
-        gl.drawElements(Number(mode) === 1 ? gl.LINES : gl.TRIANGLES, ix.length, gl.UNSIGNED_INT, 0);
-        return BigInt(ix.length);
+        gl.useProgram(state.programs[Number(prog)]);
+        gl.bindVertexArray(slot.vao);
+        if (!useCached) {
+          const v = new Float32Array(h.readF64Vec(verts));
+          const ix = h.readU32Vec(indices);
+          const st = Number(stride);
+          if (v.length === 0 || ix.length === 0) { slot.count = 0; return 0n; }
+          gl.bindBuffer(gl.ARRAY_BUFFER, slot.vbo);
+          gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW);
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, slot.ibo);
+          gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW);
+          const sizes = st === 12 ? [3, 3, 3, 3] : [3, 3, 2];
+          let off = 0;
+          for (let a = 0; a < 4; a++) {
+            if (a < sizes.length) {
+              gl.enableVertexAttribArray(a);
+              gl.vertexAttribPointer(a, sizes[a], gl.FLOAT, false, st * 4, off * 4);
+              off += sizes[a];
+            } else {
+              gl.disableVertexAttribArray(a);
+            }
+          }
+          slot.count = ix.length;
+        }
+        if (slot.count === 0) return 0n;
+        gl.drawElements(drawKind === 1 ? gl.LINES : gl.TRIANGLES, slot.count, gl.UNSIGNED_INT, 0);
+        return BigInt(slot.count);
       },
       gl_u1i(ctx, prog, name, val) {
         state.gl.useProgram(state.programs[Number(prog)]);
@@ -289,6 +299,33 @@
     };
   }
 
+  function importObjText(text) {
+    if (!state.exports || !state.h || !text) return -1n;
+    const bytes = new TextEncoder().encode(text);
+    const handle = call('import_begin', BigInt(bytes.length));
+    const ptr = state.h.words().getUint32(Number(handle), true);
+    state.h.bytesView().set(bytes, ptr);
+    return call('on_import_file', 3n);
+  }
+
+  async function runForma(pipe) {
+    const res = await fetch('/api/forma', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ pipe: String(pipe || 'box(4,4,2) | bevel(top_rim, 0.25)') }),
+    });
+    const data = await res.json();
+    if (data && data.obj) {
+      importObjText(data.obj);
+    }
+    return data;
+  }
+
+  async function listModules() {
+    const res = await fetch('/api/ecosystem/modules');
+    return res.json();
+  }
+
   async function start(wasmUrl) {
     const bytes = await (await fetch(wasmUrl)).arrayBuffer();
     const m = await globalThis.BuildLangWasm.load(bytes, {
@@ -297,9 +334,35 @@
     });
     state.exports = m.exports;
     m.main();
+    // Wire Forma CAD pipe launcher and live ecosystem count if server is present
+    const formaBtn = document.getElementById('btn-forma-run');
+    if (formaBtn) {
+      formaBtn.addEventListener('click', () => {
+        const inp = document.getElementById('in-forma-pipe');
+        const st = document.getElementById('status-msg');
+        if (st) st.textContent = 'Running buildc forma B-Rep pipe...';
+        runForma(inp ? inp.value : '').then((d) => {
+          if (st) st.textContent = d && d.obj ? 'Forma B-Rep mesh imported into scene' : ('Forma error: ' + (d && d.stderr ? d.stderr.slice(0, 80) : 'offline static mode'));
+        }).catch(() => {
+          if (st) st.textContent = 'Forma pipe requires local superframe studio server';
+        });
+      });
+    }
+    fetch('/api/ecosystem/modules').then((r) => r.ok ? r.json() : null).then((d) => {
+      const el = document.getElementById('eco-status');
+      if (el && d && d.total) {
+        el.textContent = d.total + ' ecosystem modules wired (' + d.superframe + ' Superframe, ' + d.buildlang + ' BuildLang, ' + d.flywheel + ' Flywheel, ' + d.raw + ' RAW)';
+      }
+    }).catch(() => {});
     return m;
   }
 
+  globalThis.superframeAPI = {
+    action: (tag) => call('on_action', BigInt(tag)),
+    importObjText,
+    runForma,
+    listModules,
+  };
   globalThis.WebSurfaceHost = { start };
   const cur = document.currentScript;
   if (cur && cur.dataset && cur.dataset.wasm) {
