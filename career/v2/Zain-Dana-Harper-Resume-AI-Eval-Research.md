@@ -12,7 +12,7 @@ Seattle, WA (Local / Hybrid / Remote Open) | zaindharper@gmail.com | harperz9.gi
 
 ## Executive Profile
 
-Independent AI evaluation researcher, verification architect, and multi-agent research director focused on separating genuine capability from benchmark theater. Built Flywheel 2.0.0 and the Three-Plate verification oracle (115/115 planted-defect recall, 0 false accepts), directed and trained JFC3P-7B-Oracle-v1 (95.83% adversarial trap rejection, +33.33 pp, p = 4e-6), and published 30 empirical studies across 13 fields including 12 explicit null results and 13 Zenodo DOIs. Direct, work-sample-driven collaborator with 41 merged upstream PRs across 34 repositories.
+Independent AI evaluation researcher, verification architect, and multi-agent research director focused on separating genuine capability from benchmark theater. Built Flywheel 2.0.0 and the Three-Plate verification oracle (115/115 planted-defect recall, 0 false accepts), directed and trained JFC3P-7B-Oracle-v1 (95.83% adversarial trap rejection, +79.16 pp, p = 4e-6), and published 30 empirical studies across 13 fields including 12 explicit null results and 13 Zenodo DOIs. Direct, work-sample-driven collaborator with 41 merged upstream PRs across 34 repositories.
 
 ## Technical Skills
 
@@ -26,7 +26,7 @@ Independent AI evaluation researcher, verification architect, and multi-agent re
 *Seattle, WA | 2025 - Present (Independent R&D since 2013) | github.com/HarperZ9/flywheel | harperz9.github.io/findings/*
 
 - **Three-Plate Verification Oracle, Rowan Router & Flywheel 2.0.0:** Designed a fail-closed 30-package verification platform with cryptographic engine-receipt/1 ledgers and the Rowan unified local/subscription/API router (46.73% AVTR-4R token savings, strict offline refusal); Three-Plate caught 115/115 (100%) planted defects with 0 false accepts vs 6.09% single-plate review.
-- **Adversarial Trap Oracle & Steered-Agent Guards:** Directed and trained JFC3P-7B-Oracle-v1 (4.68 GB Q4_K_M), lifting deceptive-prompt trap rejection from 16.67% to 95.83% (+33.33 pp, Fisher exact p = 4e-6); built request-vs-action guards catching 64/66 harmful steered tool calls vs 1/66 for schema checks.
+- **Adversarial Trap Oracle & Steered-Agent Guards:** Directed and trained JFC3P-7B-Oracle-v1 (4.68 GB Q4_K_M), lifting deceptive-prompt trap rejection from 16.67% to 95.83% (+79.16 pp, Fisher exact p = 4e-6); built request-vs-action guards catching 64/66 harmful steered tool calls vs 1/66 for schema checks.
 - **Empirical Studies, Null Results & Disclosure Research:** Published 30 open empirical studies across 13 fields (13 Zenodo DOIs) and 159 public repositories (including bio-research and crypto-margins), explicitly publishing 12 null results and authoring Who Knew First across nine AI-agent disclosure incidents.
 - **Research Synthesis & Provenance Tooling:** Built CMMNS (cross-browser MV3 web provenance and archival platform, 1,735 tests, 91.0% pooled precision across 4 corpora), Articulate 0.19.1 (2,096 tests), a 1.18M-record pure-BuildLang corpus engine (156 ms cold, 86 MB RSS), and a 6.01M-word FTS5 web (3.66 ms lookup).
 

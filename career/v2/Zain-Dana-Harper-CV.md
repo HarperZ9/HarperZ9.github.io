@@ -46,7 +46,7 @@ Architected, directed, verified, and released five unified open-source platforms
 *github.com/HarperZ9/flywheel*
 
 - **Fail-Closed Verification, Rowan Router & Receipts:** Consolidated 30 verification, harness, and memory packages behind cryptographic engine-receipt/1 SHA-256 ledgers and the Rowan unified local/subscription/API router (46.73% AVTR-4R token savings, strict offline refusal); Three-Plate achieved 115/115 (100%) planted-defect recall with 0 false accepts (vs 6.09% single-plate baseline); steered-agent request-vs-action guards caught 64/66 harmful tool calls (vs 1/66 schema).
-- **Local Oracle Training & Neural Operators:** Trained and quantized JFC3P-7B-Oracle-v1 (4.68 GB Q4_K_M), lifting adversarial trap rejection from 16.67% to 95.83% (+33.33 pp, Fisher exact p = 4e-6) under Arm C; designed NOH-3/NOH-4 Buckingham-Pi scale-normalized operators achieving 18x to 24x OOD MSE reduction and 78.0x post-fault recovery MSE wins.
+- **Local Oracle Training & Neural Operators:** Trained and quantized JFC3P-7B-Oracle-v1 (4.68 GB Q4_K_M), lifting adversarial trap rejection from 16.67% to 95.83% (+79.16 pp, Fisher exact p = 4e-6) under Arm C; designed NOH-3/NOH-4 Buckingham-Pi scale-normalized operators achieving 18x to 24x OOD MSE reduction and 78.0x post-fault recovery MSE wins.
 - **Deterministic Writing & Recall Tooling:** Shipped Articulate 0.19.1 (PyPI deterministic prose linter CLI/LSP/SARIF GitHub Action, 2,096 passing tests) and IDF-Gated Federated Recall (91.25% hit@5 in 2.00 ms).
 
 ### RAW DX12 (Wave 72), Superframe & Elder ENB (Real-Time Graphics & Simulation) | HarperZ9/superframe & Nexus Mods

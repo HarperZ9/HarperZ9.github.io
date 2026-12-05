@@ -77,7 +77,7 @@ github.com/HarperZ9/flywheel
   harmful tool calls (vs 1/66 schema).
 - Local Oracle Training & Neural Operators: Trained and quantized
   JFC3P-7B-Oracle-v1 (4.68 GB Q4_K_M), lifting adversarial trap rejection from
-  16.67% to 95.83% (+33.33 pp, Fisher exact p = 4e-6) under Arm C; designed
+  16.67% to 95.83% (+79.16 pp, Fisher exact p = 4e-6) under Arm C; designed
   NOH-3/NOH-4 Buckingham-Pi scale-normalized operators achieving 18x to 24x
   OOD MSE reduction and 78.0x post-fault recovery MSE wins.
 - Deterministic Writing & Recall Tooling: Shipped Articulate 0.19.1 (PyPI
