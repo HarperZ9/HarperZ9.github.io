@@ -21,7 +21,7 @@ Sole proprietor building deterministic compilers, local GPU verification models,
 - Authored **Elder ENB** for Skyrim SE (`1,011,193` total downloads, `181,597` unique downloads, `2,423` endorsements on Nexus Mods, verified 4 Dec 2026) and RAW DX12 v7.8.1 clean-room shader verification kernels.
 
 **CMMNS v3.13.0 & Open Empirical Research** | `github.com/HarperZ9/cmmns` | `harperz9.github.io/findings/`
-- Shipped a cross-browser MV3 web provenance and offline ML-DSA-87 archive verifier (`1,809` passing tests) and published 30 empirical studies across 13 fields (13 Zenodo DOIs), including 12 explicit null results.
+- Shipped a cross-browser MV3 web provenance and offline ML-DSA-87 archive verifier (`1,809` passing tests), maintain 168 public repositories (215 total), and published 30 empirical studies across 13 fields (13 Zenodo DOIs), including 12 explicit null results.
 
 ## Upstream Open-Source Contributions & Field Experience
 - **41 Merged Pull Requests Across 34 External Repositories (2025 to 2026):** Deterministic tests and fixes merged in DeepEval (`#2822`), AgentFence (`#253`, `#261`, `#262`), Pydantic AI (`#6205`), Datasette (`#2815`, `#2861`), grimp (`#303`-`#305`), and Free Law Project (`#820`).

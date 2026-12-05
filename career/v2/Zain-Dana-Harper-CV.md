@@ -38,7 +38,7 @@ Sole proprietor building deterministic compilers, verifiable local AI models, re
 
 ### 5. CMMNS v3.13.0 & Open Empirical Studies (`github.com/HarperZ9/cmmns`)
 - Cross-browser MV3 archival and offline ML-DSA-87 provenance verifier (`1,809` passing tests, `91.0%` pooled precision across 4 corpora).
-- 30 empirical studies published across 13 domains (`13` Zenodo DOIs, `12` explicit null results) and 7 open datasets (`DS-01` through `DS-07`).
+- 30 empirical studies published across 13 domains (`13` Zenodo DOIs, `12` explicit null results), 168 public repositories (`215` total), and 7 open datasets (`DS-01` through `DS-07`).
 
 ## External Open-Source Contributions
 41 merged pull requests across 34 upstream repositories (2025 to 2026), including DeepEval (`#2822`), AgentFence (`#253`, `#261`, `#262`), Pydantic AI (`#6205`), Datasette (`#2815`, `#2861`), grimp (`#303`-`#305`), and Free Law Project (`#820`).
