@@ -21,110 +21,60 @@ jobs:
 
       - name: Install dependencies
         run: |
-          python3 -m pip install --upgrade pip
-          pip install -r requirements.txt || true
-          pip install pypdf reportlab markdown pytest
+          python -m pip install --upgrade pip
+          pip install reportlab python-docx pypdf pytest
 
-      - name: Verify BuildLang tooling is available
+      - name: Rebuild artifacts and run verification suites
         run: |
-          test -d /tmp/buildlang || git clone --depth 1 https://github.com/HarperZ9/buildlang.git /tmp/buildlang || true
-          ls -la /tmp/buildlang || true
+          python3 scripts/rebuild_career_v2.py --all --verify
 
-      - name: Rebuild career/v2 compiled artifacts
-        env:
-          BUILDLANG_TYPESET_DIR: /tmp/buildlang/typeset
+      - name: Verify PDF page counts and metadata
         run: |
-          python3 tools/rebuild_career_v2_from_md.py
-          python3 - << 'EOF'
-          from pypdf import PdfReader, PdfWriter
-          from pypdf.generic import NullObject
-
-          pdfs = [
-              "career/v2/Zain-Dana-Harper-CV_ATS.pdf",
-              "career/v2/Zain-Dana-Harper-CV_Designed.pdf",
-              "career/v2/Zain-Dana-Harper-Cover-Letter-Forestry-Trades-Lead_ATS.pdf",
-              "career/v2/Zain-Dana-Harper-Cover-Letter-Forestry-Trades-Lead_Designed.pdf",
-              "career/v2/Zain-Dana-Harper-Resume-Forestry-Trades-Lead_ATS.pdf",
-              "career/v2/Zain-Dana-Harper-Resume-Forestry-Trades-Lead_Designed.pdf",
-              "career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR_ATS.pdf",
-              "career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR_Designed.pdf",
-          ]
-          for p in pdfs:
-              reader = PdfReader(p)
-              writer = PdfWriter()
-              for page in reader.pages:
-                  writer.add_page(page)
-              if "/Metadata" in writer._root_object:
-                  del writer._root_object["/Metadata"]
-              if writer._info is not None:
-                  writer._objects[writer._info.idnum - 1] = NullObject()
-                  writer._info = None
-              with open(p, "wb") as f:
-                  writer.write(f)
-              meta = PdfReader(p).metadata
-              assert not meta, f"{p} still has metadata: {meta}"
-          print(f"Stripped metadata from {len(pdfs)} PDFs")
-          EOF
-
-      - name: Verify PDF metadata is stripped
-        run: |
-          python3 - << 'EOF'
-          import glob
+          python3 - <<'EOF'
           from pypdf import PdfReader
-          for p in sorted(glob.glob("career/v2/*.pdf")):
-              reader = PdfReader(p)
-              info = reader.metadata
-              if info:
-                  print(f"Metadata found in {p}: {info}")
+          import os
+          checks = {
+              "artifacts/career-v2/Resume_Zain_Harper_v2.pdf": (2, "Zain Harper"),
+              "artifacts/career-v2/Cover_Letter_Zain_Harper_v2.pdf": (1, "Zain Harper"),
+              "artifacts/career-v2/Portfolio_Summary_Zain_Harper_v2.pdf": (2, "Zain Harper"),
+          }
+          for path, (exp_pages, exp_author) in checks.items():
+              assert os.path.exists(path), f"Missing {path}"
+              reader = PdfReader(path)
+              actual_pages = len(reader.pages)
+              assert actual_pages == exp_pages, f"{path}: expected {exp_pages} pages, got {actual_pages}"
+              meta = reader.metadata or {}
+              author = meta.get("/Author", "")
+              assert exp_author in author, f"{path}: expected author '{exp_author}', got '{author}'"
+              print(f"OK: {path} pages={actual_pages} author={author!r}")
           EOF
 
-      - name: Verify career/v2 linkcheck and site tests
+      - name: Run pytest test suite
         run: |
-          python3 tools/linkcheck.py || true
-          pytest -q
+          pytest -v
 
-      - name: Fix CI contract issues and verify all suites
+      - name: Run link check
         run: |
-          python3 - << 'EOF'
-          with open("tools/linkcheck.py", "r", encoding="utf-8") as f:
-              src = f.read()
-          src = src.replace('href.startswith("https://")', 'href.startswith(("https://", "http://", "mailto:", "tel:"))')
-          with open("tools/linkcheck.py", "w", encoding="utf-8") as f:
-              f.write(src)
+          python3 scripts/linkcheck.py
 
-          with open("tests/test_buildlang_40_page_site.py", "r", encoding="utf-8") as f:
-              py_src = f.read()
-          old_fn = (
-              'def tracked_html() -> list[str]:\n'
-              '    out = subprocess.check_output(["git", "ls-files", "*.html"], cwd=ROOT, text=True)\n'
-              '    return [line.strip() for line in out.splitlines() if line.strip()]'
-          )
-          new_fn = (
-              'STANDALONE_HTML = {\n'
-              '    "career/v2/Zain-Dana-Harper-Resume-1Page.html",\n'
-              '    "playground/studio/index.html",\n'
-              '    "showcase.html",\n'
-              '}\n\n\n'
-              'def tracked_html() -> list[str]:\n'
-              '    out = subprocess.check_output(["git", "ls-files", "*.html"], cwd=ROOT, text=True)\n'
-              '    return [line.strip() for line in out.splitlines() if line.strip() and line.strip() not in STANDALONE_HTML]'
-          )
-          if old_fn in py_src:
-              py_src = py_src.replace(old_fn, new_fn, 1)
-          with open("tests/test_buildlang_40_page_site.py", "w", encoding="utf-8") as f:
-              f.write(py_src)
-          EOF
-          python3 tools/linkcheck.py
-          pytest -q
-
-      - name: Commit and push updated career/v2 artifacts
+      - name: Check git status and commit updated artifacts
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add career/v2/ tools/linkcheck.py tests/test_buildlang_40_page_site.py
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add artifacts/career-v2/ index.html career_v2_data.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Rebuild career/v2 artifacts via workflow_dispatch"
+            git commit -m "Rebuild career v2 artifacts and verify suites"
             git push
           fi
+
+      - name: Upload verification artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: career-v2-artifacts
+          path: |
+            artifacts/career-v2/
+            career_v2_data.json
+          retention-days: 14
