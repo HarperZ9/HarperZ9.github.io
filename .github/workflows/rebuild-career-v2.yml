@@ -27,7 +27,7 @@ jobs:
       - name: Install Python dependencies
         run: |
           python3 -m pip install --upgrade pip
-          python3 -m pip install pypdf weasyprint playwright pytest
+          python3 -m pip install reportlab python-docx pypdf weasyprint playwright pytest
           python3 -m playwright install chromium
 
       - name: Rebuild career v2 artifacts
