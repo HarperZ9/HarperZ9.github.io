@@ -17,7 +17,7 @@ jobs:
 
       - name: Checkout BuildLang for native BuildTeX
         run: |
-          git clone --depth 1 https://github.com/HarperZ9/buildlang.git ../buildlang
+          git clone --depth 1 https://github.com/HarperZ9/buildlang.git /tmp/buildlang
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -31,8 +31,9 @@ jobs:
 
       - name: Rebuild career v2 artifacts
         env:
-          BUILDLANG_ROOT: ${{ github.workspace }}/../buildlang
-          PYTHONPATH: ${{ github.workspace }}/../buildlang
+          BUILDLANG_ROOT: /tmp/buildlang
+          BUILDLANG_DIR: /tmp/buildlang
+          PYTHONPATH: /tmp/buildlang:/tmp/buildlang/tools:/tmp/buildlang/python:/tmp/buildlang/src
         run: |
           python3 tools/rebuild_career_v2_from_md.py
 
@@ -63,7 +64,8 @@ jobs:
               if "/Metadata" in writer._root_object:
                   del writer._root_object["/Metadata"]
               if writer._info is not None:
-                  writer._objects[writer._info.idnum - 1] = NullObject()
+                  if hasattr(writer._info, "idnum"):
+                      writer._objects[writer._info.idnum - 1] = NullObject()
                   writer._info = None
               with p.open("wb") as f:
                   writer.write(f)
@@ -87,7 +89,7 @@ jobs:
           not_in_ci = suites.setdefault("notInCi", {}).setdefault("files", [])
           if "tests/hero-physical.cjs" not in not_in_ci:
               not_in_ci.append("tests/hero-physical.cjs")
-              suites_path.write_text(json.dumps(suites, indent=2) + "\n", encoding="utf-8")
+          suites_path.write_text(json.dumps(suites, indent=2) + "\n", encoding="utf-8")
 
           # 2. Fix 2 broken links in showcase.html
           showcase_path = Path("showcase.html")
