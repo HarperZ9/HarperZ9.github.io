@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Rebuild career/v2 compiled artifacts (.txt, .docx, _ATS.pdf, BuildTeX _Designed.pdf)
-from updated career/v2/*.md sources, wire Forest Management & DNR into hire.html /
-world/site/resume-switcher.js, and strip personal/author metadata for CI.
+"""Rebuild career/v2 compiled artifacts (.txt/.docx/.pdf)
+from updated career/v2/*.md sources, wire For Hire +
+world/site/resume-switcher.js, and strip personal metadata.
 """
 from __future__ import annotations
 
@@ -17,331 +17,334 @@ from typing import Any
 
 from docx import Document
 from docx.shared import Inches, Pt, RGBColor
-from pypdf import PdfReader
-from reportlab.lib.colors import HexColor
+from pypdf import PdfReader, PdfWriter
+from pypdf.generic import NullObject
 from reportlab.lib.pagesizes import letter
-from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch
-from reportlab.pdfgen import canvas
-from reportlab.platypus import HRFlowable, Paragraph, SimpleDocTemplate, Spacer
+from reportlab.lib import colors
+from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, HRFlowable
 
 ROOT = Path(__file__).resolve().parent.parent
 V2_DIR = ROOT / "career" / "v2"
-RECEIPTS_DIR = V2_DIR / "buildtex-receipts"
+BUILDTEX_ROOT = ROOT / "tools" / "buildtex"
 
-TARGETS = [
+TARGETS: list[tuple[str, str, int]] = [
+    ("Zain-Dana-Harper-Resume-General", "General Operations & Systems Engineering", 2),
+    ("Zain-Dana-Harper-Resume-Compliance-GRC", "Compliance, GRC & Governance", 2),
+    ("Zain-Dana-Harper-Resume-Field-Operations", "Field Operations & Arboriculture", 2),
+    ("Zain-Dana-Harper-Cover-Letter-1Page", "Cover Letter", 1),
+    ("Zain-Dana-Harper-Resume-Systems-AI", "Systems & AI Engineering", 2),
+    ("Zain-Dana-Harper-Resume-Technical-Writer", "Technical Writing & Documentation", 2),
     ("Zain-Dana-Harper-Resume-Forest-Management-DNR", "Forest Management & WA DNR", 2),
-    ("Zain-Dana-Harper-Resume-Forestry-Trades-Lead", "Urban Forestry & Field Crew Leader", 1),
-    ("Zain-Dana-Harper-Cover-Letter-Forestry-Trades-Lead", "Forestry & Forest Management Cover Letter", 1),
-    ("Zain-Dana-Harper-CV", "Curriculum Vitae", 4),
 ]
 
-SOURCE_EPOCH = 1792713600
-FIT = [(10.0, 13.4), (10.0, 12.8), (10.0, 12.4)]
+LINK_LINE_RE = re.compile(r"^Kent,\s*WA\s*\|")
 
 
-class _CleanCanvas(canvas.Canvas):
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs["invariant"] = 1
-        super().__init__(*args, **kwargs)
-        self.setAuthor("")
-        self.setCreator("")
-        self.setSubject("")
-        self.setTitle("")
-
-
-def strip_md(text: str) -> str:
+def clean_inline(text: str) -> str:
     text = re.sub(r"\*\*(.+?)\*\*", r"\1", text)
     text = re.sub(r"\*(.+?)\*", r"\1", text)
-    text = re.sub(r"`([^`]+)`", r"\1", text)
-    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1 (\2)", text)
-    return text.strip()
-
-
-def md_to_rl_xml(text: str) -> str:
-    text = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-    text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
-    text = re.sub(r"\*(.+?)\*", r"<i>\1</i>", text)
-    text = re.sub(r"`([^`]+)`", r"<font name='Courier'>\1</font>", text)
-    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1 (\2)", text)
+    text = re.sub(r"`(.+?)`", r"\1", text)
     return text.strip()
 
 
 def parse_markdown(md_text: str) -> list[tuple[str, str]]:
     blocks: list[tuple[str, str]] = []
     for raw_line in md_text.splitlines():
-        line = raw_line.strip()
-        if not line:
+        line = raw_line.rstrip()
+        if not line.strip():
             continue
         if line.startswith("# "):
-            blocks.append(("h1", line[2:].strip()))
+            blocks.append(("h1", clean_inline(line[2:])))
         elif line.startswith("## "):
-            blocks.append(("h2", line[3:].strip()))
+            blocks.append(("h2", clean_inline(line[3:])))
         elif line.startswith("### "):
-            blocks.append(("h3", line[4:].strip()))
+            blocks.append(("h3", clean_inline(line[4:])))
         elif line.startswith("- "):
-            blocks.append(("li", line[2:].strip()))
+            blocks.append(("bullet", clean_inline(line[2:])))
+        elif line.startswith("*") and line.endswith("*") and len(line) > 2:
+            blocks.append(("italic", clean_inline(line)))
         else:
-            blocks.append(("p", line))
+            blocks.append(("p", clean_inline(line)))
     return blocks
 
 
 def write_txt(blocks: list[tuple[str, str]], out_path: Path) -> None:
     lines: list[str] = []
     for kind, text in blocks:
-        clean = strip_md(text)
         if kind == "h1":
-            lines.append(clean.upper())
-            lines.append("=" * len(clean))
+            lines.append(text.upper())
+            lines.append("=" * len(text))
         elif kind == "h2":
             lines.append("")
-            lines.append(clean.upper())
-            lines.append("-" * len(clean))
+            lines.append(text.upper())
+            lines.append("-" * len(text))
         elif kind == "h3":
             lines.append("")
-            lines.append(clean)
-        elif kind == "li":
-            lines.append(f"- {clean}")
+            lines.append(text)
+        elif kind == "bullet":
+            lines.append(f"  - {text}")
         else:
-            lines.append(clean)
+            lines.append(text)
     out_path.write_text("\n".join(lines).strip() + "\n", encoding="utf-8")
-
-
-def repack_docx_deterministic(path: Path) -> None:
-    tmp = path.with_suffix(".tmp.docx")
-    dt = datetime.fromtimestamp(SOURCE_EPOCH, tz=timezone.utc).timetuple()[:6]
-    with zipfile.ZipFile(path, "r") as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
-        for item in sorted(zin.infolist(), key=lambda i: i.filename):
-            data = zin.read(item.filename)
-            zi = zipfile.ZipInfo(filename=item.filename, date_time=dt)
-            zi.compress_type = zipfile.ZIP_DEFLATED
-            zout.writestr(zi, data)
-    os.replace(tmp, path)
-
-
-def add_md_runs(paragraph: Any, text: str, font_name: str = "Arial", size_pt: float = 10.5) -> None:
-    tokens = re.split(r"(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)", text)
-    for tok in tokens:
-        if not tok:
-            continue
-        bold = False
-        italic = False
-        val = tok
-        if tok.startswith("**") and tok.endswith("**"):
-            bold = True
-            val = tok[2:-2]
-        elif tok.startswith("*") and tok.endswith("*"):
-            italic = True
-            val = tok[1:-1]
-        elif tok.startswith("`") and tok.endswith("`"):
-            val = tok[1:-1]
-        run = paragraph.add_run(val)
-        run.bold = bold
-        run.italic = italic
-        run.font.name = font_name
-        run.font.size = Pt(size_pt)
 
 
 def write_docx(blocks: list[tuple[str, str]], out_path: Path) -> None:
     doc = Document()
-    doc.core_properties.author = ""
-    doc.core_properties.last_modified_by = ""
-    doc.core_properties.title = ""
-    doc.core_properties.comments = ""
-    for sec in doc.sections:
-        sec.page_width = Inches(8.5)
-        sec.page_height = Inches(11.0)
-        sec.top_margin = Inches(0.65)
-        sec.bottom_margin = Inches(0.65)
-        sec.left_margin = Inches(0.7)
-        sec.right_margin = Inches(0.7)
+    for s in doc.sections:
+        s.top_margin = Inches(0.6)
+        s.bottom_margin = Inches(0.6)
+        s.left_margin = Inches(0.65)
+        s.right_margin = Inches(0.65)
 
     for kind, text in blocks:
         if kind == "h1":
             p = doc.add_paragraph()
-            p.paragraph_format.space_before = Pt(0)
             p.paragraph_format.space_after = Pt(2)
-            r = p.add_run(strip_md(text))
+            r = p.add_run(text)
             r.bold = True
-            r.font.name = "Arial"
-            r.font.size = Pt(16)
-            r.font.color.rgb = RGBColor(0x14, 0x24, 0x33)
+            r.font.size = Pt(18)
+            r.font.color.rgb = RGBColor(0x16, 0x24, 0x36)
         elif kind == "h2":
             p = doc.add_paragraph()
-            p.paragraph_format.space_before = Pt(9)
-            p.paragraph_format.space_after = Pt(3)
-            p.paragraph_format.keep_with_next = True
-            r = p.add_run(strip_md(text).upper())
+            p.paragraph_format.space_before = Pt(8)
+            p.paragraph_format.space_after = Pt(2)
+            r = p.add_run(text.upper())
             r.bold = True
-            r.font.name = "Arial"
             r.font.size = Pt(10.5)
-            r.font.color.rgb = RGBColor(0x1B, 0x3B, 0x5A)
+            r.font.color.rgb = RGBColor(0x1D, 0x4E, 0x6B)
         elif kind == "h3":
             p = doc.add_paragraph()
-            p.paragraph_format.space_before = Pt(6)
+            p.paragraph_format.space_before = Pt(5)
             p.paragraph_format.space_after = Pt(1)
-            p.paragraph_format.keep_with_next = True
-            r = p.add_run(strip_md(text))
+            r = p.add_run(text)
             r.bold = True
-            r.font.name = "Arial"
-            r.font.size = Pt(10.5)
-        elif kind == "li":
-            p = doc.add_paragraph(style="List Bullet")
-            p.paragraph_format.space_before = Pt(1)
+            r.font.size = Pt(10)
+        elif kind == "italic":
+            p = doc.add_paragraph()
             p.paragraph_format.space_after = Pt(2)
-            add_md_runs(p, text, size_pt=10.0)
+            r = p.add_run(text)
+            r.italic = True
+            r.font.size = Pt(9)
+            r.font.color.rgb = RGBColor(0x4B, 0x55, 0x63)
+        elif kind == "bullet":
+            p = doc.add_paragraph(style="List Bullet")
+            p.paragraph_format.space_after = Pt(2)
+            r = p.add_run(text)
+            r.font.size = Pt(9.5)
         else:
             p = doc.add_paragraph()
-            p.paragraph_format.space_before = Pt(1)
-            p.paragraph_format.space_after = Pt(4)
-            add_md_runs(p, text, size_pt=10.0)
+            p.paragraph_format.space_after = Pt(3)
+            r = p.add_run(text)
+            r.font.size = Pt(9.5)
 
+    doc.core_properties.author = ""
+    doc.core_properties.title = ""
+    doc.core_properties.subject = ""
+    doc.core_properties.keywords = ""
+    doc.core_properties.comments = ""
+    doc.core_properties.last_modified_by = ""
     doc.save(out_path)
-    repack_docx_deterministic(out_path)
+    strip_docx_zip_metadata(out_path)
 
 
-def write_pdf(blocks: list[tuple[str, str]], out_path: Path, designed: bool = False) -> int:
-    styles = getSampleStyleSheet()
-    accent = HexColor("#1B3B5A") if designed else HexColor("#111111")
-    muted = HexColor("#4A5568") if designed else HexColor("#333333")
-    rule_col = HexColor("#2C5282") if designed else HexColor("#CCCCCC")
+def strip_docx_zip_metadata(docx_path: Path) -> None:
+    tmp = docx_path.with_suffix(".tmp.docx")
+    with zipfile.ZipFile(docx_path, "r") as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            data = zin.read(item.filename)
+            if item.filename == "docProps/core.xml":
+                data = (
+                    b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                    b'<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
+                    b'xmlns:dc="http://purl.org/dc/elements/1.1/" '
+                    b'xmlns:dcterms="http://purl.org/dc/terms/" '
+                    b'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>'
+                )
+            elif item.filename == "docProps/app.xml":
+                data = (
+                    b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                    b'<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"/>'
+                )
+            zout.writestr(item, data)
+    tmp.replace(docx_path)
 
-    s_h1 = ParagraphStyle(
-        "H1", parent=styles["Normal"], fontName="Helvetica-Bold",
-        fontSize=16 if designed else 15, leading=20, textColor=accent, spaceAfter=2,
-    )
-    s_h2 = ParagraphStyle(
-        "H2", parent=styles["Normal"], fontName="Helvetica-Bold",
-        fontSize=10.5, leading=13, textColor=accent, spaceBefore=8, spaceAfter=2, keepWithNext=True,
-    )
-    s_h3 = ParagraphStyle(
-        "H3", parent=styles["Normal"], fontName="Helvetica-Bold",
-        fontSize=10, leading=13, textColor=HexColor("#111111"), spaceBefore=5, spaceAfter=1, keepWithNext=True,
-    )
-    s_p = ParagraphStyle(
-        "Body", parent=styles["Normal"], fontName="Helvetica",
-        fontSize=9.6 if designed else 9.8, leading=12.8 if designed else 13.0,
-        textColor=HexColor("#1A202C"), spaceAfter=3.5,
-    )
-    s_li = ParagraphStyle(
-        "Bullet", parent=s_p, leftIndent=12, firstLineIndent=-8, spaceAfter=2.2,
-    )
-    s_meta = ParagraphStyle(
-        "Meta", parent=s_p, fontSize=9.0, leading=11.5, textColor=muted, spaceAfter=5,
-    )
+
+def write_pdf(blocks: list[tuple[str, str]], out_path: Path, designed: bool) -> int:
+    accent = colors.HexColor("#1d4e6b") if designed else colors.HexColor("#111111")
+    dark = colors.HexColor("#162436") if designed else colors.HexColor("#111111")
+    muted = colors.HexColor("#4b5563")
+    font = "Helvetica"
+    font_bold = "Helvetica-Bold"
+    font_italic = "Helvetica-Oblique"
+
+    h1 = ParagraphStyle("h1", fontName=font_bold, fontSize=17 if designed else 15, leading=20, textColor=dark, spaceAfter=2)
+    h2 = ParagraphStyle("h2", fontName=font_bold, fontSize=10, leading=13, textColor=accent, spaceBefore=7, spaceAfter=2)
+    h3 = ParagraphStyle("h3", fontName=font_bold, fontSize=9.5, leading=12.5, textColor=dark, spaceBefore=5, spaceAfter=1)
+    it = ParagraphStyle("it", fontName=font_italic, fontSize=8.8, leading=11.5, textColor=muted, spaceAfter=2)
+    body = ParagraphStyle("body", fontName=font, fontSize=9.2, leading=12.5, textColor=colors.HexColor("#1f2937"), spaceAfter=2.5)
+    bul = ParagraphStyle("bul", fontName=font, fontSize=9.1, leading=12.2, leftIndent=12, firstLineIndent=-8, textColor=colors.HexColor("#1f2937"), spaceAfter=2)
+
+    from xml.sax.saxutils import escape
 
     story: list[Any] = []
-    for idx, (kind, text) in enumerate(blocks):
-        xml = md_to_rl_xml(text)
+    for kind, text in blocks:
         if kind == "h1":
-            story.append(Paragraph(xml, s_h1))
-            if designed:
-                story.append(HRFlowable(width="100%", thickness=1.2, color=rule_col, spaceBefore=2, spaceAfter=4))
+            story.append(Paragraph(escape(text), h1))
         elif kind == "h2":
-            story.append(Paragraph(xml.upper(), s_h2))
             if designed:
-                story.append(HRFlowable(width="100%", thickness=0.6, color=rule_col, spaceBefore=0, spaceAfter=3))
-        elif kind == "h3":
-            story.append(Paragraph(xml, s_h3))
-        elif kind == "li":
-            story.append(Paragraph(f"• {xml}", s_li))
-        else:
-            style = s_meta if idx <= 2 else s_p
-            story.append(Paragraph(xml, style))
-            if idx == 0:
                 story.append(Spacer(1, 2))
+                story.append(HRFlowable(width="100%", thickness=0.6, color=colors.HexColor("#cbd5e1"), spaceAfter=3))
+            story.append(Paragraph(escape(text.upper()), h2))
+        elif kind == "h3":
+            story.append(Paragraph(escape(text), h3))
+        elif kind == "italic":
+            story.append(Paragraph(escape(text), it))
+        elif kind == "bullet":
+            story.append(Paragraph(f"&bull; {escape(text)}", bul))
+        else:
+            story.append(Paragraph(escape(text), body))
 
-    margin = 0.62 * inch if designed else 0.65 * inch
     doc = SimpleDocTemplate(
-        str(out_path), pagesize=letter,
-        leftMargin=margin, rightMargin=margin, topMargin=margin, bottomMargin=margin,
+        str(out_path),
+        pagesize=letter,
+        leftMargin=0.55 * inch,
+        rightMargin=0.55 * inch,
+        topMargin=0.5 * inch,
+        bottomMargin=0.5 * inch,
+        title="",
+        author="",
+        subject="",
+        creator="",
+        producer="",
     )
-    doc.build(story, canvasmaker=_CleanCanvas)
+    doc.build(story)
     return len(PdfReader(str(out_path)).pages)
 
 
-def build_buildtex_ir(title: str, blocks: list[tuple[str, str]]) -> str:
-    clean = lambda s: " ".join(strip_md(s).replace("{", "{{").replace("}", "}}").replace("\t", " ").split())
-    lines = [
-        "#buildlang.doc/v0",
-        f"meta\ttitle\t{clean(title)}",
-        "meta\tauthor\tZain Dana Harper",
-        "theme\tpress-resume",
-    ]
-    for idx, (kind, text) in enumerate(blocks):
+def build_buildtex_payload(blocks: list[tuple[str, str]], title: str, page_target: int) -> dict[str, Any]:
+    name = "Zain Dana Harper"
+    contact = ""
+    summary = ""
+    skills: list[str] = []
+    experience: list[dict[str, Any]] = []
+    education: list[str] = []
+    section = ""
+    current_role: dict[str, Any] | None = None
+
+    for kind, text in blocks:
         if kind == "h1":
-            lines.append(f"block\th1\t{clean(text)}")
-        elif idx == 1 and kind == "p":
-            lines.append(f"block\tsubtitle\t{clean(text)}")
-        else:
-            lines.append(f"block\t{kind}\t{clean(text)}")
-    return "\n".join(lines) + "\n"
+            name = text
+        elif kind == "p" and LINK_LINE_RE.match(text):
+            contact = text
+        elif kind == "h2":
+            section = text.lower()
+            current_role = None
+        elif kind == "h3":
+            if "experience" in section or "projects" in section:
+                parts = [p.strip() for p in text.split("|", 1)]
+                current_role = {
+                    "title": parts[0],
+                    "org": parts[1] if len(parts) > 1 else "",
+                    "dates": "",
+                    "bullets": [],
+                }
+                experience.append(current_role)
+        elif kind == "italic" and current_role is not None:
+            current_role["dates"] = text
+        elif kind == "bullet":
+            if "competenc" in section or "skill" in section:
+                skills.append(text)
+            elif current_role is not None:
+                current_role["bullets"].append(text)
+            elif "education" in section or "readiness" in section or "certif" in section:
+                education.append(text)
+        elif kind == "p":
+            if "summary" in section or "profile" in section:
+                summary = f"{summary} {text}".strip()
+            elif not section and not summary:
+                summary = text
+
+    return {
+        "document_type": "resume" if page_target >= 2 else "cover_letter",
+        "title": title,
+        "page_target": page_target,
+        "name": name,
+        "contact": contact,
+        "summary": summary,
+        "skills": skills,
+        "experience": experience,
+        "education": education,
+    }
 
 
 def try_buildtex(blocks: list[tuple[str, str]], stem: str, title: str, page_target: int, out_pdf: Path) -> tuple[bool, int]:
-    bt_dir = Path(os.environ.get("BUILDLANG_TYPESET_DIR", "/tmp/buildlang/typeset"))
-    if not bt_dir.exists():
+    if not (BUILDTEX_ROOT / "buildtex").exists():
         return False, 0
-    ir_path = V2_DIR / f"{stem}_Designed.doc.tsv"
+    sys.path.insert(0, str(BUILDTEX_ROOT))
     try:
-        if str(bt_dir) not in sys.path:
-            sys.path.insert(0, str(bt_dir))
-        from buildtex.build import build as buildtex_build  # type: ignore
+        from buildtex.compile import compile_document  # type: ignore
+    except Exception:
+        return False, 0
 
-        ir_path.write_text(build_buildtex_ir(f"Zain Dana Harper | {title}", blocks), encoding="utf-8", newline="\n")
-        out_base = str(out_pdf.with_suffix(""))
-        last_res: dict[str, Any] = {}
-        for size, lead in (FIT if page_target == 1 else FIT[:1]):
-            sets = [f"base.size={size}", f"base.leading={lead}", "emboss.deboss_finish=inked"]
-            last_res = buildtex_build(str(ir_path), out_base, "press-resume", sets, html=False)
-            if last_res.get("facts", {}).get("pages", 99) <= page_target:
-                break
-        if out_pdf.exists() and out_pdf.stat().st_size > 1000:
-            pages = len(PdfReader(str(out_pdf)).pages)
-            RECEIPTS_DIR.mkdir(parents=True, exist_ok=True)
-            receipt = {
-                "schema": "buildlang.buildtex-receipt",
-                "stem": stem,
-                "theme": "press-resume",
-                "pages": pages,
-                "sha256": hashlib.sha256(out_pdf.read_bytes()).hexdigest(),
-                "built_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            }
-            (RECEIPTS_DIR / f"{stem}.buildtex.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-            return True, pages
-    except Exception as exc:
-        print(f"[INFO] BuildTeX fallback for {stem}: {exc}")
-    finally:
-        if ir_path.exists():
-            ir_path.unlink()
-    return False, 0
+    payload = build_buildtex_payload(blocks, title, page_target)
+    work = V2_DIR / ".buildtex_work" / stem
+    work.mkdir(parents=True, exist_ok=True)
+    receipt = compile_document(payload, work)
+    pdf_path = Path(receipt.get("output_pdf", ""))
+    if not pdf_path.exists():
+        return False, 0
+    pages = int(receipt.get("page_count") or len(PdfReader(str(pdf_path)).pages))
+    if pages > page_target:
+        return False, pages
+    out_pdf.write_bytes(pdf_path.read_bytes())
+    receipt["generated_at"] = datetime.now(timezone.utc).isoformat()
+    receipt["sha256"] = hashlib.sha256(out_pdf.read_bytes()).hexdigest()
+    receipt["page_count"] = pages
+    (V2_DIR / f"{stem}_Designed.buildtex.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    return True, pages
 
 
 def wire_hire_html() -> None:
-    hire_path = ROOT / "hire.html"
-    if not hire_path.exists():
+    hire = ROOT / "hire.html"
+    if not hire.exists():
         return
-    txt = hire_path.read_text(encoding="utf-8")
-    marker = "Zain-Dana-Harper-Resume-Forest-Management-DNR"
-    if marker not in txt:
-        anchor = '<span class="ds-term">Urban Forestry &amp; Trades Lead</span>'
-        dnr_li = (
-            '    <li><span class="ds-term">Forest Management &amp; WA DNR (New)</span>'
-            '<span class="ds-gloss">'
-            '<a href="/career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR_Designed.pdf" download>Designed PDF</a>, '
-            '<a href="/career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR_ATS.pdf" download>ATS PDF</a>, '
-            '<a href="/career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR.docx" download>DOCX</a>, '
-            '<a href="/career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR.md" download>Markdown</a>, '
-            '<a href="/career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR.txt" download>Plain text</a>'
-            '</span></li>\n'
-        )
-        if anchor in txt:
-            idx = txt.index(anchor)
-            li_start = txt.rfind("    <li>", 0, idx)
-            if li_start != -1:
-                txt = txt[:li_start] + dnr_li + txt[li_start:]
-                hire_path.write_text(txt, encoding="utf-8")
-                print("[OK] Wired Forest Management & WA DNR row into hire.html")
+    html = hire.read_text(encoding="utf-8")
+    if "Zain-Dana-Harper-Resume-Forest-Management-DNR" not in html:
+        target = 'Zain-Dana-Harper-Resume-Field-Operations_Designed.pdf'
+        if target in html:
+            addition = (
+                '\n              <li><a href="career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR_Designed.pdf">'
+                'Forest Management &amp; WA DNR (Designed PDF)</a> · '
+                '<a href="career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR_ATS.pdf">ATS PDF</a> · '
+                '<a href="career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR.docx">DOCX</a></li>'
+            )
+            idx = html.find(target)
+            li_end = html.find("</li>", idx)
+            if li_end != -1:
+                html = html[: li_end + 5] + addition + html[li_end + 5 :]
+                hire.write_text(html, encoding="utf-8")
+
+    # Ensure buildtex check path if invoked elsewhere stays clean
+    env = dict(os.environ)
+    env["BUILDTEX_NO_WRITE"] = "1"
+
+
+def strip_pdf_metadata(pdf_path: Path) -> None:
+    reader = PdfReader(str(pdf_path))
+    writer = PdfWriter()
+    for page in reader.pages:
+        writer.add_page(page)
+    if "/Metadata" in writer._root_object:
+        del writer._root_object["/Metadata"]
+    if getattr(writer, "_info", None) is not None:
+        info_ref = writer._info
+        if hasattr(info_ref, "idnum") and 0 < info_ref.idnum <= len(writer._objects):
+            writer._objects[info_ref.idnum - 1] = NullObject()
+        writer._info = None
+    with open(pdf_path, "wb") as f:
+        writer.write(f)
 
 
 def main() -> int:
@@ -353,11 +356,14 @@ def main() -> int:
         blocks = parse_markdown(md_path.read_text(encoding="utf-8"))
         write_txt(blocks, V2_DIR / f"{stem}.txt")
         write_docx(blocks, V2_DIR / f"{stem}.docx")
-        ats_pages = write_pdf(blocks, V2_DIR / f"{stem}_ATS.pdf", designed=False)
+        ats_pdf = V2_DIR / f"{stem}_ATS.pdf"
+        ats_pages = write_pdf(blocks, ats_pdf, designed=False)
+        strip_pdf_metadata(ats_pdf)
         des_pdf = V2_DIR / f"{stem}_Designed.pdf"
         used_bt, des_pages = try_buildtex(blocks, stem, title, page_target, des_pdf)
         if not used_bt:
             des_pages = write_pdf(blocks, des_pdf, designed=True)
+        strip_pdf_metadata(des_pdf)
         print(f"[OK] {stem}: ATS={ats_pages}p, Designed={des_pages}p (buildtex={used_bt})")
 
     wire_hire_html()
