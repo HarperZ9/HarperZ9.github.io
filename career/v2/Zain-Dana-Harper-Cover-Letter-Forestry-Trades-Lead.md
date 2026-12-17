@@ -1,28 +1,25 @@
 # Zain Dana Harper
-**Urban Forestry, Arboriculture & Field Crew Leadership**
+**Forest Management, Arboriculture & Field Operations**
 
-Seattle, WA (Local / Hybrid / Remote Open) | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper | orcid.org/0009-0001-7175-5393
+Kent, WA | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper
 
-**Date:** November 26, 2026
-**Target:** Municipal Urban Forestry, Commercial Arboriculture & Field Operations Teams
-**Subject:** Application: Urban Forestry, Arboriculture & Field Crew Leadership
+December 16, 2026
 
-Dear Operations & Forestry Team,
+Hiring Manager
 
-Safe, high-quality tree work comes down to three habits: reading the tree honestly before anyone clips in, keeping the crew aligned on every load path, and leaving the homeowner or public stakeholder genuinely informed about why the work was done. Over 11 years operating and leading commercial tree-care crews with Legendary Tree across the Seattle area, I handled site assessments, rigging logistics, crane and clearance coordination, and 100+ ft aerial hazard envelopes where steady judgment matters every hour.
+**Re: Forest Management, Field Operations & Land Stewardship**
 
-A core part of how I lead in the field is client and public education. Most property owners want to do right by their trees and their neighbors, but they rarely get clear explanations of structural defects, root zones, or branch attachments. I make a point of walking people through tree biology and structural mechanics using concrete, everyday organic analogies so expectations stay crystal clear before work starts and trust holds long after cleanup.
+Dear Hiring Manager,
 
-Outside the bucket and rigging lines, I bring an unusual technical bonus to modern urban forestry teams: I translate field wood-stress and wind-load intuition into quantitative biomechanics models (including Williams/Almeras cantilever canopy bending and rain/snow load deflection in my open-source Superframe engine) and build clean, local-first inspection and photographic archival workflows.
+I bring 11 years of full-time commercial arboriculture and crew leadership in Western Washington, paired with 9+ years of regulatory compliance and grant documentation and 13 years of hands-on software engineering. Across every team I work with, my focus is straightforward: show up prepared in all weather, protect crew and public safety, communicate clearly with landowners and stakeholders, and leave behind accurate, defensible records.
 
-I am ready to contribute immediately on site, with crews, or in municipal urban forestry operations. I would be glad to meet on a job site or walk through my field leadership record and canopy biomechanics samples in a short 15-minute conversation.
+As Operations Lead and Commercial Arborist at Legendary Tree (2015-2026), I assessed structural defects, canopy health, root zones, and terrain constraints across complex residential, commercial, and wooded sites. I led crews through 100+ ft aerial hazard envelopes, crane and rigging coordination, site scoping, written estimates, and daily schedule execution. That work demanded calm judgment under changing field conditions and the ability to explain biological and safety decisions in plain language.
 
-**Selected Verified Proof Points:**
-- **Hands-On Trade Leadership:** 11 years running Pacific Northwest commercial tree-care crews, aerial rigging, scoping, and zero-margin safety.
-- **Client Teaching & Modern Tools:** Plain-language homeowner education on tree biology plus applied Williams/Almeras tree biomechanics modeling.
+Alongside field leadership, I have authored compliance packages, risk assessments, incident response playbooks, and grant/RFP documentation mapped to strict audit frameworks—skills that transfer directly to public-lands forestry, forest-practices compliance, and timber or fuels projects. In my independent engineering practice, I also build offline-first data archival and verification tools (BuildLang v2.9.0, Flywheel v2.3.0, The Commons v3.15.0) alongside tree biomechanics and physical weather/hydrology simulations (Superframe 2.2, RAW DX12 v7.8.0).
 
-Best regards,
+I am ready to contribute immediately on the ground, learn agency-specific protocols quickly, and support your team reliably in any field or operational assignment. Thank you for your time and consideration.
 
-Zain Dana Harper
-zaindharper@gmail.com
-harperz9.github.io
+Sincerely,
+
+**Zain Dana Harper**
+Kent, WA | zaindharper@gmail.com | harperz9.github.io
