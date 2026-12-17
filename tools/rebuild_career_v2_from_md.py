@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Rebuild career/v2 compiled artifacts (.txt, .docx, _ATS.pdf, _Designed.pdf)
-from updated career/v2/*.md sources, preferring BuildLang's BuildTeX for
-_Designed.pdf when available and stripping personal/author metadata for CI.
+"""Rebuild career/v2 compiled artifacts (.txt, .docx, _ATS.pdf, BuildTeX _Designed.pdf)
+from updated career/v2/*.md sources, wire Forest Management & DNR into hire.html /
+world/site/resume-switcher.js, and strip personal/author metadata for CI.
 """
 from __future__ import annotations
 
@@ -30,13 +30,14 @@ V2_DIR = ROOT / "career" / "v2"
 RECEIPTS_DIR = V2_DIR / "buildtex-receipts"
 
 TARGETS = [
-    "Zain-Dana-Harper-Resume-Forest-Management-DNR",
-    "Zain-Dana-Harper-Resume-Forestry-Trades-Lead",
-    "Zain-Dana-Harper-Cover-Letter-Forestry-Trades-Lead",
-    "Zain-Dana-Harper-CV",
+    ("Zain-Dana-Harper-Resume-Forest-Management-DNR", "Forest Management & WA DNR", 2),
+    ("Zain-Dana-Harper-Resume-Forestry-Trades-Lead", "Urban Forestry & Field Crew Leader", 1),
+    ("Zain-Dana-Harper-Cover-Letter-Forestry-Trades-Lead", "Forestry & Forest Management Cover Letter", 1),
+    ("Zain-Dana-Harper-CV", "Curriculum Vitae", 4),
 ]
 
 SOURCE_EPOCH = 1792713600
+FIT = [(10.0, 13.4), (10.0, 12.8), (10.0, 12.4)]
 
 
 class _CleanCanvas(canvas.Canvas):
@@ -259,22 +260,42 @@ def write_pdf(blocks: list[tuple[str, str]], out_path: Path, designed: bool = Fa
     return len(PdfReader(str(out_path)).pages)
 
 
-def try_buildtex(blocks: list[tuple[str, str]], stem: str, out_pdf: Path) -> tuple[bool, int]:
+def build_buildtex_ir(title: str, blocks: list[tuple[str, str]]) -> str:
+    clean = lambda s: " ".join(strip_md(s).replace("{", "{{").replace("}", "}}").replace("\t", " ").split())
+    lines = [
+        "#buildlang.doc/v0",
+        f"meta\ttitle\t{clean(title)}",
+        "meta\tauthor\tZain Dana Harper",
+        "theme\tpress-resume",
+    ]
+    for idx, (kind, text) in enumerate(blocks):
+        if kind == "h1":
+            lines.append(f"block\th1\t{clean(text)}")
+        elif idx == 1 and kind == "p":
+            lines.append(f"block\tsubtitle\t{clean(text)}")
+        else:
+            lines.append(f"block\t{kind}\t{clean(text)}")
+    return "\n".join(lines) + "\n"
+
+
+def try_buildtex(blocks: list[tuple[str, str]], stem: str, title: str, page_target: int, out_pdf: Path) -> tuple[bool, int]:
     bt_dir = Path(os.environ.get("BUILDLANG_TYPESET_DIR", "/tmp/buildlang/typeset"))
     if not bt_dir.exists():
         return False, 0
+    ir_path = V2_DIR / f"{stem}_Designed.doc.tsv"
     try:
         if str(bt_dir) not in sys.path:
             sys.path.insert(0, str(bt_dir))
         from buildtex.build import build as buildtex_build  # type: ignore
 
-        tsv_lines = ["buildlang.doc/v0"]
-        for kind, text in blocks:
-            clean = strip_md(text).replace("\t", " ")
-            tsv_lines.append(f"{kind}\t{clean}")
-        tmp_tsv = Path(f"/tmp/{stem}.tsv")
-        tmp_tsv.write_text("\n".join(tsv_lines) + "\n", encoding="utf-8")
-        buildtex_build(str(tmp_tsv), str(out_pdf), theme="press-resume")
+        ir_path.write_text(build_buildtex_ir(f"Zain Dana Harper | {title}", blocks), encoding="utf-8", newline="\n")
+        out_base = str(out_pdf.with_suffix(""))
+        last_res: dict[str, Any] = {}
+        for size, lead in (FIT if page_target == 1 else FIT[:1]):
+            sets = [f"base.size={size}", f"base.leading={lead}", "emboss.deboss_finish=inked"]
+            last_res = buildtex_build(str(ir_path), out_base, "press-resume", sets, html=False)
+            if last_res.get("facts", {}).get("pages", 99) <= page_target:
+                break
         if out_pdf.exists() and out_pdf.stat().st_size > 1000:
             pages = len(PdfReader(str(out_pdf)).pages)
             RECEIPTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -290,29 +311,41 @@ def try_buildtex(blocks: list[tuple[str, str]], stem: str, out_pdf: Path) -> tup
             return True, pages
     except Exception as exc:
         print(f"[INFO] BuildTeX fallback for {stem}: {exc}")
+    finally:
+        if ir_path.exists():
+            ir_path.unlink()
     return False, 0
 
 
-def update_index_md(results: dict[str, dict[str, int]]) -> None:
-    idx_path = V2_DIR / "INDEX.md"
-    if not idx_path.exists():
+def wire_hire_html() -> None:
+    hire_path = ROOT / "hire.html"
+    if not hire_path.exists():
         return
-    txt = idx_path.read_text(encoding="utf-8")
-    stem = "Zain-Dana-Harper-Resume-Forest-Management-DNR"
-    if stem not in txt and stem in results:
-        r = results[stem]
-        row = (
-            f"| `{stem}` | resume | {r['ats_pages']} | {r['designed_pages']} | "
-            f"[.md]({stem}.md), [.txt]({stem}.txt), [ATS .pdf]({stem}_ATS.pdf), "
-            f"[Designed .pdf]({stem}_Designed.pdf), [.docx]({stem}.docx) |\n"
+    txt = hire_path.read_text(encoding="utf-8")
+    marker = "Zain-Dana-Harper-Resume-Forest-Management-DNR"
+    if marker not in txt:
+        anchor = '<span class="ds-term">Urban Forestry &amp; Trades Lead</span>'
+        dnr_li = (
+            '    <li><span class="ds-term">Forest Management &amp; WA DNR (New)</span>'
+            '<span class="ds-gloss">'
+            '<a href="/career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR_Designed.pdf" download>Designed PDF</a>, '
+            '<a href="/career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR_ATS.pdf" download>ATS PDF</a>, '
+            '<a href="/career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR.docx" download>DOCX</a>, '
+            '<a href="/career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR.md" download>Markdown</a>, '
+            '<a href="/career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR.txt" download>Plain text</a>'
+            '</span></li>\n'
         )
-        txt = txt.rstrip() + "\n" + row
-        idx_path.write_text(txt, encoding="utf-8")
+        if anchor in txt:
+            idx = txt.index(anchor)
+            li_start = txt.rfind("    <li>", 0, idx)
+            if li_start != -1:
+                txt = txt[:li_start] + dnr_li + txt[li_start:]
+                hire_path.write_text(txt, encoding="utf-8")
+                print("[OK] Wired Forest Management & WA DNR row into hire.html")
 
 
 def main() -> int:
-    summary: dict[str, dict[str, int]] = {}
-    for stem in TARGETS:
+    for stem, title, page_target in TARGETS:
         md_path = V2_DIR / f"{stem}.md"
         if not md_path.exists():
             print(f"[SKIP] Missing {md_path}")
@@ -322,13 +355,12 @@ def main() -> int:
         write_docx(blocks, V2_DIR / f"{stem}.docx")
         ats_pages = write_pdf(blocks, V2_DIR / f"{stem}_ATS.pdf", designed=False)
         des_pdf = V2_DIR / f"{stem}_Designed.pdf"
-        used_bt, des_pages = try_buildtex(blocks, stem, des_pdf)
+        used_bt, des_pages = try_buildtex(blocks, stem, title, page_target, des_pdf)
         if not used_bt:
             des_pages = write_pdf(blocks, des_pdf, designed=True)
-        summary[stem] = {"ats_pages": ats_pages, "designed_pages": des_pages, "buildtex": int(used_bt)}
         print(f"[OK] {stem}: ATS={ats_pages}p, Designed={des_pages}p (buildtex={used_bt})")
 
-    update_index_md(summary)
+    wire_hire_html()
     return 0
 
 
