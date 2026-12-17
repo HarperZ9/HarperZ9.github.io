@@ -35,8 +35,8 @@ Experienced commercial arboriculture operator and tree-care crew leader with 11 
 ### Independent Ecological Modeler & Systems Builder | Harper Research & Open-Source Ecosystem
 *Seattle, WA | 2013 - Present | harperz9.github.io*
 
-- **Tree & Foliage Biomechanics Modeling:** Translated real-world field intuition into coupled trunk, branch, and canopy cantilever bending models (Williams/Almeras growth-stress, gust turbulence, rain/snow load deflection) inside the open-source Superframe simulation engine.
-- **Field Documentation, Data & Verification:** Authored clear operational playbooks, 30 structured empirical studies (including ecological and physical-systems work, 13 Zenodo DOIs), and local-first photographic/media archival workflows built for reliable field inspection.
+- **Tree & Foliage Biomechanics & Environmental Modeling:** Translated real-world field intuition into coupled trunk, branch, and canopy cantilever bending models (Williams/Almeras growth-stress, gust turbulence, rain/snow load deflection) inside Superframe 2.2, alongside physical fluid/weather solvers in RAW DX12 v7.8.0.
+- **Field Documentation, Data & Verification:** Authored clear operational playbooks, 30 structured empirical studies (including ecological and physical-systems work, 13 Zenodo DOIs), and offline-first field data, query, and cryptographic archival workflows (BuildLang v2.9.0/v2.10.0, The Flywheel v2.3.0, Phantom v2.0.0, and The Commons v3.15.0) built for reliable field inspection.
 
 ## Earlier Customer Support & Education
 
