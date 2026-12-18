@@ -197,7 +197,7 @@ function boot() {
   // Push the live knob values into every running program (no recompile).
   function pushKnobs() {
     const k = knobVals();
-    if (runner && runner.setKnobs) runner.setKnobs(k[0], k[1], k[2]);
+    if (runner && runner.ok && runner.setKnobs) runner.setKnobs(k[0], k[1], k[2]);
     for (const L of extraLayers) if (L.runner && L.runner.setKnobs) L.runner.setKnobs(k[0], k[1], k[2]);
   }
 
@@ -222,7 +222,7 @@ function boot() {
     if (reactOn.has("shader")) {
       const r = reactAmt();
       const a = [AU.bass * r, AU.mid * r, AU.treble * r, AU.level * r];
-      if (runner && runner.setAudio) runner.setAudio(a[0], a[1], a[2], a[3]);
+      if (runner && runner.ok && runner.setAudio) runner.setAudio(a[0], a[1], a[2], a[3]);
       for (const L of extraLayers) if (L.runner && L.runner.setAudio) L.runner.setAudio(a[0], a[1], a[2], a[3]);
     }
     const m = (id, v) => { const el = $(id); if (el) el.style.setProperty("--m", String(Math.round((1 - Math.max(0, Math.min(1, v))) * 100)) + "%"); };
@@ -235,7 +235,7 @@ function boot() {
 
   function renderShaderFrame(t) {
     if (state !== "shader") return;
-    if (runner) runner.renderFrame(t);
+    if (runner && runner.ok && runner.renderFrame) runner.renderFrame(t);
     if (!extraLayers.length) return;
     const ctx = stackCanvas.getContext("2d");
     ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
@@ -523,7 +523,7 @@ function boot() {
     return runner;
   }
   function runShader() {
-    const r = ensureShader(), res = r.setSource($("re-code").value);
+    const r = ensureShader(); if (!r || !r.ok) { if (r && r.error) status(r.error, "err"); return false; } const res = r.setSource($("re-code").value);
     if (!res.ok) { status(res.error, "err"); return false; }
     status("shader compiled", "ok");
     if (!$("re-animate").checked) { renderShaderFrame(1.3); if (!animRaf) retroPass(0); }
@@ -1528,7 +1528,7 @@ function boot() {
     MOUSE.x = (e.clientX - rc.left) / rc.width; MOUSE.y = (e.clientY - rc.top) / rc.height;
     // effects that model light should follow the cursor even without a shader
     if (state !== "shader" && !animRaf && activeFx.has("mosaic")) retroPass(0);
-    if (state !== "shader" || !runner) return;
+    if (state !== "shader" || !runner || !runner.ok) return;
     const r = out.getBoundingClientRect();
     const mx = (e.clientX - r.left) / r.width * shaderCanvas.width, my = (1 - (e.clientY - r.top) / r.height) * shaderCanvas.height;
     runner.setMouse(mx, my, e.buttons ? 1 : 0);
