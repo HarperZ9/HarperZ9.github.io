@@ -1,0 +1,37 @@
+{
+ "schema": "buildlang.buildtex-receipt",
+ "stem": "Zain-Dana-Harper-Resume-Support-DevOps-QA",
+ "theme": "press-resume",
+ "facts": {
+  "pages": 1,
+  "pages_layout": 1,
+  "overfull": [],
+  "underfull": 0,
+  "missing_glyphs": [],
+  "glyph_fallbacks": [],
+  "math_errors": [],
+  "fonts": [
+   {
+    "name": "BJEJEB+AccessionDisplay-Master",
+    "embedded": true
+   },
+   {
+    "name": "FGKAMO+HankenGrotesk-Regular",
+    "embedded": true
+   },
+   {
+    "name": "HKIPMO+HankenGrotesk-Regular",
+    "embedded": true
+   }
+  ],
+  "images": 1,
+  "blind_text_runs": 0,
+  "reading_order": true,
+  "blocks_missing_from_text": [],
+  "pdf_bytes": 209175
+ },
+ "external_programs": [],
+ "failed": [],
+ "output_pdf": "career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA_Designed.pdf",
+ "sha256": "6974ccbc64d016ce06041498a36e545980b531a561d5415645bae2deeae7762b"
+}
