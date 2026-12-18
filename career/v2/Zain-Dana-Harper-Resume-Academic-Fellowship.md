@@ -1,41 +1,28 @@
 # Zain Dana Harper
-**Independent Cross-Disciplinary Researcher | Returning Student & Fellowship Candidate**
+**Independent Cross-Disciplinary Researcher & Scientific Systems Engineer**
+Kent, WA | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper | orcid.org/0009-0001-7175-5393
 
-Seattle, WA (Local / Hybrid / Remote Open) | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper | orcid.org/0009-0001-7175-5393
+## Professional Summary
+Empirical researcher and scientific software engineer authoring 30 open-access studies across 13 disciplines (13 Zenodo DOIs, 7 open datasets, and 12 explicitly published null results), mechanized Lean 4 compiler proofs, contamination-firewalled ML checkpoints, and ecological biomechanics simulations. Pairs 13 years of deterministic scientific computing with 11 years of hands-on Pacific Northwest arboriculture field observation and 41 merged upstream open-source pull requests.
 
-## 30-Second Work-Sample Proof Strip
+## Core Competencies
+- **Empirical Methodology & Reproducibility:** Pre-Specified Negative Controls, Null-Result Disclosure, Offline Replay Suites, Contamination-Firewalled Evaluation, Non-Parametric & Exact Statistical Testing, WCAG AA Scientific Visualization.
+- **Formal Methods & Scientific Computing:** Mechanized Proofs (Lean 4), E-Graph Superoptimization, Bit-Exact Numerical Preludes (`fdlibm` IEEE-754), Symplectic Integrators, Kubelka-Munk Spectral Optics, Canopy Biomechanics (Williams/Almeras).
+- **Machine Learning & Open Science:** Biomedical VQA, Three-Valued Epistemic Calibration, Single-Cell Perturbation Pruning, Hyperdimensional Kanerva SDM, Python, Rust, C, BuildLang, CUDA/WGSL.
 
-- **30 Empirical Studies** - 13 disciplines; 12 explicit null results
-- **13 Zenodo DOIs** - Public data, controls & reproductions
-- **11 Yrs Field Ecology** - Hands-on urban canopy & tree biology
-- **41 Merged PRs** - External peer-reviewed codebases
+## Research & Scientific Engineering Experience
+### Principal Investigator & Scientific Systems Author | Harper Research Ecosystem | Kent, WA | 2023 - Present
+- **Open Empirical Corpus (30 Studies, 13 Zenodo DOIs):** Published reproducible investigations spanning compiler verification, ML calibration, spectral optics, forest/canopy mechanics, and institutional disclosure; reported 12 explicit null results alongside 7 open datasets (`DS-01` to `DS-07`) and 148/148 WCAG AA accessible figures.
+- **Mechanized Compiler & Numerical Parity (BuildLang v2.10.0):** Built self-hosted compiler with 6 Lean 4 soundness proofs, V5 e-graph superoptimizer (`verify-cert`), and bit-exact WASM `fdlibm` math prelude achieving 20/20 SHA-256 parity across native, WASM, and Python targets (37.73x speedup on `titan_1m`).
+- **Biomedical, Epistemic & Symplectic Models:** Released `qwen3.5-4b-mmbu-track3` biomedical VQA across 66 datasets (29,703 rows, 0-hit contamination firewall), `credential-line-32m` (adopted upstream in Rust `redacter` v0.23.0), `KleeneOracle-3V-v1` (99.02% accuracy, 0.0% trap false-accept), `Carve-DyLoMo-CellPerturb-v1` (37.5% FLOPs cut with improved held-out Pearson `r = 0.8752`), and `HyperSym-SDM Pass 4` (`2,893.98x` lower energy drift than explicit Euler).
+- **Ecological Biomechanics & Open-Source Peer Review:** Implemented coupled trunk/canopy wind-load models in Superframe v2.4.0 and physical weather solvers in RAW DX12 v7.8.1; merged 41 PRs across 34 external research and developer repositories (DeepEval, Pydantic AI, Datasette, Free Law Project).
 
-## Executive Profile
+### Technical Writer & Research Documentation Specialist | Independent Practice | Kent, WA | 2017 - Present
+- Authored technical specifications, risk and audit frameworks (NIST 800-171, SOC 2), and grant/proposal documentation.
 
-Self-directed empirical researcher and field practitioner applying for university admission and research fellowships to formalize 13 years of cross-disciplinary inquiry bridging ecology, biology, optics, ethics, human behavior, and verifiable computing. Author of 30 public empirical studies across 13 disciplines (13 Zenodo DOIs, including 12 published null results to uphold anti-p-hacking standards) alongside 11 years of practical urban-forestry crew leadership and open-source scientific software.
+### Operations Lead & Commercial Arborist | Legendary Tree | Seattle Area, WA | April 2015 - June 2026
+- Conducted 11 years of daily field diagnostics on tree structure, decay compartmentation, root stability, and wind loading across Western Washington ecosystems, directly grounding computational biomechanics work in physical reality.
 
-## Technical Skills
-
-- **Research & Epistemic Methods:** Preregistered Study Design, Negative & Planted-Failure Controls, Honest Null Reporting, Fisher Exact & Confidence-Interval Analysis, Cross-Domain Associative Synthesis
-- **Disciplines Bridged:** Urban Ecology & Tree Biomechanics, Spectral Optics & Color Science, AI Evaluation & Epistemic Accountability, History/Sociology of Institutions, Numerical Simulation
-- **Scientific Computing:** Python, Rust, C++23, PyTorch, IEEE-754 f64 Verification Kernels (91/91), SQLite FTS5, DuckDB/Parquet, Reproducible SHA-256 Artifact Ledgers
-
-## Independent Research Portfolio & Public Scholarship
-
-### Independent Cross-Disciplinary Researcher | Harper Research & Open-Source Ecosystem
-*Seattle, WA | 2013 - Present (Full-Time Independent Research 2025 - Present) | harperz9.github.io/findings/ | orcid.org/0009-0001-7175-5393*
-
-- **30 Reproducible Empirical Studies (13 Zenodo DOIs):** Designed, executed, and archived 30 public investigations across 13 fields with explicit controls and reproduction code, publishing 12 null results (including a preregistered fixed-target COCO aRT optimizer rerun) rather than selecting for positive outcomes.
-- **AI Verification & Neural Operator Ablations:** Trained and evaluated JFC3P-7B-Oracle-v1 (lifting adversarial trap rejection from 16.67% to 95.83%, Fisher exact p = 4e-6) and built NOH-3/NOH-4 dimensionless Buckingham-Pi neural operators (18x to 78x OOD and recovery MSE reductions).
-- **Physical-Science, Optics, Cryptography & Compiler Verification:** Verified 91 IEEE-754 float64 kernels across optics, color, ecology, and physics (91/91 known-answer and planted-wrong kills), published bio-research and crypto-margins (reproducible FIPS 203/204 lattice security margins across 159 public repos), built a 512^3 CUDA P3M N-body benchmark matching Cosmic Emu within 3%, and verified a V5 e-graph superoptimizer (1.88x-2.59x at -O3, 0.0 error).
-- **Knowledge Preservation & Open Peer Review:** Authored 41 merged upstream pull requests across 34 external open-source projects, built CMMNS (local-first provenance archival, 1,735 tests), and delivered 148/148 accessible research chart descriptions.
-
-## Field Practice, Teaching & Academic Readiness
-
-### Tree Care Crew Lead & Client Educator | Legendary Tree (Seattle Area, WA | 2015 - 2026)
-
-- **Applied Biology & Analogical Teaching:** 11 years leading commercial arboriculture crews and teaching homeowners about living tree structure, load paths, and biology using clear everyday analogies.
-
-### Academic Background & 2026 Formal Credentials
-
-- **Education & Exams:** High School Diploma, Wilsonville High School (2013); Google DeepMind badges (100/100); BlueDot Impact AGI Strategy; 4 Microsoft Applied Skills; 6 Qualys Specialist exams; Cisco Ethical Hacker (100%). Seeking formal university training and faculty mentorship to deepen mathematical, ecological, and scientific methodology.
+## Education & Academic Credentials
+- **Verified Credentials:** ORCID `0009-0001-7175-5393`; 13 Zenodo DOIs; Google DeepMind badges (100/100); BlueDot AGI Strategy; 4 Microsoft Applied Skills; 6 Qualys Specialist certifications.
+- **Education:** College Coursework, Clackamas Community College (2013); High School Diploma, Wilsonville High School (2013).
