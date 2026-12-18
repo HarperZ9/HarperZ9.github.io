@@ -1,23 +1,21 @@
 # Zain Dana Harper
-**Forest Management, Arboriculture & Field Operations**
-
+**Forest Management, Arboriculture & Field Operations Leadership**
 Kent, WA | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper
 
-December 16, 2026
+December 17, 2026
 
 Hiring Manager
-
-**Re: Forest Management, Field Operations & Land Stewardship**
+**Re: Forest Management, Natural Resources & Field Operations**
 
 Dear Hiring Manager,
 
-I bring 11 years of full-time commercial arboriculture and crew leadership in Western Washington, paired with 9+ years of regulatory compliance and grant documentation and 13 years of hands-on software engineering. Across every team I work with, my focus is straightforward: show up prepared in all weather, protect crew and public safety, communicate clearly with landowners and stakeholders, and leave behind accurate, defensible records.
+I bring 11 consecutive years of full-time commercial arboriculture and field crew leadership in Western Washington, paired with 9+ years of regulatory compliance and grant documentation and 13 years of applied systems engineering. Across every crew and project I support, my standard is simple: arrive prepared in all weather, protect crew and public safety without shortcuts, communicate clearly with landowners and stakeholders, and deliver clean, defensible documentation.
 
-As Operations Lead and Commercial Arborist at Legendary Tree (2015-2026), I assessed structural defects, canopy health, root zones, and terrain constraints across complex residential, commercial, and wooded sites. I led crews through 100+ ft aerial hazard envelopes, crane and rigging coordination, site scoping, written estimates, and daily schedule execution. That work demanded calm judgment under changing field conditions and the ability to explain biological and safety decisions in plain language.
+As Operations Lead and Commercial Arborist at Legendary Tree (2015 - 2026), I evaluated structural defects, root-plate stability, decay compartmentation, and terrain hazards across steep, wooded, and utility-adjacent Pacific Northwest sites. I directed crews inside 100+ ft aerial hazard envelopes, coordinated crane and rigging load paths, maintained chainsaws and field equipment, authored job scopes and estimates, and walked property owners through the biological and safety reasoning behind every decision.
 
-Alongside field leadership, I have authored compliance packages, risk assessments, incident response playbooks, and grant/RFP documentation mapped to strict audit frameworks—skills that transfer directly to public-lands forestry, forest-practices compliance, and timber or fuels projects. In my independent engineering practice, I also build offline-first data archival and verification tools (BuildLang v2.9.0, Flywheel v2.3.0, The Commons v3.15.0) alongside tree biomechanics and physical weather/hydrology simulations (Superframe 2.2, RAW DX12 v7.8.0).
+Alongside hands-on field work, I author risk assessments, SOPs, incident response playbooks, and RFP/grant packages aligned to strict public and enterprise audit frameworks (NIST 800-171, CMMC, SOC 2, ISO 27001). I also build offline-first field archival and data verification tools (BuildLang v2.10.0, Flywheel v2.5.0, The Commons v3.15.0) alongside physical canopy wind-load and weather simulations (Superframe v2.4.0, RAW DX12 v7.8.1).
 
-I am ready to contribute immediately on the ground, learn agency-specific protocols quickly, and support your team reliably in any field or operational assignment. Thank you for your time and consideration.
+I am physically conditioned for demanding terrain, quick to master agency protocols, and ready to contribute reliably from day one. Thank you for your time and consideration.
 
 Sincerely,
 
