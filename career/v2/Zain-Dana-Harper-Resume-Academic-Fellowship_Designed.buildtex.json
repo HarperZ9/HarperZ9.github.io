@@ -1,0 +1,37 @@
+{
+ "schema": "buildlang.buildtex-receipt",
+ "stem": "Zain-Dana-Harper-Resume-Academic-Fellowship",
+ "theme": "press-resume",
+ "facts": {
+  "pages": 1,
+  "pages_layout": 1,
+  "overfull": [],
+  "underfull": 0,
+  "missing_glyphs": [],
+  "glyph_fallbacks": [],
+  "math_errors": [],
+  "fonts": [
+   {
+    "name": "BJEJEB+AccessionDisplay-Master",
+    "embedded": true
+   },
+   {
+    "name": "CNGHAB+HankenGrotesk-Regular",
+    "embedded": true
+   },
+   {
+    "name": "HKKCKM+HankenGrotesk-Regular",
+    "embedded": true
+   }
+  ],
+  "images": 1,
+  "blind_text_runs": 0,
+  "reading_order": true,
+  "blocks_missing_from_text": [],
+  "pdf_bytes": 219293
+ },
+ "external_programs": [],
+ "failed": [],
+ "output_pdf": "career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship_Designed.pdf",
+ "sha256": "c7917e027d10dc366fa61a9665a44302416e3498ce32c260f6005313cae31db1"
+}

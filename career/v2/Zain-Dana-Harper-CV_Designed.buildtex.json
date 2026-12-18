@@ -1,26 +1,10 @@
 {
- "schema": "buildlang.buildtex-receipt/v0",
- "source": {
-  "path": "Zain-Dana-Harper-CV_Designed.doc.tsv",
-  "sha256": "5bb647d0bcee191fb90f442ebb2bdcb311005f1fce9275c0772590e9e69311ad"
- },
- "ir_sha256": "5bb647d0bcee191fb90f442ebb2bdcb311005f1fce9275c0772590e9e69311ad",
+ "schema": "buildlang.buildtex-receipt",
+ "stem": "Zain-Dana-Harper-CV",
  "theme": "press-resume",
- "overrides": [
-  "base.size=10.0",
-  "base.leading=13.4",
-  "emboss.deboss_finish=inked"
- ],
- "outputs": {
-  "Zain-Dana-Harper-CV_Designed.pdf": "77e651471435e6235b485bbafa263a955e3c83d7be847fa6c38927c906ee0370"
- },
- "pdf_metadata": {
-  "pdfa": false,
-  "creation_date": null
- },
  "facts": {
-  "pages": 2,
-  "pages_layout": 2,
+  "pages": 3,
+  "pages_layout": 3,
   "overfull": [],
   "underfull": 0,
   "missing_glyphs": [],
@@ -28,15 +12,15 @@
   "math_errors": [],
   "fonts": [
    {
-    "name": "CIEGGF+HankenGrotesk-Regular",
+    "name": "DMOHJN+HankenGrotesk-Regular",
     "embedded": true
    },
    {
-    "name": "MNHHLE+HankenGrotesk-Regular",
+    "name": "ODBEAE+HankenGrotesk-Regular",
     "embedded": true
    },
    {
-    "name": "NNHHMG+AccessionDisplay-Master",
+    "name": "PHGIME+AccessionDisplay-Master",
     "embedded": true
    }
   ],
@@ -44,11 +28,10 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 252398
+  "pdf_bytes": 258208
  },
+ "external_programs": [],
  "failed": [],
- "notes": [
-  "press: relief 1275x312 px at 150 dpi; 0 blind line(s); foil colour source: fallback constant"
- ],
- "external_programs": []
+ "output_pdf": "career/v2/Zain-Dana-Harper-CV_Designed.pdf",
+ "sha256": "b7da8100e4b8741e53133f38549d362f542eb1b3e1e6d1cd789810b25cd00dc5"
 }

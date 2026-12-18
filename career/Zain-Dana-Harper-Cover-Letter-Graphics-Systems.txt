@@ -1,17 +1,14 @@
-Cover letter: Graphics, rendering, and systems engineering
-
-Zain Dana Harper | Kent, Washington | harperz9.github.io/cv.html | github.com/HarperZ9
-
-Dear hiring team,
-
-Static screenshots hide temporal bugs the moment a camera moves. In my live DirectX 12 graphics replacement pipeline for Skyrim SE (RAW), I built an automated moving-camera audit across 384 live 1920x1080 frames and drove all four canonical scenes to 96 of 96 passing visual and temporal heuristics (19 GPU compute solvers averaging 1.57 ms combined on an RTX 4090, 0 D3D12 debug errors, and 522 of 522 runtime tests passing). My earlier Skyrim lighting preset, Elder ENB, has 1,004,693 downloads and 2,418 endorsements on Nexus Mods.
-
-That reference-checked habit runs through my C++23 multi-backend engine (Superframe 0.3.0) and Rust-built systems compiler (BuildLang 1.15.0 on crates.io). Superframe pairs a CPU reference with D3D12, Vulkan 1.3, and WebGPU backends (60 of 60 MSVC/GCC tests, byte-identical default renders across four builds, 600 Vulkan frames matching D3D12 WARP hash for hash), alongside spectral procedural material and 64v/126t flora meshlet generation, an SI rigid-body PGS/Coulomb physics solver (30,670 steps/s), native CLAP/VST3 physical-model audio instruments, and Calibrate Pro (884 tests, USB colorimeters, HDR10+/Dolby Vision). BuildLang compiles capability-checked code to C, HLSL/GLSL, experimental WebAssembly, and standalone x86-64 executables with 147 of 147 reproducible build hashes and BDB v2 embedded SQL (2.89 MB paging, 0 of 500 silent fuzz corruptions).
-
-Maintainers of 34 external open-source projects have merged 41 of my pull requests, counted November 14, 2026, including python-grimp/grimp (#303 to #305), Biome (#11518), TOMLKit (#549), and skyrim-community-shaders (#2663). I bring about thirteen years of programming and eleven years of commercial field operations.
-
-On your team I would welcome walking through my shader passes, compiler IR, or C++ engine code directly in a technical review.
-
+ZAIN DANA HARPER
+================
+Principal Systems Engineering, Compiler Tooling & AI Verification
+Kent, WA | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper | orcid.org/0009-0001-7175-5393
+December 17, 2026
+Hiring Manager
+Re: Systems Architecture, Developer Tooling & AI Evaluation
+Dear Hiring Manager,
+I build deterministic compilers, multi-oracle AI verification systems, and compact production models where every claim is backed by an offline replay script and planted negative controls. Over 13 years of systems programming - paired with 9+ years of NIST 800-171 / SOC 2 compliance documentation and 11 consecutive years leading high-hazard field operations crews - I have learned to engineer software with the same checklist discipline and operational accountability required when real-world safety is on the line.
+In my independent engineering practice, I architected BuildLang v2.10.0 (a self-hosted 7-target compiler with 6 Lean 4 proofs, 20/20 cross-target SHA-256 benchmark parity, and 9,447x lossless compression in BuildDB), Flywheel v2.5.0 (a 34-package platform whose Three-Plate Verification Oracle achieved 115/115 planted-defect recall with 0 false accepts), and Phantom v2.0.0 (a deterministic hardware telemetry auditor and sealed-policy model gateway). My open-weight secret detector, credential-line-32m v2 (0.916 precision, 4.1 ms CPU ONNX), was adopted upstream in the Rust DLP CLI redacter v0.23.0 (17,035+ crates.io downloads), and maintainers across 34 external repositories have merged 41 of my pull requests - including DeepEval, Pydantic AI, Datasette, AgentFence, TOMLKit, and Biome.
+I bring high ownership, clean code review habits, clear executive writing, and steady day-to-day reliability to any engineering team. I would welcome the opportunity to discuss how my verification and systems background can support your roadmap.
+Sincerely,
 Zain Dana Harper
-
-Written November 25, 2026. Figures and their sources: harperz9.github.io/career/source-ledger.md
+Kent, WA | zaindharper@gmail.com | harperz9.github.io

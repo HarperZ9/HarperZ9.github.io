@@ -1,47 +1,31 @@
 # Zain Dana Harper
+**Public Operations, Regulatory Compliance & Environmental Stewardship Specialist**
+Kent, WA | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper | orcid.org/0009-0001-7175-5393
 
-Kent, Washington | zaindharper@gmail.com | harperz9.github.io
+## Professional Summary
+Public-service-oriented operations lead, compliance writer, and accountability researcher combining 11 years of Puget Sound urban canopy and hazard-mitigation leadership with 9+ years of regulatory compliance, risk assessment, and RFP/grant documentation. Builds verifiable public-record archival tools, accessible data reports (148/148 WCAG AA charts), and transparent audit trails designed for public trust, interagency coordination, and defensible decision-making.
 
-linkedin.com/in/zaindanaharper | github.com/HarperZ9 | harperz9.github.io/published-work.html
+## Core Competencies
+- **Regulatory Compliance & Public Records:** NIST 800-171, CMMC, SOC 2, ISO 27001 & DFARS Compliance, System Security Plans (SSPs), Risk Assessments, Audit Evidence Mapping, Public-Records Integrity, RFP & Grant Proposal Writing.
+- **Field & Municipal Stewardship:** Urban & Wildland-Interface Canopy Assessment, Hazard-Tree Mitigation, Crew Supervision & JHA Safety Protocols, Landowner & Public Outreach, Site Scoping & Cost Estimation.
+- **Civic Tech & Evidence Tooling:** Cryptographic Provenance & Archival (`The Commons v3.15.0`), Local Privacy & Telemetry Auditing (`Phantom v2.0.0`), Reproducible Policy & Incident Audits, WCAG AA Accessible Reporting.
 
-Field Operations and Facilities Support
+## Professional Experience
+### Technical Writer, Compliance & Governance Specialist | Independent Practice | Kent, WA | 2017 - Present
+- Authored comprehensive compliance documentation, System Security Plans, incident response playbooks, SOPs, and audit-evidence matrices mapped to federal defense and enterprise frameworks (NIST 800-171, CMMC, DFARS, SOC 2, ISO 27001).
+- Drafted clear RFP responses, grant proposals, and policy briefings translating regulatory mandates into practical field and administrative procedures.
 
-## Summary
+### Operations Lead & Commercial Arborist | Legendary Tree | Seattle / Puget Sound, WA | April 2015 - June 2026
+- Supervised field crews across 11 years of residential, commercial, and municipal-interface tree operations, managing 100+ ft hazard perimeters, utility clearances, and property protection with zero-compromise safety standards.
+- Conducted on-site structural and biological assessments, authored written scopes and estimates, and communicated risk findings tactfully to residents, neighbors, and project stakeholders.
 
-Field-operations professional with eleven years in commercial arboriculture and prior technical support experience. Turns site observations into workable plans, coordinates crews and vendors, and explains changes clearly to customers. Brings practical safety judgment and documentation skills to grounds, facilities-support, and public-operations roles.
+### Civic Provenance & Accountability Researcher | Zain Dana Harper | Kent, WA | 2023 - Present
+- **Verifiable Public-Record Tooling:** Engineered The Commons v3.15.0 (1,809 passing tests, offline ML-DSA-87 provenance verification, 91.0% pooled precision across 4 corpora) and Phantom v2.0.0 hardware telemetry auditor; merged civic-tech contribution upstream to Free Law Project (#820) among 41 merged external PRs across 34 repositories.
+- **Accountability & Open Evidence:** Published 30 empirical studies across 13 domains (13 Zenodo DOIs), including the *Who Knew First* disclosure-timeline audit and 12 explicit null findings to prevent publication bias, with automated WCAG AA accessibility descriptions across all 148 data charts.
 
-## Experience
+### Technical Support Specialist | Microsoft Xbox Contract (Stream / Convergys) | Wilsonville, OR | 2014 - 2015
+- Assisted diverse public callers calmly through technical and account escalations while maintaining accurate case records.
 
-### Arboriculture and Field Operations | Legendary Tree
-
-Seattle area | April 25, 2015 to June 2, 2026
-
-- Converted customer requests and site assessments into estimates, proposals, and job scopes, giving crews clear access constraints, work requirements, and priorities.
-
-- Coordinated schedules and handoffs between clients, crews, and vendors; kept people informed when conditions changed the timing or sequence of work.
-
-- Supported tree-care operations from the ground by monitoring rigging, swing paths, clearances, and nearby activity; communicated hazards so crews could adapt their work.
-
-- Explained technical findings and practical options in plain language, helping customers understand the planned work and the reasons for site-specific decisions.
-
-### Technical Networking Support | Stream/Convergys | 2014 to 2015
-
-Xbox/Microsoft product contract | Wilsonville, Oregon
-
-- Resolved Xbox connectivity problems across TCP/IP, DNS, NAT, firewalls, and routers; documented troubleshooting steps for consistent support handoffs.
-
-## Projects
-
-- About thirteen years of programming on my own time: built tools and documentation for repeatable workflows, with tests, structured records and explicit checks that make work easier to inspect and hand off.
-
-### Freelance Technical Writer | Independent projects | Began 2017
-
-- Wrote implementation guides, API documentation and release notes for developers and customers.
-
-## Skills
-
-Site and hazard assessment; work planning; estimates and proposals; scheduling; crew and vendor coordination; ground-based field safety; public-facing communication; operational documentation; technical troubleshooting.
-
-## Education
-
-High School Diploma | Wilsonville High School, Oregon | 2013
+## Education & Credentials
+- **Credentials:** 6 Qualys Certified Specialist exams, 4 Microsoft Applied Skills, Cisco Ethical Hacker, 2 Google Cloud BigQuery badges, BlueDot AGI Strategy; valid WA driver's license.
+- **Education:** Business Coursework, Clackamas Community College (2013); High School Diploma, Wilsonville High School (2013).

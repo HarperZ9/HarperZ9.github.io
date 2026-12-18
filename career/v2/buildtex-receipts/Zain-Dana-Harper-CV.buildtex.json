@@ -1,8 +1,37 @@
 {
-  "schema": "buildlang.buildtex-receipt",
-  "stem": "Zain-Dana-Harper-CV",
-  "theme": "press-resume",
-  "pages": 2,
-  "sha256": "77e651471435e6235b485bbafa263a955e3c83d7be847fa6c38927c906ee0370",
-  "built_utc": "2026-12-17T02:38:54Z"
+ "schema": "buildlang.buildtex-receipt",
+ "stem": "Zain-Dana-Harper-CV",
+ "theme": "press-resume",
+ "facts": {
+  "pages": 3,
+  "pages_layout": 3,
+  "overfull": [],
+  "underfull": 0,
+  "missing_glyphs": [],
+  "glyph_fallbacks": [],
+  "math_errors": [],
+  "fonts": [
+   {
+    "name": "DMOHJN+HankenGrotesk-Regular",
+    "embedded": true
+   },
+   {
+    "name": "ODBEAE+HankenGrotesk-Regular",
+    "embedded": true
+   },
+   {
+    "name": "PHGIME+AccessionDisplay-Master",
+    "embedded": true
+   }
+  ],
+  "images": 1,
+  "blind_text_runs": 0,
+  "reading_order": true,
+  "blocks_missing_from_text": [],
+  "pdf_bytes": 258208
+ },
+ "external_programs": [],
+ "failed": [],
+ "output_pdf": "career/v2/Zain-Dana-Harper-CV_Designed.pdf",
+ "sha256": "b7da8100e4b8741e53133f38549d362f542eb1b3e1e6d1cd789810b25cd00dc5"
 }

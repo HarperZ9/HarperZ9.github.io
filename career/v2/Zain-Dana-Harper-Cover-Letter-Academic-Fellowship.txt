@@ -1,55 +1,14 @@
 ZAIN DANA HARPER
-Returning Student & Cross-Disciplinary Research Fellowship Statement
-Seattle, WA (Local / Hybrid / Remote Open) | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper | orcid.org/0009-0001-7175-5393
-==============================================================================
-
-Date: November 26, 2026
-Subject: Statement of Purpose: Cross-Disciplinary Research & Formal Academic Study
-
-Dear Admissions and Fellowship Committee,
-
-I am applying as a returning student and fellowship candidate to bring formal
-mathematical, scientific, and institutional mentorship to a body of
-independent research I have been building for over a decade. While spending 11
-years operating and leading commercial tree-care crews in the Seattle area, I
-used every quiet hour to study how complex systems behave across disciplines:
-living tree biomechanics, atmospheric optics, human behavior, institutional
-ethics, and the verification of modern machine learning systems.
-
-My work follows an associative, cross-domain web rather than a single silo.
-Reading canopy stress in the field led directly to modeling coupled
-Williams/Almeras tree bending and wind-load dynamics; studying visual
-perception led to verifying 91 double-precision optics and color-science
-kernels and shipping lighting work adopted by over one million users;
-confronting unreliable AI outputs led to designing fail-closed verification
-oracles (Three-Plate 115/115 recall), training JFC3P-7B-Oracle-v1 (95.83%
-adversarial trap rejection, p = 4e-6), and building Buckingham-Pi scale-
-normalized neural operators (NOH-3/NOH-4, 18x to 78x OOD and recovery MSE
-wins).
-
-Above all, I care deeply about scientific honesty. Across 30 public empirical
-studies spanning 13 disciplines (archived with 13 Zenodo DOIs under
-orcid.org/0009-0001-7175-5393), I deliberately published 12 null results with
-full controls and reproduction steps so negative findings stay part of the
-record. Forty-one merged pull requests across 34 external open-source
-codebases reflect my commitment to contributing carefully within shared
-scholarly and technical communities.
-
-Formal university study or a research fellowship is the exact environment
-where my field intuition, cross-domain synthesis, and empirical tooling can
-mature through rigorous coursework, peer critique, and faculty collaboration.
-My full archive of studies, code, and reproducible datasets is open at
-harperz9.github.io/findings/, and I welcome any conversation about how I can
-contribute to your cohort.
-
-SELECTED VERIFIED PROOF POINTS
-------------------------------------------------------------------------------
-- Published Independent Archive: 30 empirical studies across 13 fields (12
-  null results, 13 Zenodo DOIs) with full open reproduction pipelines.
-- Field & Technical Breadth: 11 years hands-on urban forestry leadership, 41
-  merged upstream PRs, and five open-source scientific/systems platforms.
-
-Respectfully,
+================
+Cross-Disciplinary Empirical Research & Scientific Systems Statement
+Kent, WA | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper | orcid.org/0009-0001-7175-5393
+December 17, 2026
+Fellowship & Research Selection Committee
+Re: Cross-Disciplinary Research Fellowship & Scientific Software Engineering
+Dear Selection Committee,
+My research centers on a single methodological commitment: computational claims in machine learning, numerical simulation, and empirical science should ship with mechanized or differential invariants, pre-specified negative controls, and full disclosure of null findings. Over the past several years, I have authored 30 open empirical studies across 13 disciplines (13 Zenodo DOIs, 7 open datasets, and 12 explicitly published null results) while building the deterministic software infrastructure needed to reproduce them offline.
+That work includes BuildLang v2.10.0, a self-hosted compiler equipped with 6 Lean 4 soundness proofs and a bit-exact fdlibm WebAssembly numerical prelude achieving 20/20 SHA-256 parity across native and browser targets; Flywheel v2.5.0, whose Three-Plate Verification Oracle caught 115/115 planted defects with zero false accepts; and contamination-firewalled open-weight models including qwen3.5-4b-mmbu-track3 (biomedical VQA across 66 datasets), KleeneOracle-3V-v1 (three-valued epistemic calibration with 0.0% trap false-accept), and credential-line-32m (adopted upstream in Rust redacter v0.23.0). Equally formative, 11 years leading commercial arboriculture crews across Western Washington grounded my physical modeling - such as Williams/Almeras canopy wind-load biomechanics in Superframe v2.4.0 - in direct ecological observation and disciplined team execution.
+With 41 merged pull requests across 34 external open-source projects, I thrive in collaborative research environments and bring rigorous engineering and reliability to shared lab goals. Thank you for considering my application.
+Sincerely,
 Zain Dana Harper
-zaindharper@gmail.com
-harperz9.github.io
+Kent, WA | zaindharper@gmail.com | harperz9.github.io | orcid.org/0009-0001-7175-5393

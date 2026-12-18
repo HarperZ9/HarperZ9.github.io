@@ -1,0 +1,33 @@
+{
+ "schema": "buildlang.buildtex-receipt",
+ "stem": "Zain-Dana-Harper-Cover-Letter-AI-Eval-Systems-Direction",
+ "theme": "press-resume",
+ "facts": {
+  "pages": 1,
+  "pages_layout": 1,
+  "overfull": [],
+  "underfull": 0,
+  "missing_glyphs": [],
+  "glyph_fallbacks": [],
+  "math_errors": [],
+  "fonts": [
+   {
+    "name": "ANGCPL+HankenGrotesk-Regular",
+    "embedded": true
+   },
+   {
+    "name": "BJEJEB+AccessionDisplay-Master",
+    "embedded": true
+   }
+  ],
+  "images": 1,
+  "blind_text_runs": 0,
+  "reading_order": true,
+  "blocks_missing_from_text": [],
+  "pdf_bytes": 218599
+ },
+ "external_programs": [],
+ "failed": [],
+ "output_pdf": "career/v2/Zain-Dana-Harper-Cover-Letter-AI-Eval-Systems-Direction_Designed.pdf",
+ "sha256": "ad14f06f101fd94f8b5ef8d7dcb7affaa089c1d377e08a5bdbf4d226d3b541ad"
+}

@@ -1,21 +1,23 @@
-# Cover letter
+# Zain Dana Harper
+**Forest Management, Arboriculture & Field Operations Leadership**
+Kent, WA | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper
 
-Kent, Washington | zaindharper@gmail.com | LinkedIn | GitHub
+December 17, 2026
 
-Dear reviewer,
+Hiring Manager
+**Re: Forest Management, Natural Resources & Field Operations**
 
-Maintainers of 34 open-source projects have merged 41 of my pull requests, counted November 14, 2026, including three fixes landed in one day in python-grimp/grimp (#303, #304, #305), Datasette (#2815, #2861), TOMLKit (#549), DeepEval (#2822), Pydantic AI (#6205), and Biome (#11518). Most follow one habit: reproduce the reported failure, write the smallest durable fix, and leave a regression test someone else can run.
+Dear Hiring Manager,
 
-Across my five consolidated open-source platforms, I own the full path from design and testing to packaging and user troubleshooting. I ship Flywheel 2.0.0 and Articulate 0.19.1 on PyPI (with Homebrew, Scoop, and Windows installers), BuildLang v2.1.0 on crates.io, Calibrate Pro 2.0.1 (884 tests), and Elder ENB, a Skyrim lighting preset supported across 1,004,693 downloads and 179,218 unique users on Nexus Mods.
+I bring 11 consecutive years of full-time commercial arboriculture and field crew leadership in Western Washington, paired with 9+ years of regulatory compliance and grant documentation and 13 years of applied systems engineering. Across every crew and project I support, my standard is simple: arrive prepared in all weather, protect crew and public safety without shortcuts, communicate clearly with landowners and stakeholders, and deliver clean, defensible documentation.
 
-My background combines about thirteen years of independent programming with eleven years leading commercial arboriculture operations in the Seattle area (scoping jobs, setting clear constraints, coordinating crews and clients, and managing physical hazards) plus prior Xbox networking support by phone and chat across TCP/IP, DNS, NAT, firewalls, and routers.
+As Operations Lead and Commercial Arborist at Legendary Tree (2015 - 2026), I evaluated structural defects, root-plate stability, decay compartmentation, and terrain hazards across steep, wooded, and utility-adjacent Pacific Northwest sites. I directed crews inside 100+ ft aerial hazard envelopes, coordinated crane and rigging load paths, maintained chainsaws and field equipment, authored job scopes and estimates, and walked property owners through the biological and safety reasoning behind every decision.
 
-On your team I want to isolate root causes, turn incoming failures into clean reports and regression tests, and leave durable documentation. If the posting has a hard requirement, ask me directly and I will answer with the evidence or the gap.
+Alongside hands-on field work, I author risk assessments, SOPs, incident response playbooks, and RFP/grant packages aligned to strict public and enterprise audit frameworks (NIST 800-171, CMMC, SOC 2, ISO 27001). I also build offline-first field archival and data verification tools (BuildLang v2.10.0, Flywheel v2.5.0, The Commons v3.15.0) alongside physical canopy wind-load and weather simulations (Superframe v2.4.0, RAW DX12 v7.8.1).
 
-Sincerely, Zain Dana Harper zaindharper@gmail.com
+I am physically conditioned for demanding terrain, quick to master agency protocols, and ready to contribute reliably from day one. Thank you for your time and consideration.
 
-Choose a role-specific resume · PDF · DOCX · TXT · Markdown
+Sincerely,
 
-Track letters: AI Evaluation (PDF) · Graphics & Systems (PDF)
-
-Updated 2026-11-25. Phone is omitted from public artifacts. Exact work-history months remain unknown in the public authority.
+**Zain Dana Harper**
+Kent, WA | zaindharper@gmail.com | harperz9.github.io

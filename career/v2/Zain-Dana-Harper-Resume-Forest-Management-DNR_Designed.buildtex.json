@@ -1,41 +1,37 @@
 {
- "schema": "buildlang.buildtex-receipt/v0",
- "source": {
-  "path": "Zain-Dana-Harper-Resume-Forest-Management-DNR_Designed.doc.tsv",
-  "sha256": "69ef9cd2989b219defb7e20c8c52b2fbce19e7cb15ad0fa6c94b494db06aff16"
- },
- "ir_sha256": "69ef9cd2989b219defb7e20c8c52b2fbce19e7cb15ad0fa6c94b494db06aff16",
+ "schema": "buildlang.buildtex-receipt",
+ "stem": "Zain-Dana-Harper-Resume-Forest-Management-DNR",
  "theme": "press-resume",
- "overrides": [
-  "base.size=10.0",
-  "base.leading=13.4",
-  "emboss.deboss_finish=inked"
- ],
- "outputs": {
-  "Zain-Dana-Harper-Resume-Forest-Management-DNR_Designed.pdf": "d002ea2231f1355fc00689daf9ce400941ca4bdc9263c85ee4de0a789772870b"
- },
- "pdf_metadata": {
-  "pdfa": false,
-  "creation_date": null
- },
  "facts": {
-  "pages": 0,
-  "pages_layout": 0,
+  "pages": 1,
+  "pages_layout": 1,
   "overfull": [],
   "underfull": 0,
   "missing_glyphs": [],
   "glyph_fallbacks": [],
   "math_errors": [],
-  "fonts": [],
-  "images": 0,
+  "fonts": [
+   {
+    "name": "BJEJEB+AccessionDisplay-Master",
+    "embedded": true
+   },
+   {
+    "name": "DLPAIJ+HankenGrotesk-Regular",
+    "embedded": true
+   },
+   {
+    "name": "GNODFB+HankenGrotesk-Regular",
+    "embedded": true
+   }
+  ],
+  "images": 1,
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 3109
+  "pdf_bytes": 206979
  },
- "failed": [
-  "a font is not embedded"
- ],
- "notes": [],
- "external_programs": []
+ "external_programs": [],
+ "failed": [],
+ "output_pdf": "career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR_Designed.pdf",
+ "sha256": "d92def90fc9be324d96127663cebfac21b85f14030c3364b1c5b06ed0c794a0e"
 }

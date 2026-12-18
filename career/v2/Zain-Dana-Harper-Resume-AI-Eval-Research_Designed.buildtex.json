@@ -1,0 +1,37 @@
+{
+ "schema": "buildlang.buildtex-receipt",
+ "stem": "Zain-Dana-Harper-Resume-AI-Eval-Research",
+ "theme": "press-resume",
+ "facts": {
+  "pages": 1,
+  "pages_layout": 1,
+  "overfull": [],
+  "underfull": 0,
+  "missing_glyphs": [],
+  "glyph_fallbacks": [],
+  "math_errors": [],
+  "fonts": [
+   {
+    "name": "BJEJEB+AccessionDisplay-Master",
+    "embedded": true
+   },
+   {
+    "name": "MIODNA+HankenGrotesk-Regular",
+    "embedded": true
+   },
+   {
+    "name": "MMNIAO+HankenGrotesk-Regular",
+    "embedded": true
+   }
+  ],
+  "images": 1,
+  "blind_text_runs": 0,
+  "reading_order": true,
+  "blocks_missing_from_text": [],
+  "pdf_bytes": 218539
+ },
+ "external_programs": [],
+ "failed": [],
+ "output_pdf": "career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research_Designed.pdf",
+ "sha256": "11697fa28f1e7fe4506c9db385c2061e5172c7d8a35b935ab545a04f1d3f712b"
+}

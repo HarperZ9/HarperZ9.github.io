@@ -1,53 +1,28 @@
 # Zain Dana Harper
+**Real-Time Rendering Engineer, Graphics Tooling Author & Creative Technologist**
+Kent, WA | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper | orcid.org/0009-0001-7175-5393
 
-Kent, Washington | zaindharper@gmail.com | harperz9.github.io
+## Professional Summary
+Graphics and simulation engineer with 13 years of programming experience, a shipped lighting modification exceeding 1.01 million downloads (`Elder ENB`), deterministic DX12/WebGL2/WASM rendering and CAD viewports, and multi-target shader compiler pipelines. Combines deep physical light, material, fluid, and spatial-audio craft with 41 merged upstream open-source PRs and 11 years of full-time operational team leadership.
 
-linkedin.com/in/zaindanaharper | github.com/HarperZ9 | harperz9.github.io/published-work.html
+## Core Competencies
+- **Real-Time Rendering & Shaders:** DirectX 12 (SM 6.6+), Vulkan, WebGPU / WGSL, WebGL2, HLSL, GLSL, Metal, SPIR-V, GGX PBR, Kubelka-Munk Spectral Transport, Filmic Tonemapping & Color Science, GPU Driven Culling.
+- **Simulation, CAD & Audio:** Procedural Geometry & Headless B-Rep CAD (`Forma`), Fluid / Weather / Wet-Porosity Solvers, Granular & Canopy Biomechanics (Williams/Almeras), 48 kHz FDN-8 Spatial Acoustics & Woodworth ITD.
+- **Production Discipline:** Frame-Hash Determinism, Regression Harnesses, User-Facing Release Packaging & Community Support, Technical Documentation, Collaborative Team Execution.
 
-Graphics and Tools Programmer
+## Professional Experience
+### Graphics & Simulation Systems Engineer | Zain Dana Harper | Kent, WA | 2023 - Present (Sole Prop. Sept 2026)
+- **RAW DX12 v7.8.1:** Engineered 45 native rendering and simulation kernels achieving 600/600 hash-matched deterministic frames, SM 6.6 lighting, physical weather and wet-porosity atmosphere solvers, Havok cell-entry streaming, 48 kHz FDN-8 spatial acoustics (`RawBridge` ABI), and Kasten-Young airmass/monotonicity verification gates.
+- **Superframe v2.4.0 Studio:** Built Zero-Node native PE64 and BuildLang WASM viewport studio featuring dirty-tracked GPU VBO caching, 5 real-time shading modes (GGX PBR, Clay Matcap, World Normals, Kubelka-Munk Impasto, Darkroom Halation), procedural architecture/foliage generators, Forma B-Rep CAD pipe compilation, LOD baking, and OBJ/STL IO.
+- **Elder ENB (Nexus Mods #117327):** Authored, packaged, and supported physically grounded lighting and atmospheric preset for Skyrim SE reaching `1,011,193` total downloads, `181,597` unique users, and `2,423` community endorsements.
+- **Multi-Target Shader Compiler & Neural Rendering:** Built cross-target GPU shader codegen in BuildLang v2.10.0 (13.75x speedup on `indirect_draw_cull`); trained `Impasto-KubelkaMunk-v1` (+13.97 dB PSNR, 4.66x lower spectral Delta-E) and `DyLoMo-LayerFlow-v1` (4-step RGBA+Z flow matching at 7.06x speedup).
 
-## Summary
+### Technical Writer & Compliance Specialist | Independent Practice | Kent, WA | 2017 - Present
+- Authored developer guides, pipeline specifications, release documentation, and security/compliance packages across commercial and technical clients.
 
-I write renderers, shader presets and compilers and check each fast path against a reference. My Skyrim mod has 1,004,693 downloads, and 34 open-source projects have merged 41 of my pull requests. About thirteen years of programming, and eleven years of commercial tree care scoping jobs and coordinating crews.
+### Operations Lead & Commercial Arborist | Legendary Tree | Seattle Area, WA | April 2015 - June 2026
+- Directed crews and client operations across 11 years of Pacific Northwest tree work, directly informing physical canopy wind-load, light-transport, and biomechanics modeling while proving long-tenure team reliability.
 
-## Selected Results
-
-- Released Elder ENB, a Skyrim lighting preset with 38 atmosphere presets: 1,004,693 downloads (179,218 unique) and 2,418 endorsements as of November 13, 2026. nexusmods.com/skyrimspecialedition/mods/117327
-
-- Merged 41 pull requests in 34 other people's projects, 3 of them list entries, counted November 14, 2026. Biome #11518 fixed TypeScript modifier order in the formatter. TOMLKit #549 kept sibling keys when a dotted key is replaced. Grimp #303, #304, and #305 fixed absent-module errors, replaced a Rust panic with ValueError, and resolved CI lint. harperz9.github.io/portfolio.html
-
-- Shipped BuildLang v2.1.0 on crates.io, Calibrate Pro 2.0.1 and Build Color 1.0.2 on PyPI, and Superframe 0.3.0 and raw-native 0.8.0 as GitHub releases. Versions read November 14, 2026.
-
-- Published the BuildLang systems paper: doi.org/10.5281/zenodo.21231253
-
-## Experience
-
-### Principal Systems and Evaluation Engineer | Independent Practice (Sole Proprietor)
-
-Kent, Washington | September 2026 to Present
-
-- Architected and released Flywheel 2.0.0, Articulate 0.19.1, EMET 1.3.1, and Accountable Surface 0.3.1 on PyPI, BuildLang v2.1.0 on crates.io, and raw-native 0.8.0 / Superframe 0.3.0; merged 41 upstream pull requests across 34 repositories.
-
-### Arboriculture and Field Operations | Legendary Tree
-
-Seattle area | April 25, 2015 to June 2, 2026
-
-- Turned site assessments into estimates and job scopes; coordinated clients, crews and vendors on access, timing and hazards; watched rigging and clearances from the ground.
-
-### Technical Networking Support | Stream/Convergys | 2014 to 2015
-
-- Resolved Xbox connectivity problems on a Microsoft product contract in Wilsonville, Oregon, by phone and chat, across TCP/IP, DNS, NAT, firewalls and routers; documented the steps for support handoffs.
-
-## Projects
-
-- Built RAW live DX12 Skyrim SE pipeline (96/96 moving-camera pass, 19 solvers 1.57 ms, 0 D3D12 errors) beside C++23 Superframe 0.3.0 (39/39 0-ULP CPU/D3D12/Vulkan/WebGPU parity, 600/600 5-backend GPU shaders with 5-way GLSL FMA parity).
-
-- Added Superframe spectral material and 64v/126t SDF/flora meshlet forge, SI rigid-body PGS/Coulomb physai (30,670 steps/s), NOH-1 (1,149.9x), and native CLAP/VST3 physical-model audio.
-
-- Developed BuildLang v2.1.0 / BuildOS-2.2 (zero-C 5-ISA compiler, 600/600 5-backend GPU shaders, 112/112 live MIT WASM, 4-pillar --sovereign-audit MIR verifiers, BuildDB V11 4,451 rows, 27/27 native auditors).
-
-- Brought Argonaut's 1990s BRender engine to 64-bit Windows and Linux from its public source.
-
-## Skills
-
-C++23, Rust, Python, HLSL, WGSL, TypeScript; D3D11, D3D12, Vulkan, WebGPU; CPU reference rendering and GPU parity checks; color science (Oklab, CAM16, ICC profiles); compilers and language servers; CMake.
+## Open-Source & Credentials
+- **Open-Source & Research:** 41 merged upstream PRs across 34 repositories; `calibrate-pro` (884 color/calibration tests); 30 empirical studies (13 Zenodo DOIs, 148/148 WCAG AA data charts).
+- **Education & Credentials:** 4 Microsoft Applied Skills, 6 Qualys Specialist exams; Clackamas CC Coursework (2013); High School Diploma (2013).

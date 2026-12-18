@@ -1,36 +1,7 @@
 {
- "schema": "buildlang.buildtex-receipt/v0",
- "source": {
-  "path": "Zain-Dana-Harper-Cover-Letter-AI-Eval-Systems-Direction.doc.tsv",
-  "sha256": "7c7abfdd033467ca9958cdb34b8b46cbac03e4a31e4937546114d40bb235df82"
- },
- "ir_sha256": "7c7abfdd033467ca9958cdb34b8b46cbac03e4a31e4937546114d40bb235df82",
+ "schema": "buildlang.buildtex-receipt",
+ "stem": "Zain-Dana-Harper-Cover-Letter-AI-Eval-Systems-Direction",
  "theme": "press-resume",
- "overrides": [
-  "base.size=9.5",
-  "base.leading=13.0",
-  "page.left=50",
-  "page.right=50",
-  "page.top=46",
-  "page.bottom=44",
-  "blocks.h1.size=27",
-  "blocks.h1.leading=29",
-  "blocks.h1.after=4",
-  "blocks.subtitle.size=10.2",
-  "blocks.subtitle.before=6",
-  "blocks.subtitle.after=12",
-  "blocks.meta.after=6",
-  "blocks.p.after=6",
-  "blocks.h2.size=9.8",
-  "blocks.h2.before=8"
- ],
- "outputs": {
-  "Zain-Dana-Harper-Cover-Letter-AI-Eval-Systems-Direction.pdf": "edb7badc6f6f8fcd026b069c8f870bb627ad0dba818a38d932b5da3c80373e53"
- },
- "pdf_metadata": {
-  "pdfa": false,
-  "creation_date": "D:20261125212000Z"
- },
  "facts": {
   "pages": 1,
   "pages_layout": 1,
@@ -41,23 +12,11 @@
   "math_errors": [],
   "fonts": [
    {
+    "name": "ANGCPL+HankenGrotesk-Regular",
+    "embedded": true
+   },
+   {
     "name": "BJEJEB+AccessionDisplay-Master",
-    "embedded": true
-   },
-   {
-    "name": "FMGDAM+HankenGrotesk-Regular",
-    "embedded": true
-   },
-   {
-    "name": "HKOLEG+HankenGrotesk-Regular",
-    "embedded": true
-   },
-   {
-    "name": "HLJMMI+HankenGrotesk-Regular",
-    "embedded": true
-   },
-   {
-    "name": "IEPOJM+HankenGrotesk-Regular",
     "embedded": true
    }
   ],
@@ -65,11 +24,10 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 234867
+  "pdf_bytes": 218599
  },
+ "external_programs": [],
  "failed": [],
- "notes": [
-  "press: relief 1275x312 px at 150 dpi; 0 blind line(s); foil colour source: fallback constant"
- ],
- "external_programs": []
+ "output_pdf": "career/v2/Zain-Dana-Harper-Cover-Letter-AI-Eval-Systems-Direction_Designed.pdf",
+ "sha256": "ad14f06f101fd94f8b5ef8d7dcb7affaa089c1d377e08a5bdbf4d226d3b541ad"
 }

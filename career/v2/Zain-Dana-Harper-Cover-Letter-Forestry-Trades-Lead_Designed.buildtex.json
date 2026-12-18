@@ -1,23 +1,7 @@
 {
- "schema": "buildlang.buildtex-receipt/v0",
- "source": {
-  "path": "Zain-Dana-Harper-Cover-Letter-Forestry-Trades-Lead_Designed.doc.tsv",
-  "sha256": "93b2adee4623659c3f7c153f97d33d93190f8504bdeedef234add9e200ad7f66"
- },
- "ir_sha256": "93b2adee4623659c3f7c153f97d33d93190f8504bdeedef234add9e200ad7f66",
+ "schema": "buildlang.buildtex-receipt",
+ "stem": "Zain-Dana-Harper-Cover-Letter-Forestry-Trades-Lead",
  "theme": "press-resume",
- "overrides": [
-  "base.size=10.0",
-  "base.leading=13.4",
-  "emboss.deboss_finish=inked"
- ],
- "outputs": {
-  "Zain-Dana-Harper-Cover-Letter-Forestry-Trades-Lead_Designed.pdf": "913a8ac8f28d56e511c0c1f30dd387e562f001cf30c38e1567889019df255054"
- },
- "pdf_metadata": {
-  "pdfa": false,
-  "creation_date": null
- },
  "facts": {
   "pages": 1,
   "pages_layout": 1,
@@ -32,11 +16,7 @@
     "embedded": true
    },
    {
-    "name": "LKHDIF+HankenGrotesk-Regular",
-    "embedded": true
-   },
-   {
-    "name": "PLFKLK+HankenGrotesk-Regular",
+    "name": "NJDDJK+HankenGrotesk-Regular",
     "embedded": true
    }
   ],
@@ -44,11 +24,10 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 223407
+  "pdf_bytes": 219802
  },
+ "external_programs": [],
  "failed": [],
- "notes": [
-  "press: relief 1275x312 px at 150 dpi; 0 blind line(s); foil colour source: fallback constant"
- ],
- "external_programs": []
+ "output_pdf": "career/v2/Zain-Dana-Harper-Cover-Letter-Forestry-Trades-Lead_Designed.pdf",
+ "sha256": "dd6b193ccfc3f0a7ec69fa68c50f7f801ae8b72ef4b58f8c8ee1fd77dd2c83e0"
 }

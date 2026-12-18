@@ -5,7 +5,7 @@ const TRACKS = [
   {
     id: "systems-director",
     label: "Systems Director",
-    summary: "Independent systems architect and AI/tooling director: compilers, BuildDB, deterministic oracles, and 159 public repositories.",
+    summary: "Independent systems architect and AI/tooling director: compilers, BuildDB, deterministic oracles, and 168+ public repositories.",
     md: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director.md",
     downloads: [
       { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director_Designed.pdf" },
@@ -33,7 +33,7 @@ const TRACKS = [
   {
     id: "graphics-creative-tech",
     label: "Graphics & Creative Tech",
-    summary: "Real-time DX12/Vulkan/WebGPU rendering, RAW v7.0 4K, Superframe 40/40, Elder ENB (1,004,693 downloads), and audio DSP.",
+    summary: "Real-time DX12/Vulkan/WebGPU rendering, RAW DX12 v7.8.1 (600/600 frames), Superframe v2.4.0, Elder ENB (1,011,193 downloads), and audio DSP.",
     md: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech.md",
     downloads: [
       { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech_Designed.pdf" },
@@ -48,13 +48,13 @@ const TRACKS = [
     id: "support-devops-qa",
     label: "Support, DevOps & QA",
     summary: "Reproducible troubleshooting, 41 merged upstream PRs across 34 open-source repos, test harnesses, and customer communication.",
-    md: "/career/Zain-Dana-Harper-Resume-Support-Developer-Operations-QA.md",
+    md: "/career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA.md",
     downloads: [
-      { label: "Designed PDF", href: "/career/designed/Zain-Dana-Harper-Resume-Support-Developer-Operations-QA.pdf" },
-      { label: "Standard PDF", href: "/career/Zain-Dana-Harper-Resume-Support-Developer-Operations-QA.pdf" },
-      { label: "DOCX", href: "/career/Zain-Dana-Harper-Resume-Support-Developer-Operations-QA.docx" },
-      { label: "Markdown", href: "/career/Zain-Dana-Harper-Resume-Support-Developer-Operations-QA.md" },
-      { label: "Plain text", href: "/career/Zain-Dana-Harper-Resume-Support-Developer-Operations-QA.txt" }
+      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA_Designed.pdf" },
+      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA_ATS.pdf" },
+      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA.docx" },
+      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA.md" },
+      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA.txt" }
     ]
   },
   {
@@ -83,6 +83,20 @@ const TRACKS = [
       { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship.md" },
       { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship.txt" },
       { label: "Statement (PDF)", href: "/career/v2/Zain-Dana-Harper-Cover-Letter-Academic-Fellowship_Designed.pdf" }
+    ]
+  },
+  {
+    id: "forest-management-dnr",
+    label: "Forest Management & DNR",
+    summary: "WA DNR, silviculture, wildland fire & natural resources: 11 years PNW hazard-tree & rigging leadership, JHA crew safety, compliance/grants, and steep-terrain readiness.",
+    md: "/career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR.md",
+    downloads: [
+      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR_Designed.pdf" },
+      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR_ATS.pdf" },
+      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR.docx" },
+      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR.md" },
+      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR.txt" },
+      { label: "Cover Letter (PDF)", href: "/career/v2/Zain-Dana-Harper-Cover-Letter-Forestry-Trades-Lead_Designed.pdf" }
     ]
   },
   {

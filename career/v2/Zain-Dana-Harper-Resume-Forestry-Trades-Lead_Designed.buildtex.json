@@ -1,26 +1,10 @@
 {
- "schema": "buildlang.buildtex-receipt/v0",
- "source": {
-  "path": "Zain-Dana-Harper-Resume-Forestry-Trades-Lead_Designed.doc.tsv",
-  "sha256": "388cb39a3d22c9d8600fb5e39acbadd6e487316ba3c91fc1e8aeb0d052514bdd"
- },
- "ir_sha256": "388cb39a3d22c9d8600fb5e39acbadd6e487316ba3c91fc1e8aeb0d052514bdd",
+ "schema": "buildlang.buildtex-receipt",
+ "stem": "Zain-Dana-Harper-Resume-Forestry-Trades-Lead",
  "theme": "press-resume",
- "overrides": [
-  "base.size=10.0",
-  "base.leading=12.4",
-  "emboss.deboss_finish=inked"
- ],
- "outputs": {
-  "Zain-Dana-Harper-Resume-Forestry-Trades-Lead_Designed.pdf": "766a034f1224b88038f204e0209a3650899b4e0fc88cad6389b02d53eb16acac"
- },
- "pdf_metadata": {
-  "pdfa": false,
-  "creation_date": null
- },
  "facts": {
-  "pages": 2,
-  "pages_layout": 2,
+  "pages": 1,
+  "pages_layout": 1,
   "overfull": [],
   "underfull": 0,
   "missing_glyphs": [],
@@ -32,11 +16,11 @@
     "embedded": true
    },
    {
-    "name": "FLKDNB+HankenGrotesk-Regular",
+    "name": "KPCAKM+HankenGrotesk-Regular",
     "embedded": true
    },
    {
-    "name": "KDNHGH+HankenGrotesk-Regular",
+    "name": "MGBPOP+HankenGrotesk-Regular",
     "embedded": true
    }
   ],
@@ -44,11 +28,10 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 222185
+  "pdf_bytes": 208487
  },
+ "external_programs": [],
  "failed": [],
- "notes": [
-  "press: relief 1275x293 px at 150 dpi; 0 blind line(s); foil colour source: fallback constant"
- ],
- "external_programs": []
+ "output_pdf": "career/v2/Zain-Dana-Harper-Resume-Forestry-Trades-Lead_Designed.pdf",
+ "sha256": "23c1549e2adf4972725953747c6fa17ba8f3d13ae67c4834c9e9547341a060b7"
 }

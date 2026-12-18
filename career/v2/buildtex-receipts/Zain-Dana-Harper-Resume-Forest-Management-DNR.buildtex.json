@@ -1,8 +1,37 @@
 {
-  "schema": "buildlang.buildtex-receipt",
-  "stem": "Zain-Dana-Harper-Resume-Forest-Management-DNR",
-  "theme": "press-resume",
-  "pages": 0,
-  "sha256": "d002ea2231f1355fc00689daf9ce400941ca4bdc9263c85ee4de0a789772870b",
-  "built_utc": "2026-12-17T02:38:18Z"
+ "schema": "buildlang.buildtex-receipt",
+ "stem": "Zain-Dana-Harper-Resume-Forest-Management-DNR",
+ "theme": "press-resume",
+ "facts": {
+  "pages": 1,
+  "pages_layout": 1,
+  "overfull": [],
+  "underfull": 0,
+  "missing_glyphs": [],
+  "glyph_fallbacks": [],
+  "math_errors": [],
+  "fonts": [
+   {
+    "name": "BJEJEB+AccessionDisplay-Master",
+    "embedded": true
+   },
+   {
+    "name": "DLPAIJ+HankenGrotesk-Regular",
+    "embedded": true
+   },
+   {
+    "name": "GNODFB+HankenGrotesk-Regular",
+    "embedded": true
+   }
+  ],
+  "images": 1,
+  "blind_text_runs": 0,
+  "reading_order": true,
+  "blocks_missing_from_text": [],
+  "pdf_bytes": 206979
+ },
+ "external_programs": [],
+ "failed": [],
+ "output_pdf": "career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR_Designed.pdf",
+ "sha256": "d92def90fc9be324d96127663cebfac21b85f14030c3364b1c5b06ed0c794a0e"
 }

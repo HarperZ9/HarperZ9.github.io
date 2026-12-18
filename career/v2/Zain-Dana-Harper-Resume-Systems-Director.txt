@@ -1,73 +1,37 @@
 ZAIN DANA HARPER
-Independent Systems Architect & AI / Tooling Director
-Seattle, WA (Local / Hybrid / Remote Open) | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper | orcid.org/0009-0001-7175-5393
-==============================================================================
+================
+Principal Systems Engineer, Compiler Author & Developer Tooling Architect
+Kent, WA | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper | orcid.org/0009-0001-7175-5393
 
-30-SECOND WORK-SAMPLE PROOF STRIP
-------------------------------------------------------------------------------
-- 12-Target Compiler: BuildLang + V5 e-graph (1.88x-2.59x -O3)
-- 1.18M / 156 ms: Pure-BuildLang corpus (86 MB RSS)
-- 159 Public Repos: 5 flagships + 1-command SHA256 installers
-- 4,500+ Auto Tests: Fail-closed specs & 41 external PRs
+PROFESSIONAL SUMMARY
+--------------------
+Systems engineer and compiler author with 13 years of hands-on software development, 9+ years of security/compliance architecture writing, and 11 years of full-time operational crew leadership proving rock-solid execution and team dependability. Creator of BuildLang v2.10.0 (self-hosted multi-target compiler and storage engine), Flywheel v2.5.0 (34-package verification platform), and Phantom v2.0.0, with 41 upstream pull requests merged across 34 external open-source codebases and 4,500+ automated verification tests.
 
-EXECUTIVE PROFILE
-------------------------------------------------------------------------------
-Hands-on systems architect and technical director who specifies, directs,
-verifies, and ships end-to-end software platforms across compilers, embedded
-storage, AI verification, multimodal indexing, and cross-browser tools. Excels
-at defining tight architectural invariants, directing AI-assisted and multi-
-agent build pipelines against deterministic oracles, and shipping fail-closed
-1-command binaries across 159 public repositories. Backed by 41 merged
-upstream PRs across 34 external repos and 11 years leading field crews.
+CORE COMPETENCIES
+-----------------
+- Compilers, Runtimes & Storage: Compiler Architecture, x86-64 PE64 & WebAssembly Codegen, E-Graph Superoptimization, Lean 4 Mechanized Proofs, Columnar Storage & Compression (BuildDB/BuildQL), Deterministic Build Pipelines, Rust, C, Python, BuildLang, SQL.
+- Verification, Security & Tooling: Multi-Oracle Verification, Hardware Telemetry Auditing, Sealed-Policy Model Gateways, Static Analysis, Fuzz & Differential Testing, CI/CD Release Engineering, MCP Servers.
+- Leadership & Governance: Technical Roadmapping, Cross-Repo OSS Collaboration, NIST 800-171 / CMMC / SOC 2 / ISO 27001 Documentation, High-Reliability Team Operations.
 
-TECHNICAL SKILLS
-------------------------------------------------------------------------------
-Architecture & Distribution: System Specification, Fail-Closed Oracle Design,
-  Multi-Agent Direction, 1-Command SHA256SUMS Installers, Platform
-  Consolidation (5 Flagships, 159 Public Repos), PyPI & crates.io Releases
-Compilers, Storage & Data: BuildLang 1.15.0 (12-Target:
-  C/HLSL/GLSL/MSL/WGSL/Wasm/x86-64/RISC-V), Universal Hourglass Lifters
-  (port/), V5 Certified E-Graph Superopt, BuildDB qdb.exe, SQLite FTS5,
-  DuckDB/Parquet
-Verification, AI & Web: Flywheel 2.0.0, Rowan Unified Local/Sub/API Router,
-  engine-receipt/1 Receipts, JFC3P-7B / NOH-4, MCP Studio (22 Tools), CMMNS
-  (MV3), Articulate (LSP/SARIF), Rust, C++23, Python, TypeScript
+PROFESSIONAL EXPERIENCE
+-----------------------
 
-SYSTEMS ARCHITECTURE & TECHNICAL DIRECTION
-------------------------------------------------------------------------------
-Founder, Systems Architect & Tooling Director | Harper Research & Open-Source Ecosystem
-Seattle, WA | 2025 - Present (Independent Systems R&D since 2013) | github.com/HarperZ9 | harperz9.github.io
-- BuildLang 1.15.0 (12-Target Compiler), Universal Hourglass & V5 Superopt:
-  Shipped a Rust-hosted 12-target capability-effect compiler (adding MSL,
-  WGSL, and RISC-V64; 147/147 reproducible hashes; 2,132.3x procgen and
-  115x-191x f64 kernels), deterministic Universal Hourglass lifters
-  (C/Python/Plain-English -> .bld with 0 LLM in loop), and a V5 certified
-  e-graph superoptimizer (1.88x to 2.59x at -O3, 0.0 error).
-- BuildDB Embedded Storage & 1.18M-Record Pure-BuildLang Corpus Engine: Built
-  BuildDB qdb.exe (2.89 MB paging footprint, 31.31 ms query, 0/500 fuzz
-  failures) and a pure-BuildLang corpus engine indexing 1.18M records in 156
-  ms cold within 86 MB RSS, alongside a 14.45M-file / 6.01M-word FTS5 (3.66
-  ms) multimodal knowledge brain.
-- Flywheel 2.0.0, Rowan Unified Router & Local Model Verification:
-  Consolidated 30 verification packages behind engine-receipt/1 receipts and
-  the Rowan unified local/subscription/API router (46.73% AVTR-4R token
-  savings, strict offline refusal); delivered 115/115 Three-Plate recall,
-  95.83% JFC3P-7B trap rejection, and 18x to 78x NOH-3/NOH-4 wins.
-- Zero-Friction Distribution & Upstream Collaboration: Shipped fail-closed
-  1-command SHA256SUMS installers across all flagships, Articulate (2,096
-  tests), CMMNS (1,735 tests), RAW DX12 Wave 72 (522/522 runtime tests), and
-  41 merged external PRs across 34 repos (grimp, Biome, TOMLKit, Datasette,
-  DeepEval).
+Principal Systems Engineer & Sole Proprietor | Zain Dana Harper | Kent, WA | 2023 - Present (Sole Prop. Sept 2026)
+- BuildLang v2.10.0 (2,023+ commits): Architected self-hosted deterministic compiler with linear ownership, capability effects, V5 e-graph superoptimizer, 6 Lean 4 proofs, and 7 targets (x86-64 PE, bit-exact fdlibm WASM, C, HLSL, GLSL, WGSL, Metal); verified 20/20 SHA-256 cross-target parity with up to 37.73x speedup (titan_1m) and 9,447x lossless compression in BuildDB (0/500 silent fuzz corruptions).
+- Flywheel v2.5.0 & Forum: Shipped 34-package verification and routing platform (BuildAegis N139, zero-Node native PE64/WASM cockpit, Data Forge at 283.7k rows/s, Three-Plate Oracle achieving 115/115 planted-fault recall with 0 false accepts, Articulate linter with 2,096 tests) plus forum-engine 28-route deterministic fleet coordinator.
+- Phantom v2.0.0 & Security DLP: Built pure BuildLang hardware telemetry auditor and phantom boundary sealed-policy local model gateway (phantom-dxe, phantom-driver, phantom-svc); shipped credential-line-32m ONNX secret detector (0.916 precision, 4.1 ms CPU), adopted upstream in Rust DLP CLI redacter v0.23.0 (17,035+ crates.io downloads).
+- Upstream Open-Source Collaboration: Merged 41 pull requests across 34 external repositories including Pydantic AI (#6205), DeepEval (#2822), Datasette (#2815, #2861), AgentFence (#253, #261, #262), grimp (#303-#305), TOMLKit (#549), and Biome (#11518).
 
-FIELD CREW LEADERSHIP, RESEARCH & CREDENTIALS
-------------------------------------------------------------------------------
-Tree Care Crew Lead | Legendary Tree (Seattle Area, WA | 2015 - 2026)
-- Crew & Client Direction: 11 years running high-hazard commercial tree-care
-  operations, scoping complex projects with homeowners, coordinating crews,
-  and teaching clear structural rationale before execution.
+Technical Writer & GRC Compliance Specialist | Independent Practice | Kent, WA | 2017 - Present
+- Authored System Security Plans (SSPs), risk assessments, API/CLI specifications, incident playbooks, and audit evidence packages aligned to NIST 800-171, CMMC, SOC 2, ISO 27001, and DFARS.
 
-Publications, Support & Credentials
-- Track Record: 30 empirical studies (13 DOIs, 12 nulls); Xbox Networking
-  Support (2014 - 2015); DeepMind badges (100/100), 4 Microsoft Applied
-  Skills, 6 Qualys Specialist certs, Cisco Ethical Hacker (100%); High School
-  Diploma (2013).
+Operations Lead & Commercial Arborist | Legendary Tree | Seattle Area, WA | April 2015 - June 2026
+- Led high-hazard field crews, site scoping, written proposals, and client communication across 11 consecutive years of full-time operations, building deep habits of checklist discipline, safety accountability, and on-time delivery.
+
+Technical Support Specialist | Microsoft Xbox Contract (Stream / Convergys) | Wilsonville, OR | 2014 - 2015
+- Diagnosed TCP/IP, DNS, NAT, and routing escalations under strict SLAs and authored repeatable troubleshooting guides.
+
+EDUCATION & CREDENTIALS
+-----------------------
+- Certifications (42 Verified): 4 Microsoft Applied Skills (incl. Azure DevOps pipeline security), 6 Qualys Certified Specialist exams, Cisco Ethical Hacker (100%), 2 Google Cloud BigQuery badges; 13 Zenodo DOIs across 30 empirical studies.
+- Education: Business Coursework, Clackamas Community College (2013); High School Diploma, Wilsonville High School (2013).

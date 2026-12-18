@@ -1,0 +1,41 @@
+{
+ "schema": "buildlang.buildtex-receipt/v0",
+ "source": {
+  "path": ".Zain-Dana-Harper-Resume-Support-DevOps-QA.doc.tsv",
+  "sha256": "642ce3189bd46d99512a8b4ee07a4091cb54514f9917cb2c8cc27e60c6d2a4b3"
+ },
+ "ir_sha256": "642ce3189bd46d99512a8b4ee07a4091cb54514f9917cb2c8cc27e60c6d2a4b3",
+ "theme": "press-resume",
+ "overrides": [
+  "base.size=10.0",
+  "base.leading=13.4",
+  "emboss.deboss_finish=inked"
+ ],
+ "outputs": {
+  "Zain-Dana-Harper-Resume-Support-DevOps-QA_Designed.pdf": "f06c9e8e6e96e89bc233ad572189490092fa18fcb729af00d3a828a6839c418b"
+ },
+ "pdf_metadata": {
+  "pdfa": false,
+  "creation_date": null
+ },
+ "facts": {
+  "pages": 0,
+  "pages_layout": 0,
+  "overfull": [],
+  "underfull": 0,
+  "missing_glyphs": [],
+  "glyph_fallbacks": [],
+  "math_errors": [],
+  "fonts": [],
+  "images": 0,
+  "blind_text_runs": 0,
+  "reading_order": true,
+  "blocks_missing_from_text": [],
+  "pdf_bytes": 3153
+ },
+ "failed": [
+  "a font is not embedded"
+ ],
+ "notes": [],
+ "external_programs": []
+}
