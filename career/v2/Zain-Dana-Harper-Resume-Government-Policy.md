@@ -1,45 +1,31 @@
 # Zain Dana Harper
-**Public Accountability, Environmental / Urban Canopy Operations & Technology Policy Analyst**
+**Public Operations, Regulatory Compliance & Environmental Stewardship Specialist**
+Kent, WA | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper | orcid.org/0009-0001-7175-5393
 
-Seattle, WA (Local / Hybrid / Remote Open) | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper | orcid.org/0009-0001-7175-5393
+## Professional Summary
+Public-service-oriented operations lead, compliance writer, and accountability researcher combining 11 years of Puget Sound urban canopy and hazard-mitigation leadership with 9+ years of regulatory compliance, risk assessment, and RFP/grant documentation. Builds verifiable public-record archival tools, accessible data reports (148/148 WCAG AA charts), and transparent audit trails designed for public trust, interagency coordination, and defensible decision-making.
 
-## 30-Second Work-Sample Proof Strip
+## Core Competencies
+- **Regulatory Compliance & Public Records:** NIST 800-171, CMMC, SOC 2, ISO 27001 & DFARS Compliance, System Security Plans (SSPs), Risk Assessments, Audit Evidence Mapping, Public-Records Integrity, RFP & Grant Proposal Writing.
+- **Field & Municipal Stewardship:** Urban & Wildland-Interface Canopy Assessment, Hazard-Tree Mitigation, Crew Supervision & JHA Safety Protocols, Landowner & Public Outreach, Site Scoping & Cost Estimation.
+- **Civic Tech & Evidence Tooling:** Cryptographic Provenance & Archival (`The Commons v3.15.0`), Local Privacy & Telemetry Auditing (`Phantom v2.0.0`), Reproducible Policy & Incident Audits, WCAG AA Accessible Reporting.
 
-- **11 Years Field Ops** - Urban canopy safety, clients & crew lead
-- **30 Studies (12 Nulls)** - Open empirical archive; 13 Zenodo DOIs
-- **1,735 / 115 Tests** - CMMNS civic archival & Flywheel audits
-- **harperz9.github.io** - Live work samples & public audit trail
+## Professional Experience
+### Technical Writer, Compliance & Governance Specialist | Independent Practice | Kent, WA | 2017 - Present
+- Authored comprehensive compliance documentation, System Security Plans, incident response playbooks, SOPs, and audit-evidence matrices mapped to federal defense and enterprise frameworks (NIST 800-171, CMMC, DFARS, SOC 2, ISO 27001).
+- Drafted clear RFP responses, grant proposals, and policy briefings translating regulatory mandates into practical field and administrative procedures.
 
-## Executive Profile
+### Operations Lead & Commercial Arborist | Legendary Tree | Seattle / Puget Sound, WA | April 2015 - June 2026
+- Supervised field crews across 11 years of residential, commercial, and municipal-interface tree operations, managing 100+ ft hazard perimeters, utility clearances, and property protection with zero-compromise safety standards.
+- Conducted on-site structural and biological assessments, authored written scopes and estimates, and communicated risk findings tactfully to residents, neighbors, and project stakeholders.
 
-Field-grounded public accountability researcher, urban forestry operator, and civic systems architect bridging municipal environmental stewardship with verifiable technology oversight. Brings 11 years leading commercial tree-care crews and educating Seattle-area residents on canopy biology, structural risk, and public-safety interventions, paired with 30 published empirical studies (13 Zenodo DOIs, 12 explicit null results), an AI accountability investigation (Who Knew First), and open-source audit tools built for transparent public review.
+### Civic Provenance & Accountability Researcher | Zain Dana Harper | Kent, WA | 2023 - Present
+- **Verifiable Public-Record Tooling:** Engineered The Commons v3.15.0 (1,809 passing tests, offline ML-DSA-87 provenance verification, 91.0% pooled precision across 4 corpora) and Phantom v2.0.0 hardware telemetry auditor; merged civic-tech contribution upstream to Free Law Project (#820) among 41 merged external PRs across 34 repositories.
+- **Accountability & Open Evidence:** Published 30 empirical studies across 13 domains (13 Zenodo DOIs), including the *Who Knew First* disclosure-timeline audit and 12 explicit null findings to prevent publication bias, with automated WCAG AA accessibility descriptions across all 148 data charts.
 
-## Technical Skills
+### Technical Support Specialist | Microsoft Xbox Contract (Stream / Convergys) | Wilsonville, OR | 2014 - 2015
+- Assisted diverse public callers calmly through technical and account escalations while maintaining accurate case records.
 
-- **Public Accountability & Policy:** Empirical Evidence Audits, AI Governance & Disclosure Investigations, Preregistered Study Design, Plain-Language Public & Stakeholder Communication, Honest Null Reporting
-- **Urban Ecology & Field Compliance:** Tree Biology & Canopy Risk Assessment, High-Hazard Rigging & Crew Safety Protocols, Site Scoping, Utility/Clearance Coordination, Client & Resident Education
-- **Civic Data & Verification Tools:** Deterministic Audit Ledgers (engine-receipt/1), Local-First Web Archival (CMMNS), Accessible Data Visualization (148/148 WCAG chart specs), Python, SQLite FTS5, DuckDB
-
-## Field Leadership & Public-Facing Operations
-
-### Tree Care Crew Lead & Commercial Arboriculture Operations | Legendary Tree
-*Seattle Area, WA | 2015 - 2026*
-
-- **High-Hazard Crew Leadership:** Operated and led tree-care crews across 11 years of urban canopy work, coordinating rigging systems, crane clearances, traffic/site boundaries, and dynamic hazard envelopes with strict safety discipline.
-- **Public & Client Education:** Scoped jobs directly with homeowners and property managers, setting clear expectations and explaining tree biology, structural load paths, and why each pruning or removal decision was made using accessible organic analogies.
-- **Cross-Domain Ecological Transfer:** Translated field observations of wood mechanics, wind load, and urban canopy structure into open biomechanics simulations (Williams/Almeras tree dynamics in Superframe).
-
-## Independent Public-Interest Research & Civic Verification
-
-### Independent Researcher & Verification Systems Architect | Harper Research & Open-Source Ecosystem
-*Seattle, WA | 2025 - Present (Independent R&D since 2013) | harperz9.github.io/findings/*
-
-- **Open Empirical Science & AI Accountability:** Published 30 reproducible empirical studies across 13 disciplines (13 Zenodo DOIs) and 159 public open-source repositories (including bio-research and crypto-margins), deliberately publishing 12 null results alongside Who Knew First across nine AI-agent disclosure incidents.
-- **Civic Archival & Verifiable Audit Infrastructure:** Built CMMNS (cross-browser local-first provenance and web-archival tool, 1,735 tests, no user accounts required) and Flywheel's Three-Plate verification standard (115/115 planted-defect recall, cryptographic SHA-256 receipts).
-- **Accessible Public Documentation & Upstream Collaboration:** Shipped automated data-driven accessibility descriptions across 148/148 public research charts and contributed 41 merged pull requests across 34 external open-source projects including Free Law Project (#820).
-
-## Earlier Public-Contact Support, Credentials & Education
-
-### Technical Networking Support Specialist | Xbox / Microsoft Contract (2014 - 2015) | Credentials & Education
-
-- **Service & Credentials:** High-volume public troubleshooting (Wilsonville, OR); 4 Microsoft Applied Skills (Secure AI, Entra, DevOps), 6 Qualys Specialist certs, Cisco Ethical Hacker (100%), BlueDot AGI Strategy; High School Diploma (Wilsonville HS, 2013).
+## Education & Credentials
+- **Credentials:** 6 Qualys Certified Specialist exams, 4 Microsoft Applied Skills, Cisco Ethical Hacker, 2 Google Cloud BigQuery badges, BlueDot AGI Strategy; valid WA driver's license.
+- **Education:** Business Coursework, Clackamas Community College (2013); High School Diploma, Wilsonville High School (2013).
