@@ -1,28 +1,23 @@
 # Zain Dana Harper
-**Public Accountability, Environmental Operations & Technology Policy**
+**Public Operations, Regulatory Compliance & Environmental Stewardship**
+Kent, WA | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper | orcid.org/0009-0001-7175-5393
 
-Seattle, WA (Local / Hybrid / Remote Open) | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper | orcid.org/0009-0001-7175-5393
+December 17, 2026
 
-**Date:** November 26, 2026
-**Target:** City, County, State Agencies, Civic Institutions & Policy Teams
-**Subject:** Application: Public-Sector Operations, Environmental & Technology Policy
+Hiring Committee
+**Re: Public-Sector Operations, Compliance & Natural Resource Stewardship**
 
-Dear Hiring Manager,
+Dear Hiring Committee,
 
-Public institutions need people who can walk a physical site, listen carefully to residents, and verify whether a policy or technical system actually holds up under real-world scrutiny. For the past 11 years in the Seattle area, I have operated and led commercial tree-care crews under high-hazard conditions while teaching homeowners about tree biology, structural risk, and the plain-language reasons behind every safety intervention. Alongside that field work, I built an open public-interest research archive of 30 empirical studies across 13 fields (13 Zenodo DOIs) designed around transparent evidence and public accountability.
+Public agencies need staff who operate safely in the field, treat community members with respect, and produce clear, defensible records that hold up under audit. I bring 11 consecutive years of full-time Pacific Northwest crew leadership in commercial arboriculture, combined with 9+ years of regulatory compliance, risk assessment, and RFP/grant writing and 13 years of verifiable software engineering.
 
-What sets my approach apart is insistence on honest verification over polished claims. Twelve of my 30 published studies are explicit null results, published openly so weak assumptions are retired instead of buried. I authored Who Knew First, an accountability investigation across nine AI-agent disclosure incidents, and built CMMNS (1,735 automated tests), a local-first web archival and provenance tool that requires no user accounts or tracking. On harperz9.github.io, I also shipped automated, data-driven accessibility descriptions across 148/148 public research charts so complex findings stay legible to everyone.
+At Legendary Tree (2015 - 2026), I led crews across Puget Sound residential, commercial, and wooded sites - managing 100+ ft hazard perimeters, evaluating tree health and structural risk, authoring written scopes, and communicating decisions plainly to residents and stakeholders. Alongside field operations, I have written System Security Plans, incident response playbooks, SOPs, and audit-evidence packages aligned to NIST 800-171, CMMC, DFARS, SOC 2, and ISO 27001 standards.
 
-Because I work across both living ecosystems and technical systems, I bridge groups that rarely speak the same language: field crews, residents, policy analysts, and software maintainers. External maintainers across 34 open-source projects, including the Free Law Project (#820), have merged 41 of my pull requests, demonstrating practical collaboration inside established civic and technical teams.
+To support public-interest evidence and accountability, I also engineered The Commons v3.15.0 (an offline cryptographic provenance and archival suite backed by 1,809 automated tests), contributed upstream to the Free Law Project (#820) among 41 merged external pull requests, and published 30 open empirical studies (13 Zenodo DOIs, 12 transparent null disclosures, and 148/148 WCAG AA accessible data charts).
 
-I prefer to be evaluated on real work rather than abstract quizzes. Every study, public tool, and audit record is open for immediate inspection at harperz9.github.io and github.com/HarperZ9, and I would welcome a brief 15-minute conversation to walk through a concrete policy, environmental, or public-accountability work sample tailored to your agency.
-
-**Selected Verified Proof Points:**
-- **Field & Public Communication:** 11 years leading Seattle-area tree-care crews, high-hazard site control, and plain-language homeowner education.
-- **Open Evidence & Civic Tools:** 30 empirical studies (12 honest nulls, 13 DOIs), CMMNS provenance archival (1,735 tests), and 148/148 accessible chart specs.
+I take pride in dependable attendance, calm teamwork under pressure, and thorough documentation. I look forward to contributing to your agency's mission.
 
 Sincerely,
 
-Zain Dana Harper
-zaindharper@gmail.com
-harperz9.github.io
+**Zain Dana Harper**
+Kent, WA | zaindharper@gmail.com | harperz9.github.io
