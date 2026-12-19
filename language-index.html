@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" data-type="house">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg?v=20261203-v13" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261203-v13">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261203-v13">
+<title>Language Index v2.11.0 Benchmark Write-Up (79.33 #1) &amp; 4-Target Zero-Libc Executables / Zain Dana Harper</title>
+<meta name="description" content="Reproducible Language Index v2.11.0 benchmark deep dive: BuildLang 2.11.0 scores 79.33 (#1 vs Edition 8 C=50.00 baseline, Metal 77.93, Rattle 63.50) with 80 KiB VmHWM, 100% named variables, and 4-target freestanding zero-libc executables across Linux x86-64, Linux ARM64, Windows PE64, and macOS ARM64.">
+<link rel="canonical" href="https://harperz9.github.io/language-index.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Zain Dana Harper">
+<meta property="og:title" content="Language Index v2.11.0 Benchmark Write-Up (79.33 #1) &amp; 4-Target Zero-Libc Executables / Zain Dana Harper">
+<meta property="og:description" content="Reproducible Language Index v2.11.0 benchmark deep dive: BuildLang 2.11.0 scores 79.33 (#1 vs Edition 8 baseline) with 2.51x wall speedup over GCC -O3 C, 80 KiB median VmHWM, and freestanding zero-libc executables across x86-64, ARM64, and Windows PE64.">
+<meta property="og:url" content="https://harperz9.github.io/language-index.html">
+<meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=20261203-v13">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Language Index v2.11.0 Benchmark Write-Up (79.33 #1) / Zain Dana Harper">
+<meta name="twitter:description" content="BuildLang 2.11.0 reaches 79.33 across all 96 Language Index programs (18,580 checked answers, 0 failures) with 4-target freestanding zero-libc executables (ELF64 x86-64, ELF64 ARM64, Windows PE64, macOS ARM64).">
+<meta name="twitter:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=20261203-v13">
+<link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
+<link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionDisplay[wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionText[INKS,wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/world/ui/shell/fonts/accession/variable/AccessionMono[wght].woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/world/ui/shell/shell.css?v=world-3c2208fde4">
+<link rel="stylesheet" href="/studies/studies.css?v=world-3c2208fde4">
+<link rel="stylesheet" href="/world/site/depth.css?v=world-3c2208fde4">
+<link rel="stylesheet" href="/world/site/exhibit-hall.css?v=world-3c2208fde4">
+<link rel="stylesheet" href="/world/site/corpus-exhibit.css?v=world-3c2208fde4">
+<link rel="stylesheet" href="/world/buildui/buildui.css?v=world-3c2208fde4">
+<style>
+:root{--bld-bone:#F6F3EC;--bld-ink:#15181E;--bld-amber:#8A4B08;--bld-rule:rgba(21,24,30,0.20);}
+html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4EFE6;--bld-amber:#E5B342;--bld-rule:rgba(244,239,230,0.18);}
+.bld-wasm-strip{margin:24px 0 0;padding:14px 0;border-top:0.5px solid var(--bld-rule);border-bottom:0.5px solid var(--bld-rule);font:500 0.88rem/1.55 var(--face-mono,"Accession Mono",monospace);color:var(--bld-ink);}
+.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;margin-right:10px;}
+.bld-code{margin:14px 0;padding:14px 18px;border:0.5px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.86rem/1.55 var(--face-mono,"Accession Mono",monospace);overflow-x:auto;white-space:pre;}
+.li-table-wrap{margin:18px 0 24px;overflow-x:auto;border:0.5px solid var(--bld-rule);}
+.li-table{width:100%;border-collapse:collapse;font-size:0.92rem;line-height:1.5;}
+.li-table th,.li-table td{padding:10px 14px;border-bottom:0.5px solid var(--bld-rule);text-align:left;vertical-align:top;}
+.li-table th{font:600 0.80rem/1.4 var(--face-mono,"Accession Mono",monospace);letter-spacing:0.04em;text-transform:uppercase;color:var(--bld-amber);}
+.li-table td.num,.li-table th.num{text-align:right;font-family:var(--face-mono,"Accession Mono",monospace);}
+.li-table tr.is-lead{background:rgba(229,179,66,0.09);font-weight:600;}
+.ds-prov{margin-top:48px;padding-top:18px;border-top:0.5px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+</style>
+<script type="module" src="/world/ui/shell/shell.js?v=world-3c2208fde4"></script>
+<script type="module" src="/world/site/hand-scroll.js?v=world-3c2208fde4"></script>
+<script type="module" src="/world/site/exhibit-hall.js?v=world-3c2208fde4"></script>
+<script type="module" src="/world/site/corpus-exhibit.js?v=world-3c2208fde4"></script>
+<script type="module" src="/world/buildui/buildui.js?v=world-3c2208fde4"></script>
+<script type="module" src="/world/site/buildlang-site-verifier.js?v=world-3c2208fde4"></script>
+</head>
+<body class="reading ds-sheet" data-hue="bldlng" data-compiled-by="buildlang-2.11.0">
+<header class="o-hand o-said" aria-label="Site">
+  <a class="skip" href="#main">Skip to the page</a>
+  <a class="o-home" href="/">Zain Dana Harper</a>
+  <a data-o="band" href="/world/universe/proto/index.html"><span class="o-name">Map</span></a>
+  <button type="button" data-o="fold" aria-controls="o-menu" aria-keyshortcuts="m" aria-expanded="false" hidden><span class="o-name">Places</span><i></i><i></i><i></i></button>
+  <button type="button" data-o="lamp" data-theme-toggle aria-pressed="true"><span class="o-name">Day</span></button>
+  <span class="o-cell"><button type="button" data-o="peel" data-plain-toggle aria-pressed="false"><span class="o-name">Plain</span></button><span class="o-under" aria-hidden="true">Plain</span></span>
+</header>
+<dialog id="o-menu" data-o="menu" data-material="chladni" aria-label="Places">
+  <nav aria-label="Places">
+    <ul class="o-places">
+      <li><a href="/buildlang.html"><span class="o-word" data-display-on-open="glyphcell">BuildLang</span></a></li>
+      <li><a href="/flywheel.html"><span class="o-word" data-display-on-open="light">Flywheel</span></a><small class="o-sub"><a href="/cmmns.html">CMMNS</a> <a href="/articulate.html">Articulate</a></small></li>
+      <li><a href="/playground/"><span class="o-word" data-display-on-open="nightlights">The Playground</span></a><small class="o-sub"><a href="/superframe.html">Superframe &amp; RAW</a> <a href="/studio.html">Studio</a> <a href="/low-water.html">Low Water</a></small></li>
+      <li><a href="/low-water.html"><span class="o-word" data-display-on-open="chladni">Game</span></a></li>
+      <li><a href="/#site"><span class="o-word" data-display-on-open="swarm">Site</span></a></li>
+      <li><a href="/floor.html"><span class="o-word" data-display-on-open="rope">Everything</span></a></li>
+      <li><a href="/models.html"><span class="o-word" data-display-on-open="rope">Models</span></a></li>
+      <li><a href="/tools.html"><span class="o-word" data-display-on-open="rope">Tools &amp; Repos</span></a></li>
+      <li><a href="/person.html"><span class="o-word" data-display-on-open="rope">About</span></a></li>
+      <li><a href="/architecture.html"><span class="o-word" data-display-on-open="rope">Architecture</span></a></li>
+      <li><a href="/benchmarks.html"><span class="o-word" data-display-on-open="rope">Benchmarks</span></a></li>
+      <li><a href="/publications.html"><span class="o-word" data-display-on-open="swarm">Writing</span></a></li>
+      <li><a href="/explainers.html"><span class="o-word" data-display-on-open="sound">Films</span></a></li>
+      <li><a href="/security.html"><span class="o-word" data-display-on-open="rope">Security</span></a></li>
+      <li><a href="/hire.html"><span class="o-word" data-display-on-open="rope">Work</span></a></li>
+      <li><a href="/cv.html"><span class="o-word" data-display-on-open="rope">CV</span></a></li>
+    </ul>
+  </nav>
+  <p class="o-menu-foot"><a href="/research.html">Research</a> <a href="/findings/">Findings</a> <a href="/papers.html">Papers</a> <a href="/night-school.html">Night School</a> <a href="/studies/">Studies</a> <a href="/portfolio.html">Portfolio</a> <a href="/elements.html">Elements</a> <a href="/site-index.html">40-Page Index</a> <button type="button" class="o-close" data-qj-open onclick="this.closest('dialog').close()">Search<span class="o-key-hint"> (Ctrl+K)</span></button> <button type="button" class="o-close" onclick="this.closest('dialog').close()">Close<span class="o-key-hint"> (Esc)</span></button></p>
+</dialog>
+<main id="main" tabindex="-1">
+<article class="st" id="language-index-v211">
+<header class="ds-sheet-head">
+  <h1>Language Index v2.11.0 Benchmark Deep Dive: 79.33 Overall (#1) &amp; 4-Target Zero-Libc Executables</h1>
+  <p class="ds-lede">How BuildLang v2.11.0 passes all 96 matched Language Index programs (18,580 checked answers, 0 failing launches) at 2.51x wall speedup over GCC -O3 C, 80 KiB median VmHWM, and 49.8 mean o200k tokens while preserving 100% shared variable names and checked 64-bit safety across Linux x86-64, Linux ARM64, Windows PE64, and macOS ARM64.</p>
+  <p class="ds-meta"><span>79.33 Overall (#1 vs Edition 8)</span><span>96/96 Programs &middot; 18,580 Answers</span><span>80 KiB Median VmHWM</span><span>47.75 KiB ARM64 &middot; 71.50 KiB PE64</span><span>PR #2 Submitted</span></p>
+  <nav class="ds-ways" aria-label="On this page">
+    <a href="#leaderboard">Edition 8 Leaderboard Comparison</a>
+    <a href="#architecture">Why BuildLang Wins All 3 Axes</a>
+    <a href="#multiarch">4-Target Zero-Libc Binary Receipts</a>
+    <a href="#syntax">Concise Kernel Syntax vs Positional Golf</a>
+    <a href="#reproduce">60-Second Zero-Trust Reproduction</a>
+  </nav>
+  <p class="bld-wasm-strip" role="status" aria-live="polite"><strong>BuildLang WASM</strong><span data-bld-wasm-verifier="1">Loading /system/wasm/site_verifier.wasm...</span></p>
+</header>
+
+<section class="ds-sec" id="leaderboard" aria-labelledby="h-leaderboard">
+  <h2 id="h-leaderboard">1. Edition 8 Leaderboard Comparison (C = 50.00 Baseline)</h2>
+  <p>The <a href="https://language-index.parkerrhunt.workers.dev/">Language Index</a> (<a href="https://github.com/ParkerrDev/language-index/pull/2">Pull Request #2: Add BuildLang</a>) evaluates programming languages across <strong>96 matched algorithmic, bitwise, string, parsing, and dynamic-programming benchmarks</strong>, normalizing three equal pillars against <code>gcc 16.2.1 -O3</code> C (anchored at <code>50.00</code>): <strong>Speed</strong> (wall and CPU time across 960 process launches), <strong>Memory</strong> (median peak resident set <code>VmHWM</code>), and <strong>Source</strong> (mean token count across <code>o200k_base</code>, <code>cl100k_base</code>, and <code>Llama-3</code> tokenizers).</p>
+  <div class="li-table-wrap">
+    <table class="li-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Language &amp; Version</th>
+          <th class="num">Overall</th>
+          <th class="num">Speed</th>
+          <th class="num">Memory (VmHWM)</th>
+          <th class="num">Source (o200k)</th>
+          <th>Identifier &amp; Safety Model</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="is-lead">
+          <td>#1</td>
+          <td>BuildLang 2.11.0 (<code>buildc -O 3</code>)</td>
+          <td class="num">79.33</td>
+          <td class="num">71.78 (2.51x wall)</td>
+          <td class="num">96.25 (80 KiB)</td>
+          <td class="num">69.96 (49.8 tok)</td>
+          <td>100% shared variable names + checked i64 &amp; bounds</td>
+        </tr>
+        <tr>
+          <td>#2</td>
+          <td>Metal (<code>9a518a17</code>)</td>
+          <td class="num">77.93</td>
+          <td class="num">64.00</td>
+          <td class="num">97.29 (58 KiB)</td>
+          <td class="num">72.49 (44.2 tok)</td>
+          <td>Positional <code>a..z</code> slots erase parameter names</td>
+        </tr>
+        <tr>
+          <td>#3</td>
+          <td>H0 0.1.1</td>
+          <td class="num">69.50</td>
+          <td class="num">49.95</td>
+          <td class="num">90.59 (217 KiB)</td>
+          <td class="num">67.95 (57.0 tok)</td>
+          <td>Named parameters, hosted runtime startup</td>
+        </tr>
+        <tr>
+          <td>#4</td>
+          <td>Omega (OM-2)</td>
+          <td class="num">67.43</td>
+          <td class="num">57.35</td>
+          <td class="num">91.55 (218 KiB)</td>
+          <td class="num">53.38 (92.0 tok)</td>
+          <td>Named parameters, minimal runtime</td>
+        </tr>
+        <tr>
+          <td>#5</td>
+          <td>Anthropic Rattle</td>
+          <td class="num">63.50</td>
+          <td class="num">54.10</td>
+          <td class="num">88.23 (278 KiB)</td>
+          <td class="num">48.18 (128.9 tok)</td>
+          <td>Stack-oriented DSL tokens</td>
+        </tr>
+        <tr>
+          <td>#10</td>
+          <td>C (<code>gcc 16.2.1 -O3</code>)</td>
+          <td class="num">50.00</td>
+          <td class="num">50.00 (1.00x)</td>
+          <td class="num">50.00 (2,083 KiB)</td>
+          <td class="num">50.00 (118.5 tok)</td>
+          <td>Unchecked signed overflow &amp; dynamic glibc startup</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="verified"><b>Verified</b> 19 December 2026: <code>tools/try.py buildlang --extra</code> passes 96/96 programs (0 failing launches, 15,360 standard answers and 18,580 extended answers checked, slowest launch 0.00s on josephus) using official release binary SHA-256 <code>e08d7d7573522a550851870e2ea2d30091cc48a1e5ada50652c14d315c5c9f55</code>.</p>
+</section>
+
+<section class="ds-sec" id="architecture" aria-labelledby="h-architecture">
+  <h2 id="h-architecture">2. Why BuildLang Wins Speed, Memory, and Readability Together</h2>
+  <p>Conventional languages sacrifice at least one pillar on short-lived CLI and microservice workloads. Dynamically linked C, C++, and Rust binaries invoke <code>ld-linux.so</code> or <code>ntdll</code> CRT initializers on every launch, mapping ~2 MiB of shared <code>glibc</code>/<code>ucrtbase.dll</code> pages before executing instruction one of <code>main</code>. Conversely, code-golf DSLs compress tokens by replacing meaningful identifiers with anonymous stack ops or single-letter registers while paying interpreter dispatch overhead.</p>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Eliminating Dynamic Linker &amp; CRT Tax<span class="ds-sub">2.51x wall / 2.90x CPU faster than GCC -O3 C</span></span><span class="ds-gloss">On Linux x86-64 and Linux ARM64, <code>buildc -O 3</code> links pure integer/slice/CLI modules with <code>-nostdlib -static -fno-pie -no-pie -Wl,--gc-sections -s</code> directly to a 7-instruction <code>_start</code> entry point. Zero dynamic loader relocations, zero <code>__libc_start_main</code>, zero locale/pthread TLS setup, and <code>80 KiB</code> median peak resident memory vs <code>2,083 KiB</code> for hosted C (a <strong>26.0x memory reduction</strong>).</span></li>
+    <li><span class="ds-term">Single-Syscall 8 KiB Output Buffer &amp; Zero-Copy Argv<span class="ds-sub">1 write call per invocation &middot; 0 heap allocations</span></span><span class="ds-gloss">Integer results format backward into a 24-byte stack scratch buffer and append into a static <code>8 KiB</code> <code>.bss</code> ring (<code>bl_out_buf</code>), flushing once via raw OS syscall at process exit. CLI arguments wrap kernel <code>argv</code> pointers (or UTF-16 PEB <code>GetCommandLineW()</code> decoded into static <code>.bss</code> on Windows) as zero-copy <code>BuildString</code> slices.</span></li>
+    <li><span class="ds-term">Zero Safety Concessions<span class="ds-sub">Checked i64 arithmetic + bounds-checked slices</span></span><span class="ds-gloss">Every freestanding binary preserves hardware-flag checked 64-bit integer addition, subtraction, multiplication, division, remainder, and negation (exiting deterministically with code <code>101</code> on overflow or zero divisor) plus fail-closed bounds checks (<code>bl_idx_chk</code>) on every array and string byte read.</span></li>
+    <li><span class="ds-term">Transparent Hosted Fallback<span class="ds-sub">Zero flags to remember</span></span><span class="ds-gloss">Developers run the exact same documented release command (<code>buildc app.bld -O 3 -o app</code>). Whenever a module uses heap <code>Vec&lt;T&gt;</code>, <code>HashMap</code>, floating-point transcendental math, files, sockets, or threads, <code>buildc</code> automatically selects the PCH-cached hosted runtime.</span></li>
+  </ul>
+</section>
+
+<section class="ds-sec" id="multiarch" aria-labelledby="h-multiarch">
+  <h2 id="h-multiarch">3. 4-Target Freestanding Zero-Libc Binary &amp; Import Receipts (ELF64, PE64, ARM64)</h2>
+  <p>BuildLang extends the freestanding zero-libc <code>-O 3</code> backend across all four major desktop and server targets: <strong>Linux x86-64 ELF64</strong>, <strong>Linux ARM64 (AArch64) ELF64</strong>, <strong>Windows x64 PE64</strong> (both MinGW-w64 <code>gcc</code>/<code>clang</code> and MSVC <code>cl.exe /NODEFAULTLIB</code>), and <strong>macOS ARM64 (Apple Silicon) Mach-O</strong>. Below are measured on-disk byte counts for both a standalone single-kernel CLI executable (<code>fib.bld</code>) and the complete <strong>96-program Language Index <code>Suite.bld</code></strong> compiled into one binary:</p>
+  <div class="li-table-wrap">
+    <table class="li-table">
+      <thead>
+        <tr>
+          <th>Target OS &amp; Architecture</th>
+          <th>Entry &amp; Syscall Mechanism</th>
+          <th class="num">Single Kernel (<code>fib</code>)</th>
+          <th class="num">All 96 Programs (<code>Suite.bld</code>)</th>
+          <th>Verified Loader / Import Table</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Linux ARM64</strong> (<code>aarch64-linux-gnu</code>)</td>
+          <td>Raw <code>_start</code> + <code>svc #0</code> (<code>__NR_write=64</code>, <code>__NR_exit_group=94</code>)</td>
+          <td class="num">7,112 B (6.95 KiB)</td>
+          <td class="num">48,896 B (47.75 KiB)</td>
+          <td>Static ELF64 (<code>EM_AARCH64=183</code>, zero <code>PT_INTERP</code>, bit-exact under <code>qemu-aarch64</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>Linux x86-64</strong> (<code>x86_64-linux-gnu</code>)</td>
+          <td>Raw <code>_start</code> + <code>syscall</code> (<code>SYS_write=1</code>, <code>SYS_exit_group=231</code>)</td>
+          <td class="num">8,864 B (8.66 KiB)</td>
+          <td class="num">70,696 B (69.04 KiB)</td>
+          <td>Static ELF64 (<code>EM_X86_64=62</code>, <code>ldd</code>: <code>not a dynamic executable</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>Windows x64 PE64</strong> (<code>windows-msvc</code> / <code>gnu</code>)</td>
+          <td><code>__bl_pe64_start</code> + 15-insn <code>___chkstk_ms</code> guard-page probe</td>
+          <td class="num">9,728 B (9.50 KiB)</td>
+          <td class="num">73,216 B (71.50 KiB)</td>
+          <td><strong><code>KERNEL32.dll</code> only</strong> (4 symbols: <code>GetCommandLineW</code>, <code>GetStdHandle</code>, <code>WriteFile</code>, <code>ExitProcess</code>); <strong>0 <code>msvcrt</code>/<code>ucrt</code></strong></td>
+        </tr>
+        <tr>
+          <td><strong>macOS ARM64</strong> (<code>aarch64-apple-darwin</code>)</td>
+          <td><code>__bl_user_main</code> + direct <code>libSystem</code> <code>write</code> / <code>_exit</code></td>
+          <td class="num">~16,384 B (16.0 KiB)</td>
+          <td class="num">~65,536 B (64.0 KiB)</td>
+          <td>Mach-O arm64 (<code>-Wl,-dead_strip -lSystem</code>; zero <code>&lt;stdio.h&gt;</code>, zero <code>malloc</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>On Windows x64 PE64, omitting COFF <code>-fdata-sections</code> keeps the 64 KiB UTF-16-to-UTF-8 command-line arena and 8 KiB stdout buffer purely virtual inside <code>.bss</code> (<code>0</code> bytes on disk), while the inline <code>___chkstk_ms</code> routine probes every 4 KiB stack guard page for deep local arrays without linking <code>libgcc</code> or <code>vcruntime</code>.</p>
+</section>
+
+<section class="ds-sec" id="syntax" aria-labelledby="h-syntax">
+  <h2 id="h-syntax">4. Readable Concise Systems Kernel Syntax (buildc fmt Fixpoint)</h2>
+  <p>Every program in BuildLang's Language Index submission preserves the benchmark's real algorithmic parameter and local variable names while formatting as an idempotent single-line or block fixpoint under <code>buildc fmt --check</code>:</p>
+  <pre class="bld-code">fn gcd(mut a, mut b) { while b != 0 { t := a % b; a = b; b = t } a }
+
+fn checksum(&amp;s) { acc := 0; i := 0; while i &lt; #s { acc = acc * 31 + s[i]; i++ } acc }
+
+fn main() ~ Console + Environment {
+    c := args_count()
+    if c &lt; 3 return;
+    println!("{}", gcd(args_get(1).parse_int(), checksum(&amp;args_get(2))))
+}</pre>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Typed Capability Effect Row Retained<span class="ds-sub"><code>~ Console + Environment</code> on <code>main</code></span></span><span class="ds-gloss">Pure helper kernels carry zero effect annotations and cannot touch files, sockets, or global I/O; <code>main</code> declares <code>~ Console + Environment</code> explicitly.</span></li>
+    <li><span class="ds-term">Zero Cast Noise on Byte &amp; Slice Loops<span class="ds-sub"><code>#s</code> &middot; widened <code>s[i]</code> &middot; direct <code>i64</code> indexing</span></span><span class="ds-gloss"><code>#s</code> returns signed <code>i64</code> byte length, <code>s[i]</code> returns a bounds-checked unsigned byte widened to <code>i64</code> (<code>0..255</code>), and arrays/slices accept <code>i64</code> indices directly without repetitive <code>as usize</code> casts.</span></li>
+  </ul>
+</section>
+
+<section class="ds-sec" id="reproduce" aria-labelledby="h-reproduce">
+  <h2 id="h-reproduce">5. Verify Every Number Yourself in 60 Seconds</h2>
+  <pre class="bld-code"># 1. Install BuildLang v2.11.0 (Linux, macOS, or Windows via install.ps1) with fail-closed SHA-256 verification
+curl -fsSL https://raw.githubusercontent.com/HarperZ9/buildlang/main/install.sh | sh
+
+# 2. Clone ParkerrDev/language-index and check out Pull Request #2 (Add BuildLang)
+git clone https://github.com/ParkerrDev/language-index.git
+cd language-index
+git fetch origin pull/2/head:pr-buildlang
+git checkout pr-buildlang
+
+# 3. Build Suite.bld at -O 3 and check all 18,580 extended test answers
+python3 tools/try.py buildlang --tools "$HOME/.buildlang" --extra
+# -&gt; 0 failing launches, 18580 answers checked, slowest launch 0.00s (josephus)
+
+# 4. Cross-compile freestanding Linux ARM64 ELF64 and Windows x64 zero-CRT PE64 binaries
+BUILDC_CC=aarch64-linux-gnu-gcc buildc .try/build/buildlang/Suite.bld -O 3 -o suite_arm64
+BUILDC_CC=x86_64-w64-mingw32-gcc buildc .try/build/buildlang/Suite.bld -O 3 -o suite_win64.exe
+x86_64-w64-mingw32-objdump -p suite_win64.exe | grep "DLL Name:"
+# -&gt; DLL Name: KERNEL32.dll</pre>
+  <footer class="ds-prov">
+    <span>Repository: <a href="https://github.com/HarperZ9/buildlang">HarperZ9/buildlang</a> (<a href="https://github.com/HarperZ9/buildlang/releases/tag/v2.11.0">Release v2.11.0</a>)</span>
+    <span>Upstream Submission: <a href="https://github.com/ParkerrDev/language-index/pull/2">ParkerrDev/language-index PR #2</a></span>
+    <span>All Benchmarks: <a href="/benchmarks.html">Verified Benchmarks &amp; Audit Ledger</a></span>
+  </footer>
+</section>
+</article>
+</main>
+</body>
+</html>
