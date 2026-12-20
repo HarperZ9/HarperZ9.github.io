@@ -7,20 +7,20 @@
 <link rel="icon" href="/favicon.svg?v=20261203-v13" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261203-v13">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261203-v13">
-<title>Language Index v2.11.1 Benchmark Write-Up (79.65 #1) &amp; 4-Target Zero-Libc Executables / Zain Dana Harper</title>
-<meta name="description" content="Reproducible Language Index v2.11.1 benchmark deep dive: BuildLang 2.11.1 scores 79.65 (#1 vs Edition 8 C=50.00 baseline, Metal 77.93, Rattle 63.50) with 48.0 KiB VmHWM, 100% named variables, and 4-target freestanding zero-libc executables across Linux x86-64, Linux ARM64, Windows PE64, and macOS ARM64.">
+<title>Language Index v2.11.2 Benchmark Write-Up (79.90 #1) &amp; 4-Target Zero-Libc Executables / Zain Dana Harper</title>
+<meta name="description" content="Reproducible Language Index v2.11.2 benchmark deep dive: BuildLang 2.11.2 scores 79.90 (#1 vs Edition 8 C=50.00 baseline, Metal 77.93, Rattle 63.50) with 48.0 KiB VmHWM, 100% named variables, and 4-target freestanding zero-libc executables across Linux x86-64, Linux ARM64, Windows PE64, and macOS ARM64.">
 <link rel="canonical" href="https://harperz9.github.io/language-index.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Zain Dana Harper">
-<meta property="og:title" content="Language Index v2.11.1 Benchmark Write-Up (79.65 #1) &amp; 4-Target Zero-Libc Executables / Zain Dana Harper">
-<meta property="og:description" content="Reproducible Language Index v2.11.1 benchmark deep dive: BuildLang 2.11.1 scores 79.65 (#1 vs Edition 8 baseline) with 2.51x wall speedup over GCC -O3 C, 48.0 KiB median VmHWM, and freestanding zero-libc executables across x86-64, ARM64, and Windows PE64.">
+<meta property="og:title" content="Language Index v2.11.2 Benchmark Write-Up (79.90 #1) &amp; 4-Target Zero-Libc Executables / Zain Dana Harper">
+<meta property="og:description" content="Reproducible Language Index v2.11.2 benchmark deep dive: BuildLang 2.11.2 scores 79.90 (#1 vs Edition 8 baseline) with 2.51x wall speedup over GCC -O3 C, 48.0 KiB median VmHWM, and freestanding zero-libc executables across x86-64, ARM64, and Windows PE64.">
 <meta property="og:url" content="https://harperz9.github.io/language-index.html">
 <meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=20261203-v13">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Language Index v2.11.1 Benchmark Write-Up (79.65 #1) / Zain Dana Harper">
-<meta name="twitter:description" content="BuildLang 2.11.1 reaches 79.65 across all 96 Language Index programs (18,580 checked answers, 0 failures) with 4-target freestanding zero-libc executables (ELF64 x86-64, ELF64 ARM64, Windows PE64, macOS ARM64).">
+<meta name="twitter:title" content="Language Index v2.11.2 Benchmark Write-Up (79.90 #1) / Zain Dana Harper">
+<meta name="twitter:description" content="BuildLang 2.11.2 reaches 79.90 across all 96 Language Index programs (18,580 checked answers, 0 failures) with 4-target freestanding zero-libc executables (ELF64 x86-64, ELF64 ARM64, Windows PE64, macOS ARM64).">
 <meta name="twitter:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=20261203-v13">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
@@ -54,7 +54,7 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4E
 <script type="module" src="/world/buildui/buildui.js?v=world-3c2208fde4"></script>
 <script type="module" src="/world/site/buildlang-site-verifier.js?v=world-3c2208fde4"></script>
 </head>
-<body class="reading ds-sheet" data-hue="bldlng" data-compiled-by="buildlang-2.11.1">
+<body class="reading ds-sheet" data-hue="bldlng" data-compiled-by="buildlang-2.11.2">
 <header class="o-hand o-said" aria-label="Site">
   <a class="skip" href="#main">Skip to the page</a>
   <a class="o-home" href="/">Zain Dana Harper</a>
@@ -89,9 +89,9 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4E
 <main id="main" tabindex="-1">
 <article class="st" id="language-index-v211">
 <header class="ds-sheet-head">
-  <h1>Language Index v2.11.1 Benchmark Deep Dive: 79.65 Overall (#1) &amp; 4-Target Zero-Libc Executables</h1>
-  <p class="ds-lede">How BuildLang v2.11.1 passes all 96 matched Language Index programs (18,580 checked answers, 0 failing launches) at 2.51x wall speedup over GCC -O3 C, 48.0 KiB median VmHWM, and 49.8 mean o200k tokens while preserving 100% shared variable names and checked 64-bit safety across Linux x86-64, Linux ARM64, Windows PE64, and macOS ARM64.</p>
-  <p class="ds-meta"><span>79.65 Overall (#1 vs Edition 8)</span><span>96/96 Programs &middot; 18,580 Answers</span><span>48.0 KiB Median VmHWM</span><span>21.49 KiB ARM64 &middot; 35.00 KiB PE64</span><span>PR #2 Submitted</span></p>
+  <h1>Language Index v2.11.2 Benchmark Deep Dive: 79.90 Overall (#1) &amp; 4-Target Zero-Libc Executables</h1>
+  <p class="ds-lede">How BuildLang v2.11.2 passes all 96 matched Language Index programs (18,580 checked answers, 0 failing launches) at 2.51x wall speedup over GCC -O3 C, 48.0 KiB median VmHWM, and 38.6 mean o200k tokens (#1 across Speed, Memory, and Source) while preserving 100% shared variable names and checked 64-bit safety across Linux x86-64, Linux ARM64, Windows PE64, and macOS ARM64.</p>
+  <p class="ds-meta"><span>79.90 Overall (#1 vs Edition 8)</span><span>96/96 Programs &middot; 18,580 Answers</span><span>48.0 KiB Median VmHWM</span><span>21.49 KiB ARM64 &middot; 35.00 KiB PE64</span><span>PR #2 Submitted</span></p>
   <nav class="ds-ways" aria-label="On this page">
     <a href="#leaderboard">Edition 8 Leaderboard Comparison</a>
     <a href="#architecture">Why BuildLang Wins All 3 Axes</a>
@@ -121,11 +121,11 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4E
       <tbody>
         <tr class="is-lead">
           <td>#1</td>
-          <td>BuildLang 2.11.1 (<code>buildc -O 3</code>)</td>
-          <td class="num">79.65</td>
+          <td>BuildLang 2.11.2 (<code>buildc -O 3</code>)</td>
+          <td class="num">79.90</td>
           <td class="num">69.44 (2.51x wall)</td>
           <td class="num">97.71 (48.0 KiB)</td>
-          <td class="num">71.82 (49.8 tok)</td>
+          <td class="num">72.55 (38.6 tok)</td>
           <td>100% shared variable names + checked i64 &amp; bounds</td>
         </tr>
         <tr>
@@ -134,7 +134,7 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4E
           <td class="num">77.93</td>
           <td class="num">64.00</td>
           <td class="num">97.29 (58 KiB)</td>
-          <td class="num">72.49 (44.2 tok)</td>
+          <td class="num">72.49 (37.4 tok)</td>
           <td>Positional <code>a..z</code> slots erase parameter names</td>
         </tr>
         <tr>
@@ -259,7 +259,7 @@ fn main() ~ Console + Environment {
 
 <section class="ds-sec" id="reproduce" aria-labelledby="h-reproduce">
   <h2 id="h-reproduce">5. Verify Every Number Yourself in 60 Seconds</h2>
-  <pre class="bld-code"># 1. Install BuildLang v2.11.1 (Linux, macOS, or Windows via install.ps1) with fail-closed SHA-256 verification
+  <pre class="bld-code"># 1. Install BuildLang v2.11.2 (Linux, macOS, or Windows via install.ps1) with fail-closed SHA-256 verification
 curl -fsSL https://raw.githubusercontent.com/HarperZ9/buildlang/main/install.sh | sh
 
 # 2. Clone ParkerrDev/language-index and check out Pull Request #2 (Add BuildLang)
@@ -278,7 +278,7 @@ BUILDC_CC=x86_64-w64-mingw32-gcc buildc .try/build/buildlang/Suite.bld -O 3 -o s
 x86_64-w64-mingw32-objdump -p suite_win64.exe | grep "DLL Name:"
 # -&gt; DLL Name: KERNEL32.dll</pre>
   <footer class="ds-prov">
-    <span>Repository: <a href="https://github.com/HarperZ9/buildlang">HarperZ9/buildlang</a> (<a href="https://github.com/HarperZ9/buildlang/releases/tag/v2.11.1">Release v2.11.1</a>)</span>
+    <span>Repository: <a href="https://github.com/HarperZ9/buildlang">HarperZ9/buildlang</a> (<a href="https://github.com/HarperZ9/buildlang/releases/tag/v2.11.2">Release v2.11.2</a>)</span>
     <span>Upstream Submission: <a href="https://github.com/ParkerrDev/language-index/pull/2">ParkerrDev/language-index PR #2</a></span>
     <span>All Benchmarks: <a href="/benchmarks.html">Verified Benchmarks &amp; Audit Ledger</a></span>
   </footer>
