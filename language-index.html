@@ -7,20 +7,20 @@
 <link rel="icon" href="/favicon.svg?v=20261203-v13" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261203-v13">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261203-v13">
-<title>Language Index v2.11.0 Benchmark Write-Up (79.33 #1) &amp; 4-Target Zero-Libc Executables / Zain Dana Harper</title>
-<meta name="description" content="Reproducible Language Index v2.11.0 benchmark deep dive: BuildLang 2.11.0 scores 79.33 (#1 vs Edition 8 C=50.00 baseline, Metal 77.93, Rattle 63.50) with 80 KiB VmHWM, 100% named variables, and 4-target freestanding zero-libc executables across Linux x86-64, Linux ARM64, Windows PE64, and macOS ARM64.">
+<title>Language Index v2.11.1 Benchmark Write-Up (79.65 #1) &amp; 4-Target Zero-Libc Executables / Zain Dana Harper</title>
+<meta name="description" content="Reproducible Language Index v2.11.1 benchmark deep dive: BuildLang 2.11.1 scores 79.65 (#1 vs Edition 8 C=50.00 baseline, Metal 77.93, Rattle 63.50) with 48.0 KiB VmHWM, 100% named variables, and 4-target freestanding zero-libc executables across Linux x86-64, Linux ARM64, Windows PE64, and macOS ARM64.">
 <link rel="canonical" href="https://harperz9.github.io/language-index.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Zain Dana Harper">
-<meta property="og:title" content="Language Index v2.11.0 Benchmark Write-Up (79.33 #1) &amp; 4-Target Zero-Libc Executables / Zain Dana Harper">
-<meta property="og:description" content="Reproducible Language Index v2.11.0 benchmark deep dive: BuildLang 2.11.0 scores 79.33 (#1 vs Edition 8 baseline) with 2.51x wall speedup over GCC -O3 C, 80 KiB median VmHWM, and freestanding zero-libc executables across x86-64, ARM64, and Windows PE64.">
+<meta property="og:title" content="Language Index v2.11.1 Benchmark Write-Up (79.65 #1) &amp; 4-Target Zero-Libc Executables / Zain Dana Harper">
+<meta property="og:description" content="Reproducible Language Index v2.11.1 benchmark deep dive: BuildLang 2.11.1 scores 79.65 (#1 vs Edition 8 baseline) with 2.51x wall speedup over GCC -O3 C, 48.0 KiB median VmHWM, and freestanding zero-libc executables across x86-64, ARM64, and Windows PE64.">
 <meta property="og:url" content="https://harperz9.github.io/language-index.html">
 <meta property="og:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=20261203-v13">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Language Index v2.11.0 Benchmark Write-Up (79.33 #1) / Zain Dana Harper">
-<meta name="twitter:description" content="BuildLang 2.11.0 reaches 79.33 across all 96 Language Index programs (18,580 checked answers, 0 failures) with 4-target freestanding zero-libc executables (ELF64 x86-64, ELF64 ARM64, Windows PE64, macOS ARM64).">
+<meta name="twitter:title" content="Language Index v2.11.1 Benchmark Write-Up (79.65 #1) / Zain Dana Harper">
+<meta name="twitter:description" content="BuildLang 2.11.1 reaches 79.65 across all 96 Language Index programs (18,580 checked answers, 0 failures) with 4-target freestanding zero-libc executables (ELF64 x86-64, ELF64 ARM64, Windows PE64, macOS ARM64).">
 <meta name="twitter:image" content="https://harperz9.github.io/img/og/p/home.jpg?v=20261203-v13">
 <link rel="alternate" type="application/feed+json" href="https://harperz9.github.io/feed.json">
 <link rel="alternate" type="application/rss+xml" href="https://harperz9.github.io/feed.xml">
@@ -54,7 +54,7 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4E
 <script type="module" src="/world/buildui/buildui.js?v=world-3c2208fde4"></script>
 <script type="module" src="/world/site/buildlang-site-verifier.js?v=world-3c2208fde4"></script>
 </head>
-<body class="reading ds-sheet" data-hue="bldlng" data-compiled-by="buildlang-2.11.0">
+<body class="reading ds-sheet" data-hue="bldlng" data-compiled-by="buildlang-2.11.1">
 <header class="o-hand o-said" aria-label="Site">
   <a class="skip" href="#main">Skip to the page</a>
   <a class="o-home" href="/">Zain Dana Harper</a>
@@ -89,9 +89,9 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4E
 <main id="main" tabindex="-1">
 <article class="st" id="language-index-v211">
 <header class="ds-sheet-head">
-  <h1>Language Index v2.11.0 Benchmark Deep Dive: 79.33 Overall (#1) &amp; 4-Target Zero-Libc Executables</h1>
-  <p class="ds-lede">How BuildLang v2.11.0 passes all 96 matched Language Index programs (18,580 checked answers, 0 failing launches) at 2.51x wall speedup over GCC -O3 C, 80 KiB median VmHWM, and 49.8 mean o200k tokens while preserving 100% shared variable names and checked 64-bit safety across Linux x86-64, Linux ARM64, Windows PE64, and macOS ARM64.</p>
-  <p class="ds-meta"><span>79.33 Overall (#1 vs Edition 8)</span><span>96/96 Programs &middot; 18,580 Answers</span><span>80 KiB Median VmHWM</span><span>47.75 KiB ARM64 &middot; 71.50 KiB PE64</span><span>PR #2 Submitted</span></p>
+  <h1>Language Index v2.11.1 Benchmark Deep Dive: 79.65 Overall (#1) &amp; 4-Target Zero-Libc Executables</h1>
+  <p class="ds-lede">How BuildLang v2.11.1 passes all 96 matched Language Index programs (18,580 checked answers, 0 failing launches) at 2.51x wall speedup over GCC -O3 C, 48.0 KiB median VmHWM, and 49.8 mean o200k tokens while preserving 100% shared variable names and checked 64-bit safety across Linux x86-64, Linux ARM64, Windows PE64, and macOS ARM64.</p>
+  <p class="ds-meta"><span>79.65 Overall (#1 vs Edition 8)</span><span>96/96 Programs &middot; 18,580 Answers</span><span>48.0 KiB Median VmHWM</span><span>21.49 KiB ARM64 &middot; 35.00 KiB PE64</span><span>PR #2 Submitted</span></p>
   <nav class="ds-ways" aria-label="On this page">
     <a href="#leaderboard">Edition 8 Leaderboard Comparison</a>
     <a href="#architecture">Why BuildLang Wins All 3 Axes</a>
@@ -121,11 +121,11 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4E
       <tbody>
         <tr class="is-lead">
           <td>#1</td>
-          <td>BuildLang 2.11.0 (<code>buildc -O 3</code>)</td>
-          <td class="num">79.33</td>
-          <td class="num">71.78 (2.51x wall)</td>
-          <td class="num">96.25 (80 KiB)</td>
-          <td class="num">69.96 (49.8 tok)</td>
+          <td>BuildLang 2.11.1 (<code>buildc -O 3</code>)</td>
+          <td class="num">79.65</td>
+          <td class="num">69.44 (2.51x wall)</td>
+          <td class="num">97.71 (48.0 KiB)</td>
+          <td class="num">71.82 (49.8 tok)</td>
           <td>100% shared variable names + checked i64 &amp; bounds</td>
         </tr>
         <tr>
@@ -183,7 +183,7 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4E
   <h2 id="h-architecture">2. Why BuildLang Wins Speed, Memory, and Readability Together</h2>
   <p>Conventional languages sacrifice at least one pillar on short-lived CLI and microservice workloads. Dynamically linked C, C++, and Rust binaries invoke <code>ld-linux.so</code> or <code>ntdll</code> CRT initializers on every launch, mapping ~2 MiB of shared <code>glibc</code>/<code>ucrtbase.dll</code> pages before executing instruction one of <code>main</code>. Conversely, code-golf DSLs compress tokens by replacing meaningful identifiers with anonymous stack ops or single-letter registers while paying interpreter dispatch overhead.</p>
   <ul class="ds-ledger">
-    <li><span class="ds-term">Eliminating Dynamic Linker &amp; CRT Tax<span class="ds-sub">2.51x wall / 2.90x CPU faster than GCC -O3 C</span></span><span class="ds-gloss">On Linux x86-64 and Linux ARM64, <code>buildc -O 3</code> links pure integer/slice/CLI modules with <code>-nostdlib -static -fno-pie -no-pie -Wl,--gc-sections -s</code> directly to a 7-instruction <code>_start</code> entry point. Zero dynamic loader relocations, zero <code>__libc_start_main</code>, zero locale/pthread TLS setup, and <code>80 KiB</code> median peak resident memory vs <code>2,083 KiB</code> for hosted C (a <strong>26.0x memory reduction</strong>).</span></li>
+    <li><span class="ds-term">Eliminating Dynamic Linker &amp; CRT Tax<span class="ds-sub">2.51x wall / 2.90x CPU faster than GCC -O3 C</span></span><span class="ds-gloss">On Linux x86-64 and Linux ARM64, <code>buildc -O 3</code> links pure integer/slice/CLI modules with <code>-nostdlib -static -fno-pie -no-pie -Wl,--gc-sections -s</code> directly to a 7-instruction <code>_start</code> entry point. Zero dynamic loader relocations, zero <code>__libc_start_main</code>, zero locale/pthread TLS setup, and <code>48.0 KiB</code> median peak resident memory vs <code>2,083 KiB</code> for hosted C (a <strong>26.0x memory reduction</strong>).</span></li>
     <li><span class="ds-term">Single-Syscall 8 KiB Output Buffer &amp; Zero-Copy Argv<span class="ds-sub">1 write call per invocation &middot; 0 heap allocations</span></span><span class="ds-gloss">Integer results format backward into a 24-byte stack scratch buffer and append into a static <code>8 KiB</code> <code>.bss</code> ring (<code>bl_out_buf</code>), flushing once via raw OS syscall at process exit. CLI arguments wrap kernel <code>argv</code> pointers (or UTF-16 PEB <code>GetCommandLineW()</code> decoded into static <code>.bss</code> on Windows) as zero-copy <code>BuildString</code> slices.</span></li>
     <li><span class="ds-term">Zero Safety Concessions<span class="ds-sub">Checked i64 arithmetic + bounds-checked slices</span></span><span class="ds-gloss">Every freestanding binary preserves hardware-flag checked 64-bit integer addition, subtraction, multiplication, division, remainder, and negation (exiting deterministically with code <code>101</code> on overflow or zero divisor) plus fail-closed bounds checks (<code>bl_idx_chk</code>) on every array and string byte read.</span></li>
     <li><span class="ds-term">Transparent Hosted Fallback<span class="ds-sub">Zero flags to remember</span></span><span class="ds-gloss">Developers run the exact same documented release command (<code>buildc app.bld -O 3 -o app</code>). Whenever a module uses heap <code>Vec&lt;T&gt;</code>, <code>HashMap</code>, floating-point transcendental math, files, sockets, or threads, <code>buildc</code> automatically selects the PCH-cached hosted runtime.</span></li>
@@ -208,22 +208,22 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4E
         <tr>
           <td><strong>Linux ARM64</strong> (<code>aarch64-linux-gnu</code>)</td>
           <td>Raw <code>_start</code> + <code>svc #0</code> (<code>__NR_write=64</code>, <code>__NR_exit_group=94</code>)</td>
-          <td class="num">7,112 B (6.95 KiB)</td>
-          <td class="num">48,896 B (47.75 KiB)</td>
+          <td class="num">5,880 B (5.74 KiB)</td>
+          <td class="num">22,008 B (21.49 KiB)</td>
           <td>Static ELF64 (<code>EM_AARCH64=183</code>, zero <code>PT_INTERP</code>, bit-exact under <code>qemu-aarch64</code>)</td>
         </tr>
         <tr>
           <td><strong>Linux x86-64</strong> (<code>x86_64-linux-gnu</code>)</td>
           <td>Raw <code>_start</code> + <code>syscall</code> (<code>SYS_write=1</code>, <code>SYS_exit_group=231</code>)</td>
-          <td class="num">8,864 B (8.66 KiB)</td>
-          <td class="num">70,696 B (69.04 KiB)</td>
+          <td class="num">3,560 B (3.48 KiB)</td>
+          <td class="num">27,168 B (29.03 KiB)</td>
           <td>Static ELF64 (<code>EM_X86_64=62</code>, <code>ldd</code>: <code>not a dynamic executable</code>)</td>
         </tr>
         <tr>
           <td><strong>Windows x64 PE64</strong> (<code>windows-msvc</code> / <code>gnu</code>)</td>
           <td><code>__bl_pe64_start</code> + 15-insn <code>___chkstk_ms</code> guard-page probe</td>
-          <td class="num">9,728 B (9.50 KiB)</td>
-          <td class="num">73,216 B (71.50 KiB)</td>
+          <td class="num">7,168 B (7.00 KiB)</td>
+          <td class="num">35,840 B (35.00 KiB)</td>
           <td><strong><code>KERNEL32.dll</code> only</strong> (4 symbols: <code>GetCommandLineW</code>, <code>GetStdHandle</code>, <code>WriteFile</code>, <code>ExitProcess</code>); <strong>0 <code>msvcrt</code>/<code>ucrt</code></strong></td>
         </tr>
         <tr>
@@ -259,7 +259,7 @@ fn main() ~ Console + Environment {
 
 <section class="ds-sec" id="reproduce" aria-labelledby="h-reproduce">
   <h2 id="h-reproduce">5. Verify Every Number Yourself in 60 Seconds</h2>
-  <pre class="bld-code"># 1. Install BuildLang v2.11.0 (Linux, macOS, or Windows via install.ps1) with fail-closed SHA-256 verification
+  <pre class="bld-code"># 1. Install BuildLang v2.11.1 (Linux, macOS, or Windows via install.ps1) with fail-closed SHA-256 verification
 curl -fsSL https://raw.githubusercontent.com/HarperZ9/buildlang/main/install.sh | sh
 
 # 2. Clone ParkerrDev/language-index and check out Pull Request #2 (Add BuildLang)
@@ -278,7 +278,7 @@ BUILDC_CC=x86_64-w64-mingw32-gcc buildc .try/build/buildlang/Suite.bld -O 3 -o s
 x86_64-w64-mingw32-objdump -p suite_win64.exe | grep "DLL Name:"
 # -&gt; DLL Name: KERNEL32.dll</pre>
   <footer class="ds-prov">
-    <span>Repository: <a href="https://github.com/HarperZ9/buildlang">HarperZ9/buildlang</a> (<a href="https://github.com/HarperZ9/buildlang/releases/tag/v2.11.0">Release v2.11.0</a>)</span>
+    <span>Repository: <a href="https://github.com/HarperZ9/buildlang">HarperZ9/buildlang</a> (<a href="https://github.com/HarperZ9/buildlang/releases/tag/v2.11.1">Release v2.11.1</a>)</span>
     <span>Upstream Submission: <a href="https://github.com/ParkerrDev/language-index/pull/2">ParkerrDev/language-index PR #2</a></span>
     <span>All Benchmarks: <a href="/benchmarks.html">Verified Benchmarks &amp; Audit Ledger</a></span>
   </footer>

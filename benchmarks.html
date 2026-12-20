@@ -84,10 +84,10 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4E
 <article class="st" id="benchmarks">
 <header class="ds-sheet-head">
   <h1>Verified Benchmarks & Audit Ledger</h1>
-  <p class="ds-lede">Complete quantitative proof ledger: BuildLang v2.11.0 V5 superopt certs, 3-run build-hash, 28/28 native audit, 9,447x BuildDB compression, 600/600 GPU shaders, 112/112 WASM, 115/115 Three-Plate Oracle, and 641-to-40 site compiler telemetry.</p>
+  <p class="ds-lede">Complete quantitative proof ledger: BuildLang v2.11.1 V5 superopt certs, 3-run build-hash, 28/28 native audit, 9,447x BuildDB compression, 600/600 GPU shaders, 112/112 WASM, 115/115 Three-Plate Oracle, and 641-to-40 site compiler telemetry.</p>
   <p class="ds-meta"><span>28/28 Native Audit</span><span>26/26 Wire-Check</span><span>9,447x BuildDB Lossless</span><span>641 to 40 Site Collapse</span><span>V5 Superopt Certified</span></p>
   <nav class="ds-ways" aria-label="On this page">
-    <a href="#language-index">Language Index #1 (79.33)</a>
+    <a href="#language-index">Language Index #1 (79.65)</a>
     <a href="#site-proof">BuildLang 40-Page Site Proof</a>
     <a href="#compiler">Compiler, PQC & Signal Stack</a>
     <a href="#gpu-ai">GPU, WASM & AI Oracles</a>
@@ -97,8 +97,8 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4E
 </header>
 
 <section class="ds-sec" id="language-index" aria-labelledby="h-language-index">
-  <h2 id="h-language-index">Language Index v2.11.0 Matched Suite: 79.33 Overall (#1) &amp; 4-Target Zero-Libc Executables</h2>
-  <p>Across all 96 matched programs of the <a href="https://language-index.parkerrhunt.workers.dev/">Language Index</a> (<a href="https://github.com/ParkerrDev/language-index/pull/2">Pull Request #2</a>; full breakdown in <a href="/language-index.html">Language Index v2.11.0 Deep Dive</a>), <code>BuildLang v2.11.0</code> (<code>buildc Suite.bld -O 3 -o suite</code>) checks 18,580 extended answers with 0 failing launches and reaches <strong>79.33 overall</strong> against the Edition 8 (<code>C = 50.00</code>) baseline, ahead of Metal (<code>77.93</code>), H0 (<code>69.50</code>), Omega (<code>67.43</code>), and Anthropic Rattle (<code>63.50</code>).</p>
+  <h2 id="h-language-index">Language Index v2.11.1 Matched Suite: 79.65 Overall (#1) &amp; 4-Target Zero-Libc Executables</h2>
+  <p>Across all 96 matched programs of the <a href="https://language-index.parkerrhunt.workers.dev/">Language Index</a> (<a href="https://github.com/ParkerrDev/language-index/pull/2">Pull Request #2</a>; full breakdown in <a href="/language-index.html">Language Index v2.11.1 Deep Dive</a>), <code>BuildLang v2.11.1</code> (<code>buildc Suite.bld -O 3 -o suite</code>) checks 18,580 extended answers with 0 failing launches and reaches <strong>79.65 overall</strong> against the Edition 8 (<code>C = 50.00</code>) baseline, ahead of Metal (<code>77.93</code>), H0 (<code>69.50</code>), Omega (<code>67.43</code>), and Anthropic Rattle (<code>63.50</code>).</p>
   <ul class="ds-ledger">
     <li><span class="ds-term">Speed, Memory &amp; Named Source<span class="ds-sub">71.78 Speed &middot; 96.25 Memory &middot; 69.96 Source</span></span><span class="ds-gloss">Runs 2.51x faster wall-clock (2.90x faster CPU) than <code>gcc 16.2.1 -O3</code> C at <code>80 KiB</code> median <code>VmHWM</code> (26.0x lower than hosted C's <code>2,083 KiB</code>) and <code>49.8 / 50.1 / 58.3</code> mean tokens while preserving 100% shared variable names and full checked <code>i64</code>/bounds safety.</span></li>
     <li><span class="ds-term">4-Target Freestanding Zero-Libc -O 3<span class="ds-sub">Linux x86-64 &middot; Linux ARM64 &middot; Windows PE64 &middot; macOS ARM64</span></span><span class="ds-gloss">Compiles the entire 96-program suite into a <code>47.75 KiB</code> static zero-libc Linux ARM64 ELF64 (<code>6.95 KiB</code> single kernel), a <code>69.04 KiB</code> static zero-libc Linux x86-64 ELF64 (<code>8.66 KiB</code> single kernel), or a <code>71.50 KiB</code> zero-CRT Windows x64 PE64 executable (<code>9.50 KiB</code> single kernel) importing only 4 <code>KERNEL32.dll</code> symbols with zero <code>msvcrt</code>/<code>ucrt</code> dependency.</span></li>
@@ -107,8 +107,8 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4E
 </section>
 
 <section class="ds-sec" id="site-proof" aria-labelledby="h-site-proof">
-  <h2 id="h-site-proof">BuildLang v2.11.0 Native Site Compiler vs Legacy Pipeline</h2>
-  <p>Compiling the entire portfolio natively with <code>site-src/bld/site_compiler.bld</code> (BuildLang v2.11.0, <code>-O 3 --superopt --emit-cert</code>) collapses 641 fragmented HTML pages (19.23 MB) into 40 canonical pages hosting all work directly in full substance, executing a full deterministic rebuild in milliseconds.</p>
+  <h2 id="h-site-proof">BuildLang v2.11.1 Native Site Compiler vs Legacy Pipeline</h2>
+  <p>Compiling the entire portfolio natively with <code>site-src/bld/site_compiler.bld</code> (BuildLang v2.11.1, <code>-O 3 --superopt --emit-cert</code>) collapses 641 fragmented HTML pages (19.23 MB) into 40 canonical pages hosting all work directly in full substance, executing a full deterministic rebuild in milliseconds.</p>
   <ul class="ds-ledger">
     <li><span class="ds-term">Page Count Reduction<span class="ds-sub">641 to 40 HTML pages (-93.8%)</span></span><span class="ds-gloss">Zero thin link directories, zero collapsible hidden drawers, 601 append-only <code>moved</code> redirects in <code>addresses.json</code>.</span></li>
     <li><span class="ds-term">Superopt Proof Certificate<span class="ds-sub">buildlang.superopt-cert/v1</span></span><span class="ds-gloss">Independently verified fail-closed via <code>buildc verify-cert</code> and 3-run bit-identical <code>buildc build-hash</code>.</span></li>
@@ -120,7 +120,7 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4E
 <section class="ds-sec" id="compiler" aria-labelledby="h-compiler">
   <h2 id="h-compiler">Verified Peer Comparisons &amp; Native Benchmarks (N86-N110)</h2>
   <ul class="ds-ledger">
-    <li><span class="ds-term">Systems &amp; Compute (BuildLang v2.11.0, N105, #436)<span class="ds-sub">Beats gcc -O3 &amp; rustc -O3</span></span><span class="ds-gloss">15-category matrix (15/15 0-ULP parity): beats <code>gcc -O3</code> on Lanes 8 &amp; 15 (1.02x-1.04x), beats <code>rustc -O3</code> on Lanes 6 &amp; 12 (1.01x-1.07x, 2.03x smaller binaries), 15.44x faster than SQLite3, 1.59x-6.95x faster than Node.js, and 16.31x-155.63x faster than Python, with Polonius CFG + Austral linear ownership (#435).</span></li>
+    <li><span class="ds-term">Systems &amp; Compute (BuildLang v2.11.1, N105, #436)<span class="ds-sub">Beats gcc -O3 &amp; rustc -O3</span></span><span class="ds-gloss">15-category matrix (15/15 0-ULP parity): beats <code>gcc -O3</code> on Lanes 8 &amp; 15 (1.02x-1.04x), beats <code>rustc -O3</code> on Lanes 6 &amp; 12 (1.01x-1.07x, 2.03x smaller binaries), 15.44x faster than SQLite3, 1.59x-6.95x faster than Node.js, and 16.31x-155.63x faster than Python, with Polonius CFG + Austral linear ownership (#435).</span></li>
     <li><span class="ds-term">GPU Scientific Precision (N97 Ozaki-II RNS-CRT)<span class="ds-sub">8.29x RTX 4090 FP64 &middot; 120x accuracy</span></span><span class="ds-gloss">Fused INT8/FP16 tensor-core Ozaki-II running 8.29x faster and 120x more accurate than native RTX 4090 hardware FP64.</span></li>
     <li><span class="ds-term">GPU Shader Infrastructure (N106 vs Slang/DXC/Naga)<span class="ds-sub">5 Backends &middot; 3.88M inv/s</span></span><span class="ds-gloss">Single-source host+GPU language (zero C header bridging traps vs Shokado/Bento, Slang, DXC, Naga), static SSA uniformity &amp; cross-ABI layout proofs (std140/std430/HLSL/MSL), SPIR-V/WGSL/HLSL/GLSL/MSL emission, bounded-fuel VM.</span></li>
     <li><span class="ds-term">Sequence Modeling (N98/N104 HyperSym-SDM)<span class="ds-sub">1.799 BPB CPU &middot; 0 MB VRAM</span></span><span class="ds-gloss">67.94% top-1 and 88.75% top-5 trained in 45.2 s on CPU with 0 MB VRAM, beating RTX 4090 3.28M-param Causal Transformer (3.014 BPB).</span></li>
