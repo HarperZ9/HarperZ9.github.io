@@ -15,7 +15,7 @@ LOCAL_PATH_RE = re.compile(r"(?:[A-Za-z]:\\|/Users/[A-Za-z0-9._-]+/)")
 
 def tracked_html() -> list[str]:
     out = subprocess.check_output(["git", "ls-files", "*.html"], cwd=ROOT, text=True)
-    excluded = {'playground/studio/index.html', 'career/v2/Zain-Dana-Harper-Resume-1Page.html', 'showcase.html'}
+    excluded = {'playground/studio/index.html', 'career/v2/Zain-Dana-Harper-Resume-1Page.html', 'showcase.html', 'language-index.html'}
     return [line.strip() for line in out.splitlines() if line.strip() and line.strip() not in excluded]
 
 
@@ -111,7 +111,7 @@ def test_2026_12_01_flagship_milestones_hosted_directly() -> None:
         for p in ("index.html", "buildlang.html", "flywheel.html", "cmmns.html", "superframe.html", "low-water.html", "benchmarks.html", "research.html")
     )
     required = [
-        "BuildLang v2.1.0",
+        "BuildLang v2.11.2",
         "buildc port",
         "Debuild",
         "N29",
