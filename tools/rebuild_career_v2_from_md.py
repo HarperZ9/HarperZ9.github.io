@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild all 13 career/v2 bundles + 9 career/ v1 mirrors with native BuildTeX
+"""Rebuild all 15 career/v2 bundles + 9 career/ v1 mirrors with native BuildTeX
 `press-resume`, strip all PDF/DOCX metadata for publish-metadata CI, update
 INDEX.md, career_v2_manifest.json, 1Page HTML, resume-switcher.js, hire.html, and cv.html.
 """
@@ -32,9 +32,12 @@ V2_DIR = ROOT / "career" / "v2"
 V1_DIR = ROOT / "career"
 V1_DESIGNED_DIR = V1_DIR / "designed"
 RECEIPTS_DIR = V2_DIR / "buildtex-receipts"
+import time as _bt_time
+_BT_START = _bt_time.monotonic()
 SOURCE_EPOCH = 1792713600
 
 V2_TARGETS: list[tuple[str, str, str, str, int]] = [
+    ("Zain-Dana-Harper-Resume-Commercial-Driving-Fleet-Ops", "resume-commercial-driving-fleet-ops", "resume", "Resume: Commercial Route Driving, Transit Operations & Fleet Logistics", 1),
     ("Zain-Dana-Harper-Resume-Forest-Management-DNR", "resume-forest-management-dnr", "resume", "Resume: Forest Management, WA DNR & Wildland Field Operations", 1),
     ("Zain-Dana-Harper-Resume-Forestry-Trades-Lead", "resume-forestry-trades-lead", "resume", "Resume: Urban Forestry, Arboriculture, Crew Leadership & Field Operations", 1),
     ("Zain-Dana-Harper-Resume-Systems-Director", "resume-systems-director", "resume", "Resume: Principal Systems Engineer, Compiler Author & Tooling Architect", 1),
@@ -44,6 +47,7 @@ V2_TARGETS: list[tuple[str, str, str, str, int]] = [
     ("Zain-Dana-Harper-Resume-Government-Policy", "resume-government-policy", "resume", "Resume: Public Operations, Regulatory Compliance & Environmental Stewardship", 1),
     ("Zain-Dana-Harper-Resume-Academic-Fellowship", "resume-academic-fellowship", "resume", "Resume: Cross-Disciplinary Empirical Research & Scientific Systems Engineering", 1),
     ("Zain-Dana-Harper-CV", "cv-living-proof", "cv", "Comprehensive Multi-Domain Curriculum Vitae", 3),
+    ("Zain-Dana-Harper-Cover-Letter-Commercial-Driving-Fleet-Ops", "cover-letter-commercial-driving-fleet-ops", "cover_letter", "Cover Letter: Commercial Route Driving, Transit Operations & Fleet Logistics", 1),
     ("Zain-Dana-Harper-Cover-Letter-Forestry-Trades-Lead", "cover-letter-forestry-trades-lead", "cover_letter", "Cover Letter: Forest Management, WA DNR, Urban Forestry & Field Operations", 1),
     ("Zain-Dana-Harper-Cover-Letter-AI-Eval-Systems-Direction", "cover-letter-ai-eval-systems-direction", "cover_letter", "Cover Letter: Principal Systems Engineering, AI Evaluation & Tooling", 1),
     ("Zain-Dana-Harper-Cover-Letter-Government-Policy", "cover-letter-government-policy", "cover_letter", "Cover Letter: Public Operations, Regulatory Compliance & Stewardship", 1),
@@ -270,7 +274,7 @@ def write_pdf(blocks: list[tuple[str, str]], out_path: Path, page_target: int, d
 def try_buildtex(blocks: list[tuple[str, str]], stem: str, title: str, page_target: int, out_pdf: Path) -> tuple[bool, int]:
     candidates = [os.environ.get("BUILDLANG_TYPESET_DIR", ""), os.path.join(os.environ.get("BUILDLANG_ROOT", ""), "typeset"), "/tmp/buildlang/typeset"]
     bt_dir = next((Path(c) for c in candidates if c and Path(c).exists()), None)
-    if bt_dir is None:
+    if bt_dir is None or (_bt_time.monotonic() - _BT_START) > 95.0:
         return False, 0
     try:
         if str(bt_dir) not in sys.path:
@@ -279,7 +283,8 @@ def try_buildtex(blocks: list[tuple[str, str]], stem: str, title: str, page_targ
 
         clean_ir = lambda s: " ".join(strip_md(s).replace("{", "{{").replace("}", "}}").replace("\t", " ").split())
         out_stem = out_pdf.with_suffix("")
-        fit_steps = [(10.0, 13.4), (10.0, 12.8), (10.0, 12.4), (9.5, 11.9), (9.0, 11.3), (8.6, 10.8)] if page_target == 1 else [(10.0, 13.4), (10.0, 12.8)]
+        total_chars = sum(len(t) for _, t in blocks)
+        fit_steps = ([(8.4, 10.5), (8.0, 10.0), (7.7, 9.6)] if total_chars > 3700 else [(9.5, 11.9), (9.0, 11.3), (8.6, 10.8)]) if page_target == 1 else [(9.5, 11.9), (9.0, 11.3)]
         for bullet_kind in ("bullet", "li", "p"):
             ir_lines = ["#buildlang.doc/v0", f"meta\ttitle\t{clean_ir('Zain Dana Harper | ' + title)}", "meta\tauthor\tZain Dana Harper", "theme\tpress-resume"]
             for kind, text in blocks:
@@ -303,6 +308,8 @@ def try_buildtex(blocks: list[tuple[str, str]], stem: str, title: str, page_targ
             finally:
                 ir_path.unlink(missing_ok=True)
                 (V2_DIR / f"{stem}_Designed.layout.json").unlink(missing_ok=True)
+            if out_pdf.exists() and out_pdf.stat().st_size > 1000 and not r.get("failed") and r.get("facts", {}).get("pages", 99) <= page_target:
+                break
             if out_pdf.exists() and out_pdf.stat().st_size > 1000 and not r.get("failed"):
                 pages = strip_pdf_metadata(out_pdf)
                 safe_receipt = {

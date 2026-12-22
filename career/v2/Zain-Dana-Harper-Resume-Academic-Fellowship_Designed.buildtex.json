@@ -1,7 +1,23 @@
 {
- "schema": "buildlang.buildtex-receipt",
- "stem": "Zain-Dana-Harper-Resume-Academic-Fellowship",
+ "schema": "buildlang.buildtex-receipt/v0",
+ "source": {
+  "path": ".Zain-Dana-Harper-Resume-Academic-Fellowship.doc.tsv",
+  "sha256": "0b35273080f4cb5a9cb90d13e7ed5b165a99deb0c317e96abd892ec5c81b67a8"
+ },
+ "ir_sha256": "0b35273080f4cb5a9cb90d13e7ed5b165a99deb0c317e96abd892ec5c81b67a8",
  "theme": "press-resume",
+ "overrides": [
+  "base.size=8.4",
+  "base.leading=10.5",
+  "emboss.deboss_finish=inked"
+ ],
+ "outputs": {
+  "Zain-Dana-Harper-Resume-Academic-Fellowship_Designed.pdf": "335a439f7b7436ddf55c50a00f1deb748bec4c9ca88d8b288e04798b11f24552"
+ },
+ "pdf_metadata": {
+  "pdfa": false,
+  "creation_date": null
+ },
  "facts": {
   "pages": 1,
   "pages_layout": 1,
@@ -12,15 +28,15 @@
   "math_errors": [],
   "fonts": [
    {
+    "name": "ANHIJE+HankenGrotesk-Regular",
+    "embedded": true
+   },
+   {
     "name": "BJEJEB+AccessionDisplay-Master",
     "embedded": true
    },
    {
-    "name": "CNGHAB+HankenGrotesk-Regular",
-    "embedded": true
-   },
-   {
-    "name": "HKKCKM+HankenGrotesk-Regular",
+    "name": "IKEIOE+HankenGrotesk-Regular",
     "embedded": true
    }
   ],
@@ -28,10 +44,11 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 219293
+  "pdf_bytes": 213921
  },
- "external_programs": [],
  "failed": [],
- "output_pdf": "career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship_Designed.pdf",
- "sha256": "c7917e027d10dc366fa61a9665a44302416e3498ce32c260f6005313cae31db1"
+ "notes": [
+  "press: relief 1275x265 px at 150 dpi; 0 blind line(s); foil colour source: fallback constant"
+ ],
+ "external_programs": []
 }

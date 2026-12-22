@@ -1,0 +1,50 @@
+{
+ "schema": "buildlang.buildtex-receipt/v0",
+ "source": {
+  "path": ".Zain-Dana-Harper-Cover-Letter-Commercial-Driving-Fleet-Ops.doc.tsv",
+  "sha256": "ba1f8068c45fe40b734ff0d10f766ea0bdc29310eeeb11f96c7524bdebbcf7c6"
+ },
+ "ir_sha256": "ba1f8068c45fe40b734ff0d10f766ea0bdc29310eeeb11f96c7524bdebbcf7c6",
+ "theme": "press-resume",
+ "overrides": [
+  "base.size=10.0",
+  "base.leading=13.4",
+  "emboss.deboss_finish=inked"
+ ],
+ "outputs": {
+  "Zain-Dana-Harper-Cover-Letter-Commercial-Driving-Fleet-Ops_Designed.pdf": "a574548cd0036b0ba60ea4df396e5a4c29da22508ad8a1e744273a5e93824b29"
+ },
+ "pdf_metadata": {
+  "pdfa": false,
+  "creation_date": null
+ },
+ "facts": {
+  "pages": 1,
+  "pages_layout": 1,
+  "overfull": [],
+  "underfull": 0,
+  "missing_glyphs": [],
+  "glyph_fallbacks": [],
+  "math_errors": [],
+  "fonts": [
+   {
+    "name": "BJEJEB+AccessionDisplay-Master",
+    "embedded": true
+   },
+   {
+    "name": "FHPPNP+HankenGrotesk-Regular",
+    "embedded": true
+   }
+  ],
+  "images": 1,
+  "blind_text_runs": 0,
+  "reading_order": true,
+  "blocks_missing_from_text": [],
+  "pdf_bytes": 219549
+ },
+ "failed": [],
+ "notes": [
+  "press: relief 1275x312 px at 150 dpi; 0 blind line(s); foil colour source: fallback constant"
+ ],
+ "external_programs": []
+}

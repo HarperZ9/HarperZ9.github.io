@@ -3,92 +3,23 @@
 
 const TRACKS = [
   {
-    id: "systems-director",
-    label: "Systems Director",
-    summary: "Independent systems architect and AI/tooling director: compilers, BuildDB, deterministic oracles, and 168+ public repositories.",
-    md: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director.md",
+    id: "commercial-driving-fleet-ops",
+    label: "Commercial Driving & Transit",
+    summary: "Commercial Route Driver (14k-26k lb International + trailer, Non-CDL P&D) & Transit Operator Candidate: 11 yrs (2,500+ shifts) leading 5-6 crew, clean WA MVR (0 collisions/violations), 70+ lb MHE, 5 hubs & 6 corridors.",
+    md: "/career/v2/Zain-Dana-Harper-Resume-Commercial-Driving-Fleet-Ops.md",
     downloads: [
-      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director_Designed.pdf" },
-      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director_ATS.pdf" },
-      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director.docx" },
-      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director.md" },
-      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director.txt" },
-      { label: "Cover Letter (PDF)", href: "/career/v2/Zain-Dana-Harper-Cover-Letter-AI-Eval-Systems-Direction_Designed.pdf" }
-    ]
-  },
-  {
-    id: "ai-eval-research",
-    label: "AI Eval & Research",
-    summary: "AI evaluation, verification architecture, Three-Plate Oracle (115/115 recall, 0 false accepts), and 30 empirical studies.",
-    md: "/career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research.md",
-    downloads: [
-      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research_Designed.pdf" },
-      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research_ATS.pdf" },
-      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research.docx" },
-      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research.md" },
-      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research.txt" },
-      { label: "Python Tooling PDF", href: "/career/Zain-Dana-Harper-Resume-Evaluation-Tooling-Python-Developer-Tools.pdf" }
-    ]
-  },
-  {
-    id: "graphics-creative-tech",
-    label: "Graphics & Creative Tech",
-    summary: "Real-time DX12/Vulkan/WebGPU rendering, RAW DX12 v7.8.1 (600/600 frames), Superframe v2.4.0, Elder ENB (1,011,193 downloads), and audio DSP.",
-    md: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech.md",
-    downloads: [
-      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech_Designed.pdf" },
-      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech_ATS.pdf" },
-      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech.docx" },
-      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech.md" },
-      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech.txt" },
-      { label: "Graphics DevTools PDF", href: "/career/Zain-Dana-Harper-Resume-Graphics-Developer-Tools.pdf" }
-    ]
-  },
-  {
-    id: "support-devops-qa",
-    label: "Support, DevOps & QA",
-    summary: "Reproducible troubleshooting, 41 merged upstream PRs across 34 open-source repos, test harnesses, and customer communication.",
-    md: "/career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA.md",
-    downloads: [
-      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA_Designed.pdf" },
-      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA_ATS.pdf" },
-      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA.docx" },
-      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA.md" },
-      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA.txt" }
-    ]
-  },
-  {
-    id: "government-policy",
-    label: "Government & Policy",
-    summary: "Public accountability research, municipal canopy stewardship, Who Knew First incident audits, and verifiable tech oversight.",
-    md: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy.md",
-    downloads: [
-      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy_Designed.pdf" },
-      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy_ATS.pdf" },
-      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy.docx" },
-      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy.md" },
-      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy.txt" },
-      { label: "Cover Letter (PDF)", href: "/career/v2/Zain-Dana-Harper-Cover-Letter-Government-Policy_Designed.pdf" }
-    ]
-  },
-  {
-    id: "academic-fellowship",
-    label: "Academic Fellowship",
-    summary: "Cross-disciplinary empirical researcher: 30 studies across 13 fields, 12 explicit null results, 13 Zenodo DOIs.",
-    md: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship.md",
-    downloads: [
-      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship_Designed.pdf" },
-      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship_ATS.pdf" },
-      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship.docx" },
-      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship.md" },
-      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship.txt" },
-      { label: "Statement (PDF)", href: "/career/v2/Zain-Dana-Harper-Cover-Letter-Academic-Fellowship_Designed.pdf" }
+      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Commercial-Driving-Fleet-Ops_Designed.pdf" },
+      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Commercial-Driving-Fleet-Ops_ATS.pdf" },
+      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-Commercial-Driving-Fleet-Ops.docx" },
+      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-Commercial-Driving-Fleet-Ops.md" },
+      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-Commercial-Driving-Fleet-Ops.txt" },
+      { label: "Cover Letter (PDF)", href: "/career/v2/Zain-Dana-Harper-Cover-Letter-Commercial-Driving-Fleet-Ops_Designed.pdf" }
     ]
   },
   {
     id: "forest-management-dnr",
     label: "Forest Management & DNR",
-    summary: "WA DNR, silviculture, wildland fire & natural resources: 11 years PNW hazard-tree & rigging leadership, JHA crew safety, compliance/grants, and steep-terrain readiness.",
+    summary: "WA DNR, silviculture & natural resources: 11 yrs (2,500+ shifts) leading 5-6 crew, 14k-26k lb International + trailer ops, 10 staff trained, community college workshops, and 5-framework compliance templates.",
     md: "/career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR.md",
     downloads: [
       { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR_Designed.pdf" },
@@ -102,7 +33,7 @@ const TRACKS = [
   {
     id: "forestry-field-ops",
     label: "Arboriculture & Field Ops",
-    summary: "11 years commercial Pacific Northwest tree care, rigging logistics, crew leadership, site assessment, and client education.",
+    summary: "11 consecutive years (2,500+ shifts) leading 5-6 crew, 14k-26k lb truck + trailer staging, 100+ ft rigging (0 lost-time perimeter incidents), 10 employees trained, and 1-25 weekly site closeouts.",
     md: "/career/v2/Zain-Dana-Harper-Resume-Forestry-Trades-Lead.md",
     downloads: [
       { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Forestry-Trades-Lead_Designed.pdf" },
@@ -114,9 +45,92 @@ const TRACKS = [
     ]
   },
   {
+    id: "systems-director",
+    label: "Systems Director",
+    summary: "Principal systems engineer & compiler author: BuildLang (7 targets, 20/20 SHA-256 parity, 37.73x speedup), BuildDB (9,447x compression), 168+ repos, 4,500+ tests, and 11-yr crew leadership.",
+    md: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director.md",
+    downloads: [
+      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director_Designed.pdf" },
+      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director_ATS.pdf" },
+      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director.docx" },
+      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director.md" },
+      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-Systems-Director.txt" },
+      { label: "Cover Letter (PDF)", href: "/career/v2/Zain-Dana-Harper-Cover-Letter-AI-Eval-Systems-Direction_Designed.pdf" }
+    ]
+  },
+  {
+    id: "ai-eval-research",
+    label: "AI Eval & Research",
+    summary: "AI evaluation & verification architecture: Three-Plate Oracle (115/115 planted-defect recall, 0 false accepts), +79.16 pp repair gain, 17k+ crates.io DLP adoption, and 30 empirical studies.",
+    md: "/career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research.md",
+    downloads: [
+      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research_Designed.pdf" },
+      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research_ATS.pdf" },
+      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research.docx" },
+      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research.md" },
+      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research.txt" },
+      { label: "Python Tooling PDF", href: "/career/Zain-Dana-Harper-Resume-Evaluation-Tooling-Python-Developer-Tools.pdf" }
+    ]
+  },
+  {
+    id: "graphics-creative-tech",
+    label: "Graphics & Creative Tech",
+    summary: "Real-time DX12/Vulkan/WebGPU rendering: RAW DX12 v7.8.1 (45 kernels, 600/600 hash-matched frames), Superframe v2.4.0, and Elder ENB (1,011,193 downloads, 181,597 unique users).",
+    md: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech.md",
+    downloads: [
+      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech_Designed.pdf" },
+      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech_ATS.pdf" },
+      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech.docx" },
+      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech.md" },
+      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech.txt" },
+      { label: "Graphics DevTools PDF", href: "/career/Zain-Dana-Harper-Resume-Graphics-Developer-Tools.pdf" }
+    ]
+  },
+  {
+    id: "support-devops-qa",
+    label: "Support, DevOps & QA",
+    summary: "Reproducible QA & release reliability: 41 merged upstream PRs across 34 open-source repos, 4,500+ automated tests, 0/500 storage fuzz corruptions, 10 staff trained, and 181k+ user support.",
+    md: "/career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA.md",
+    downloads: [
+      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA_Designed.pdf" },
+      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA_ATS.pdf" },
+      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA.docx" },
+      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA.md" },
+      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA.txt" }
+    ]
+  },
+  {
+    id: "government-policy",
+    label: "Government & Policy",
+    summary: "Public stewardship & verifiable records: 11 yrs (2,500+ shifts) leading 5-6 crew, community college workshops, 5-framework GRC template suite, The Commons (1,809 tests), and 148/148 WCAG AA charts.",
+    md: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy.md",
+    downloads: [
+      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy_Designed.pdf" },
+      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy_ATS.pdf" },
+      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy.docx" },
+      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy.md" },
+      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy.txt" },
+      { label: "Cover Letter (PDF)", href: "/career/v2/Zain-Dana-Harper-Cover-Letter-Government-Policy_Designed.pdf" }
+    ]
+  },
+  {
+    id: "academic-fellowship",
+    label: "Academic Fellowship",
+    summary: "Cross-disciplinary researcher & educator: 30 studies across 13 fields, 13 Zenodo DOIs, 12 explicit null results (40%), 6 Lean 4 proofs, and community college / horticultural teaching.",
+    md: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship.md",
+    downloads: [
+      { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship_Designed.pdf" },
+      { label: "ATS PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship_ATS.pdf" },
+      { label: "DOCX", href: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship.docx" },
+      { label: "Markdown", href: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship.md" },
+      { label: "Plain text", href: "/career/v2/Zain-Dana-Harper-Resume-Academic-Fellowship.txt" },
+      { label: "Statement (PDF)", href: "/career/v2/Zain-Dana-Harper-Cover-Letter-Academic-Fellowship_Designed.pdf" }
+    ]
+  },
+  {
     id: "full-cv",
     label: "Full CV",
-    summary: "Complete multi-domain Curriculum Vitae with full publication record, 41 merged upstream PRs, and shipped releases.",
+    summary: "Complete multi-domain Curriculum Vitae: 13 yrs programming, 11 yrs (2,500+ shifts) leading 5-6 crew & 14k-26k lb truck/trailer ops, 168+ repos, 41 merged PRs, 30 studies, and 42 credentials.",
     md: "/career/v2/Zain-Dana-Harper-CV.md",
     downloads: [
       { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-CV_Designed.pdf" },

@@ -1,7 +1,23 @@
 {
- "schema": "buildlang.buildtex-receipt",
- "stem": "Zain-Dana-Harper-Resume-Graphics-Creative-Tech",
+ "schema": "buildlang.buildtex-receipt/v0",
+ "source": {
+  "path": ".Zain-Dana-Harper-Resume-Graphics-Creative-Tech.doc.tsv",
+  "sha256": "848a6c1891cb3cdb1ce476620d9793e11d3bc79989b14560b9f586b833f47eef"
+ },
+ "ir_sha256": "848a6c1891cb3cdb1ce476620d9793e11d3bc79989b14560b9f586b833f47eef",
  "theme": "press-resume",
+ "overrides": [
+  "base.size=8.4",
+  "base.leading=10.5",
+  "emboss.deboss_finish=inked"
+ ],
+ "outputs": {
+  "Zain-Dana-Harper-Resume-Graphics-Creative-Tech_Designed.pdf": "ed7b5b687b11efddc342e310d158baa43532cae97f0684fcf1a1b1503915faed"
+ },
+ "pdf_metadata": {
+  "pdfa": false,
+  "creation_date": null
+ },
  "facts": {
   "pages": 1,
   "pages_layout": 1,
@@ -12,15 +28,15 @@
   "math_errors": [],
   "fonts": [
    {
-    "name": "AFADII+HankenGrotesk-Regular",
-    "embedded": true
-   },
-   {
     "name": "BJEJEB+AccessionDisplay-Master",
     "embedded": true
    },
    {
-    "name": "BPKGML+HankenGrotesk-Regular",
+    "name": "HINGOM+HankenGrotesk-Regular",
+    "embedded": true
+   },
+   {
+    "name": "NNGHNA+HankenGrotesk-Regular",
     "embedded": true
    }
   ],
@@ -28,10 +44,11 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 219844
+  "pdf_bytes": 213778
  },
- "external_programs": [],
  "failed": [],
- "output_pdf": "career/v2/Zain-Dana-Harper-Resume-Graphics-Creative-Tech_Designed.pdf",
- "sha256": "5ea8ee3b6e11779dd2d6d67d28cf2dd8691c35e8eb29127d2856b98171fbbd3e"
+ "notes": [
+  "press: relief 1275x265 px at 150 dpi; 0 blind line(s); foil colour source: fallback constant"
+ ],
+ "external_programs": []
 }

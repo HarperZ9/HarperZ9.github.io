@@ -1,0 +1,33 @@
+{
+ "schema": "buildlang.buildtex-receipt",
+ "stem": "Zain-Dana-Harper-Cover-Letter-Commercial-Driving-Fleet-Ops",
+ "theme": "press-resume",
+ "facts": {
+  "pages": 1,
+  "pages_layout": 1,
+  "overfull": [],
+  "underfull": 0,
+  "missing_glyphs": [],
+  "glyph_fallbacks": [],
+  "math_errors": [],
+  "fonts": [
+   {
+    "name": "BJEJEB+AccessionDisplay-Master",
+    "embedded": true
+   },
+   {
+    "name": "JIPOPF+HankenGrotesk-Regular",
+    "embedded": true
+   }
+  ],
+  "images": 1,
+  "blind_text_runs": 0,
+  "reading_order": true,
+  "blocks_missing_from_text": [],
+  "pdf_bytes": 219070
+ },
+ "external_programs": [],
+ "failed": [],
+ "output_pdf": "career/v2/Zain-Dana-Harper-Cover-Letter-Commercial-Driving-Fleet-Ops_Designed.pdf",
+ "sha256": "7e8f0c9e9a8a46fc9f685564b99eace3b604d6ed1693d50658a61dcbd4f65dcf"
+}

@@ -1,7 +1,23 @@
 {
- "schema": "buildlang.buildtex-receipt",
- "stem": "Zain-Dana-Harper-Resume-Forest-Management-DNR",
+ "schema": "buildlang.buildtex-receipt/v0",
+ "source": {
+  "path": ".Zain-Dana-Harper-Resume-Forest-Management-DNR.doc.tsv",
+  "sha256": "4113c938a855c92401aeb4c7d55afee4964c249da3bb114cb7fbbf7d07fc1588"
+ },
+ "ir_sha256": "4113c938a855c92401aeb4c7d55afee4964c249da3bb114cb7fbbf7d07fc1588",
  "theme": "press-resume",
+ "overrides": [
+  "base.size=8.4",
+  "base.leading=10.5",
+  "emboss.deboss_finish=inked"
+ ],
+ "outputs": {
+  "Zain-Dana-Harper-Resume-Forest-Management-DNR_Designed.pdf": "9b2dd8c7cbecbeec1eff3db9cb46ad78838a9fd67b5a34ffb5f3ebb391d9fc2b"
+ },
+ "pdf_metadata": {
+  "pdfa": false,
+  "creation_date": null
+ },
  "facts": {
   "pages": 1,
   "pages_layout": 1,
@@ -12,15 +28,15 @@
   "math_errors": [],
   "fonts": [
    {
+    "name": "AEHFLK+HankenGrotesk-Regular",
+    "embedded": true
+   },
+   {
     "name": "BJEJEB+AccessionDisplay-Master",
     "embedded": true
    },
    {
-    "name": "DLPAIJ+HankenGrotesk-Regular",
-    "embedded": true
-   },
-   {
-    "name": "GNODFB+HankenGrotesk-Regular",
+    "name": "KPIMAE+HankenGrotesk-Regular",
     "embedded": true
    }
   ],
@@ -28,10 +44,11 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 206979
+  "pdf_bytes": 203723
  },
- "external_programs": [],
  "failed": [],
- "output_pdf": "career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR_Designed.pdf",
- "sha256": "d92def90fc9be324d96127663cebfac21b85f14030c3364b1c5b06ed0c794a0e"
+ "notes": [
+  "press: relief 1275x243 px at 150 dpi; 0 blind line(s); foil colour source: fallback constant"
+ ],
+ "external_programs": []
 }

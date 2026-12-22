@@ -1,7 +1,23 @@
 {
- "schema": "buildlang.buildtex-receipt",
- "stem": "Zain-Dana-Harper-Resume-Support-DevOps-QA",
+ "schema": "buildlang.buildtex-receipt/v0",
+ "source": {
+  "path": ".Zain-Dana-Harper-Resume-Support-DevOps-QA.doc.tsv",
+  "sha256": "e20656403cfb4efd21bb11b510b3aec216856ff36dfc519845de5823f82ba00f"
+ },
+ "ir_sha256": "e20656403cfb4efd21bb11b510b3aec216856ff36dfc519845de5823f82ba00f",
  "theme": "press-resume",
+ "overrides": [
+  "base.size=8.4",
+  "base.leading=10.5",
+  "emboss.deboss_finish=inked"
+ ],
+ "outputs": {
+  "Zain-Dana-Harper-Resume-Support-DevOps-QA_Designed.pdf": "7ca3314f25efaa2b5229f2f8ef26e4600bdf8c40f7bb5eca95390f629eaa3144"
+ },
+ "pdf_metadata": {
+  "pdfa": false,
+  "creation_date": null
+ },
  "facts": {
   "pages": 1,
   "pages_layout": 1,
@@ -16,11 +32,11 @@
     "embedded": true
    },
    {
-    "name": "FGKAMO+HankenGrotesk-Regular",
+    "name": "FAIBDK+HankenGrotesk-Regular",
     "embedded": true
    },
    {
-    "name": "HKIPMO+HankenGrotesk-Regular",
+    "name": "FGKAMO+HankenGrotesk-Regular",
     "embedded": true
    }
   ],
@@ -28,10 +44,11 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 209175
+  "pdf_bytes": 203746
  },
- "external_programs": [],
  "failed": [],
- "output_pdf": "career/v2/Zain-Dana-Harper-Resume-Support-DevOps-QA_Designed.pdf",
- "sha256": "6974ccbc64d016ce06041498a36e545980b531a561d5415645bae2deeae7762b"
+ "notes": [
+  "press: relief 1275x243 px at 150 dpi; 0 blind line(s); foil colour source: fallback constant"
+ ],
+ "external_programs": []
 }

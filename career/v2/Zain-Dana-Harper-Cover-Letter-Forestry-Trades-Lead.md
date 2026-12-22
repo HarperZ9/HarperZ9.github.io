@@ -2,20 +2,20 @@
 **Forest Management, Arboriculture & Field Operations Leadership**
 Kent, WA | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper
 
-December 17, 2026
+December 22, 2026
 
 Hiring Manager
 **Re: Forest Management, Natural Resources & Field Operations**
 
 Dear Hiring Manager,
 
-I bring 11 consecutive years of full-time commercial arboriculture and field crew leadership in Western Washington, paired with 9+ years of regulatory compliance and grant documentation and 13 years of applied systems engineering. Across every crew and project I support, my standard is simple: arrive prepared in all weather, protect crew and public safety without shortcuts, communicate clearly with landowners and stakeholders, and deliver clean, defensible documentation.
+I bring **11 consecutive years (2,500+ full-time shifts)** of commercial arboriculture and field crew leadership across King and Pierce Counties, paired with **13 years** of applied systems engineering and structured safety/compliance documentation. Across every crew and site I lead, my standard is measurable and consistent: arrive prepared in all Pacific Northwest weather, enforce daily Job Hazard Analyses (JHAs) without shortcuts, mentor teammates patiently, and deliver clean, defensible documentation.
 
-As Operations Lead and Commercial Arborist at Legendary Tree (2015 - 2026), I evaluated structural defects, root-plate stability, decay compartmentation, and terrain hazards across steep, wooded, and utility-adjacent Pacific Northwest sites. I directed crews inside 100+ ft aerial hazard envelopes, coordinated crane and rigging load paths, maintained chainsaws and field equipment, authored job scopes and estimates, and walked property owners through the biological and safety reasoning behind every decision.
+As Operations Lead and Commercial Arborist at Legendary Tree (2015 - 2026), I supervised **5-6 person daily crews**, operated **14,000-26,000 lb GVWR International trucks with towed trailers**, trained **10 employees** across rigging, equipment operation, and work-zone safety, and taught public workshops through regional community colleges and horticultural organizations. Depending on terrain and structural complexity, I managed operations ranging from multi-week technical removals to **5 stops/day (~25 site closeouts/week)** inside **100+ ft** aerial rigging and crane hazard envelopes (**0 lost-time traffic-perimeter incidents**), handling **70+ lb** loads and explaining biological and structural risk clearly to landowners.
 
-Alongside hands-on field work, I author risk assessments, SOPs, incident response playbooks, and RFP/grant packages aligned to strict public and enterprise audit frameworks (NIST 800-171, CMMC, SOC 2, ISO 27001). I also build offline-first field archival and data verification tools (BuildLang v2.10.0, Flywheel v2.5.0, The Commons v3.15.0) alongside physical canopy wind-load and weather simulations (Superframe v2.4.0, RAW DX12 v7.8.1).
+Alongside hands-on field leadership, I engineered physical canopy wind-load and weather simulations (`Superframe v2.4.0` Williams/Almeras biomechanics; `RAW DX12 v7.8.1` with **600/600** deterministic frames), offline field-archival and QA verification platforms (`The Commons v3.15.0` with **1,809** passing tests; `Flywheel v2.5.0` achieving **115/115** planted-defect detection with **0** false accepts), and a structured compliance template suite mapped across **5 regulatory frameworks** (NIST 800-171, CMMC, SOC 2, ISO 27001, DFARS), plus **30** open empirical studies (**13** Zenodo DOIs).
 
-I am physically conditioned for demanding terrain, quick to master agency protocols, and ready to contribute reliably from day one. Thank you for your time and consideration.
+Conditioned for demanding terrain and holding a valid Washington State Driver's License with a clean, violation-free driving record, I am ready to contribute reliably from day one. Thank you for your time and consideration.
 
 Sincerely,
 

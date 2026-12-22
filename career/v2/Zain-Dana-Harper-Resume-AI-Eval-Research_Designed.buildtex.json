@@ -1,7 +1,23 @@
 {
- "schema": "buildlang.buildtex-receipt",
- "stem": "Zain-Dana-Harper-Resume-AI-Eval-Research",
+ "schema": "buildlang.buildtex-receipt/v0",
+ "source": {
+  "path": ".Zain-Dana-Harper-Resume-AI-Eval-Research.doc.tsv",
+  "sha256": "7e0330d55f0a5f4e1ebb04d3a8fc2ed2926330af2ac92e22cf66d15ca30669bb"
+ },
+ "ir_sha256": "7e0330d55f0a5f4e1ebb04d3a8fc2ed2926330af2ac92e22cf66d15ca30669bb",
  "theme": "press-resume",
+ "overrides": [
+  "base.size=8.4",
+  "base.leading=10.5",
+  "emboss.deboss_finish=inked"
+ ],
+ "outputs": {
+  "Zain-Dana-Harper-Resume-AI-Eval-Research_Designed.pdf": "b33ac47a56d7853fc1be4d535bf2ae616b22e66101716b70e07b88d895d5e955"
+ },
+ "pdf_metadata": {
+  "pdfa": false,
+  "creation_date": null
+ },
  "facts": {
   "pages": 1,
   "pages_layout": 1,
@@ -16,11 +32,11 @@
     "embedded": true
    },
    {
-    "name": "MIODNA+HankenGrotesk-Regular",
+    "name": "CDLGKM+HankenGrotesk-Regular",
     "embedded": true
    },
    {
-    "name": "MMNIAO+HankenGrotesk-Regular",
+    "name": "GCFDBL+HankenGrotesk-Regular",
     "embedded": true
    }
   ],
@@ -28,10 +44,11 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 218539
+  "pdf_bytes": 215152
  },
- "external_programs": [],
  "failed": [],
- "output_pdf": "career/v2/Zain-Dana-Harper-Resume-AI-Eval-Research_Designed.pdf",
- "sha256": "11697fa28f1e7fe4506c9db385c2061e5172c7d8a35b935ab545a04f1d3f712b"
+ "notes": [
+  "press: relief 1275x265 px at 150 dpi; 0 blind line(s); foil colour source: fallback constant"
+ ],
+ "external_programs": []
 }

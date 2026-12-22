@@ -1,7 +1,23 @@
 {
- "schema": "buildlang.buildtex-receipt",
- "stem": "Zain-Dana-Harper-Resume-Systems-Director",
+ "schema": "buildlang.buildtex-receipt/v0",
+ "source": {
+  "path": ".Zain-Dana-Harper-Resume-Systems-Director.doc.tsv",
+  "sha256": "720123a25606e1ece73e2cc39e249a22f5cd1032395c012b043ac921aa828066"
+ },
+ "ir_sha256": "720123a25606e1ece73e2cc39e249a22f5cd1032395c012b043ac921aa828066",
  "theme": "press-resume",
+ "overrides": [
+  "base.size=8.4",
+  "base.leading=10.5",
+  "emboss.deboss_finish=inked"
+ ],
+ "outputs": {
+  "Zain-Dana-Harper-Resume-Systems-Director_Designed.pdf": "4c86dd1b4b427ea31c23c90a5c869f4c00c8d09fb6b2228fe7cb11c15ddb7afe"
+ },
+ "pdf_metadata": {
+  "pdfa": false,
+  "creation_date": null
+ },
  "facts": {
   "pages": 1,
   "pages_layout": 1,
@@ -16,11 +32,11 @@
     "embedded": true
    },
    {
-    "name": "DCOPGA+HankenGrotesk-Regular",
+    "name": "KMCLCJ+HankenGrotesk-Regular",
     "embedded": true
    },
    {
-    "name": "JFPBNC+HankenGrotesk-Regular",
+    "name": "MFBEOH+HankenGrotesk-Regular",
     "embedded": true
    }
   ],
@@ -28,10 +44,11 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 215622
+  "pdf_bytes": 212296
  },
- "external_programs": [],
  "failed": [],
- "output_pdf": "career/v2/Zain-Dana-Harper-Resume-Systems-Director_Designed.pdf",
- "sha256": "fefced22eb32ef8e601021bea08ed788a78c919a6e8a183e8dc604c9b7b1eb30"
+ "notes": [
+  "press: relief 1275x265 px at 150 dpi; 0 blind line(s); foil colour source: fallback constant"
+ ],
+ "external_programs": []
 }

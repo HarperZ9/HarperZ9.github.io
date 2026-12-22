@@ -3,30 +3,28 @@
 Kent, WA | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper
 
 ## Professional Summary
-Dependable commercial arboriculture leader with 11 consecutive years of hands-on Pacific Northwest urban forestry, technical rigging, hazard-tree assessment, and crew supervision, backed by 9+ years of operational compliance writing and applied field-data tooling. Trusted by crews and property owners to manage high-consequence 100+ ft work zones safely, scope jobs accurately, keep schedules moving under changing site conditions, and explain tree biology and structural risk in clear, practical terms.
+Dependable commercial arboriculture leader bringing **11 consecutive years (2,500+ full-time shifts)** leading **5-6 person crews**, operating **14,000-26,000 lb GVWR International trucks with towed trailers**, and executing technical rigging and hazard-tree diagnostics across **2 metro counties (King & Pierce)**. Trained **10 employees**, taught public tree-care workshops through local community colleges and horticultural organizations, and pairs hands-on field mastery (**0 lost-time traffic-perimeter incidents**) with **13 years** of applied engineering and **5-framework** safety/SOP template design.
 
 ## Core Competencies
-- **Arboriculture & Site Operations:** Production Crew Supervision, Aerial Rigging & Dynamic Load Control, Crane & Utility Clearance Coordination, Hazard-Tree Diagnostics, Structural & Preservation Pruning, Chainsaw & Heavy Equipment Maintenance, Turf & Property Protection.
-- **Estimating & Stakeholder Relations:** On-Site Scoping & Written Proposals, Job Sequencing & Vendor Scheduling, Homeowner & Municipal Client Education, Tailgate JHA Briefings, Conflict De-Escalation.
-- **Compliance & Technical Tooling:** Safety SOPs & Incident Playbooks, Risk Assessments & Audit Documentation, Williams/Almeras Canopy Biomechanics Simulation (Superframe v2.4.0), Photographic & Cryptographic Site Archival (The Commons v3.15.0).
+- **Arboriculture, Fleet & Site Ops:** **5-6 Person Crew Supervision**, **14,000-26,000 lb International Truck + Trailer** Operation & Backing, **100+ ft** Aerial Rigging & Crane/Utility Clearances, Hazard-Tree Diagnostics, Preservation Pruning, **70+ lb** Material Handling.
+- **Training, Estimating & Outreach:** Trained **10 Industry Employees**, Community College & Horticultural Society Workshops, Multi-Scale Job Scoping (2-week technical removals to **5 stops/day, ~25 closeouts/week**), Daily Tailgate JHAs & Pre-Trip Walk-Arounds.
+- **Technical & Safety Tooling:** SOP, Risk & Incident Playbook Templates (**5** compliance frameworks), Williams/Almeras Canopy Wind-Load Simulation (`Superframe v2.4.0`), Cryptographic Site Archival (`The Commons v3.15.0`: **1,809** tests), QA Tooling (`Flywheel v2.5.0`: **115/115** defect recall).
 
 ## Professional Experience
 ### Operations Lead & Commercial Arborist | Legendary Tree | Seattle / Puget Sound, WA | April 2015 - June 2026
-- Led multi-person tree-care crews across complex urban, utility-adjacent, and wooded Pacific Northwest properties for 11 years, controlling rigging loads, drop zones, and 100+ ft aerial hazard envelopes with zero-shortcut safety discipline.
-- Assessed Pacific Northwest conifers and hardwoods for root-plate instability, included bark, decay compartmentation, and storm damage to recommend preservation pruning, cabling, or controlled removal.
-- Conducted client walkthroughs and authored clear job scopes and proposals, translating tree physiology and structural mechanics into straightforward guidance that earned long-term client trust.
-- Enforced pre-cut voice/hand-signal verification, daily equipment inspections, and clean site closeouts on schedule.
+- Directed **5-6 person tree-care crews** across **2,500+ all-weather shifts over 11 years** in King and Pierce Counties, delivering schedules spanning complex 2-week structural projects up to **5 multi-stop jobs/day (~25 site closeouts/week)**.
+- Drove, staged, and spotted **14,000-26,000 lb GVWR International work trucks towing trailers/chippers**, enforcing daily pre/post-trip inspections and **100+ ft** drop-zone/traffic perimeters with **0 lost-time traffic-perimeter incidents**.
+- Mentored and trained **10 employees** across climbing/ground rigging, equipment operation, and hazard recognition, and created teaching resources and workshops for non-professionals via regional community colleges and horticultural groups.
+- Evaluated hundreds of PNW conifers and hardwoods for root-plate instability, decay compartmentation, and storm damage, authoring clear written scopes and estimates that drove repeat residential and commercial business.
 
-### Technical Writer, Compliance & Operations Specialist | Independent Practice | Kent, WA | 2017 - Present
-- Produced safety SOPs, risk assessments, compliance packages (NIST 800-171, SOC 2, ISO 27001), and RFP/grant proposals with clear operational checklists and audit-ready evidence trails.
-
-### Independent Systems Builder & Ecological Modeler | Zain Dana Harper | Kent, WA | 2023 - Present
-- Built coupled trunk, branch, and canopy cantilever bending simulations (Williams/Almeras growth-stress and gust-turbulence models in Superframe v2.4.0) and physical weather solvers (RAW DX12 v7.8.1).
-- Engineered offline-first data query, compression, and verifiable archival tools (BuildLang v2.10.0, BuildDB/BuildQL, Flywheel v2.5.0, The Commons v3.15.0) and published 30 empirical studies (13 Zenodo DOIs).
+### Independent Systems Builder & Safety Documentation Author | Zain Dana Harper | Kent, WA | 2023 - Present (Sole Prop. Sept 2026)
+- Engineered coupled trunk/canopy cantilever wind-load simulations (`Superframe v2.4.0`) and **45**-kernel physical weather solvers (`RAW DX12 v7.8.1`, **600/600** deterministic frames).
+- Built offline-first data query, verification, and archival platforms (`BuildLang v2.10.0`, `BuildDB` at **9,447x** compression, `Flywheel v2.5.0` catching **115/115** planted defects with **0** false accepts, `The Commons v3.15.0` with **1,809** tests).
+- Built the Harper Compliance template library covering SOPs, risk assessments, and incident playbooks across **5 standards** (NIST 800-171, CMMC, SOC 2, ISO 27001, DFARS); published **30** empirical studies (**13** Zenodo DOIs).
 
 ### Technical Support Specialist | Microsoft Xbox Contract (Stream / Convergys) | Wilsonville, OR | 2014 - 2015
-- Delivered calm, structured troubleshooting across high-volume phone and chat queues while authoring step-by-step team guides.
+- Delivered calm, structured troubleshooting across high-volume phone and chat queues under strict SLA targets while authoring team guides.
 
 ## Education & Credentials
-- **Applied Credentials:** 6 Qualys Certified Specialist certifications, 4 Microsoft Applied Skills, valid WA driver's license, 11 years full-time commercial arboriculture field leadership.
+- **Applied Credentials:** **42** verified technical/security badges (**6** Qualys Specialist exams, **4** Microsoft Applied Skills); valid WA Driver's License (**clean MVR: 0 at-fault collisions, 0 moving violations**; **5** metro hubs / **6** corridors); **11 years** arboriculture leadership.
 - **Education:** Business Coursework, Clackamas Community College (2013); High School Diploma, Wilsonville High School (2013).

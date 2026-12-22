@@ -1,7 +1,23 @@
 {
- "schema": "buildlang.buildtex-receipt",
- "stem": "Zain-Dana-Harper-Resume-Government-Policy",
+ "schema": "buildlang.buildtex-receipt/v0",
+ "source": {
+  "path": ".Zain-Dana-Harper-Resume-Government-Policy.doc.tsv",
+  "sha256": "d97c3948bef436de39885cbd10194c4d05d9528b2eb5f4399cf9cc60c755ad61"
+ },
+ "ir_sha256": "d97c3948bef436de39885cbd10194c4d05d9528b2eb5f4399cf9cc60c755ad61",
  "theme": "press-resume",
+ "overrides": [
+  "base.size=8.4",
+  "base.leading=10.5",
+  "emboss.deboss_finish=inked"
+ ],
+ "outputs": {
+  "Zain-Dana-Harper-Resume-Government-Policy_Designed.pdf": "9c1790daff20bab7fb3814101b192180f0bc78bbc4cd3ed8f0f08ae66f2fed83"
+ },
+ "pdf_metadata": {
+  "pdfa": false,
+  "creation_date": null
+ },
  "facts": {
   "pages": 1,
   "pages_layout": 1,
@@ -12,15 +28,15 @@
   "math_errors": [],
   "fonts": [
    {
-    "name": "BECJAP+HankenGrotesk-Regular",
-    "embedded": true
-   },
-   {
     "name": "BJEJEB+AccessionDisplay-Master",
     "embedded": true
    },
    {
-    "name": "GGFJJC+HankenGrotesk-Regular",
+    "name": "DKPLDG+HankenGrotesk-Regular",
+    "embedded": true
+   },
+   {
+    "name": "GFLNDJ+HankenGrotesk-Regular",
     "embedded": true
    }
   ],
@@ -28,10 +44,11 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 215740
+  "pdf_bytes": 211528
  },
- "external_programs": [],
  "failed": [],
- "output_pdf": "career/v2/Zain-Dana-Harper-Resume-Government-Policy_Designed.pdf",
- "sha256": "05ca7ed2b676ef4ece03519d5a1d101600c4aa4a362d3685538853584680d580"
+ "notes": [
+  "press: relief 1275x265 px at 150 dpi; 0 blind line(s); foil colour source: fallback constant"
+ ],
+ "external_programs": []
 }

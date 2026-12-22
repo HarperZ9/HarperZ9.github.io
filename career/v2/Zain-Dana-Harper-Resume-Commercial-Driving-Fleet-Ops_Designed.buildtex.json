@@ -1,0 +1,54 @@
+{
+ "schema": "buildlang.buildtex-receipt/v0",
+ "source": {
+  "path": ".Zain-Dana-Harper-Resume-Commercial-Driving-Fleet-Ops.doc.tsv",
+  "sha256": "d9c477187f5a473d2f0b6da279f4268158bfb7130f88cd629a9abf2011ec4c7a"
+ },
+ "ir_sha256": "d9c477187f5a473d2f0b6da279f4268158bfb7130f88cd629a9abf2011ec4c7a",
+ "theme": "press-resume",
+ "overrides": [
+  "base.size=8.4",
+  "base.leading=10.5",
+  "emboss.deboss_finish=inked"
+ ],
+ "outputs": {
+  "Zain-Dana-Harper-Resume-Commercial-Driving-Fleet-Ops_Designed.pdf": "2411e165846746a0cf82233fb777919786273102a3ed988ab238b99b3786011f"
+ },
+ "pdf_metadata": {
+  "pdfa": false,
+  "creation_date": null
+ },
+ "facts": {
+  "pages": 1,
+  "pages_layout": 1,
+  "overfull": [],
+  "underfull": 0,
+  "missing_glyphs": [],
+  "glyph_fallbacks": [],
+  "math_errors": [],
+  "fonts": [
+   {
+    "name": "BJEJEB+AccessionDisplay-Master",
+    "embedded": true
+   },
+   {
+    "name": "BOAELE+HankenGrotesk-Regular",
+    "embedded": true
+   },
+   {
+    "name": "OJJILG+HankenGrotesk-Regular",
+    "embedded": true
+   }
+  ],
+  "images": 1,
+  "blind_text_runs": 0,
+  "reading_order": true,
+  "blocks_missing_from_text": [],
+  "pdf_bytes": 204795
+ },
+ "failed": [],
+ "notes": [
+  "press: relief 1275x243 px at 150 dpi; 0 blind line(s); foil colour source: fallback constant"
+ ],
+ "external_programs": []
+}
