@@ -1,0 +1,197 @@
+<article class="st" id="language-index-v211">
+<header class="ds-sheet-head">
+  <h1>Language Index v2.11.2 Benchmark Deep Dive: 79.90 Overall (#1) &amp; 4-Target Zero-Libc Executables</h1>
+  <p class="ds-lede">How BuildLang v2.11.2 passes all 96 matched Language Index programs (18,580 checked answers, 0 failing launches) at 2.51x wall speedup over GCC -O3 C, 48.0 KiB median VmHWM, and 38.6 mean o200k tokens (#1 across Speed, Memory, and Source) while preserving 100% shared variable names and checked 64-bit safety across Linux x86-64, Linux ARM64, Windows PE64, and macOS ARM64.</p>
+  <p class="ds-meta"><span>79.90 Overall (#1 vs Edition 8; #2 at 76.00 on v2.11.0 in Edition 10)</span><span>96/96 Programs &middot; 18,580 Answers</span><span>48.0 KiB Median VmHWM</span><span>21.49 KiB ARM64 &middot; 16.50 KiB PE64</span><span>Language Index PR #3 &middot; agentlanguages PR #145</span></p>
+  <nav class="ds-ways" aria-label="On this page">
+    <a href="#leaderboard">Edition 8 Leaderboard Comparison</a>
+    <a href="#architecture">Why BuildLang Wins All 3 Axes</a>
+    <a href="#multiarch">4-Target Zero-Libc Binary Receipts</a>
+    <a href="#syntax">Concise Kernel Syntax vs Positional Golf</a>
+    <a href="#reproduce">60-Second Zero-Trust Reproduction</a>
+  </nav>
+  <p class="bld-wasm-strip" role="status" aria-live="polite"><strong>BuildLang WASM</strong><span data-bld-wasm-verifier="1">Loading /system/wasm/site_verifier.wasm...</span></p>
+</header>
+
+<section class="ds-sec" id="leaderboard" aria-labelledby="h-leaderboard">
+  <h2 id="h-leaderboard">1. Edition 8 Leaderboard Comparison (C = 50.00 Baseline)</h2>
+  <p>The <a href="https://language-index.parkerrhunt.workers.dev/">Language Index</a> (<a href="https://github.com/ParkerrDev/language-index/pull/3">Pull Request #3: Update BuildLang to 2.11.2</a>, advancing from <code>v2.11.0</code> at <code>#2</code> / <code>76.00</code> across 92 implementations in Edition 10; <a href="https://github.com/aallan/agentlanguages/pull/145">agentlanguages.dev Pull Request #145</a>) evaluates programming languages across <strong>96 matched algorithmic, bitwise, string, parsing, and dynamic-programming benchmarks</strong>, normalizing three equal pillars against <code>gcc 16.2.1 -O3</code> C (anchored at <code>50.00</code>): <strong>Speed</strong> (wall and CPU time across 960 process launches), <strong>Memory</strong> (median peak resident set <code>VmHWM</code>), and <strong>Source</strong> (mean token count across <code>o200k_base</code>, <code>cl100k_base</code>, and <code>Llama-3</code> tokenizers).</p>
+  <div class="li-table-wrap">
+    <table class="li-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Language &amp; Version</th>
+          <th class="num">Overall</th>
+          <th class="num">Speed</th>
+          <th class="num">Memory (VmHWM)</th>
+          <th class="num">Source (o200k)</th>
+          <th>Identifier &amp; Safety Model</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="is-lead">
+          <td>#1</td>
+          <td>BuildLang 2.11.2 (<code>buildc -O 3</code>)</td>
+          <td class="num">79.90</td>
+          <td class="num">69.44 (2.51x wall)</td>
+          <td class="num">97.71 (48.0 KiB)</td>
+          <td class="num">72.55 (38.6 tok)</td>
+          <td>100% shared variable names + checked i64 &amp; bounds</td>
+        </tr>
+        <tr>
+          <td>#2</td>
+          <td>Metal (<code>9a518a17</code>)</td>
+          <td class="num">77.93</td>
+          <td class="num">64.00</td>
+          <td class="num">97.29 (58 KiB)</td>
+          <td class="num">72.49 (37.4 tok)</td>
+          <td>Positional <code>a..z</code> slots erase parameter names</td>
+        </tr>
+        <tr>
+          <td>#3</td>
+          <td>H0 0.1.1</td>
+          <td class="num">69.50</td>
+          <td class="num">49.95</td>
+          <td class="num">90.59 (217 KiB)</td>
+          <td class="num">67.95 (57.0 tok)</td>
+          <td>Named parameters, hosted runtime startup</td>
+        </tr>
+        <tr>
+          <td>#4</td>
+          <td>Omega (OM-2)</td>
+          <td class="num">67.43</td>
+          <td class="num">57.35</td>
+          <td class="num">91.55 (218 KiB)</td>
+          <td class="num">53.38 (92.0 tok)</td>
+          <td>Named parameters, minimal runtime</td>
+        </tr>
+        <tr>
+          <td>#5</td>
+          <td>Anthropic Rattle</td>
+          <td class="num">63.50</td>
+          <td class="num">54.10</td>
+          <td class="num">88.23 (278 KiB)</td>
+          <td class="num">48.18 (128.9 tok)</td>
+          <td>Stack-oriented DSL tokens</td>
+        </tr>
+        <tr>
+          <td>#10</td>
+          <td>C (<code>gcc 16.2.1 -O3</code>)</td>
+          <td class="num">50.00</td>
+          <td class="num">50.00 (1.00x)</td>
+          <td class="num">50.00 (2,083 KiB)</td>
+          <td class="num">50.00 (118.5 tok)</td>
+          <td>Unchecked signed overflow &amp; dynamic glibc startup</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="verified"><b>Verified</b> 20 December 2026: <code>tools/try.py buildlang --extra</code> passes 96/96 programs (0 failing launches, 15,360 standard answers and 18,580 extended answers checked, slowest launch 0.00s on josephus) using official <code>v2.11.2</code> Linux x86-64 release binary SHA-256 <code>c50f446f9ed9e398b619127b87bbd0b3ce4dc7212764d90c168e9986b46753a7</code>.</p>
+</section>
+
+<section class="ds-sec" id="architecture" aria-labelledby="h-architecture">
+  <h2 id="h-architecture">2. Why BuildLang Wins Speed, Memory, and Readability Together</h2>
+  <p>Conventional languages sacrifice at least one pillar on short-lived CLI and microservice workloads. Dynamically linked C, C++, and Rust binaries invoke <code>ld-linux.so</code> or <code>ntdll</code> CRT initializers on every launch, mapping ~2 MiB of shared <code>glibc</code>/<code>ucrtbase.dll</code> pages before executing instruction one of <code>main</code>. Conversely, code-golf DSLs compress tokens by replacing meaningful identifiers with anonymous stack ops or single-letter registers while paying interpreter dispatch overhead.</p>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Eliminating Dynamic Linker &amp; CRT Tax<span class="ds-sub">2.51x wall / 2.90x CPU faster than GCC -O3 C</span></span><span class="ds-gloss">On Linux x86-64 and Linux ARM64, <code>buildc -O 3</code> links pure integer/slice/CLI modules with <code>-nostdlib -static -fno-pie -no-pie -Wl,--gc-sections -s</code> directly to a 7-instruction <code>_start</code> entry point. Zero dynamic loader relocations, zero <code>__libc_start_main</code>, zero locale/pthread TLS setup, and <code>48.0 KiB</code> median peak resident memory vs <code>2,083 KiB</code> for hosted C (a <strong>26.0x memory reduction</strong>).</span></li>
+    <li><span class="ds-term">Single-Syscall 8 KiB Output Buffer &amp; Zero-Copy Argv<span class="ds-sub">1 write call per invocation &middot; 0 heap allocations</span></span><span class="ds-gloss">Integer results format backward into a 24-byte stack scratch buffer and append into a static <code>8 KiB</code> <code>.bss</code> ring (<code>bl_out_buf</code>), flushing once via raw OS syscall at process exit. CLI arguments wrap kernel <code>argv</code> pointers (or UTF-16 PEB <code>GetCommandLineW()</code> decoded into static <code>.bss</code> on Windows) as zero-copy <code>BuildString</code> slices.</span></li>
+    <li><span class="ds-term">Zero Safety Concessions<span class="ds-sub">Checked i64 arithmetic + bounds-checked slices</span></span><span class="ds-gloss">Every freestanding binary preserves hardware-flag checked 64-bit integer addition, subtraction, multiplication, division, remainder, and negation (exiting deterministically with code <code>101</code> on overflow or zero divisor) plus fail-closed bounds checks (<code>bl_idx_chk</code>) on every array and string byte read.</span></li>
+    <li><span class="ds-term">Transparent Hosted Fallback<span class="ds-sub">Zero flags to remember</span></span><span class="ds-gloss">Developers run the exact same documented release command (<code>buildc app.bld -O 3 -o app</code>). Whenever a module uses heap <code>Vec&lt;T&gt;</code>, <code>HashMap</code>, floating-point transcendental math, files, sockets, or threads, <code>buildc</code> automatically selects the PCH-cached hosted runtime.</span></li>
+  </ul>
+</section>
+
+<section class="ds-sec" id="multiarch" aria-labelledby="h-multiarch">
+  <h2 id="h-multiarch">3. 4-Target Freestanding Zero-Libc Binary &amp; Import Receipts (ELF64, PE64, ARM64)</h2>
+  <p>BuildLang extends the freestanding zero-libc <code>-O 3</code> backend across all four major desktop and server targets: <strong>Linux x86-64 ELF64</strong>, <strong>Linux ARM64 (AArch64) ELF64</strong>, <strong>Windows x64 PE64</strong> (both MinGW-w64 <code>gcc</code>/<code>clang</code> and MSVC <code>cl.exe /NODEFAULTLIB</code>), and <strong>macOS ARM64 (Apple Silicon) Mach-O</strong>. Below are measured on-disk byte counts for both a standalone single-kernel CLI executable (<code>fib.bld</code>) and the complete <strong>96-program Language Index <code>Suite.bld</code></strong> compiled into one binary:</p>
+  <div class="li-table-wrap">
+    <table class="li-table">
+      <thead>
+        <tr>
+          <th>Target OS &amp; Architecture</th>
+          <th>Entry &amp; Syscall Mechanism</th>
+          <th class="num">Single Kernel (<code>fib</code>)</th>
+          <th class="num">All 96 Programs (<code>Suite.bld</code>)</th>
+          <th>Verified Loader / Import Table</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Linux ARM64</strong> (<code>aarch64-linux-gnu</code>)</td>
+          <td>Raw <code>_start</code> + <code>svc #0</code> (<code>__NR_write=64</code>, <code>__NR_exit_group=94</code>)</td>
+          <td class="num">5,880 B (5.74 KiB)</td>
+          <td class="num">22,008 B (21.49 KiB)</td>
+          <td>Static ELF64 (<code>EM_AARCH64=183</code>, zero <code>PT_INTERP</code>, bit-exact under <code>qemu-aarch64</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>Linux x86-64</strong> (<code>x86_64-linux-gnu</code>)</td>
+          <td>Raw <code>_start</code> + <code>syscall</code> (<code>SYS_write=1</code>, <code>SYS_exit_group=231</code>)</td>
+          <td class="num">3,560 B (3.48 KiB)</td>
+          <td class="num">29,728 B (29.03 KiB)</td>
+          <td>Static ELF64 (<code>EM_X86_64=62</code>, <code>ldd</code>: <code>not a dynamic executable</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>Windows x64 PE64</strong> (<code>windows-msvc</code> / <code>gnu</code>)</td>
+          <td><code>__bl_pe64_start</code> + 15-insn <code>___chkstk_ms</code> guard-page probe</td>
+          <td class="num">7,168 B (7.00 KiB)</td>
+          <td class="num">16,896 B (16.50 KiB)</td>
+          <td><strong><code>KERNEL32.dll</code> only</strong> (4 symbols: <code>GetCommandLineW</code>, <code>GetStdHandle</code>, <code>WriteFile</code>, <code>ExitProcess</code>); <strong>0 <code>msvcrt</code>/<code>ucrt</code></strong></td>
+        </tr>
+        <tr>
+          <td><strong>macOS ARM64</strong> (<code>aarch64-apple-darwin</code>)</td>
+          <td><code>__bl_user_main</code> + direct <code>libSystem</code> <code>write</code> / <code>_exit</code></td>
+          <td class="num">~8,192 B (~8.0 KiB)</td>
+          <td class="num">~26,624 B (~26.0 KiB)</td>
+          <td>Mach-O arm64 (<code>-Wl,-dead_strip -lSystem</code>; zero <code>&lt;stdio.h&gt;</code>, zero <code>malloc</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>On Windows x64 PE64, omitting COFF <code>-fdata-sections</code> keeps the 64 KiB UTF-16-to-UTF-8 command-line arena and 8 KiB stdout buffer purely virtual inside <code>.bss</code> (<code>0</code> bytes on disk), while the inline <code>___chkstk_ms</code> routine probes every 4 KiB stack guard page for deep local arrays without linking <code>libgcc</code> or <code>vcruntime</code>.</p>
+</section>
+
+<section class="ds-sec" id="syntax" aria-labelledby="h-syntax">
+  <h2 id="h-syntax">4. Readable Concise Systems Kernel Syntax (buildc fmt Fixpoint)</h2>
+  <p>Every program in BuildLang's Language Index submission preserves the benchmark's real algorithmic parameter and local variable names while formatting as an idempotent single-line or block fixpoint under <code>buildc fmt --check</code>:</p>
+  <pre class="bld-code">fn gcd(mut a, mut b) { while b != 0 { t := a % b; a = b; b = t } a }
+
+fn checksum(&amp;s) { acc := 0; i := 0; while i &lt; #s { acc = acc * 31 + s[i]; i++ } acc }
+
+fn main() ~ Console + Environment {
+    c := args_count()
+    if c &lt; 3 return;
+    println!("{}", gcd(args_get(1).parse_int(), checksum(&amp;args_get(2))))
+}</pre>
+  <ul class="ds-ledger">
+    <li><span class="ds-term">Typed Capability Effect Row Retained<span class="ds-sub"><code>~ Console + Environment</code> on <code>main</code></span></span><span class="ds-gloss">Pure helper kernels carry zero effect annotations and cannot touch files, sockets, or global I/O; <code>main</code> declares <code>~ Console + Environment</code> explicitly.</span></li>
+    <li><span class="ds-term">Zero Cast Noise on Byte &amp; Slice Loops<span class="ds-sub"><code>#s</code> &middot; widened <code>s[i]</code> &middot; direct <code>i64</code> indexing</span></span><span class="ds-gloss"><code>#s</code> returns signed <code>i64</code> byte length, <code>s[i]</code> returns a bounds-checked unsigned byte widened to <code>i64</code> (<code>0..255</code>), and arrays/slices accept <code>i64</code> indices directly without repetitive <code>as usize</code> casts.</span></li>
+  </ul>
+</section>
+
+<section class="ds-sec" id="reproduce" aria-labelledby="h-reproduce">
+  <h2 id="h-reproduce">5. Verify Every Number Yourself in 60 Seconds</h2>
+  <pre class="bld-code"># 1. Install BuildLang v2.11.2 (Linux, macOS, or Windows via install.ps1) with fail-closed SHA-256 verification
+curl -fsSL https://raw.githubusercontent.com/HarperZ9/buildlang/main/install.sh | sh
+
+# 2. Clone ParkerrDev/language-index and check out Pull Request #3 (Update BuildLang to 2.11.2)
+git clone https://github.com/ParkerrDev/language-index.git
+cd language-index
+git fetch origin pull/3/head:pr-buildlang
+git checkout pr-buildlang
+
+# 3. Build Suite.bld at -O 3 and check all 18,580 extended test answers
+python3 tools/try.py buildlang --tools "$HOME/.buildlang" --extra
+# -&gt; 0 failing launches, 18580 answers checked, slowest launch 0.00s (josephus)
+
+# 4. Cross-compile freestanding Linux ARM64 ELF64 and Windows x64 zero-CRT PE64 binaries
+BUILDC_CC=aarch64-linux-gnu-gcc buildc .try/build/buildlang/Suite.bld -O 3 -o suite_arm64
+BUILDC_CC=x86_64-w64-mingw32-gcc buildc .try/build/buildlang/Suite.bld -O 3 -o suite_win64.exe
+x86_64-w64-mingw32-objdump -p suite_win64.exe | grep "DLL Name:"
+# -&gt; DLL Name: KERNEL32.dll</pre>
+  <footer class="ds-prov">
+    <span>Repository: <a href="https://github.com/HarperZ9/buildlang">HarperZ9/buildlang</a> (<a href="https://github.com/HarperZ9/buildlang/releases/tag/v2.11.2">Release v2.11.2</a>)</span>
+    <span>Upstream Submissions: <a href="https://github.com/ParkerrDev/language-index/pull/3">ParkerrDev/language-index PR #3</a> &middot; <a href="https://github.com/aallan/agentlanguages/pull/145">aallan/agentlanguages PR #145</a></span>
+    <span>All Benchmarks: <a href="/benchmarks.html">Verified Benchmarks &amp; Audit Ledger</a></span>
+  </footer>
+</section>
+</article>

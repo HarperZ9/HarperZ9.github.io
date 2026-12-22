@@ -1,0 +1,24 @@
+OUT|language-index.html
+ID|language-index
+TITLE|Language Index v2.11.2 Benchmark Write-Up (79.90 #1) &amp; 4-Target Zero-Libc Executables / Zain Dana Harper
+DESC|Reproducible Language Index v2.11.2 benchmark deep dive: BuildLang 2.11.2 scores 79.90 (#1 vs Edition 8 C=50.00 baseline, Metal 77.93, Rattle 63.50) with 48.0 KiB VmHWM, 100% named variables, and 4-target freestanding zero-libc executables across Linux x86-64, Linux ARM64, Windows PE64, and macOS ARM64.
+CANON|https://harperz9.github.io/language-index.html
+GROUND|sheet
+HUE|bldlng
+BODY_CLASS|reading ds-sheet
+MAIN_CLASS|
+EXTRA_HEAD|<style>
+EXTRA_HEAD|:root{--bld-bone:#F6F3EC;--bld-ink:#15181E;--bld-amber:#8A4B08;--bld-rule:rgba(21,24,30,0.20);}
+EXTRA_HEAD|html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4EFE6;--bld-amber:#E5B342;--bld-rule:rgba(244,239,230,0.18);}
+EXTRA_HEAD|.bld-wasm-strip{margin:24px 0 0;padding:14px 0;border-top:0.5px solid var(--bld-rule);border-bottom:0.5px solid var(--bld-rule);font:500 0.88rem/1.55 var(--face-mono,"Accession Mono",monospace);color:var(--bld-ink);}
+EXTRA_HEAD|.bld-wasm-strip strong{color:var(--bld-amber);letter-spacing:0.04em;margin-right:10px;}
+EXTRA_HEAD|.bld-code{margin:14px 0;padding:14px 18px;border:0.5px solid var(--bld-rule);background:var(--bui-surface,rgba(255,255,255,0.03));font:400 0.86rem/1.55 var(--face-mono,"Accession Mono",monospace);overflow-x:auto;white-space:pre;}
+EXTRA_HEAD|.li-table-wrap{margin:18px 0 24px;overflow-x:auto;border:0.5px solid var(--bld-rule);}
+EXTRA_HEAD|.li-table{width:100%;border-collapse:collapse;font-size:0.92rem;line-height:1.5;}
+EXTRA_HEAD|.li-table th,.li-table td{padding:10px 14px;border-bottom:0.5px solid var(--bld-rule);text-align:left;vertical-align:top;}
+EXTRA_HEAD|.li-table th{font:600 0.80rem/1.4 var(--face-mono,"Accession Mono",monospace);letter-spacing:0.04em;text-transform:uppercase;color:var(--bld-amber);}
+EXTRA_HEAD|.li-table td.num,.li-table th.num{text-align:right;font-family:var(--face-mono,"Accession Mono",monospace);}
+EXTRA_HEAD|.li-table tr.is-lead{background:rgba(229,179,66,0.09);font-weight:600;}
+EXTRA_HEAD|.ds-prov{margin-top:48px;padding-top:18px;border-top:0.5px solid var(--bld-rule);font-size:0.86rem;color:var(--bui-ink-muted,var(--soft));display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;}
+EXTRA_HEAD|</style>
+RAW_BODY_FILE|site-src/bld/bodies/language-index.htm

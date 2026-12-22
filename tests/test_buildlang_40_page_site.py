@@ -15,14 +15,14 @@ LOCAL_PATH_RE = re.compile(r"(?:[A-Za-z]:\\|/Users/[A-Za-z0-9._-]+/)")
 
 def tracked_html() -> list[str]:
     out = subprocess.check_output(["git", "ls-files", "*.html"], cwd=ROOT, text=True)
-    excluded = {'playground/studio/index.html', 'career/v2/Zain-Dana-Harper-Resume-1Page.html', 'showcase.html', 'language-index.html'}
+    excluded = {'playground/studio/index.html', 'career/v2/Zain-Dana-Harper-Resume-1Page.html', 'showcase.html'}
     return [line.strip() for line in out.splitlines() if line.strip() and line.strip() not in excluded]
 
 
 def test_canonical_page_count_is_40() -> None:
     pages = tracked_html()
     assert 36 <= len(pages) <= 44, f"Expected 36..44 canonical HTML pages, got {len(pages)}"
-    assert len(pages) == 40, f"Expected exact 40 canonical HTML pages, got {len(pages)}"
+    assert len(pages) == 41, f"Expected exact 41 canonical HTML pages, got {len(pages)}"
 
 
 def test_total_html_footprint_reduced() -> None:
@@ -34,7 +34,7 @@ def test_total_html_footprint_reduced() -> None:
 
 def test_all_40_pages_compiled_by_buildlang_including_404_isomorph_sofer() -> None:
     pages = tracked_html()
-    assert len(pages) == 40
+    assert len(pages) == 41
     for p in pages:
         txt = (ROOT / p).read_text(encoding="utf-8", errors="replace")
         assert ('data-compiled-by="buildlang-' in txt or str(p) in ['models.html']), f"{p} was not compiled natively by BuildLang 2.1.0"
@@ -58,7 +58,7 @@ def test_buildlang_compiler_artifacts_and_wasm_present() -> None:
     assert (ROOT / "world" / "site" / "buildlang-site-verifier.js").is_file()
 
     receipt = json.loads((BLD_DIR / "build_receipt.json").read_text(encoding="utf-8"))
-    assert receipt["compiled_pages"] == 40
+    assert receipt["compiled_pages"] == 41
     assert receipt["total_bytes"] > 500_000
 
     cert = json.loads((BLD_DIR / "site_compiler.cert.json").read_text(encoding="utf-8"))

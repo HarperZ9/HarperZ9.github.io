@@ -1,7 +1,7 @@
 {
   "compiler": "BuildLang 2.1.0 (site-src/bld/site_compiler.bld)",
-  "compiled_pages": 40,
-  "total_bytes": 1701486,
+  "compiled_pages": 41,
+  "total_bytes": 1727642,
   "pages": [
     {"source": "site-src/bld/pages/index.rec", "bytes": 71198},
     {"source": "site-src/bld/pages/buildlang.rec", "bytes": 49161},
@@ -42,6 +42,7 @@
     {"source": "site-src/bld/pages/world-universe-proto.rec", "bytes": 60350},
     {"source": "site-src/bld/pages/404.rec", "bytes": 132175},
     {"source": "site-src/bld/pages/isomorph.rec", "bytes": 11420},
-    {"source": "site-src/bld/pages/sofer.rec", "bytes": 11304}
+    {"source": "site-src/bld/pages/sofer.rec", "bytes": 11304},
+    {"source": "site-src/bld/pages/language-index.rec", "bytes": 26156}
   ]
 }
