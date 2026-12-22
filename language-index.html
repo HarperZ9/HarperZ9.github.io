@@ -91,7 +91,7 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4E
 <header class="ds-sheet-head">
   <h1>Language Index v2.11.2 Benchmark Deep Dive: 79.90 Overall (#1) &amp; 4-Target Zero-Libc Executables</h1>
   <p class="ds-lede">How BuildLang v2.11.2 passes all 96 matched Language Index programs (18,580 checked answers, 0 failing launches) at 2.51x wall speedup over GCC -O3 C, 48.0 KiB median VmHWM, and 38.6 mean o200k tokens (#1 across Speed, Memory, and Source) while preserving 100% shared variable names and checked 64-bit safety across Linux x86-64, Linux ARM64, Windows PE64, and macOS ARM64.</p>
-  <p class="ds-meta"><span>79.90 Overall (#1 vs Edition 8)</span><span>96/96 Programs &middot; 18,580 Answers</span><span>48.0 KiB Median VmHWM</span><span>21.49 KiB ARM64 &middot; 35.00 KiB PE64</span><span>PR #2 Submitted</span></p>
+  <p class="ds-meta"><span>79.90 Overall (#1 vs Edition 8; #2 at 76.00 on v2.11.0 in Edition 10)</span><span>96/96 Programs &middot; 18,580 Answers</span><span>48.0 KiB Median VmHWM</span><span>21.49 KiB ARM64 &middot; 16.50 KiB PE64</span><span>Language Index PR #3 &middot; agentlanguages PR #145</span></p>
   <nav class="ds-ways" aria-label="On this page">
     <a href="#leaderboard">Edition 8 Leaderboard Comparison</a>
     <a href="#architecture">Why BuildLang Wins All 3 Axes</a>
@@ -104,7 +104,7 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4E
 
 <section class="ds-sec" id="leaderboard" aria-labelledby="h-leaderboard">
   <h2 id="h-leaderboard">1. Edition 8 Leaderboard Comparison (C = 50.00 Baseline)</h2>
-  <p>The <a href="https://language-index.parkerrhunt.workers.dev/">Language Index</a> (<a href="https://github.com/ParkerrDev/language-index/pull/2">Pull Request #2: Add BuildLang</a>) evaluates programming languages across <strong>96 matched algorithmic, bitwise, string, parsing, and dynamic-programming benchmarks</strong>, normalizing three equal pillars against <code>gcc 16.2.1 -O3</code> C (anchored at <code>50.00</code>): <strong>Speed</strong> (wall and CPU time across 960 process launches), <strong>Memory</strong> (median peak resident set <code>VmHWM</code>), and <strong>Source</strong> (mean token count across <code>o200k_base</code>, <code>cl100k_base</code>, and <code>Llama-3</code> tokenizers).</p>
+  <p>The <a href="https://language-index.parkerrhunt.workers.dev/">Language Index</a> (<a href="https://github.com/ParkerrDev/language-index/pull/3">Pull Request #3: Update BuildLang to 2.11.2</a>, advancing from <code>v2.11.0</code> at <code>#2</code> / <code>76.00</code> across 92 implementations in Edition 10; <a href="https://github.com/aallan/agentlanguages/pull/145">agentlanguages.dev Pull Request #145</a>) evaluates programming languages across <strong>96 matched algorithmic, bitwise, string, parsing, and dynamic-programming benchmarks</strong>, normalizing three equal pillars against <code>gcc 16.2.1 -O3</code> C (anchored at <code>50.00</code>): <strong>Speed</strong> (wall and CPU time across 960 process launches), <strong>Memory</strong> (median peak resident set <code>VmHWM</code>), and <strong>Source</strong> (mean token count across <code>o200k_base</code>, <code>cl100k_base</code>, and <code>Llama-3</code> tokenizers).</p>
   <div class="li-table-wrap">
     <table class="li-table">
       <thead>
@@ -176,7 +176,7 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4E
       </tbody>
     </table>
   </div>
-  <p class="verified"><b>Verified</b> 19 December 2026: <code>tools/try.py buildlang --extra</code> passes 96/96 programs (0 failing launches, 15,360 standard answers and 18,580 extended answers checked, slowest launch 0.00s on josephus) using official release binary SHA-256 <code>e08d7d7573522a550851870e2ea2d30091cc48a1e5ada50652c14d315c5c9f55</code>.</p>
+  <p class="verified"><b>Verified</b> 20 December 2026: <code>tools/try.py buildlang --extra</code> passes 96/96 programs (0 failing launches, 15,360 standard answers and 18,580 extended answers checked, slowest launch 0.00s on josephus) using official <code>v2.11.2</code> Linux x86-64 release binary SHA-256 <code>c50f446f9ed9e398b619127b87bbd0b3ce4dc7212764d90c168e9986b46753a7</code>.</p>
 </section>
 
 <section class="ds-sec" id="architecture" aria-labelledby="h-architecture">
@@ -216,21 +216,21 @@ html[data-theme="dark"],body:has(.gw-backdrop){--bld-bone:#0B1926;--bld-ink:#F4E
           <td><strong>Linux x86-64</strong> (<code>x86_64-linux-gnu</code>)</td>
           <td>Raw <code>_start</code> + <code>syscall</code> (<code>SYS_write=1</code>, <code>SYS_exit_group=231</code>)</td>
           <td class="num">3,560 B (3.48 KiB)</td>
-          <td class="num">27,168 B (29.03 KiB)</td>
+          <td class="num">29,728 B (29.03 KiB)</td>
           <td>Static ELF64 (<code>EM_X86_64=62</code>, <code>ldd</code>: <code>not a dynamic executable</code>)</td>
         </tr>
         <tr>
           <td><strong>Windows x64 PE64</strong> (<code>windows-msvc</code> / <code>gnu</code>)</td>
           <td><code>__bl_pe64_start</code> + 15-insn <code>___chkstk_ms</code> guard-page probe</td>
           <td class="num">7,168 B (7.00 KiB)</td>
-          <td class="num">35,840 B (35.00 KiB)</td>
+          <td class="num">16,896 B (16.50 KiB)</td>
           <td><strong><code>KERNEL32.dll</code> only</strong> (4 symbols: <code>GetCommandLineW</code>, <code>GetStdHandle</code>, <code>WriteFile</code>, <code>ExitProcess</code>); <strong>0 <code>msvcrt</code>/<code>ucrt</code></strong></td>
         </tr>
         <tr>
           <td><strong>macOS ARM64</strong> (<code>aarch64-apple-darwin</code>)</td>
           <td><code>__bl_user_main</code> + direct <code>libSystem</code> <code>write</code> / <code>_exit</code></td>
-          <td class="num">~16,384 B (16.0 KiB)</td>
-          <td class="num">~65,536 B (64.0 KiB)</td>
+          <td class="num">~8,192 B (~8.0 KiB)</td>
+          <td class="num">~26,624 B (~26.0 KiB)</td>
           <td>Mach-O arm64 (<code>-Wl,-dead_strip -lSystem</code>; zero <code>&lt;stdio.h&gt;</code>, zero <code>malloc</code>)</td>
         </tr>
       </tbody>
@@ -262,10 +262,10 @@ fn main() ~ Console + Environment {
   <pre class="bld-code"># 1. Install BuildLang v2.11.2 (Linux, macOS, or Windows via install.ps1) with fail-closed SHA-256 verification
 curl -fsSL https://raw.githubusercontent.com/HarperZ9/buildlang/main/install.sh | sh
 
-# 2. Clone ParkerrDev/language-index and check out Pull Request #2 (Add BuildLang)
+# 2. Clone ParkerrDev/language-index and check out Pull Request #3 (Update BuildLang to 2.11.2)
 git clone https://github.com/ParkerrDev/language-index.git
 cd language-index
-git fetch origin pull/2/head:pr-buildlang
+git fetch origin pull/3/head:pr-buildlang
 git checkout pr-buildlang
 
 # 3. Build Suite.bld at -O 3 and check all 18,580 extended test answers
@@ -279,7 +279,7 @@ x86_64-w64-mingw32-objdump -p suite_win64.exe | grep "DLL Name:"
 # -&gt; DLL Name: KERNEL32.dll</pre>
   <footer class="ds-prov">
     <span>Repository: <a href="https://github.com/HarperZ9/buildlang">HarperZ9/buildlang</a> (<a href="https://github.com/HarperZ9/buildlang/releases/tag/v2.11.2">Release v2.11.2</a>)</span>
-    <span>Upstream Submission: <a href="https://github.com/ParkerrDev/language-index/pull/2">ParkerrDev/language-index PR #2</a></span>
+    <span>Upstream Submissions: <a href="https://github.com/ParkerrDev/language-index/pull/3">ParkerrDev/language-index PR #3</a> &middot; <a href="https://github.com/aallan/agentlanguages/pull/145">aallan/agentlanguages PR #145</a></span>
     <span>All Benchmarks: <a href="/benchmarks.html">Verified Benchmarks &amp; Audit Ledger</a></span>
   </footer>
 </section>
