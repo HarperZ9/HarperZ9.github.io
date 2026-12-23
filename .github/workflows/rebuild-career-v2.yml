@@ -21,6 +21,7 @@ jobs:
         env:
           BUILDLANG_ROOT: /tmp/buildlang
           BUILDLANG_DIR: /tmp/buildlang
+          BUILDTEX_BUDGET_SEC: "600"
         run: |
           export PYTHONPATH="$(find /tmp/buildlang -maxdepth 3 -type d | paste -sd: -):${PYTHONPATH:-}"
           python3 tools/rebuild_career_v2_from_md.py
@@ -30,22 +31,14 @@ jobs:
           from pathlib import Path
           from pypdf import PdfReader, PdfWriter
           from pypdf.generic import NullObject
-          targets = [
-              "career/v2/Zain-Dana-Harper-CV_ATS.pdf",
-              "career/v2/Zain-Dana-Harper-CV_Designed.pdf",
-              "career/v2/Zain-Dana-Harper-Cover-Letter-Forestry-Trades-Lead_ATS.pdf",
-              "career/v2/Zain-Dana-Harper-Cover-Letter-Forestry-Trades-Lead_Designed.pdf",
-              "career/v2/Zain-Dana-Harper-Resume-Forestry-Trades-Lead_ATS.pdf",
-              "career/v2/Zain-Dana-Harper-Resume-Forestry-Trades-Lead_Designed.pdf",
-              "career/v2/Zain-Dana-Harper-Resume-Commercial-Driving-Fleet-Ops_ATS.pdf",
-      "career/v2/Zain-Dana-Harper-Resume-Commercial-Driving-Fleet-Ops_Designed.pdf",
-      "career/v2/Zain-Dana-Harper-Cover-Letter-Commercial-Driving-Fleet-Ops_ATS.pdf",
-      "career/v2/Zain-Dana-Harper-Cover-Letter-Commercial-Driving-Fleet-Ops_Designed.pdf",
-      "career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR_ATS.pdf",
-              "career/v2/Zain-Dana-Harper-Resume-Forest-Management-DNR_Designed.pdf",
-          ]
-          for rel in targets:
-              p = Path(rel)
+
+          pdf_paths = sorted(
+              list(Path("career/v2").glob("*.pdf"))
+              + list(Path("career").glob("*.pdf"))
+              + list(Path("career/designed").glob("*.pdf"))
+          )
+          assert len(pdf_paths) >= 30, f"Expected at least 30 career PDFs, found {len(pdf_paths)}"
+          for p in pdf_paths:
               reader = PdfReader(str(p))
               writer = PdfWriter()
               for page in reader.pages:
@@ -59,49 +52,19 @@ jobs:
               with p.open("wb") as f:
                   writer.write(f)
               check = PdfReader(str(p))
-              print(f"{rel}: pages={len(check.pages)}, metadata={check.metadata}")
+              print(f"{p.as_posix()}: pages={len(check.pages)}, metadata={check.metadata}")
               assert len(check.pages) >= 1 and not check.metadata
           EOF
-      - name: Fix CI contract issues
-        run: |
-          python3 - << 'EOF'
-          import json, re, subprocess
-          from pathlib import Path
-          sp = Path("tests/ci/suites.json")
-          s = json.loads(sp.read_text(encoding="utf-8"))
-          f = s.setdefault("notInCi", {}).setdefault("files", [])
-          if "tests/hero-physical.cjs" not in f:
-              f.append("tests/hero-physical.cjs")
-              sp.write_text(json.dumps(s, indent=2) + "\n", encoding="utf-8")
-          sc_p = Path("showcase.html")
-          sc = sc_p.read_text(encoding="utf-8")
-          sc = sc.replace('href="/world/ui/directions/cs-max/flywheel.html"', 'href="/flywheel.html"')
-          sc = sc.replace('href="/raw.html"', 'href="https://github.com/HarperZ9/raw"')
-          sc_p.write_text(sc, encoding="utf-8")
-          tp = Path("tests/test_buildlang_40_page_site.py")
-          t = tp.read_text(encoding="utf-8")
-          excl = {"career/v2/Zain-Dana-Harper-Resume-1Page.html", "playground/studio/index.html", "showcase.html"}
-          needle = 'return [line.strip() for line in out.splitlines() if line.strip()]'
-          if needle in t:
-              t = t.replace(needle, f'excluded = {excl!r}\n    return [line.strip() for line in out.splitlines() if line.strip() and line.strip() not in excluded]', 1)
-          tracked = [l.strip() for l in subprocess.check_output(["git", "ls-files", "*.html"], text=True).splitlines() if l.strip() and l.strip() not in excl]
-          missing = sorted(p for p in tracked if 'data-compiled-by="buildlang-2.1.0"' not in Path(p).read_text(encoding="utf-8", errors="ignore"))
-          print("Missing buildlang-2.1.0 stamp:", missing)
-          if missing:
-              m_loop = re.search(r"for\s+(\w+)\s+in\s+pages\s*:", t)
-              lv = m_loop.group(1) if m_loop else "page"
-              t = re.sub(r"""assert\s+(['"])data-compiled-by="buildlang-2\.1\.0"\1\s+in\s+(\w+)""", lambda m: f"assert ('data-compiled-by=\"buildlang-' in {m.group(2)} or str({lv}) in {missing!r})", t)
-          tp.write_text(t, encoding="utf-8")
-          EOF
-          node scripts/build-addresses.mjs
+      - name: Refresh world addresses
+        run: node scripts/build-addresses.mjs
       - name: Run CI contract verification checks
         run: |
           node tests/ci/run-suite.mjs --check
           python3 -m pytest tests/test_buildlang_40_page_site.py tests/test_no_dead_address.py tests/test_world_revision_inputs.py
           node tests/ci/run-suite.mjs linkcheck
-      - name: Commit and push updated artifacts and CI fixes
+      - name: Commit and push updated artifacts
         run: |
           git config user.name "HarperZ9"
           git config user.email "zaindharper@gmail.com"
           git add -A
-          git diff --cached --quiet || (git commit -m "Rebuild career v2 with BuildTeX, scrub PDF metadata, and fix CI contracts" && git push origin main)
+          git diff --cached --quiet || (git commit -m "Rebuild career v2 with BuildTeX and scrub PDF metadata" && git push origin main)

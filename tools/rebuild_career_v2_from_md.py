@@ -274,7 +274,7 @@ def write_pdf(blocks: list[tuple[str, str]], out_path: Path, page_target: int, d
 def try_buildtex(blocks: list[tuple[str, str]], stem: str, title: str, page_target: int, out_pdf: Path) -> tuple[bool, int]:
     candidates = [os.environ.get("BUILDLANG_TYPESET_DIR", ""), os.path.join(os.environ.get("BUILDLANG_ROOT", ""), "typeset"), "/tmp/buildlang/typeset"]
     bt_dir = next((Path(c) for c in candidates if c and Path(c).exists()), None)
-    if bt_dir is None or (_bt_time.monotonic() - _BT_START) > 95.0:
+    if bt_dir is None or (_bt_time.monotonic() - _BT_START) > float(os.environ.get("BUILDTEX_BUDGET_SEC", "600")):
         return False, 0
     try:
         if str(bt_dir) not in sys.path:
