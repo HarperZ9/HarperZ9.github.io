@@ -3,7 +3,7 @@
 Kent, WA | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper
 
 ## Professional Summary
-Dependable commercial arboriculture leader bringing **11 consecutive years (2,500+ full-time shifts)** leading **5-6 person crews**, operating **14,000-26,000 lb GVWR International trucks with towed trailers**, and executing technical rigging and hazard-tree diagnostics across **2 metro counties (King & Pierce)**. Trained **10 employees**, donated recurring pro-bono crew arboriculture stewardship at Seattle's historic **Kubota Garden**, taught community college and horticultural workshops, and pairs hands-on field mastery (**0 lost-time traffic-perimeter incidents**) with **13 years** of applied engineering and **5-framework** safety/SOP template design.
+Dependable commercial arboriculture leader bringing **11 consecutive years (2,500+ full-time shifts)** leading **5-6 person crews**, operating **14,000-26,000 lb GVWR International trucks with towed trailers**, and executing technical rigging and hazard-tree diagnostics across **2 metro counties (King & Pierce)**. Trained **10 employees**, led pro-bono crew stewardship at **Kubota Garden** and annual **PlantAmnesty** Arbor Day donations, taught community college workshops, and pairs hands-on field mastery (**0 lost-time traffic-perimeter incidents**) with **13 years** of applied engineering and **5-framework** safety/SOP template design.
 
 ## Core Competencies
 - **Arboriculture, Fleet & Site Ops:** **5-6 Person Crew Supervision**, **14,000-26,000 lb International Truck + Trailer** Operation & Backing, **100+ ft** Aerial Rigging & Crane/Utility Clearances, Hazard-Tree Diagnostics, Preservation Pruning, **70+ lb** Material Handling.
@@ -26,5 +26,5 @@ Dependable commercial arboriculture leader bringing **11 consecutive years (2,50
 - Delivered calm, structured troubleshooting across high-volume phone and chat queues under strict SLA targets while authoring team guides.
 
 ## Education & Credentials
-- **Applied Credentials:** **42** verified technical/security badges (**6** Qualys Specialist exams, **4** Microsoft Applied Skills); valid WA Driver's License (**clean MVR: 0 at-fault collisions, 0 moving violations**; **5** metro hubs / **6** corridors); **11 years** arboriculture leadership.
+- **Applied Credentials:** **42** verified technical/security badges (**6** Qualys Specialist exams, **4** Microsoft Applied Skills); valid WA Driver's License (**clean MVR: 0 at-fault collisions, 0 moving violations**; **5** metro hubs / **6** corridors); North American Training Solutions (**NATS**) Aerial Rescue (**ANSI Z133 & OSHA 1910**).
 - **Education:** Business Coursework, Clackamas Community College (2013); High School Diploma, Wilsonville High School (2013).

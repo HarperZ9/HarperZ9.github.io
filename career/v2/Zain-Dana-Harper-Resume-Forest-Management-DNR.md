@@ -14,7 +14,7 @@ Field-tested Operations Lead and Commercial Arborist with **11 consecutive years
 ### Operations Lead & Commercial Arborist | Legendary Tree | Seattle / Puget Sound, WA | April 2015 - June 2026
 - Directed **5-6 person field crews** across **2,500+ full-time shifts over 11 years** on wooded, steep-slope, utility-adjacent, and urban sites in King and Pierce Counties, executing scopes from 2-week technical operations up to **5 sites/day (~25 closeouts/week)**.
 - Operated and backed **14,000-26,000 lb GVWR International trucks with attached trailers/chippers**, enforcing daily pre/post-trip inspections, JHA briefings, and right-of-way perimeters inside **100+ ft** hazard envelopes (**0 lost-time traffic-perimeter incidents**).
-- Trained **10 employees** on tree assessment, rigging physics, chainsaw/equipment safety, and trailer spotting, and led donated pro-bono crew stewardship at Seattle's historic **Kubota Garden** plus community college and horticultural workshops.
+- Trained **10 employees** on tree assessment, rigging physics, chainsaw/equipment safety, and trailer spotting, and led pro-bono crew stewardship at **Kubota Garden**, annual **PlantAmnesty** Arbor Day donations, and community college workshops.
 - Evaluated root-zone stability, fungal decay, and canopy load paths across hundreds of PNW specimens, authoring written work plans/estimates and guiding landowners and municipal/utility stakeholders.
 
 ### Independent Systems Engineer & Compliance Template Author | Zain Dana Harper | Kent, WA | 2023 - Present (Sole Prop. Sept 2026)
@@ -25,5 +25,5 @@ Field-tested Operations Lead and Commercial Arborist with **11 consecutive years
 - Resolved high-volume customer escalations under strict SLA benchmarks with calm communication and repeatable handoff notes.
 
 ## Education & Field Readiness
-- **Field & Wildland Readiness:** Conditioned for steep terrain and **70+ lb** pack/equipment loads; valid WA Driver's License (**clean MVR: 0 at-fault collisions, 0 moving violations**); ready for FEMA IS-100/IS-700, WA DNR Guard School (FFT2), and Pack Test.
+- **Field & Wildland Readiness:** Conditioned for steep terrain and **70+ lb** pack/equipment loads; valid WA Driver's License (**clean MVR: 0 at-fault collisions, 0 moving violations**); **NATS Aerial Rescue** trained (**ANSI Z133 & OSHA 1910**); ready for FEMA IS-100/700, FFT2 & Pack Test.
 - **Education:** Business Coursework, Clackamas Community College (2013); High School Diploma, Wilsonville High School (2013).
