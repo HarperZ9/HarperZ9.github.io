@@ -2,17 +2,17 @@
  "schema": "buildlang.buildtex-receipt/v0",
  "source": {
   "path": ".Zain-Dana-Harper-Cover-Letter-Commercial-Driving-Fleet-Ops.doc.tsv",
-  "sha256": "ba1f8068c45fe40b734ff0d10f766ea0bdc29310eeeb11f96c7524bdebbcf7c6"
+  "sha256": "9fd380893cc56043c886a2d040b2c4fe03556834215751ddfda988e55ae40784"
  },
- "ir_sha256": "ba1f8068c45fe40b734ff0d10f766ea0bdc29310eeeb11f96c7524bdebbcf7c6",
+ "ir_sha256": "9fd380893cc56043c886a2d040b2c4fe03556834215751ddfda988e55ae40784",
  "theme": "press-resume",
  "overrides": [
-  "base.size=10.0",
-  "base.leading=13.4",
+  "base.size=9.5",
+  "base.leading=11.9",
   "emboss.deboss_finish=inked"
  ],
  "outputs": {
-  "Zain-Dana-Harper-Cover-Letter-Commercial-Driving-Fleet-Ops_Designed.pdf": "a574548cd0036b0ba60ea4df396e5a4c29da22508ad8a1e744273a5e93824b29"
+  "Zain-Dana-Harper-Cover-Letter-Commercial-Driving-Fleet-Ops_Designed.pdf": "e87be225680f3c37866f4ccb11071f90129f3886febb143ce584dfe3215a5c35"
  },
  "pdf_metadata": {
   "pdfa": false,
@@ -32,7 +32,7 @@
     "embedded": true
    },
    {
-    "name": "FHPPNP+HankenGrotesk-Regular",
+    "name": "PMDPPC+HankenGrotesk-Regular",
     "embedded": true
    }
   ],
@@ -40,7 +40,7 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 219549
+  "pdf_bytes": 221032
  },
  "failed": [],
  "notes": [

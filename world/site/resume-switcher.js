@@ -33,7 +33,7 @@ const TRACKS = [
   {
     id: "forestry-field-ops",
     label: "Arboriculture & Field Ops",
-    summary: "11 consecutive years (2,500+ shifts) leading 5-6 crew, 14k-26k lb truck + trailer staging, 100+ ft rigging (0 lost-time perimeter incidents), 10 employees trained, and 1-25 weekly site closeouts.",
+    summary: "11 consecutive years (2,500+ shifts) leading 5-6 crew, 14k-26k lb truck + trailer staging, 100+ ft rigging (0 lost-time perimeter incidents), 10 staff trained, pro-bono Kubota Garden crew stewardship, and 1-25 weekly closeouts.",
     md: "/career/v2/Zain-Dana-Harper-Resume-Forestry-Trades-Lead.md",
     downloads: [
       { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Forestry-Trades-Lead_Designed.pdf" },
@@ -102,7 +102,7 @@ const TRACKS = [
   {
     id: "government-policy",
     label: "Government & Policy",
-    summary: "Public stewardship & verifiable records: 11 yrs (2,500+ shifts) leading 5-6 crew, community college workshops, 5-framework GRC template suite, The Commons (1,809 tests), and 148/148 WCAG AA charts.",
+    summary: "Public stewardship & verifiable records: 11 yrs (2,500+ shifts) leading 5-6 crew, Kubota Garden pro-bono stewardship & community college workshops, 5-framework GRC templates, The Commons (1,809 tests), and 148/148 WCAG AA charts.",
     md: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy.md",
     downloads: [
       { label: "Designed PDF", href: "/career/v2/Zain-Dana-Harper-Resume-Government-Policy_Designed.pdf" },

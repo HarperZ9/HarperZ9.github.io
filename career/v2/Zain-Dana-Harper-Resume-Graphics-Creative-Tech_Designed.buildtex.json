@@ -2,9 +2,9 @@
  "schema": "buildlang.buildtex-receipt/v0",
  "source": {
   "path": ".Zain-Dana-Harper-Resume-Graphics-Creative-Tech.doc.tsv",
-  "sha256": "848a6c1891cb3cdb1ce476620d9793e11d3bc79989b14560b9f586b833f47eef"
+  "sha256": "6dbe2da49c57391a2bbdeeff284cee9fc50a678466b50b3a60f866f59c1924dd"
  },
- "ir_sha256": "848a6c1891cb3cdb1ce476620d9793e11d3bc79989b14560b9f586b833f47eef",
+ "ir_sha256": "6dbe2da49c57391a2bbdeeff284cee9fc50a678466b50b3a60f866f59c1924dd",
  "theme": "press-resume",
  "overrides": [
   "base.size=8.4",
@@ -12,7 +12,7 @@
   "emboss.deboss_finish=inked"
  ],
  "outputs": {
-  "Zain-Dana-Harper-Resume-Graphics-Creative-Tech_Designed.pdf": "ed7b5b687b11efddc342e310d158baa43532cae97f0684fcf1a1b1503915faed"
+  "Zain-Dana-Harper-Resume-Graphics-Creative-Tech_Designed.pdf": "f1e80eab1fc279ff953809e2cc1af21b3b0d75c5d4552b0982f2308e90988a66"
  },
  "pdf_metadata": {
   "pdfa": false,
@@ -44,7 +44,7 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 213778
+  "pdf_bytes": 213908
  },
  "failed": [],
  "notes": [

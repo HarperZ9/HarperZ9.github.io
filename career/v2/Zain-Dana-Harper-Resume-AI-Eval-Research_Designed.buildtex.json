@@ -2,9 +2,9 @@
  "schema": "buildlang.buildtex-receipt/v0",
  "source": {
   "path": ".Zain-Dana-Harper-Resume-AI-Eval-Research.doc.tsv",
-  "sha256": "7e0330d55f0a5f4e1ebb04d3a8fc2ed2926330af2ac92e22cf66d15ca30669bb"
+  "sha256": "1f014adef8990072993dfc0454fbf1ebfffcaa080cb7b50eccf712f41b17f12b"
  },
- "ir_sha256": "7e0330d55f0a5f4e1ebb04d3a8fc2ed2926330af2ac92e22cf66d15ca30669bb",
+ "ir_sha256": "1f014adef8990072993dfc0454fbf1ebfffcaa080cb7b50eccf712f41b17f12b",
  "theme": "press-resume",
  "overrides": [
   "base.size=8.4",
@@ -12,7 +12,7 @@
   "emboss.deboss_finish=inked"
  ],
  "outputs": {
-  "Zain-Dana-Harper-Resume-AI-Eval-Research_Designed.pdf": "b33ac47a56d7853fc1be4d535bf2ae616b22e66101716b70e07b88d895d5e955"
+  "Zain-Dana-Harper-Resume-AI-Eval-Research_Designed.pdf": "3527101e322610a6c4a2c3f91450e5c7e1f24c1affc30eec40808260fb2fe851"
  },
  "pdf_metadata": {
   "pdfa": false,
@@ -44,7 +44,7 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 215152
+  "pdf_bytes": 215283
  },
  "failed": [],
  "notes": [

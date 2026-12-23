@@ -1,7 +1,23 @@
 {
- "schema": "buildlang.buildtex-receipt",
- "stem": "Zain-Dana-Harper-CV",
+ "schema": "buildlang.buildtex-receipt/v0",
+ "source": {
+  "path": ".Zain-Dana-Harper-CV.doc.tsv",
+  "sha256": "0ddca4faf2ea76c3962b35c925b3737089267499d6d010ff45052a6b0de59fbd"
+ },
+ "ir_sha256": "0ddca4faf2ea76c3962b35c925b3737089267499d6d010ff45052a6b0de59fbd",
  "theme": "press-resume",
+ "overrides": [
+  "base.size=9.5",
+  "base.leading=11.9",
+  "emboss.deboss_finish=inked"
+ ],
+ "outputs": {
+  "Zain-Dana-Harper-CV_Designed.pdf": "62f45e3b3b4fe8669e8c242681d26f06366d14ab7f6636d31d9922b8c4a45157"
+ },
+ "pdf_metadata": {
+  "pdfa": false,
+  "creation_date": null
+ },
  "facts": {
   "pages": 3,
   "pages_layout": 3,
@@ -12,11 +28,11 @@
   "math_errors": [],
   "fonts": [
    {
-    "name": "DMOHJN+HankenGrotesk-Regular",
+    "name": "AOJIGH+HankenGrotesk-Regular",
     "embedded": true
    },
    {
-    "name": "ODBEAE+HankenGrotesk-Regular",
+    "name": "EDAFNG+HankenGrotesk-Regular",
     "embedded": true
    },
    {
@@ -28,10 +44,11 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 258208
+  "pdf_bytes": 266971
  },
- "external_programs": [],
  "failed": [],
- "output_pdf": "career/v2/Zain-Dana-Harper-CV_Designed.pdf",
- "sha256": "b7da8100e4b8741e53133f38549d362f542eb1b3e1e6d1cd789810b25cd00dc5"
+ "notes": [
+  "press: relief 1275x312 px at 150 dpi; 0 blind line(s); foil colour source: fallback constant"
+ ],
+ "external_programs": []
 }

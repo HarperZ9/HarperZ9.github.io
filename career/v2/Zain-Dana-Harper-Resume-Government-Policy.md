@@ -13,7 +13,7 @@ Public-service-oriented operations lead, public educator, and compliance systems
 ## Professional Experience
 ### Operations Lead & Commercial Arborist | Legendary Tree | Seattle / Puget Sound, WA | April 2015 - June 2026
 - Supervised **5-6 person field crews** and **14,000-26,000 lb International truck/trailer** units across **2,500+ shifts over 11 years** in King and Pierce Counties (**1-25** site closeouts/week), maintaining **0 lost-time traffic-perimeter incidents** inside **100+ ft** hazard zones.
-- Trained **10 employees** on right-of-way safety, rigging, and equipment operation, delivered public tree-stewardship workshops through regional community colleges and horticultural organizations, and authored clear written scopes for residents and officials.
+- Trained **10 employees** on right-of-way safety, rigging, and equipment operation, led recurring donated pro-bono crew tree stewardship at Seattle's historic **Kubota Garden**, delivered community college and horticultural workshops, and authored clear written scopes for residents and officials.
 
 ### Civic Provenance Researcher & Compliance Systems Builder | Zain Dana Harper | Kent, WA | 2023 - Present (Sole Prop. Sept 2026)
 - **Compliance & Grant Documentation:** Built and published the Harper Compliance documentation template platform mapping System Security Plans (SSPs), risk assessments, SOPs, and incident playbooks across **5 standards** (NIST 800-171, CMMC, DFARS, SOC 2, ISO 27001); authored public-benefit watershed grant proposals and active WA WEBS vendor filings.

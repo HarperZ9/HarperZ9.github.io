@@ -1,7 +1,23 @@
 {
- "schema": "buildlang.buildtex-receipt",
- "stem": "Zain-Dana-Harper-Cover-Letter-Government-Policy",
+ "schema": "buildlang.buildtex-receipt/v0",
+ "source": {
+  "path": ".Zain-Dana-Harper-Cover-Letter-Government-Policy.doc.tsv",
+  "sha256": "4b084c06aed9c6f90304e2aa1074114c19dcac3b07b9a567eedc99c9b0a993ec"
+ },
+ "ir_sha256": "4b084c06aed9c6f90304e2aa1074114c19dcac3b07b9a567eedc99c9b0a993ec",
  "theme": "press-resume",
+ "overrides": [
+  "base.size=9.5",
+  "base.leading=11.9",
+  "emboss.deboss_finish=inked"
+ ],
+ "outputs": {
+  "Zain-Dana-Harper-Cover-Letter-Government-Policy_Designed.pdf": "b17115e375016cfcfdf3e354d4fea06e77b9cb059eae80da1d6eed402f278b1b"
+ },
+ "pdf_metadata": {
+  "pdfa": false,
+  "creation_date": null
+ },
  "facts": {
   "pages": 1,
   "pages_layout": 1,
@@ -16,7 +32,7 @@
     "embedded": true
    },
    {
-    "name": "GNAAAP+HankenGrotesk-Regular",
+    "name": "LEEPGL+HankenGrotesk-Regular",
     "embedded": true
    }
   ],
@@ -24,10 +40,11 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 218689
+  "pdf_bytes": 220694
  },
- "external_programs": [],
  "failed": [],
- "output_pdf": "career/v2/Zain-Dana-Harper-Cover-Letter-Government-Policy_Designed.pdf",
- "sha256": "6d4bddb7af334a7e1cbf16fd8d2d94b32bf58505419f4ba19decf55778e1ab0f"
+ "notes": [
+  "press: relief 1275x312 px at 150 dpi; 0 blind line(s); foil colour source: fallback constant"
+ ],
+ "external_programs": []
 }

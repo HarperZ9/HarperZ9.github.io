@@ -18,7 +18,7 @@ Applied ML and evaluation engineer with **13 years** of systems programming and 
 - **Upstream Eval PRs & Compliance Tooling:** Merged **41** PRs across **34** external repos including DeepEval (#2822), Pydantic AI (#6205), AgentFence (#253, #261, #262), Datasette (#2815, #2861), and Free Law Project (#820); built the Harper Compliance SSP/risk/incident template library mapped across **5 regulatory standards**.
 
 ### Operations Lead & Commercial Arborist | Legendary Tree | Seattle / Puget Sound, WA | April 2015 - June 2026
-- Directed **5-6 person crews** across **2,500+ shifts over 11 years** (**0** lost-time perimeter incidents), trained **10** staff, and taught community college workshops, grounding AI human-factors evaluation in real-world safety accountability.
+- Directed **5-6 person crews** across **2,500+ shifts over 11 years** (**0** lost-time perimeter incidents), trained **10** staff, led donated crew stewardship at **Kubota Garden**, and taught community college workshops, grounding AI human-factors evaluation in real-world safety accountability.
 
 ## Research & Credentials
 - **Empirical Corpus & Compiler Proofs:** **30** reproducible studies across **13** domains (**13** Zenodo DOIs, **12** null disclosures, **7** open datasets, **148/148** WCAG AA charts); `BuildLang v2.10.0` compiler (**6** Lean 4 proofs, **20/20** cross-target SHA-256 parity).

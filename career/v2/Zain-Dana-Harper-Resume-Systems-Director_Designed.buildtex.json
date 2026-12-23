@@ -2,9 +2,9 @@
  "schema": "buildlang.buildtex-receipt/v0",
  "source": {
   "path": ".Zain-Dana-Harper-Resume-Systems-Director.doc.tsv",
-  "sha256": "720123a25606e1ece73e2cc39e249a22f5cd1032395c012b043ac921aa828066"
+  "sha256": "4ba7c93e989074d89f5fb11e6e5d8ab945ac82d5475b2e65b6323c6b85c26b16"
  },
- "ir_sha256": "720123a25606e1ece73e2cc39e249a22f5cd1032395c012b043ac921aa828066",
+ "ir_sha256": "4ba7c93e989074d89f5fb11e6e5d8ab945ac82d5475b2e65b6323c6b85c26b16",
  "theme": "press-resume",
  "overrides": [
   "base.size=8.4",
@@ -12,7 +12,7 @@
   "emboss.deboss_finish=inked"
  ],
  "outputs": {
-  "Zain-Dana-Harper-Resume-Systems-Director_Designed.pdf": "4c86dd1b4b427ea31c23c90a5c869f4c00c8d09fb6b2228fe7cb11c15ddb7afe"
+  "Zain-Dana-Harper-Resume-Systems-Director_Designed.pdf": "da924fe5b04bf77274f72af5139e9ea12b4246d446e26befc4a1894dbdc1f13b"
  },
  "pdf_metadata": {
   "pdfa": false,
@@ -44,7 +44,7 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 212296
+  "pdf_bytes": 212394
  },
  "failed": [],
  "notes": [

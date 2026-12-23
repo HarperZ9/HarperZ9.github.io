@@ -2,9 +2,9 @@
  "schema": "buildlang.buildtex-receipt/v0",
  "source": {
   "path": ".Zain-Dana-Harper-Resume-Academic-Fellowship.doc.tsv",
-  "sha256": "0b35273080f4cb5a9cb90d13e7ed5b165a99deb0c317e96abd892ec5c81b67a8"
+  "sha256": "8b2ce278254cd3a288e1317bcac8e1e4293daa2fa12688bf7896d51938386682"
  },
- "ir_sha256": "0b35273080f4cb5a9cb90d13e7ed5b165a99deb0c317e96abd892ec5c81b67a8",
+ "ir_sha256": "8b2ce278254cd3a288e1317bcac8e1e4293daa2fa12688bf7896d51938386682",
  "theme": "press-resume",
  "overrides": [
   "base.size=8.4",
@@ -12,7 +12,7 @@
   "emboss.deboss_finish=inked"
  ],
  "outputs": {
-  "Zain-Dana-Harper-Resume-Academic-Fellowship_Designed.pdf": "335a439f7b7436ddf55c50a00f1deb748bec4c9ca88d8b288e04798b11f24552"
+  "Zain-Dana-Harper-Resume-Academic-Fellowship_Designed.pdf": "ef21a23b078ecdf21cf0d362d52508788fc1efb058e372c9ef09b7197d4cf9ba"
  },
  "pdf_metadata": {
   "pdfa": false,
@@ -36,7 +36,7 @@
     "embedded": true
    },
    {
-    "name": "IKEIOE+HankenGrotesk-Regular",
+    "name": "EBOJLG+HankenGrotesk-Regular",
     "embedded": true
    }
   ],
@@ -44,7 +44,7 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 213921
+  "pdf_bytes": 214081
  },
  "failed": [],
  "notes": [

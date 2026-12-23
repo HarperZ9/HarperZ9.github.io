@@ -18,7 +18,7 @@ Graphics and simulation engineer with **13 years** of programming experience, a 
 - **Multi-Target Shader Compiler & Neural Rendering:** Built cross-target GPU shader codegen in `BuildLang v2.10.0` (**20/20** cross-target parity, **13.75x** speedup on `indirect_draw_cull`, **37.73x** on `titan_1m`); trained `Impasto-KubelkaMunk-v1` (**+13.97 dB** PSNR, **4.66x** lower spectral Delta-E) and `DyLoMo-LayerFlow-v1` (**4**-step RGBA+Z flow matching at **7.06x** speedup); built technical docs and the **5**-framework Harper Compliance template suite.
 
 ### Operations Lead & Commercial Arborist | Legendary Tree | Seattle / Puget Sound, WA | April 2015 - June 2026
-- Led **5-6 person crews** across **2,500+ shifts over 11 years** inside **100+ ft** PNW canopy envelopes (training **10** staff and teaching community college workshops), directly grounding physical wind-load, foliage, and light-transport solvers.
+- Led **5-6 person crews** across **2,500+ shifts over 11 years** inside **100+ ft** PNW canopy envelopes (training **10** staff, leading donated crew work at **Kubota Garden**, and teaching community college workshops), directly grounding physical wind-load, foliage, and light-transport solvers.
 
 ## Open-Source & Credentials
 - **Open-Source & Research:** **41** merged upstream PRs across **34** repositories; `calibrate-pro` (**884** color/calibration tests); **30** empirical studies (**13** Zenodo DOIs, **148/148** WCAG AA data charts).

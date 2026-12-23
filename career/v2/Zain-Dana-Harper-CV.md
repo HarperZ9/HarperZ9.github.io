@@ -22,7 +22,7 @@ Multi-domain systems engineer, empirical researcher, educator, and field operati
 
 ### Operations Lead, Trainer & Commercial Arborist | Legendary Tree | Seattle / Puget Sound, WA | April 2015 - June 2026
 - Directed **5-6 person daily field crews** and operated **14,000-26,000 lb GVWR International trucks with attached trailers/chippers** across **2,500+ full-time shifts over 11 consecutive years** in King and Pierce Counties, executing variable-scope projects from 2-week technical removals up to **5 multi-stop jobs/day (~25 closeouts/week)**.
-- Onboarded and trained **10 employees** in rigging mechanics, commercial vehicle backing/spotting, chainsaw/equipment maintenance, and hazard mitigation, and developed teaching resources and public workshops delivered through regional community colleges and horticultural organizations.
+- Onboarded and trained **10 employees** in rigging mechanics, commercial vehicle backing/spotting, chainsaw/equipment maintenance, and hazard mitigation, led recurring donated pro-bono crew arboriculture stewardship at Seattle's historic **Kubota Garden**, and developed teaching resources and public workshops delivered through regional community colleges and horticultural organizations.
 - Controlled **100+ ft** vertical rigging and crane hazard envelopes (**0 lost-time traffic-perimeter incidents**), handled **70+ lb** physical and equipment loads, enforced daily tailgate Job Hazard Analyses (JHAs) and pre-shift vehicle/trailer walk-arounds, evaluated structural tree defects, and authored written job scopes and cost estimates.
 
 ### Technical Support Specialist | Microsoft Xbox Contract (Stream / Convergys) | Wilsonville, OR | 2014 - 2015

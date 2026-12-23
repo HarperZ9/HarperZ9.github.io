@@ -2,9 +2,9 @@
  "schema": "buildlang.buildtex-receipt/v0",
  "source": {
   "path": ".Zain-Dana-Harper-Resume-Forest-Management-DNR.doc.tsv",
-  "sha256": "4113c938a855c92401aeb4c7d55afee4964c249da3bb114cb7fbbf7d07fc1588"
+  "sha256": "0586a2cddca77826d26267b1bd52f7088a4ca272c6d5ed198fd57303ad021811"
  },
- "ir_sha256": "4113c938a855c92401aeb4c7d55afee4964c249da3bb114cb7fbbf7d07fc1588",
+ "ir_sha256": "0586a2cddca77826d26267b1bd52f7088a4ca272c6d5ed198fd57303ad021811",
  "theme": "press-resume",
  "overrides": [
   "base.size=8.4",
@@ -12,7 +12,7 @@
   "emboss.deboss_finish=inked"
  ],
  "outputs": {
-  "Zain-Dana-Harper-Resume-Forest-Management-DNR_Designed.pdf": "9b2dd8c7cbecbeec1eff3db9cb46ad78838a9fd67b5a34ffb5f3ebb391d9fc2b"
+  "Zain-Dana-Harper-Resume-Forest-Management-DNR_Designed.pdf": "9d04bd5a9e677fcca2576431ec4b8be197253f2e533c6e2e3a80ca43dea104d4"
  },
  "pdf_metadata": {
   "pdfa": false,
@@ -44,7 +44,7 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 203723
+  "pdf_bytes": 203790
  },
  "failed": [],
  "notes": [

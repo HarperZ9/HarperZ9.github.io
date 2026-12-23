@@ -3,7 +3,7 @@
 Kent, WA | zaindharper@gmail.com | harperz9.github.io | github.com/HarperZ9 | linkedin.com/in/zaindanaharper
 
 ## Professional Summary
-Dependable commercial arboriculture leader bringing **11 consecutive years (2,500+ full-time shifts)** leading **5-6 person crews**, operating **14,000-26,000 lb GVWR International trucks with towed trailers**, and executing technical rigging and hazard-tree diagnostics across **2 metro counties (King & Pierce)**. Trained **10 employees**, taught public tree-care workshops through local community colleges and horticultural organizations, and pairs hands-on field mastery (**0 lost-time traffic-perimeter incidents**) with **13 years** of applied engineering and **5-framework** safety/SOP template design.
+Dependable commercial arboriculture leader bringing **11 consecutive years (2,500+ full-time shifts)** leading **5-6 person crews**, operating **14,000-26,000 lb GVWR International trucks with towed trailers**, and executing technical rigging and hazard-tree diagnostics across **2 metro counties (King & Pierce)**. Trained **10 employees**, donated recurring pro-bono crew arboriculture stewardship at Seattle's historic **Kubota Garden**, taught community college and horticultural workshops, and pairs hands-on field mastery (**0 lost-time traffic-perimeter incidents**) with **13 years** of applied engineering and **5-framework** safety/SOP template design.
 
 ## Core Competencies
 - **Arboriculture, Fleet & Site Ops:** **5-6 Person Crew Supervision**, **14,000-26,000 lb International Truck + Trailer** Operation & Backing, **100+ ft** Aerial Rigging & Crane/Utility Clearances, Hazard-Tree Diagnostics, Preservation Pruning, **70+ lb** Material Handling.

@@ -1,7 +1,23 @@
 {
- "schema": "buildlang.buildtex-receipt",
- "stem": "Zain-Dana-Harper-Cover-Letter-AI-Eval-Systems-Direction",
+ "schema": "buildlang.buildtex-receipt/v0",
+ "source": {
+  "path": ".Zain-Dana-Harper-Cover-Letter-AI-Eval-Systems-Direction.doc.tsv",
+  "sha256": "4bed79443a0c7167eb97947c746d18b4149cf9e78552f64b6e4ac64504f271fa"
+ },
+ "ir_sha256": "4bed79443a0c7167eb97947c746d18b4149cf9e78552f64b6e4ac64504f271fa",
  "theme": "press-resume",
+ "overrides": [
+  "base.size=9.5",
+  "base.leading=11.9",
+  "emboss.deboss_finish=inked"
+ ],
+ "outputs": {
+  "Zain-Dana-Harper-Cover-Letter-AI-Eval-Systems-Direction_Designed.pdf": "713536aff9b1a7a57c1f5d24fb6e5f7892c032ffe6c7e45cbc8aab67627c643a"
+ },
+ "pdf_metadata": {
+  "pdfa": false,
+  "creation_date": null
+ },
  "facts": {
   "pages": 1,
   "pages_layout": 1,
@@ -12,11 +28,11 @@
   "math_errors": [],
   "fonts": [
    {
-    "name": "ANGCPL+HankenGrotesk-Regular",
+    "name": "BJEJEB+AccessionDisplay-Master",
     "embedded": true
    },
    {
-    "name": "BJEJEB+AccessionDisplay-Master",
+    "name": "OPILOP+HankenGrotesk-Regular",
     "embedded": true
    }
   ],
@@ -24,10 +40,11 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 218599
+  "pdf_bytes": 220105
  },
- "external_programs": [],
  "failed": [],
- "output_pdf": "career/v2/Zain-Dana-Harper-Cover-Letter-AI-Eval-Systems-Direction_Designed.pdf",
- "sha256": "ad14f06f101fd94f8b5ef8d7dcb7affaa089c1d377e08a5bdbf4d226d3b541ad"
+ "notes": [
+  "press: relief 1275x312 px at 150 dpi; 0 blind line(s); foil colour source: fallback constant"
+ ],
+ "external_programs": []
 }

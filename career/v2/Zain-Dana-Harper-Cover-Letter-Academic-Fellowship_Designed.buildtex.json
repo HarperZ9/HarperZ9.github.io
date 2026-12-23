@@ -1,7 +1,23 @@
 {
- "schema": "buildlang.buildtex-receipt",
- "stem": "Zain-Dana-Harper-Cover-Letter-Academic-Fellowship",
+ "schema": "buildlang.buildtex-receipt/v0",
+ "source": {
+  "path": ".Zain-Dana-Harper-Cover-Letter-Academic-Fellowship.doc.tsv",
+  "sha256": "d9db6a44ebbf18f27d1eb4d037fefec8093ab830ea5b6e04b36f60908d2fff34"
+ },
+ "ir_sha256": "d9db6a44ebbf18f27d1eb4d037fefec8093ab830ea5b6e04b36f60908d2fff34",
  "theme": "press-resume",
+ "overrides": [
+  "base.size=9.5",
+  "base.leading=11.9",
+  "emboss.deboss_finish=inked"
+ ],
+ "outputs": {
+  "Zain-Dana-Harper-Cover-Letter-Academic-Fellowship_Designed.pdf": "4a7429c749ce7b2c77a95b05d69f51e77b168567b4122c145f9a944d24773b04"
+ },
+ "pdf_metadata": {
+  "pdfa": false,
+  "creation_date": null
+ },
  "facts": {
   "pages": 1,
   "pages_layout": 1,
@@ -16,7 +32,7 @@
     "embedded": true
    },
    {
-    "name": "IOMIBF+HankenGrotesk-Regular",
+    "name": "EDIPIB+HankenGrotesk-Regular",
     "embedded": true
    }
   ],
@@ -24,10 +40,11 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 217451
+  "pdf_bytes": 219546
  },
- "external_programs": [],
  "failed": [],
- "output_pdf": "career/v2/Zain-Dana-Harper-Cover-Letter-Academic-Fellowship_Designed.pdf",
- "sha256": "816b5409aa79cfe10cca92adc5c71fd0f993d3f700b3e511b493e1789e1f0455"
+ "notes": [
+  "press: relief 1275x312 px at 150 dpi; 0 blind line(s); foil colour source: fallback constant"
+ ],
+ "external_programs": []
 }
