@@ -2,9 +2,9 @@
  "schema": "buildlang.buildtex-receipt/v0",
  "source": {
   "path": ".Zain-Dana-Harper-Resume-Support-DevOps-QA.doc.tsv",
-  "sha256": "149256c9a4bfb2ace603a062028c921528f6aa1ba4bb50bd0c3b03c7bf851818"
+  "sha256": "62d08ce8779eebfda6b4c171ce0a5306ae40d24d882b73779b07fd5448d71871"
  },
- "ir_sha256": "149256c9a4bfb2ace603a062028c921528f6aa1ba4bb50bd0c3b03c7bf851818",
+ "ir_sha256": "62d08ce8779eebfda6b4c171ce0a5306ae40d24d882b73779b07fd5448d71871",
  "theme": "press-resume",
  "overrides": [
   "base.size=8.4",
@@ -12,7 +12,7 @@
   "emboss.deboss_finish=inked"
  ],
  "outputs": {
-  "Zain-Dana-Harper-Resume-Support-DevOps-QA_Designed.pdf": "ded8964690586fae6cf698b680d593e94c293395d2f26f869425b672dd6dc4d1"
+  "Zain-Dana-Harper-Resume-Support-DevOps-QA_Designed.pdf": "2fd64902abf26be18558a41e66ca49411f4131c690c3b339a643b6378be157b8"
  },
  "pdf_metadata": {
   "pdfa": false,
@@ -44,7 +44,7 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 203852
+  "pdf_bytes": 203901
  },
  "failed": [],
  "notes": [

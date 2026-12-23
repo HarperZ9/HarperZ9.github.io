@@ -2,9 +2,9 @@
  "schema": "buildlang.buildtex-receipt/v0",
  "source": {
   "path": ".Zain-Dana-Harper-Cover-Letter-AI-Eval-Systems-Direction.doc.tsv",
-  "sha256": "4bed79443a0c7167eb97947c746d18b4149cf9e78552f64b6e4ac64504f271fa"
+  "sha256": "75f2d7b32fae7e1a7b5282fe67ac26dc1488d2c282d95ec4590e6ddacbd15d5a"
  },
- "ir_sha256": "4bed79443a0c7167eb97947c746d18b4149cf9e78552f64b6e4ac64504f271fa",
+ "ir_sha256": "75f2d7b32fae7e1a7b5282fe67ac26dc1488d2c282d95ec4590e6ddacbd15d5a",
  "theme": "press-resume",
  "overrides": [
   "base.size=9.5",
@@ -12,7 +12,7 @@
   "emboss.deboss_finish=inked"
  ],
  "outputs": {
-  "Zain-Dana-Harper-Cover-Letter-AI-Eval-Systems-Direction_Designed.pdf": "713536aff9b1a7a57c1f5d24fb6e5f7892c032ffe6c7e45cbc8aab67627c643a"
+  "Zain-Dana-Harper-Cover-Letter-AI-Eval-Systems-Direction_Designed.pdf": "17363a148d3bbc6d423fc96dd23a261811212a50cbf4dd113bf8495a045b6326"
  },
  "pdf_metadata": {
   "pdfa": false,
@@ -32,7 +32,7 @@
     "embedded": true
    },
    {
-    "name": "OPILOP+HankenGrotesk-Regular",
+    "name": "GHNLPG+HankenGrotesk-Regular",
     "embedded": true
    }
   ],
@@ -40,7 +40,7 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 220105
+  "pdf_bytes": 220250
  },
  "failed": [],
  "notes": [

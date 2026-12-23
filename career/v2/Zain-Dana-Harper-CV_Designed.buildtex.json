@@ -2,9 +2,9 @@
  "schema": "buildlang.buildtex-receipt/v0",
  "source": {
   "path": ".Zain-Dana-Harper-CV.doc.tsv",
-  "sha256": "0ddca4faf2ea76c3962b35c925b3737089267499d6d010ff45052a6b0de59fbd"
+  "sha256": "172e096b7eaa521578be76d3d973752e9504b6f91af81969eeed222594662903"
  },
- "ir_sha256": "0ddca4faf2ea76c3962b35c925b3737089267499d6d010ff45052a6b0de59fbd",
+ "ir_sha256": "172e096b7eaa521578be76d3d973752e9504b6f91af81969eeed222594662903",
  "theme": "press-resume",
  "overrides": [
   "base.size=9.5",
@@ -12,7 +12,7 @@
   "emboss.deboss_finish=inked"
  ],
  "outputs": {
-  "Zain-Dana-Harper-CV_Designed.pdf": "62f45e3b3b4fe8669e8c242681d26f06366d14ab7f6636d31d9922b8c4a45157"
+  "Zain-Dana-Harper-CV_Designed.pdf": "568314df3735038fca5bf3e4a4e2a4d98d7bee119ea971e6d9752f60f8996c8b"
  },
  "pdf_metadata": {
   "pdfa": false,
@@ -44,7 +44,7 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 266971
+  "pdf_bytes": 267435
  },
  "failed": [],
  "notes": [

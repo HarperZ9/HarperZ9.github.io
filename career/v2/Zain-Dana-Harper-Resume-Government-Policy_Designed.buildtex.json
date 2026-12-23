@@ -2,9 +2,9 @@
  "schema": "buildlang.buildtex-receipt/v0",
  "source": {
   "path": ".Zain-Dana-Harper-Resume-Government-Policy.doc.tsv",
-  "sha256": "6b32ee889d77ff1c0d79388b4967970ceb949b0761b12e21a0927a627f729d55"
+  "sha256": "0778673fe3626235f25914fb936a3bb26bf6e5f005fac6e5cdf21504df0e509e"
  },
- "ir_sha256": "6b32ee889d77ff1c0d79388b4967970ceb949b0761b12e21a0927a627f729d55",
+ "ir_sha256": "0778673fe3626235f25914fb936a3bb26bf6e5f005fac6e5cdf21504df0e509e",
  "theme": "press-resume",
  "overrides": [
   "base.size=8.4",
@@ -12,7 +12,7 @@
   "emboss.deboss_finish=inked"
  ],
  "outputs": {
-  "Zain-Dana-Harper-Resume-Government-Policy_Designed.pdf": "649b18dd3b42b439f3d5dff4e255a86a1567561933082d20d8b93ed55e2a0627"
+  "Zain-Dana-Harper-Resume-Government-Policy_Designed.pdf": "eb07f5fc895afc65f47249f2095f6fd7c94c74375d318bc810cd4b03c57e0066"
  },
  "pdf_metadata": {
   "pdfa": false,
@@ -44,7 +44,7 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 211656
+  "pdf_bytes": 211777
  },
  "failed": [],
  "notes": [

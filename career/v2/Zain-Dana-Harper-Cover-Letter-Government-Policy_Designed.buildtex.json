@@ -2,9 +2,9 @@
  "schema": "buildlang.buildtex-receipt/v0",
  "source": {
   "path": ".Zain-Dana-Harper-Cover-Letter-Government-Policy.doc.tsv",
-  "sha256": "4b084c06aed9c6f90304e2aa1074114c19dcac3b07b9a567eedc99c9b0a993ec"
+  "sha256": "de4f79a5c2e79ac4e0e4589500607e971082f17ce4068761f8a147258858def7"
  },
- "ir_sha256": "4b084c06aed9c6f90304e2aa1074114c19dcac3b07b9a567eedc99c9b0a993ec",
+ "ir_sha256": "de4f79a5c2e79ac4e0e4589500607e971082f17ce4068761f8a147258858def7",
  "theme": "press-resume",
  "overrides": [
   "base.size=9.5",
@@ -12,7 +12,7 @@
   "emboss.deboss_finish=inked"
  ],
  "outputs": {
-  "Zain-Dana-Harper-Cover-Letter-Government-Policy_Designed.pdf": "b17115e375016cfcfdf3e354d4fea06e77b9cb059eae80da1d6eed402f278b1b"
+  "Zain-Dana-Harper-Cover-Letter-Government-Policy_Designed.pdf": "da76e91791bbf0f00edc1835b3fb6a90768fb510ab17e6d3b1366c37764424a9"
  },
  "pdf_metadata": {
   "pdfa": false,
@@ -40,7 +40,7 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 220694
+  "pdf_bytes": 220936
  },
  "failed": [],
  "notes": [

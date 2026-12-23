@@ -2,9 +2,9 @@
  "schema": "buildlang.buildtex-receipt/v0",
  "source": {
   "path": ".Zain-Dana-Harper-Resume-Commercial-Driving-Fleet-Ops.doc.tsv",
-  "sha256": "13f562514a8027c681ff59290f2335d0216e1dc70772d2879acf3b63364afe4c"
+  "sha256": "c42253ef5b0b542fe54bba2e7fa65f096f85b0413e29a57971606404478ce56a"
  },
- "ir_sha256": "13f562514a8027c681ff59290f2335d0216e1dc70772d2879acf3b63364afe4c",
+ "ir_sha256": "c42253ef5b0b542fe54bba2e7fa65f096f85b0413e29a57971606404478ce56a",
  "theme": "press-resume",
  "overrides": [
   "base.size=8.4",
@@ -12,7 +12,7 @@
   "emboss.deboss_finish=inked"
  ],
  "outputs": {
-  "Zain-Dana-Harper-Resume-Commercial-Driving-Fleet-Ops_Designed.pdf": "543849d1a89b5e88443a219365eb3d4df6f1fae978791b7ca12ca522c3971f66"
+  "Zain-Dana-Harper-Resume-Commercial-Driving-Fleet-Ops_Designed.pdf": "055ebd7c7222f174c9ea4d691238cb38b7a905fc854d68219abb5505d2caddb2"
  },
  "pdf_metadata": {
   "pdfa": false,
@@ -32,7 +32,7 @@
     "embedded": true
    },
    {
-    "name": "BOAELE+HankenGrotesk-Regular",
+    "name": "FBHGDL+HankenGrotesk-Regular",
     "embedded": true
    },
    {
@@ -44,7 +44,7 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 204928
+  "pdf_bytes": 205056
  },
  "failed": [],
  "notes": [

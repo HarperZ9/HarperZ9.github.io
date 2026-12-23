@@ -2,9 +2,9 @@
  "schema": "buildlang.buildtex-receipt/v0",
  "source": {
   "path": ".Zain-Dana-Harper-Resume-Forestry-Trades-Lead.doc.tsv",
-  "sha256": "3c11b3a6592d837ba681c3c27c46aac05bf679f33e77fc85391d6de9eb5f1a1a"
+  "sha256": "57820c8f2e78fa976e0cfcdb2030bf5658fd2a850cd3dc874506334f2f9baef4"
  },
- "ir_sha256": "3c11b3a6592d837ba681c3c27c46aac05bf679f33e77fc85391d6de9eb5f1a1a",
+ "ir_sha256": "57820c8f2e78fa976e0cfcdb2030bf5658fd2a850cd3dc874506334f2f9baef4",
  "theme": "press-resume",
  "overrides": [
   "base.size=8.4",
@@ -12,7 +12,7 @@
   "emboss.deboss_finish=inked"
  ],
  "outputs": {
-  "Zain-Dana-Harper-Resume-Forestry-Trades-Lead_Designed.pdf": "c13be2c21eb36954a21ac23ccf8b44beef06813d1ff14f9f55986ecc49a2c27d"
+  "Zain-Dana-Harper-Resume-Forestry-Trades-Lead_Designed.pdf": "a1bbea11bdd6ebef91c6a2f68314a6603204d13fa1e966e3c380c5bd55d1d3fd"
  },
  "pdf_metadata": {
   "pdfa": false,
@@ -44,7 +44,7 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 203561
+  "pdf_bytes": 203737
  },
  "failed": [],
  "notes": [

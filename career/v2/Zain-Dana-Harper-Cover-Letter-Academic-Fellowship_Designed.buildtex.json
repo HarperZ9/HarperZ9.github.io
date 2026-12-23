@@ -2,9 +2,9 @@
  "schema": "buildlang.buildtex-receipt/v0",
  "source": {
   "path": ".Zain-Dana-Harper-Cover-Letter-Academic-Fellowship.doc.tsv",
-  "sha256": "d9db6a44ebbf18f27d1eb4d037fefec8093ab830ea5b6e04b36f60908d2fff34"
+  "sha256": "50f0f03809577e8496b1f6981cc571c5cbba0997cdc12ec0cd177c34b9495d4c"
  },
- "ir_sha256": "d9db6a44ebbf18f27d1eb4d037fefec8093ab830ea5b6e04b36f60908d2fff34",
+ "ir_sha256": "50f0f03809577e8496b1f6981cc571c5cbba0997cdc12ec0cd177c34b9495d4c",
  "theme": "press-resume",
  "overrides": [
   "base.size=9.5",
@@ -12,7 +12,7 @@
   "emboss.deboss_finish=inked"
  ],
  "outputs": {
-  "Zain-Dana-Harper-Cover-Letter-Academic-Fellowship_Designed.pdf": "4a7429c749ce7b2c77a95b05d69f51e77b168567b4122c145f9a944d24773b04"
+  "Zain-Dana-Harper-Cover-Letter-Academic-Fellowship_Designed.pdf": "ca234f523653baabb9c624192c85ac485cc09cd40c531815b4c0db435e4950f9"
  },
  "pdf_metadata": {
   "pdfa": false,
@@ -28,11 +28,11 @@
   "math_errors": [],
   "fonts": [
    {
-    "name": "BJEJEB+AccessionDisplay-Master",
+    "name": "AHJMIO+HankenGrotesk-Regular",
     "embedded": true
    },
    {
-    "name": "EDIPIB+HankenGrotesk-Regular",
+    "name": "BJEJEB+AccessionDisplay-Master",
     "embedded": true
    }
   ],
@@ -40,7 +40,7 @@
   "blind_text_runs": 0,
   "reading_order": true,
   "blocks_missing_from_text": [],
-  "pdf_bytes": 219546
+  "pdf_bytes": 219673
  },
  "failed": [],
  "notes": [
