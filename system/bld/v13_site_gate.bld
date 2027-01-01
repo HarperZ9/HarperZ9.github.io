@@ -161,7 +161,7 @@ fn main() -> i32 ~ FileSystem + Console + Clock {
         || !has_sub(&combined, "Debuild") || !has_sub(&combined, "N29")
         || !has_sub(&combined, "E12") || !has_sub(&combined, "N86")
         || !has_sub(&combined, "BuildDB") || !has_sub(&combined, "9,447x")
-        || !has_sub(&combined, "Superframe") || !has_sub(&combined, "RAW DX12 v7.1.0")
+        || !has_sub(&combined, "Superframe") || !has_sub(&combined, "RAW DX12 v7.8.1")
         || !has_sub(&combined, "Low Water") || !has_sub(&combined, "durable_log_rag")
         || !has_sub(&combined, "178K+") || !has_sub(&combined, "28/28") {
         println!("FAIL missing required flagship milestone token");
