@@ -120,7 +120,7 @@ def test_2026_12_01_flagship_milestones_hosted_directly() -> None:
         "BuildDB",
         "9,447x",
         "Superframe",
-        "RAW DX12 v7.1.0",
+        "RAW DX12 v7.8.1",
         "Low Water",
         "durable_log_rag",
         "178K+",
