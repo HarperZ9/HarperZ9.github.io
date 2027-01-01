@@ -2,7 +2,7 @@
 
 Updated 2026-12-04.
 
-All interactive tracks are served at https://harperz9.github.io/hire.html with direct static HTML, PDF, DOCX, Markdown, and plain-text downloads. Current flagship releases: BuildLang v2.10.0, Superframe v2.3.0, Flywheel v2.4.0, CMMNS v3.13.0 (1,809 passing tests), and RAW DX12 v7.8.0.
+All interactive tracks are served at https://harperz9.github.io/hire.html with direct static HTML, PDF, DOCX, Markdown, and plain-text downloads. Current flagship releases: BuildLang v2.11.2, Superframe v2.4.0, Flywheel v2.5.0, CMMNS v3.15.0 (1,809 passing tests), and RAW DX12 v7.8.1.
 
 ## Technical Support, Developer Operations, and QA
 
