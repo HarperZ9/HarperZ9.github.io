@@ -1,15 +1,15 @@
 {
- "checkedAt": "2026-12-01T17:38:14Z",
+ "checkedAt": "2027-01-01T17:35:24Z",
  "products": {
   "buildlang": {
    "id": "buildlang",
    "github": {
     "repo": "HarperZ9/buildlang",
-    "tag": "v2.0.0",
-    "version": "2.0.0",
-    "published": "2026-11-28",
-    "publishedAt": "2026-11-28T00:57:14Z",
-    "url": "https://github.com/HarperZ9/buildlang/releases/tag/v2.0.0"
+    "tag": "v2.11.2",
+    "version": "2.11.2",
+    "published": "2026-12-20",
+    "publishedAt": "2026-12-20T10:06:50Z",
+    "url": "https://github.com/HarperZ9/buildlang/releases/tag/v2.11.2"
    },
    "registry": {
     "kind": "crates",
@@ -22,17 +22,17 @@
    "id": "flywheel",
    "github": {
     "repo": "HarperZ9/flywheel",
-    "tag": "v2.1.0",
-    "version": "2.1.0",
-    "published": "2026-11-27",
-    "publishedAt": "2026-11-27T22:52:55Z",
-    "url": "https://github.com/HarperZ9/flywheel/releases/tag/v2.1.0"
+    "tag": "v2.5.0",
+    "version": "2.5.0",
+    "published": "2026-12-05",
+    "publishedAt": "2026-12-05T00:32:35Z",
+    "url": "https://github.com/HarperZ9/flywheel/releases/tag/v2.5.0"
    },
    "registry": {
     "kind": "pypi",
     "name": "flywheel-verify",
-    "version": "2.1.0",
-    "url": "https://pypi.org/project/flywheel-verify/2.1.0/"
+    "version": "2.3.0",
+    "url": "https://pypi.org/project/flywheel-verify/2.3.0/"
    }
   },
   "raw-native": {
@@ -54,24 +54,24 @@
    "id": "superframe",
    "github": {
     "repo": "HarperZ9/superframe",
-    "tag": "v0.4.0",
-    "version": "0.4.0",
-    "published": "2026-11-27",
-    "publishedAt": "2026-11-27T21:57:55Z",
-    "url": "https://github.com/HarperZ9/superframe/releases/tag/v0.4.0"
+    "tag": "v2.4.0",
+    "version": "2.4.0",
+    "published": "2026-12-05",
+    "publishedAt": "2026-12-05T00:32:34Z",
+    "url": "https://github.com/HarperZ9/superframe/releases/tag/v2.4.0"
    }
   },
   "cmmns": {
    "id": "cmmns",
    "github": {
     "repo": "HarperZ9/cmmns",
-    "tag": "v3.11.0",
-    "version": "3.11.0",
-    "published": "2026-11-27",
-    "publishedAt": "2026-11-27T21:33:36Z",
-    "url": "https://github.com/HarperZ9/cmmns/releases/tag/v3.11.0",
+    "tag": "v3.13.0",
+    "version": "3.13.0",
+    "published": "2026-12-03",
+    "publishedAt": "2026-12-03T08:08:48Z",
+    "url": "https://github.com/HarperZ9/cmmns/releases/tag/v3.13.0",
     "asset": {
-     "name": "cmmns-chrome-3.11.0.zip",
+     "name": "cmmns-chrome-3.13.0.zip",
      "attached": true
     }
    }
