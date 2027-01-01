@@ -23,7 +23,7 @@ if (root) {
         inspector.removeAttribute("data-plat");
         inspector.innerHTML = `<h3>Full Ecosystem Connected</h3>
           <p class="graph-inspector-mark">Verified cross-system flows across one shared field</p>
-          <p>BuildLang v2.1.0, BuildOS, BuildSDK, Debuild, and BuildDB compile bit-exact kernels for Superframe v2.1.0, RAW DX12 v7.1.0, Low Water, and N116 Multiphysics. Rendering and model suites emit engine-receipt/1 proofs into The Flywheel v2.2.0 (33 packages), while CMMNS v3.12.0, Daylight, Phantom, and WARDEN enforce provenance and defensive assurance.</p>
+          <p>BuildLang v2.11.2, BuildOS, BuildSDK, Debuild, and BuildDB compile bit-exact kernels for Superframe v2.4.0, RAW DX12 v7.8.1, Low Water, and N116 Multiphysics. Rendering and model suites emit engine-receipt/1 proofs into The Flywheel v2.5.0 (33 packages), while CMMNS v3.15.0, Daylight, Phantom, and WARDEN enforce provenance and defensive assurance.</p>
           <p class="graph-verified"><b>Verified:</b> 2 December 2026: BuildLang v2.1.0, Superframe v2.1.0, RAW DX12 v7.1.0, The Flywheel v2.2.0, The Commons v3.12.0, and 159 open repositories live on GitHub.</p>`;
         return;
       }
