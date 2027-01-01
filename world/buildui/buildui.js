@@ -101,7 +101,7 @@ const EPISTEMIC_DOMAINS = [
     title: "Archival Provenance, CMMNS & Articulate",
     thesis: "Provenance (from French provenir, to come forth from a source) predates computing by five millennia, from 3300 BCE Uruk clay bullae and 1540 paper volvelles to C2PA Content Credentials and RFC 6962 Merkle trees: public records arranged so a reader can trace where a claim came from.",
     bridges: "Connects Philosophy (independent verification), Literature (preserving distinct human prose without rewriting the author's facts), and Playground & Flywheel (offline SHA-256 receipts and a 465,147-record corpus).",
-    artifacts: "CMMNS 3.11.0 (178K+ verified corpus, 32 MIT WASM modules), Articulate 0.19.1 (27,606 docs/s native BuildLang core, 2,096 tests), Uruk-to-Merkle Provenance Studies.",
+    artifacts: "CMMNS 3.15.0 (178K+ verified corpus, 32 MIT WASM modules), Articulate 0.19.1 (27,606 docs/s native BuildLang core, 2,096 tests), Uruk-to-Merkle Provenance Studies.",
     links: [
       { label: "The Commons (CMMNS)", href: "/cmmns.html" },
       { label: "Articulate", href: "/articulate.html" },
@@ -115,11 +115,11 @@ const EPISTEMIC_DOMAINS = [
     x: 332, y: 318,
     color: "#c4b5fd",
     title: "Compilers, Silicon RTL, BuildOS & Isomorphisms",
-    thesis: "Isomorphism (from Greek isos, equal, and morphe, form) appears whenever two domains obey the same structure: an electrical RC network, a mechanical damper, and a discrete filter share one differential operator. BuildLang 2.0 is a self-hosted 5-ISA compiler (GAPS=0) where function types declare side effects.",
+    thesis: "Isomorphism (from Greek isos, equal, and morphe, form) appears whenever two domains obey the same structure: an electrical RC network, a mechanical damper, and a discrete filter share one differential operator. BuildLang 2.11.2 is a self-hosted 5-ISA compiler (GAPS=0) where function types declare side effects.",
     bridges: "Compiles Ring -1 Verilog RTL, Ring 0 BuildOS, 5-backend GPU shaders, all 40 pages of this site, N108 control kernels, N109 digital and analog BuildSDK targets, and N110 Rosetta-Iso structure-preserving models.",
-    artifacts: "BuildLang 2.0.0 (N105 15-category 0-ULP suite), N106 Unified Shader IR (3.88M inv/s VM), N97 Ozaki-II (8.29x FP64), N104 HyperSym-SDM (1.799 BPB CPU), Debuild (192K fn/s), BuildSDK (N109).",
+    artifacts: "BuildLang 2.11.2 (N105 15-category 0-ULP suite), N106 Unified Shader IR (3.88M inv/s VM), N97 Ozaki-II (8.29x FP64), N104 HyperSym-SDM (1.799 BPB CPU), Debuild (192K fn/s), BuildSDK (N109).",
     links: [
-      { label: "BuildLang 2.0.0", href: "/buildlang.html" },
+      { label: "BuildLang 2.11.2", href: "/buildlang.html" },
       { label: "Migration & Guides", href: "/guides.html#getting-started" },
       { label: "Verified Benchmarks", href: "/benchmarks.html" },
     ],
@@ -130,13 +130,13 @@ const EPISTEMIC_DOMAINS = [
     label: "Playground & Flywheel",
     x: 598, y: 356,
     color: "#f5b95b",
-    title: "The Playground, RAW DX12 & Flywheel 2.1 Oracles",
+    title: "The Playground, RAW DX12 & Flywheel 2.5.0 Oracles",
     thesis: "Models propose; independent external checks dispose. Deterministic hybrid voxel and polygon rendering and 600/600 GPU shaders are checked against CPU ray-traced references, paired with 31 Flywheel packages that seal offline SHA-256 verification receipts.",
     bridges: "Joins Art & Optics (real-time DX12/WebGPU rendering and physical-model audio), BuildLang & RTL (single-source GPU kernels and Data Forge at 283.7K rows/s), and Philosophy (115/115 Three-Plate Oracle fault recall).",
-    artifacts: "Superframe 40/40, RAW DX12 (583/583 raw-rt9 checks, N99 70.17% impostor cut), Flywheel 2.1.0 (31 packages, 115/115 Three-Plate Oracle), 34-Engine Studio.",
+    artifacts: "Superframe 40/40, RAW DX12 (583/583 raw-rt9 checks, N99 70.17% impostor cut), Flywheel 2.5.0 (31 packages, 115/115 Three-Plate Oracle), 34-Engine Studio.",
     links: [
       { label: "Superframe & RAW", href: "/superframe.html" },
-      { label: "The Flywheel 2.1.0", href: "/flywheel.html" },
+      { label: "The Flywheel 2.5.0", href: "/flywheel.html" },
       { label: "34-Engine Studio", href: "/studio.html" },
     ],
     edges: ["philosophy", "literature", "art", "silicon", "commons"],
@@ -144,10 +144,10 @@ const EPISTEMIC_DOMAINS = [
 ];
 
 const PLATFORMS = [
-  { t: "BuildLang 2.0.0 & BuildSDK (BLDLNG)", u: "/buildlang.html", c: "platforms", k: "Platform", s: "Self-hosted Stage-2 zero-C 5-ISA compiler (GAPS=0), beats gcc/rustc, N88-N110, 112 MIT WASM modules.", q: "buildlang buildc buildsdk compiler n88 n97 n104 n105 n106 n107 n108 n109 n110 ozaki debuild" },
-  { t: "The Flywheel 2.1.0 & Articulate", u: "/flywheel.html", c: "platforms", k: "Platform", s: "Self-hosted AI workstation, 31 packages, 465,147 multimodal ontology records, Three-Plate Oracle (115/115).", q: "flywheel articulate oracle receipts rowan crucible forum gather index" },
+  { t: "BuildLang 2.11.2 & BuildSDK (BLDLNG)", u: "/buildlang.html", c: "platforms", k: "Platform", s: "Self-hosted Stage-2 zero-C 5-ISA compiler (GAPS=0), beats gcc/rustc, N88-N110, 112 MIT WASM modules.", q: "buildlang buildc buildsdk compiler n88 n97 n104 n105 n106 n107 n108 n109 n110 ozaki debuild" },
+  { t: "The Flywheel 2.5.0 & Articulate", u: "/flywheel.html", c: "platforms", k: "Platform", s: "Self-hosted AI workstation, 31 packages, 465,147 multimodal ontology records, Three-Plate Oracle (115/115).", q: "flywheel articulate oracle receipts rowan crucible forum gather index" },
   { t: "The Playground, Superframe & RAW DX12", u: "/superframe.html", c: "platforms", k: "Platform", s: "Deterministic multi-medium engine, 600/600 GPU shaders, N102 watertight core, Wave 2 DAW (254/254), raw-rt9 (583/583).", q: "superframe raw dx12 playground studio low water shaders daw reel" },
-  { t: "The Commons (CMMNS 3.11.0)", u: "/cmmns.html", c: "platforms", k: "Platform", s: "Local-first browser extension surfacing source provenance & C2PA Content Credentials across 9 platforms.", q: "cmmns commons extension c2pa provenance radar daylight" },
+  { t: "The Commons (CMMNS 3.15.0)", u: "/cmmns.html", c: "platforms", k: "Platform", s: "Local-first browser extension surfacing source provenance & C2PA Content Credentials across 9 platforms.", q: "cmmns commons extension c2pa provenance radar daylight" },
   { t: "Security, Research & Defensive Assurance", u: "/security.html", c: "platforms", k: "Platform", s: "N86 ML-KEM NTT & LLL/Babai PQC, N100 83.8M ticks/s anti-cheat, MIR verifiers, phantom, emet, RFC 9421.", q: "security research findings papers pqc ml-kem emet phantom accountable surface" },
 ];
 
@@ -167,8 +167,8 @@ const CANONICAL_PAGES = [
   { t: "Platform Architecture", u: "/architecture.html", c: "pages", k: "Page", s: "How all 5 platforms, six-generation engineering lineage, and 8 verification pipelines fit together." },
   { t: "Engineering Portfolio (41 Upstream PRs)", u: "/portfolio.html", c: "pages", k: "Page", s: "41 merged external PRs across 34 repos plus owned flagship systems." },
   { t: "Who I Am (Biography & Craft)", u: "/person.html", c: "pages", k: "Page", s: "Zain Dana Harper: personal background, visual identity, and engineering convictions." },
-  { t: "BuildLang 2.0.0", u: "/buildlang.html", c: "pages", k: "Page", s: "Effect-typed systems compiler beating gcc/rustc, N88-N110 breakthroughs, and live WASM verifier." },
-  { t: "The Flywheel 2.1.0", u: "/flywheel.html", c: "pages", k: "Page", s: "Self-hosted AI workstation, cryptographic receipts, and Three-Plate Oracle." },
+  { t: "BuildLang 2.11.2", u: "/buildlang.html", c: "pages", k: "Page", s: "Effect-typed systems compiler beating gcc/rustc, N88-N110 breakthroughs, and live WASM verifier." },
+  { t: "The Flywheel 2.5.0", u: "/flywheel.html", c: "pages", k: "Page", s: "Self-hosted AI workstation, cryptographic receipts, and Three-Plate Oracle." },
   { t: "Superframe & RAW DX12 Exhibit", u: "/superframe.html", c: "pages", k: "Page", s: "Interactive optical split, playable 1080p engine films, and 16x-SSAA plates." },
   { t: "The Commons (CMMNS)", u: "/cmmns.html", c: "pages", k: "Page", s: "In-browser text & C2PA Content Credentials checker and CLI provenance verifier." },
   { t: "Articulate (ARTIQL8)", u: "/articulate.html", c: "pages", k: "Page", s: "Local prose checker (27,606 docs/s native BuildLang core, 2,096 tests)." },
